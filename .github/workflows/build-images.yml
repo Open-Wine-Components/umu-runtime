@@ -8,9 +8,12 @@ name: Build images
 on:
   workflow_dispatch:
     inputs:
-      build_id:
-        description: "Image version, e.g. 4.0.20261206.1 (empty: date-based)"
-        default: ""
+      revision:
+        description: >-
+          Our build number on top of Valve's image version from packages.list:
+          1 gives e.g. 4.0.20261110.268882.1. Raise it to rebuild the same
+          Valve version.
+        default: "1"
       sdk:
         description: Also build the Sdk image
         type: boolean
@@ -59,7 +62,7 @@ jobs:
               -v "$PWD:/work" -v "$PWD/cache:/var/cache/umurt-image" \
               -e ARCHES="${{ matrix.target.arches }}" \
               -e SDK="${{ inputs.sdk && '1' || '0' }}" \
-              -e BUILD_ID="${{ inputs.build_id }}" \
+              -e REVISION="${{ inputs.revision }}" \
               docker.io/library/debian:trixie \
               /work/scripts/build-image.sh /work/out
           sudo chown -R "$(id -u):$(id -g)" out

@@ -10,7 +10,15 @@
 # Environment:
 #   ARCHES     flatdeb architectures, e.g. amd64,i386 (default) or arm64
 #   SDK        1 to also build the Sdk image (default 0)
-#   BUILD_ID   image version, e.g. 4.0.20261206.1 (default: date-based)
+#   REVISION   our build number on top of Valve's image (default 1)
+#   BUILD_ID   image version (default: Valve's image version from
+#              packages.list, plus .REVISION, e.g. 4.0.20261110.268882.1)
+#
+# The version follows Valve's: the steamrt4 release that Steam runs Proton
+# (including bleeding-edge) in, with one more number for our rebuilds of it.
+# umu-launcher compares versions as dot-separated integers, so this sorts
+# above Valve's version and our earlier rebuilds, and below Valve's next
+# release.
 #
 # OUTDIR receives the *-runtime.tar.gz and mtree / manifest files that
 # populate-depot.py needs.
@@ -19,7 +27,15 @@ set -euo pipefail
 out=${1:?usage: build-image.sh OUTDIR}
 here=$(cd "$(dirname "$0")/.." && pwd)
 arches=${ARCHES:-amd64,i386}
-build_id=${BUILD_ID:-4.0.$(date -u +%Y%m%d).0}
+valve_version=$(awk '$1 == "#" && $2 == "image-version" { print $3 }' "$here/packages.list")
+build_id=${BUILD_ID:-$valve_version.${REVISION:-1}}
+case "$build_id" in
+    (*[!0-9.]* | .* | *. | *..*)
+        echo "BUILD_ID must be dot-separated numbers: $build_id" >&2
+        exit 1
+        ;;
+esac
+echo "Building umurt4 image $build_id"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
