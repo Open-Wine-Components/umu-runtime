@@ -14,7 +14,7 @@ Work in progress. Only the package rebuild stage exists so far.
 |---|---|---|
 | 0. Import | Mirror upstream's sources into our release `upstream-<version>` | `import-upstream.yml` |
 | 1. Packages | Rebuild Valve's patched Debian packages (`packages.list`) | `build-packages.yml` |
-| 2. Apt repository | Sign and publish the rebuilt packages | planned |
+| 2. Apt repository | Sign and publish the rebuilt packages on GitHub Pages | `publish-apt.yml` |
 | 3. Images | Platform/Sdk images with flatdeb-umu (fork of flatdeb-steam) | planned |
 | 4. pressure-vessel | Relocatable build from umu-runtime-tools (fork of steam-runtime-tools) | planned |
 | 5. Runtime archive | `populate-depot.py` → `UmuLinuxRuntime_4.tar.xz`, published to Releases | planned |
@@ -71,6 +71,20 @@ Debian index of them. `scripts/fetch-source.py` reads from that release
 
 To move to a new upstream release: change the `image-version` line in
 `packages.list`, run **Import upstream sources**, then **Build packages**.
+
+## Apt repository
+
+```
+deb [signed-by=/usr/share/keyrings/umurt-archive-keyring.gpg] https://open-wine-components.github.io/umu-runtime/umurt4/apt umurt4 main
+```
+
+**Publish apt repository** runs after every successful **Build packages**
+run (or by hand with a run id). It adds the new packages to the
+`gh-pages` branch, keeps one version of each package, and signs the
+Release file with the key in the `UMURT_APT_SIGNING_KEY` secret. Debug
+symbol packages are not published yet. The public key is
+`keys/umurt-archive-keyring.asc` (fingerprint
+`8156 F020 1F02 C14E 12C6  C45A AC33 8D6E 8D5A 1B47`, expires 2031-12-05).
 
 ## Building in GitHub Actions
 

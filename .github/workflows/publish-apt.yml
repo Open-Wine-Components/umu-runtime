@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: MIT
+#
+# Publish the packages from a Build packages run into the signed apt
+# repository served by GitHub Pages from the gh-pages branch:
+#   https://open-wine-components.github.io/umu-runtime/umurt4/apt umurt4 main
+#
+# Runs after every successful Build packages run, or by hand with a run id.
+# gh-pages is force-pushed as a single commit, so its history doesn't grow
+# with every package upload.
+name: Publish apt repository
+
+on:
+  workflow_run:
+    workflows: [Build packages]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Build packages run id to publish"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: publish-apt
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download built packages
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pkg-*
+          path: incoming
+          run-id: ${{ inputs.run_id || github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Fetch current gh-pages
+        run: |
+          mkdir site
+          if git ls-remote --exit-code origin gh-pages >/dev/null; then
+              git fetch --depth=1 origin gh-pages
+              git --work-tree=site checkout FETCH_HEAD -- .
+              git reset -q
+          fi
+
+      - name: Update and sign the repository
+        env:
+          UMURT_APT_SIGNING_KEY: ${{ secrets.UMURT_APT_SIGNING_KEY }}
+        run: |
+          if [ -z "$UMURT_APT_SIGNING_KEY" ]; then
+              echo "::error::Secret UMURT_APT_SIGNING_KEY is not set"
+              exit 1
+          fi
+          docker run --rm -v "$PWD:/work" -w /work \
+              -e UMURT_APT_SIGNING_KEY \
+              docker.io/library/debian:trixie \
+              scripts/publish-apt.sh /work/site /work/incoming
+          sudo chown -R "$(id -u):$(id -g)" site
+
+      - name: Push gh-pages
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "umurt4 apt repository from run ${{ inputs.run_id || github.event.workflow_run.id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
