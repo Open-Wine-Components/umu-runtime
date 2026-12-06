@@ -41,6 +41,11 @@ for the full rules, and
 [docs/proton-umu-aliases.md](docs/proton-umu-aliases.md) for what Proton
 itself would need to accept the umu names outside umu-runtime.
 
+## Updating to a new Valve release
+
+See [docs/updating-from-valve.md](docs/updating-from-valve.md) for the
+step-by-step procedure.
+
 ## Building the runtime images
 
 "Build images" (`.github/workflows/build-images.yml`) runs
