@@ -1,7 +1,8 @@
 Source: umu-runtime-tools
 Section: libs
 Priority: optional
-Maintainer: Valve Corporation <linux@steampowered.com>
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+XSBC-Original-Maintainer: Valve Corporation <linux@steampowered.com>
 Standards-Version: 4.3.0
 Build-Depends:
  base-files (>= 6.5ubuntu6.8+steamrt1.2),

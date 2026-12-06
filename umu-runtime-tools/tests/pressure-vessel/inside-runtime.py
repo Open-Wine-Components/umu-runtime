@@ -473,7 +473,7 @@ class TestInsideRuntime(BaseTest):
             completed = subprocess.run(
                 # We specifically want the container's version, not
                 # any other version that might have crept into PATH.
-                ['/usr/bin/steam-runtime-system-info', '--verbose'],
+                ['/usr/bin/umu-runtime-system-info', '--verbose'],
                 stdout=writer,
                 stderr=subprocess.PIPE,
                 check=True,

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       packages:
-        description: "Space-separated source packages, or 'all' for every 'rebuild' and 'patch' entry"
+        description: "Space-separated source packages, or 'all' for every 'rebuild', 'patch' and 'fork' entry"
         default: all
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
           stages = {"1": [], "2": []}
           for line in open("packages.list"):
               f = line.split("#")[0].split()
-              if len(f) != 3 or f[2] not in ("rebuild", "patch"):
+              if len(f) != 3 or f[2] not in ("rebuild", "patch", "fork"):
                   continue
               if wanted != ["all"] and f[0] not in wanted:
                   continue

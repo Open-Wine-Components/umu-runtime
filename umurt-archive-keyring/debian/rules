@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+# Copyright 2025 Collabora Ltd.
+# Copyright 2026 Open-Wine-Components contributors
+# SPDX-License-Identifier: MIT
+
+export LC_ALL=C.UTF-8
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	dh_auto_install --destdir=$(CURDIR)/debian/tmp

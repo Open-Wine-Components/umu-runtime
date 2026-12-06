@@ -46,7 +46,7 @@ KEEP = [
     r"\bSTEAM_RUNTIME\b(?!_)", r"\bSTEAM_RUNTIME_(SCOUT|PREFER_HOST_LIBRARIES|HEAVY)\w*",
     r"\bSTEAM_GAME\b", r"\bSteamGameId\b", r"\bSTEAM_LD_\w+",
     # The real Steam client, its files and its packaging.
-    r"\.steam\b", r"\bshare/Steam\b", r"/(usr/bin|usr/games|app/bin)/steam\b",
+    r"\.steam(?![\w-])", r"\bshare/Steam\b", r"/(usr/bin|usr/games|app/bin)/steam(?![\w-])",
     r"\bsteam\.(desktop|sh|pipe)\b", r"\bsteam://", r"x-scheme-handler/steam",
     r"\bsteamapps\b", r"\bSteamApps\b", r"\bubuntu12_(32|64)(/steam-runtime\w*)?",
     # The Steam client's own LD_LIBRARY_PATH runtime ("scout"): the bare name

@@ -1,0 +1,24 @@
+Source: umurt-archive-keyring
+Section: misc
+Priority: optional
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ gpg | gnupg,
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/Open-Wine-Components/umu-runtime
+Vcs-Git: https://github.com/Open-Wine-Components/umu-runtime.git
+Vcs-Browser: https://github.com/Open-Wine-Components/umu-runtime
+
+Package: umurt-archive-keyring
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+Description: apt repository signing keys for umu-runtime
+ This package contains the signing keys used to authenticate the
+ umu-runtime public apt repositories.
+ .
+ Please see apt-secure(8) on a Debian or Ubuntu system for details of
+ how this works.

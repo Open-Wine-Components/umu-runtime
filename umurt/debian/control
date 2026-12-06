@@ -1,7 +1,8 @@
 Source: umurt
 Section: devel
 Priority: extra
-Maintainer: Valve Corporation <linux@steampowered.com>
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+XSBC-Original-Maintainer: Valve Corporation <linux@steampowered.com>
 Build-Depends:
  clang (>= 1:19),
  debhelper-compat (= 13),

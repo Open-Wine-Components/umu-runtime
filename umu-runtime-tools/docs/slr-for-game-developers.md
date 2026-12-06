@@ -349,7 +349,7 @@ The [umu-runtime-launch-options][] tool can be used from outside Steam
 by prefixing it to the command, like this:
 
 ```
-$ ~/.steam/root/ubuntu12_32/steam-runtime/amd64/usr/bin/steam-runtime-launch-options \
+$ ~/.steam/root/ubuntu12_32/steam-runtime/amd64/usr/bin/umu-runtime-launch-options \
     -- \
     /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \

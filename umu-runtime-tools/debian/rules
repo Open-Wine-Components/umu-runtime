@@ -107,7 +107,7 @@ ifeq ($(is_scout),true)
 		$(DESTDIR)/usr/bin/srt-logger-0.bash
 	ln -fnsv \
 		../libexec/umu-runtime-tools-0/$(DEB_HOST_MULTIARCH)-srt-launcher-service \
-		$(DESTDIR)/usr/bin/steam-runtime-launcher-service
+		$(DESTDIR)/usr/bin/umu-runtime-launcher-service
 endif
 	set -e; for x in $(DESTDIR)/usr/libexec/installed-tests/umu-runtime-tools-0/*; do \
 		if [ -f "$$x" ] \
@@ -130,8 +130,8 @@ override_dh_shlibdeps:
 		-plibumu-runtime-tools-0-relocatable-libs \
 		-- \
 		-prelocatable \
-		-e$(DESTDIR)/usr/bin/steam-runtime-check-requirements \
-		-e$(DESTDIR)/usr/bin/steam-runtime-system-info \
+		-e$(DESTDIR)/usr/bin/umu-runtime-check-requirements \
+		-e$(DESTDIR)/usr/bin/umu-runtime-system-info \
 		-e$(DESTDIR)/usr/$(pkglibexecdir)/$(DEB_HOST_MULTIARCH)-check-locale \
 		$(NULL)
 	dh_shlibdeps \
@@ -151,8 +151,8 @@ override_dh_link:
 		--link-target / \
 		--no-glibc \
 		--provider / \
-		only-dependencies:path:$(DESTDIR)/usr/bin/steam-runtime-check-requirements \
-		only-dependencies:path:$(DESTDIR)/usr/bin/steam-runtime-system-info \
+		only-dependencies:path:$(DESTDIR)/usr/bin/umu-runtime-check-requirements \
+		only-dependencies:path:$(DESTDIR)/usr/bin/umu-runtime-system-info \
 		only-dependencies:path:$(DESTDIR)/usr/$(pkglibexecdir)/$(DEB_HOST_MULTIARCH)-capsule-capture-libs \
 		only-dependencies:path:$(DESTDIR)/usr/$(pkglibexecdir)/$(DEB_HOST_MULTIARCH)-check-locale \
 		$(NULL)

@@ -26,7 +26,7 @@ SUITE = "umurt4"
 COMPONENT = "main"
 ARCHES = ["amd64", "i386", "arm64"]
 RELEASE_FIELDS = {
-    "Origin": "umu-runtime",
+    "Origin": "Open-Wine-Components",  # must match umurt/apt-prefs
     "Label": "umu-runtime",
     "Suite": SUITE,
     "Codename": SUITE,

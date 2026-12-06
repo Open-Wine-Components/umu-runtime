@@ -1,3 +1,10 @@
+umu-runtime-tools (0.20261110.0+umu4.1) umurt4; urgency=medium
+
+  * Fork of upstream steam-runtime-tools v0.20261110.0 as umu-runtime-tools for umu-runtime: Steam/Valve
+    branding renamed to umu/OWC (see docs/rebrand.md in umu-runtime).
+
+ -- Open-Wine-Components <umu-runtime@users.noreply.github.com>  Sun, 06 Dec 2026 15:28:59 -0500
+
 steam-runtime-tools (0.20261110.0) steamrt; urgency=medium
 
   * s-r-launcher-service:

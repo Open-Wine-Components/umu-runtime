@@ -48,8 +48,11 @@ itself would need to accept the umu names outside umu-runtime.
 | `umu-runtime-tools/` | steam-runtime-tools v0.20261110.0 | pressure-vessel, the launcher service, system-info, `populate-depot.py` |
 | `umurt/` | steamrt steamrt/4.20261029.0 | metapackages, apt preferences and hooks that define the runtime |
 | `flatdeb-umu/` | flatdeb-steam v0.20261005.0 | builds the Platform and Sdk images |
+| `umurt-archive-keyring/` | steamrt-archive-keyring 0.20250818.0 | our apt signing key as a package (Valve's keys removed) |
 
-They are git subtrees: `git subtree pull --prefix=<folder> <upstream> <tag> --squash`
+`umurt`, `umurt-archive-keyring` and `umu-runtime-tools` are built as
+packages by "Build packages" (mode `fork` in `packages.list`), straight
+from these folders. The first three are git subtrees: `git subtree pull --prefix=<folder> <upstream> <tag> --squash`
 brings in a new upstream version, then `scripts/rebrand.py` is re-run.
 
 ## Building a package locally

@@ -7,8 +7,7 @@
 #   stage  build order; a stage may build-depend on packages from earlier ones
 #   mode   rebuild = upstream source rebuilt unchanged except a changelog entry
 #          patch   = upstream's source plus our changes from patches/<source>/
-#          fork    = needs umu-runtime changes (branding, keys, apt pins);
-#                    built from our own fork, not from upstream's .dsc
+#          fork    = our own fork in the folder <source>/ of this repository
 #          skip    = not built yet
 #
 # image-version 4.0.20261110.268882
@@ -33,7 +32,8 @@ libsdl3-image           2  rebuild
 libsdl3-mixer           2  rebuild
 libsdl3-net             2  rebuild
 sdl2-compat             2  rebuild
-# Our forks of upstream's own packages (upstream name in brackets).
+# Our forks of upstream's own packages, built from the folder of the same
+# name in this repository (upstream name in brackets).
 umurt                   1  fork   # [steamrt]
 umurt-archive-keyring   1  fork   # [steamrt-archive-keyring]
 umu-runtime-tools       1  fork   # [steam-runtime-tools]

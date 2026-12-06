@@ -27,7 +27,7 @@ Package: *
 Pin: release o=Open-Wine-Components,n=@debian_codename@*
 Pin-Priority: 100
 
-Explanation: Otherwise prefer packages that are distributed from a Valve repository
+Explanation: Otherwise prefer packages that are distributed from an umu-runtime repository
 Package: *
 Pin: release o=Open-Wine-Components
 Pin-Priority: 800

@@ -1,0 +1,7 @@
+umurt-archive-keyring (0.20261206.0) umurt4; urgency=medium
+
+  * Initial release, based on steamrt-archive-keyring 0.20250818.0, with
+    Valve's keys replaced by the umu-runtime archive signing key (2026),
+    8156F0201F02C14E12C6C45AAC338D6E8D5A1B47.
+
+ -- Open-Wine-Components <umu-runtime@users.noreply.github.com>  Sun, 06 Dec 2026 15:28:54 -0500
