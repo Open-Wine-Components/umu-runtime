@@ -44,7 +44,7 @@ sources:
     deb-src: true
     keyrings:
       - '8abddd96-valve-archive-steamos-release-key.gpg'
-      - 'c948c57e-umu-runtime-2025.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
     final_keyrings:
       - /usr/share/keyrings/umurt-archive-keyring.gpg
 
@@ -54,7 +54,7 @@ sources:
     keyrings:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
-      - 'c948c57e-umu-runtime-2025.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
     final_keyrings:
       - /usr/share/keyrings/umurt-archive-keyring.gpg
   - label: umurt-runtime-overlay
@@ -64,7 +64,7 @@ sources:
     keyrings:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
-      - 'c948c57e-umu-runtime-2025.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
     final_keyrings:
       - /usr/share/keyrings/umurt-archive-keyring.gpg
 ...

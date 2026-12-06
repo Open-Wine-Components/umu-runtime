@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: MIT
+#
+# Build the umurt4 Platform (and optionally Sdk) images with flatdeb-umu,
+# from the packages in our apt repository plus Debian trixie.
+# The images are uploaded as artifacts for the depot step.
+name: Build images
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: "Image version, e.g. 4.0.20261206.1 (empty: date-based)"
+        default: ""
+      sdk:
+        description: Also build the Sdk image
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - { name: amd64-i386, arches: "amd64,i386", runner: ubuntu-24.04, platform: linux/amd64 }
+          - { name: arm64, arches: arm64, runner: ubuntu-24.04-arm, platform: linux/arm64 }
+    name: Image (${{ matrix.target.name }})
+    runs-on: ${{ matrix.target.runner }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+              /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+
+      - name: Enable KVM
+        run: |
+          if [ -e /dev/kvm ]; then
+              echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+                  | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+              sudo udevadm control --reload-rules
+              sudo udevadm trigger --name-match=kvm
+              ls -l /dev/kvm
+              echo "KVM_OPT=--device=/dev/kvm" >> "$GITHUB_ENV"
+          else
+              echo "::warning::No /dev/kvm on this runner; debos falls back to slow emulation"
+          fi
+
+      - name: Build
+        run: |
+          mkdir -p out cache
+          docker run --rm --privileged ${KVM_OPT:-} --platform ${{ matrix.target.platform }} \
+              -v "$PWD:/work" -v "$PWD/cache:/var/cache/umurt-image" \
+              -e ARCHES="${{ matrix.target.arches }}" \
+              -e SDK="${{ inputs.sdk && '1' || '0' }}" \
+              -e BUILD_ID="${{ inputs.build_id }}" \
+              docker.io/library/debian:trixie \
+              /work/scripts/build-image.sh /work/out
+          sudo chown -R "$(id -u):$(id -g)" out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ matrix.target.name }}
+          path: out/
+          compression-level: 0
+          retention-days: 14

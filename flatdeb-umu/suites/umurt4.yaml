@@ -1,6 +1,10 @@
 ---
 # Copyright 2017-2026 Collabora Ltd.
 # SPDX-License-Identifier: MIT
+# Our apt repository is HTTPS-only (GitHub Pages), so the bootstrapped
+# system needs CA certificates before it can install from it.
+debootstrap_include:
+  - ca-certificates
 additional_base_packages:
   - umurt-archive-keyring
   - umurt-customizations
@@ -45,19 +49,9 @@ sources:
     build_apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt4/apt'
     apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt4/apt'
     keyrings:
-      - 'd0bbf5ae-valve-archive-builder.gpg'
-      - '8abddd96-valve-archive-steamos-release-key.gpg'
-      - 'c948c57e-umu-runtime-2025.gpg'
+      - '8d5a1b47-umu-runtime-2026.gpg'
     final_keyrings:
       - /usr/share/keyrings/umurt-archive-keyring.gpg
-  - label: umurt-runtime-overlay
-    build_apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt4/apt'
-    apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt4/apt'
-    apt_suite: umurt4-runtime-overlay
-    keyrings:
-      - 'd0bbf5ae-valve-archive-builder.gpg'
-      - '8abddd96-valve-archive-steamos-release-key.gpg'
-      - 'c948c57e-umu-runtime-2025.gpg'
-    final_keyrings:
-      - /usr/share/keyrings/umurt-archive-keyring.gpg
+  # Upstream also has a umurt4-runtime-overlay suite; we don't publish
+  # one, so it is left out.
 ...

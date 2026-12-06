@@ -53,6 +53,9 @@ KEEP = [
     # steam-runtime (not steam-runtime-tools etc.) and its version prefix.
     r"(?<![\w-])steam-runtime(?![\w-])", r"\bsteam-runtime_(?=[\d\"])",
     r"\bsteamwebhelper\b", r"\bsteam-launch-wrapper\b", r"\bsteam-launcher\b",
+    # Valve's key files, kept for upstream suites (umurt4 uses ours instead).
+    r"\b[0-9a-f]{8}-(steam-runtime|valve-archive|valve-steam)[\w-]*\.gpg\b",
+    r"\bvalve-(archive|steam)-keyring\.gpg\b",
     r"\bcom\.valvesoftware\.Steam\b(?![A-Za-z])", r"\bsteam-snap\b", r"STEAMSNAP\w*",
     r"\bsteam_appid\b", r"\bsteam_api\w*", r"gameoverlayrenderer", r"steam_gameoverlay\w*",
     r"\bSteamworks\b", r"steamgames\.com", r"(store|help|partner)\.steampowered\.com",

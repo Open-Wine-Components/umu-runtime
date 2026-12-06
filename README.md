@@ -41,6 +41,17 @@ for the full rules, and
 [docs/proton-umu-aliases.md](docs/proton-umu-aliases.md) for what Proton
 itself would need to accept the umu names outside umu-runtime.
 
+## Building the runtime images
+
+"Build images" (`.github/workflows/build-images.yml`) runs
+`scripts/build-image.sh` in a Debian trixie container with KVM, which uses
+flatdeb-umu to build `com.owc.UmuRuntime.Platform-amd64,i386-umurt4` (and
+arm64) from Debian plus our apt repository, and uploads it as an artifact.
+Locally:
+
+    podman run --rm --device /dev/kvm -v "$PWD:/work:Z" \
+        docker.io/library/debian:trixie /work/scripts/build-image.sh /work/out/image
+
 ## Folders
 
 | Folder | Upstream | What it is |

@@ -21,7 +21,7 @@ sources:
     keyrings:
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'd0bbf5ae-valve-archive-builder.gpg'
-      - 'c948c57e-umu-runtime-2025.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
     final_keyrings:
       - /usr/share/keyrings/umurt-archive-keyring.gpg
     apt_components:
@@ -32,7 +32,7 @@ sources:
     keyrings:
       - '8abddd96-valve-archive-steamos-release-key.gpg'
       - 'd0bbf5ae-valve-archive-builder.gpg'
-      - 'c948c57e-umu-runtime-2025.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
     final_keyrings:
       - /usr/share/keyrings/umurt-archive-keyring.gpg
     apt_components:

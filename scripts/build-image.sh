@@ -1,0 +1,61 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+#
+# Build the umurt4 Platform (and optionally Sdk) images with flatdeb-umu.
+# Runs inside a debian:trixie container with /dev/kvm available (debos
+# runs its steps in a fakemachine VM).
+#
+# Usage: build-image.sh OUTDIR
+#
+# Environment:
+#   ARCHES     flatdeb architectures, e.g. amd64,i386 (default) or arm64
+#   SDK        1 to also build the Sdk image (default 0)
+#   BUILD_ID   image version, e.g. 4.0.20261206.1 (default: date-based)
+#
+# OUTDIR receives the *-runtime.tar.gz and mtree / manifest files that
+# populate-depot.py needs.
+
+set -euo pipefail
+out=${1:?usage: build-image.sh OUTDIR}
+here=$(cd "$(dirname "$0")/.." && pwd)
+arches=${ARCHES:-amd64,i386}
+build_id=${BUILD_ID:-4.0.$(date -u +%Y%m%d).0}
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+# flatdeb's documented dependencies (subprojects/flatdeb/README), with
+# debos' Recommends: its fakemachine VM needs a kernel, and the build uses
+# mkfs.ext4 and friends for scratch space.
+apt-get install -y -qq --no-install-recommends \
+    binutils ca-certificates cpp debootstrap dpkg-dev flatpak \
+    flatpak-builder gir1.2-ostree-1.0 gpg libarchive-tools mmdebstrap \
+    ostree pigz python3 python3-debian python3-gi python3-yaml \
+    systemd-container systemd-resolved time zstd >/dev/null
+apt-get install -y -qq debos "linux-image-$(dpkg --print-architecture)" >/dev/null
+
+export XDG_CACHE_HOME=${XDG_CACHE_HOME:-/var/cache/umurt-image}
+mkdir -p "$XDG_CACHE_HOME" "$out"
+cd "$here/flatdeb-umu"
+
+# flatdeb: --platform alone builds only the Platform; neither flag builds
+# both Platform and Sdk.
+image_opts=(--platform)
+if [ "${SDK:-0}" = 1 ]; then
+    image_opts=()
+fi
+
+subprojects/flatdeb/run.py --suite=umurt4 --arch="$arches" base
+subprojects/flatdeb/run.py --suite=umurt4 --arch="$arches" \
+    --build-id="$build_id" \
+    --no-collect-source-code \
+    --no-debug-symbols \
+    --no-generate-source-tarball \
+    --no-ostree-commit \
+    "${image_opts[@]}" \
+    runtimes runtimes/umurt4.yaml
+
+# Keep only the finished images, not the base tarballs and apt caches.
+find "$XDG_CACHE_HOME/flatdeb" -maxdepth 1 -type f \
+    \( -name 'com.owc.UmuRuntime.*' \) \
+    -exec cp -v -t "$out" {} +
+ls -la "$out"
