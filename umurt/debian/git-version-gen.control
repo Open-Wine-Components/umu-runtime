@@ -1,0 +1,2 @@
+Build-Suffix: +bsrt4.
+Avoid-Build-Suffix: +vcs

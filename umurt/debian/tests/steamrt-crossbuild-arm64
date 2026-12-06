@@ -1,0 +1,20 @@
+#!/bin/sh
+# Copyright © 2019-2026 Collabora Ltd.
+# SPDX-License-Identifier: BSD-3-Clause
+# (See debian/copyright)
+
+set -eux
+
+required_arch=arm64
+
+if [ "${AUTOPKGTEST_TEST_ARCH-}" != "$required_arch" ]; then
+    echo "1..0 # SKIP Only applicable when testing $required_arch, not ${AUTOPKGTEST_TEST_ARCH:-(none)}"
+    exit 77
+fi
+
+if [ "${AUTOPKGTEST_TESTBED_ARCH-}" = "$required_arch" ]; then
+    echo "1..0 # SKIP Not applicable when testbed is $required_arch"
+    exit 77
+fi
+
+exec debian/tests/cross-sdk

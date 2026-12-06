@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+install -d /home
+
+#DEBHELPER#
+
+exit 0

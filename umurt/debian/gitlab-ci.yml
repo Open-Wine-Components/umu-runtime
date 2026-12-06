@@ -1,0 +1,51 @@
+include:
+    - project: 'steam/steam-ci-pipeline'
+      file: '/steam-gitlab-ci-common.yml'
+
+    - project: 'steam/steam-ci-pipeline'
+      file: '/steam-gitlab-ci-pipeline.yml'
+
+variables:
+    BUILD_IMAGE: registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk:beta
+    STEAM_CI_USE_BINARIES_FROM: autopkgtest
+
+lint:
+    stage: build
+    tags:
+        - docker
+        - linux
+        - x86_64
+    image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/debian:trixie-slim
+    script: |
+        set -eux
+
+        export DEBIAN_FRONTEND=noninteractive
+        apt -y update
+        apt -y install \
+            clang \
+            debhelper \
+            gcc \
+            libc6-dev \
+            libglib2.0-dev \
+            meson \
+            mypy \
+            pycodestyle \
+            pyflakes3 \
+            python3-yaml \
+            shellcheck \
+            ${NULL+}
+
+        meson setup _build
+
+        if ! LINT_WARNINGS_ARE_ERRORS=1 meson test -C _build --suite=lint -v; then
+            exit 77
+        fi
+    artifacts:
+        paths:
+            - _build/meson-logs/*
+        reports:
+            junit: _build/meson-logs/testlog.junit.xml
+        when: always
+    needs: []   # no dependencies
+    allow_failure:
+        exit_codes: 77

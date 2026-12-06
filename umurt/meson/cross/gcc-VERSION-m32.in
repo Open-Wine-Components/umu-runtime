@@ -1,0 +1,55 @@
+# Copyright © 2018-2025 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+
+[constants]
+DEB_HOST_ARCH = 'i386'
+DEB_HOST_ARCH_ABI = 'base'
+DEB_HOST_ARCH_BITS = '32'
+DEB_HOST_ARCH_CPU = 'i386'
+DEB_HOST_ARCH_ENDIAN = 'little'
+DEB_HOST_ARCH_LIBC = 'gnu'
+DEB_HOST_ARCH_OS = 'linux'
+DEB_HOST_GNU_CPU = 'i686'
+DEB_HOST_GNU_SYSTEM = 'linux-gnu'
+DEB_HOST_GNU_TYPE = 'i686-linux-gnu'
+DEB_HOST_MULTIARCH = 'i386-linux-gnu'
+gcc_suffix = '-@VERSION@'
+binutils_suffix = ''
+
+[binaries]
+pkgconfig = DEB_HOST_GNU_TYPE + '-pkgconf'
+pkg-config = DEB_HOST_GNU_TYPE + '-pkgconf'
+exe_wrapper = 'env'
+
+c = 'gcc' + gcc_suffix
+cpp = 'g++' + gcc_suffix
+
+addr2line = DEB_HOST_GNU_TYPE + '-addr2line' + binutils_suffix
+ar = DEB_HOST_GNU_TYPE + '-ar' + binutils_suffix
+as = DEB_HOST_GNU_TYPE + '-as' + binutils_suffix
+dwp = DEB_HOST_GNU_TYPE + '-dwp' + binutils_suffix
+elfedit = DEB_HOST_GNU_TYPE + '-elfedit' + binutils_suffix
+gold = DEB_HOST_GNU_TYPE + '-gold' + binutils_suffix
+gprof = DEB_HOST_GNU_TYPE + '-gprof' + binutils_suffix
+nm = DEB_HOST_GNU_TYPE + '-nm' + binutils_suffix
+objcopy = DEB_HOST_GNU_TYPE + '-objcopy' + binutils_suffix
+objdump = DEB_HOST_GNU_TYPE + '-objdump' + binutils_suffix
+ranlib = DEB_HOST_GNU_TYPE + '-ranlib' + binutils_suffix
+readelf = DEB_HOST_GNU_TYPE + '-readelf' + binutils_suffix
+size = DEB_HOST_GNU_TYPE + '-size' + binutils_suffix
+strings = DEB_HOST_GNU_TYPE + '-strings' + binutils_suffix
+strip = DEB_HOST_GNU_TYPE + '-strip' + binutils_suffix
+
+[built-in options]
+c_args = ['-m32']
+cpp_args = ['-m32']
+c_link_args = ['-m32']
+cpp_link_args = ['-m32']
+libdir = 'lib/' + DEB_HOST_MULTIARCH
+
+[host_machine]
+system = DEB_HOST_ARCH_OS
+cpu_family = 'x86'
+cpu = DEB_HOST_GNU_CPU
+endian = DEB_HOST_ARCH_ENDIAN
+

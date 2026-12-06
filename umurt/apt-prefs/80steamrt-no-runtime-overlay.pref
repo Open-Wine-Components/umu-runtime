@@ -1,0 +1,5 @@
+Explanation: Don't install overlay packages intended only for the
+Explanation: Platform into the SDK, unless specifically requested
+Package: *
+Pin: release n=*-runtime-overlay
+Pin-Priority: 50

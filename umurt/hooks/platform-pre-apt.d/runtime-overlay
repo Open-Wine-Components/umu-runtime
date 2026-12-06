@@ -1,0 +1,9 @@
+#!/bin/sh
+# Copyright © 2013-2016 Valve Corporation
+# Copyright © 2017-2026 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+
+set -eux
+
+rm -f /etc/apt/preferences.d/*steamrt-no-runtime-overlay.pref
+apt-get -y full-upgrade

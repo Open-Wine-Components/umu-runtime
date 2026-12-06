@@ -1,0 +1,21 @@
+#!/bin/sh
+# Copyright © 2013-2016 Valve Corporation
+# Copyright © 2017-2026 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+
+set -eux
+
+# libapparmor1: Only needed by sudo, which we removed
+# login.defs: Provides /etc/login.defs, which we'll delete anyway
+# openssl-provider-legacy: Only needed for obsolete/insecure algorithms
+# sqv: Only needed by apt, which we removed
+dpkg \
+    --force-depends \
+    --force-remove-essential \
+    --force-remove-protected \
+    --purge \
+    libapparmor1 \
+    login.defs \
+    openssl-provider-legacy \
+    sqv \
+    ${NULL+}

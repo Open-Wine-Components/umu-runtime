@@ -1,0 +1,9 @@
+# Copyright © 2018-2025 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+
+[constants]
+clang_suffix = '-@VERSION@'
+
+[binaries]
+c = 'clang' + clang_suffix
+cpp = 'clang++' + clang_suffix

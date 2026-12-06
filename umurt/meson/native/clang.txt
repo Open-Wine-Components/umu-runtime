@@ -1,0 +1,6 @@
+[constants]
+clang_suffix = ''
+
+[binaries]
+c = 'clang' + clang_suffix
+cpp = 'clang++' + clang_suffix

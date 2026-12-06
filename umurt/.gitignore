@@ -1,0 +1,7 @@
+/.mypy_cache/
+/abi/libcapsule-knowledge.keyfile
+/abi/steam-runtime-abi.json
+/obj-*
+/tests/platform/*.tap
+/tests/sdk/*.tap
+__pycache__/
