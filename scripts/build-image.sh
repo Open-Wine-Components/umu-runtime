@@ -49,6 +49,18 @@ apt-get install -y -qq --no-install-recommends \
     systemd-container systemd-resolved time zstd >/dev/null
 apt-get install -y -qq debos "linux-image-$(dpkg --print-architecture)" >/dev/null
 
+# Without a usable /dev/kvm (GitHub's arm64 runners have none), fakemachine
+# can't start its VM: run debos' steps directly in this container instead.
+# That needs root and a --privileged container. NO_FAKEMACHINE=1 forces it.
+if [ "${NO_FAKEMACHINE:-0}" = 1 ] || ! [ -w /dev/kvm ]; then
+    echo "Running debos without fakemachine"
+    cat > /usr/local/bin/debos <<'EOF'
+#!/bin/sh
+exec /usr/bin/debos --disable-fakemachine "$@"
+EOF
+    chmod 755 /usr/local/bin/debos
+fi
+
 export XDG_CACHE_HOME=${XDG_CACHE_HOME:-/var/cache/umurt-image}
 mkdir -p "$XDG_CACHE_HOME" "$out"
 cd "$here/flatdeb-umu"
