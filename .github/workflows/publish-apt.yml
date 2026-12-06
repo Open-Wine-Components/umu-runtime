@@ -24,7 +24,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: publish-apt
+  # Shared with "Build runtime", which also pushes gh-pages.
+  group: gh-pages
   cancel-in-progress: false
 
 jobs:

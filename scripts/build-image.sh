@@ -95,4 +95,9 @@ subprojects/flatdeb/run.py --suite=umurt4 --arch="$arches" \
 find "$XDG_CACHE_HOME/flatdeb" -maxdepth 1 -type f \
     \( -name 'com.owc.UmuRuntime.*' \) \
     -exec cp -v -t "$out" {} +
+# populate-depot.py reads the version of a local image from this file, as
+# published next to Valve's images.
+for platform in "$out"/com.owc.UmuRuntime.Platform-*-runtime.tar.gz; do
+    echo "$build_id" > "${platform%-runtime.tar.gz}-buildid.txt"
+done
 ls -la "$out"

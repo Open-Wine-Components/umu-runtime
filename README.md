@@ -52,6 +52,22 @@ Locally:
     podman run --rm --device /dev/kvm -v "$PWD:/work:Z" \
         docker.io/library/debian:trixie /work/scripts/build-image.sh /work/out/image
 
+## Building UmuLinuxRuntime_4
+
+"Build runtime" (`.github/workflows/build-runtime.yml`) takes the run id of
+a "Build images" run and:
+
+1. builds umu-runtime-tools in Valve's public scout (amd64, i386) and
+   steamrt3c (arm64) SDK images with `scripts/build-pressure-vessel.sh`, so
+   pressure-vessel, which runs on the host, needs only glibc 2.15 on x86;
+2. makes the relocatable `pressure-vessel-bin.tar.gz` and
+   `pressure-vessel-arm64.tar.gz` (with `+src` tarballs of their source);
+3. assembles `UmuLinuxRuntime_4.tar.xz` and `UmuLinuxRuntime_4-arm64.tar.xz`
+   with `scripts/build-depot.sh` (populate-depot.py);
+4. with "publish": uploads them with `SHA256SUMS`, `BUILD_ID.txt` and
+   `VERSION.txt` to the release `umurt4-<version>`, and writes the version
+   to `umurt4/images/latest-public-beta.txt` on GitHub Pages.
+
 ## Folders
 
 | Folder | Upstream | What it is |

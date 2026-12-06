@@ -1,0 +1,205 @@
+# SPDX-License-Identifier: MIT
+#
+# Build UmuLinuxRuntime_4 and UmuLinuxRuntime_4-arm64, the archives
+# umu-launcher downloads, from the images of a "Build images" run:
+#
+#  1. Build umu-runtime-tools in Valve's oldest public SDK images (scout for
+#     amd64/i386, steamrt3c for arm64), so that pressure-vessel, which runs
+#     on the host, works on old distributions (glibc >= 2.15 on x86).
+#  2. Turn those into relocatable pressure-vessel tarballs.
+#  3. Assemble both archives with populate-depot.py.
+#  4. If "publish" is set: upload them to the GitHub release
+#     umurt4-<version> and point umurt4/images/latest-public-beta.txt on
+#     GitHub Pages at it.
+name: Build runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      images_run_id:
+        description: "Run id of a successful Build images run"
+        required: true
+      publish:
+        description: Publish to a GitHub release and GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  pv-deb:
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - { arch: amd64, runner: ubuntu-24.04, platform: linux/amd64, image: steamrt/scout/sdk }
+          - { arch: i386, runner: ubuntu-24.04, platform: linux/386, image: steamrt/scout/sdk/i386 }
+          - { arch: arm64, runner: ubuntu-24.04-arm, platform: linux/arm64, image: steamrt/steamrt3c/sdk/arm64 }
+    name: umu-runtime-tools (${{ matrix.target.arch }})
+    runs-on: ${{ matrix.target.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build in Valve's SDK image
+        run: |
+          docker run --rm --platform ${{ matrix.target.platform }} \
+              -v "$PWD:/work:ro" -v "$PWD/out:/out" \
+              registry.gitlab.steamos.cloud/${{ matrix.target.image }}:latest \
+              /work/scripts/build-pressure-vessel.sh deb /out
+          sudo chown -R "$(id -u):$(id -g)" out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pvdeb-${{ matrix.target.arch }}
+          path: out/
+          retention-days: 3
+
+  pv-relocatable:
+    needs: pv-deb
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - { name: x86, archs: "amd64,i386", debs: "pvdeb-amd64 pvdeb-i386", runner: ubuntu-24.04, platform: linux/amd64, image: steamrt/scout/sdk }
+          - { name: arm64, archs: arm64, debs: pvdeb-arm64, runner: ubuntu-24.04-arm, platform: linux/arm64, image: steamrt/steamrt3c/sdk/arm64 }
+    name: pressure-vessel (${{ matrix.target.name }})
+    runs-on: ${{ matrix.target.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pvdeb-*
+          path: pvdeb
+      - name: Merge packages
+        run: |
+          mkdir -p debs/build debs/source
+          for a in ${{ matrix.target.debs }}; do
+              cp pvdeb/$a/build/* debs/build/
+              cp pvdeb/$a/source/* debs/source/
+          done
+          ls debs/build
+      - name: Build relocatable pressure-vessel
+        run: |
+          docker run --rm --platform ${{ matrix.target.platform }} \
+              -v "$PWD:/work:ro" -v "$PWD/debs:/debs:ro" -v "$PWD/out:/out" \
+              registry.gitlab.steamos.cloud/${{ matrix.target.image }}:latest \
+              /work/scripts/build-pressure-vessel.sh relocatable \
+              ${{ matrix.target.archs }} /debs /out
+          sudo chown -R "$(id -u):$(id -g)" out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pv-${{ matrix.target.name }}
+          path: out/
+          compression-level: 0
+          retention-days: 14
+
+  depot:
+    needs: pv-relocatable
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download images
+        uses: actions/download-artifact@v4
+        with:
+          pattern: image-*
+          path: images
+          merge-multiple: true
+          run-id: ${{ inputs.images_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Download pressure-vessel
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pv-*
+          path: pv
+          merge-multiple: true
+
+      - name: Assemble
+        run: |
+          mkdir -p out
+          for variant in x86 arm64; do
+              docker run --rm -v "$PWD:/work" \
+                  docker.io/library/debian:trixie \
+                  /work/scripts/build-depot.sh "$variant" /work/images /work/pv /work/out
+          done
+          sudo chown -R "$(id -u):$(id -g)" out
+          rm -rf out/.depot.*
+
+      - name: Release metadata
+        id: meta
+        run: |
+          version=$(cat out/UmuLinuxRuntime_4.VERSIONS.txt | awk '$1 == "depot" { print $2 }')
+          arm_version=$(cat out/UmuLinuxRuntime_4-arm64.VERSIONS.txt | awk '$1 == "depot" { print $2 }')
+          if [ "$version" != "$arm_version" ]; then
+              echo "::error::Image versions differ: $version (x86) vs $arm_version (arm64)"
+              exit 1
+          fi
+          cd out
+          echo "$version" > BUILD_ID.txt
+          echo "$version" > VERSION.txt
+          # pressure-vessel with its source code (GPL/LGPL: ship the source
+          # next to the binaries).
+          cp ../pv/pressure-vessel-*.tar.gz .
+          sha256sum --binary -- * > SHA256SUMS
+          cat SHA256SUMS
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime
+          path: out/
+          compression-level: 0
+          retention-days: 14
+
+  publish:
+    if: inputs.publish
+    needs: depot
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.depot.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime
+          path: out
+
+      - name: Upload to release umurt4-${{ needs.depot.outputs.version }}
+        run: |
+          tag="umurt4-$VERSION"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" --target "$GITHUB_SHA" \
+                  --title "Umu Runtime 4 $VERSION" \
+                  --notes "UmuLinuxRuntime_4 $VERSION, based on Valve's steamrt4 ${VERSION%.*}. Source code: release upstream-${VERSION%.*} and the umurt4 apt repository."
+          fi
+          # Archives first, SHA256SUMS last: a client never sees sums for
+          # files that are not there yet.
+          gh release upload "$tag" --clobber \
+              $(ls out/* | grep -v -x out/SHA256SUMS)
+          gh release upload "$tag" --clobber out/SHA256SUMS
+
+      - name: Point latest-public-beta.txt at it
+        run: |
+          mkdir site
+          git fetch --depth=1 origin gh-pages
+          git --work-tree=site checkout FETCH_HEAD -- .
+          git reset -q
+          mkdir -p site/umurt4/images
+          echo "$VERSION" > site/umurt4/images/latest-public-beta.txt
+          cd site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "umurt4 runtime $VERSION"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
