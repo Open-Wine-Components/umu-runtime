@@ -9,9 +9,9 @@
 # Environment:
 #   OUT              output directory (default: out/<source>/<arch>)
 #   LOCAL_REPO       directory of .debs from earlier stages, used for build-deps
-#   VALVE_BOOTSTRAP  1 = also use Valve's steamrt4 apt suite for build-deps
+#   UPSTREAM_BOOTSTRAP  1 = also use the upstream apt suite for build-deps
 #                    (needed until our own apt repo carries everything)
-#   UMU_SUFFIX       version suffix appended to Valve's version (default +umu4.1)
+#   UMU_SUFFIX       version suffix appended to the upstream version (default +umu4.1)
 #   BUILD_SOURCE     1 = also build the source package (do this on one arch only)
 #   DEB_BUILD_OPTIONS  passed through (default "nocheck parallel=<nproc>")
 set -euo pipefail
@@ -37,11 +37,11 @@ if [ -n "${LOCAL_REPO:-}" ] && compgen -G "$LOCAL_REPO/*.deb" >/dev/null; then
     (cd "$LOCAL_REPO" && apt-ftparchive packages . > Packages)
     echo "deb [trusted=yes] file:$LOCAL_REPO ./" > /etc/apt/sources.list.d/umu-local.list
 fi
-if [ "${VALVE_BOOTSTRAP:-0}" = 1 ]; then
+if [ "${UPSTREAM_BOOTSTRAP:-0}" = 1 ]; then
     install -d /etc/apt/keyrings
-    cat "$here"/keys/valve/*.gpg > /etc/apt/keyrings/valve-steamrt.gpg
-    echo "deb [signed-by=/etc/apt/keyrings/valve-steamrt.gpg] https://repo.steampowered.com/steamrt4/apt steamrt4 main" \
-        > /etc/apt/sources.list.d/valve-steamrt4.list
+    cat "$here"/keys/upstream/*.gpg > /etc/apt/keyrings/upstream-runtime.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/upstream-runtime.gpg] https://repo.steampowered.com/steamrt4/apt steamrt4 main" \
+        > /etc/apt/sources.list.d/upstream-runtime.list
 fi
 apt-get update -qq
 
@@ -51,9 +51,14 @@ dsc=$(python3 -I "$here/scripts/fetch-source.py" "$image_version" "$src" "$work/
 dpkg-source -x "$work/dl/$dsc" "$work/src" >/dev/null
 cd "$work/src"
 
+if [ -x "$here/patches/$src/apply.sh" ]; then
+    echo "Applying patches/$src/apply.sh"
+    "$here/patches/$src/apply.sh"
+fi
+
 version=$(dpkg-parsechangelog -S Version)
 dch --force-distribution -D umu4 -v "$version$suffix" \
-    "Rebuild of Valve's $src $version for umu-runtime 4."
+    "Rebuild of upstream $src $version for umu-runtime 4."
 echo "Building $src $version$suffix for $arch"
 
 if [ "${BUILD_SOURCE:-0}" != 1 ] && [ -z "$(dh_listpackages -a 2>/dev/null)" ]; then
@@ -64,7 +69,7 @@ fi
 mk-build-deps -i -r -t "apt-get -y -qq --no-install-recommends" debian/control >/dev/null
 
 if [ "${BUILD_SOURCE:-0}" = 1 ]; then
-    dpkg-buildpackage -us -uc -F
+    dpkg-buildpackage -us -uc -F --source-option=--auto-commit
 else
     dpkg-buildpackage -us -uc -B
 fi

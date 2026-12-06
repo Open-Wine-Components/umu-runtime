@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # SPDX-License-Identifier: MIT
-"""Download one source package as shipped in a Steam Linux Runtime image.
+"""Download one source package as shipped in an upstream runtime image.
 
 Reads <base>/<image-version>/sources/Sources.gz, finds the entry for the
 requested source package and downloads every file it lists, checking each
@@ -18,6 +18,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+# Upstream (Valve) runtime images; the only place this script downloads from.
 DEFAULT_BASE = "https://repo.steampowered.com/steamrt4/images"
 
 

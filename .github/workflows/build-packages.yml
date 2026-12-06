@@ -9,10 +9,10 @@ on:
   workflow_dispatch:
     inputs:
       packages:
-        description: "Space-separated source packages, or 'all' for every 'rebuild' entry"
+        description: "Space-separated source packages, or 'all' for every 'rebuild' and 'patch' entry"
         default: all
-      valve_bootstrap:
-        description: "Use Valve's steamrt4 apt suite for build-deps missing from trixie"
+      upstream_bootstrap:
+        description: "Use the upstream apt suite (repo.steampowered.com) for build-deps missing from trixie"
         type: boolean
         default: true
 
@@ -36,8 +36,8 @@ jobs:
           wanted = os.environ["WANTED"].split()
           stages = {"1": [], "2": []}
           for line in open("packages.list"):
-              f = line.split()
-              if len(f) != 3 or f[0].startswith("#") or f[2] != "rebuild":
+              f = line.split("#")[0].split()
+              if len(f) != 3 or f[2] not in ("rebuild", "patch"):
                   continue
               if wanted != ["all"] and f[0] not in wanted:
                   continue
@@ -54,7 +54,7 @@ jobs:
     uses: ./.github/workflows/build-one-stage.yml
     with:
       packages: ${{ needs.plan.outputs.stage1 }}
-      valve_bootstrap: ${{ inputs.valve_bootstrap }}
+      upstream_bootstrap: ${{ inputs.upstream_bootstrap }}
 
   stage2:
     needs: [plan, stage1]
@@ -62,5 +62,5 @@ jobs:
     uses: ./.github/workflows/build-one-stage.yml
     with:
       packages: ${{ needs.plan.outputs.stage2 }}
-      valve_bootstrap: ${{ inputs.valve_bootstrap }}
+      upstream_bootstrap: ${{ inputs.upstream_bootstrap }}
       use_earlier_stages: true
