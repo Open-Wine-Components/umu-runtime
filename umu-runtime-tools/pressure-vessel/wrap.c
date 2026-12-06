@@ -185,6 +185,7 @@ main (int argc,
 
   _srt_unblock_signals ();
   _srt_setenv_disable_gio_modules ();
+  _srt_setenv_apply_umu_aliases ();
 
   if (argc < 2 && !self->options.test && !self->options.only_prepare)
     {

@@ -107,6 +107,7 @@ main (int argc,
     }
 
   _srt_setenv_disable_gio_modules ();
+  _srt_setenv_apply_umu_aliases ();
 
   builder = json_builder_new ();
   json_builder_begin_object (builder);

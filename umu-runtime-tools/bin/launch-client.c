@@ -1082,6 +1082,7 @@ main (int argc,
     }
 
   _srt_setenv_disable_gio_modules ();
+  _srt_setenv_apply_umu_aliases ();
 
   flatpak_id = g_environ_getenv (original_environ, "FLATPAK_ID");
 

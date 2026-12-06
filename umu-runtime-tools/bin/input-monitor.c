@@ -907,6 +907,7 @@ run (int argc,
   guint int_handler;
 
   _srt_setenv_disable_gio_modules ();
+  _srt_setenv_apply_umu_aliases ();
 
   if (!_srt_cli_init ("umu-runtime-input-monitor", G_LOG_DOMAIN,
                       SRT_LOG_FLAGS_DIVERT_STDOUT,

@@ -789,6 +789,108 @@ _srt_setenv_disable_gio_modules (void)
   g_setenv ("GIO_MODULE_DIR", "/nonexistent", TRUE);
 }
 
+static void
+set_if_unset (const char *name,
+              const char *value)
+{
+  if (g_getenv (name) == NULL)
+    {
+      g_debug ("umu alias: setting %s", name);
+      g_setenv (name, value, FALSE);
+    }
+}
+
+/*
+ * _srt_setenv_apply_umu_aliases:
+ *
+ * Make umu-runtime's environment variable aliases take effect for this
+ * process and everything it starts. A variable that is already set is
+ * never overwritten.
+ *
+ * - umu names for interfaces that Proton, games and the Steam client
+ *   define: UMU_COMPAT_<X> sets STEAM_COMPAT_<X>, UMU_APP_ID sets
+ *   SteamAppId, UMU_GAME_ID sets SteamGameId and UMU_ZENITY sets
+ *   STEAM_ZENITY.
+ * - upstream names for settings that umu-runtime renamed:
+ *   STEAM_LINUX_RUNTIME_<X> sets UMU_LINUX_RUNTIME_<X>, and   (rebrand:keep)
+ *   STEAM_RUNTIME_<X> sets UMU_RUNTIME_<X>, except the Steam   (rebrand:keep)
+ *   client's own STEAM_RUNTIME_SCOUT, STEAM_RUNTIME_PREFER_HOST_LIBRARIES
+ *   and STEAM_RUNTIME_HEAVY.
+ *
+ * See docs/rebrand.md in umu-runtime.
+ */
+void
+_srt_setenv_apply_umu_aliases (void)
+{
+  static const struct
+  {
+    const char *alias;
+    const char *name;
+  } exact[] =
+  {
+    { "UMU_APP_ID", "SteamAppId" },
+    { "UMU_GAME_ID", "SteamGameId" },
+    { "UMU_ZENITY", "STEAM_ZENITY" },
+  };
+  static const char * const umu_runtime_kept[] =
+  {
+    "SCOUT", "PREFER_HOST_LIBRARIES", "HEAVY", NULL
+  };
+  static const struct
+  {
+    const char *from;
+    const char *to;
+  } prefixes[] =
+  {
+    { "UMU_COMPAT_", "STEAM_COMPAT_" },                     /* rebrand:keep */
+    { "STEAM_LINUX_RUNTIME_", "UMU_LINUX_RUNTIME_" },       /* rebrand:keep */
+    { "STEAM_RUNTIME_", "UMU_RUNTIME_" },                   /* rebrand:keep */
+  };
+  g_auto(GStrv) env = g_get_environ ();
+  gsize i, j;
+
+  for (i = 0; i < G_N_ELEMENTS (exact); i++)
+    {
+      const char *value = g_getenv (exact[i].alias);
+
+      if (value != NULL)
+        set_if_unset (exact[i].name, value);
+    }
+
+  for (i = 0; env[i] != NULL; i++)
+    {
+      const char *eq = strchr (env[i], '=');
+      g_autofree gchar *key = NULL;
+
+      if (eq == NULL)
+        continue;
+
+      key = g_strndup (env[i], eq - env[i]);
+
+      for (j = 0; j < G_N_ELEMENTS (prefixes); j++)
+        {
+          const char *rest;
+          g_autofree gchar *name = NULL;
+
+          if (!g_str_has_prefix (key, prefixes[j].from))
+            continue;
+
+          rest = key + strlen (prefixes[j].from);
+
+          if (*rest == '\0')
+            break;
+
+          if (g_str_equal (prefixes[j].from, "STEAM_RUNTIME_")      /* rebrand:keep */
+              && g_strv_contains (umu_runtime_kept, rest))
+            break;
+
+          name = g_strconcat (prefixes[j].to, rest, NULL);
+          set_if_unset (name, eq + 1);
+          break;
+        }
+    }
+}
+
 /*
  * Return TRUE if @str points to one or more decimal digits, followed
  * by nul termination. This is the same as Python bytes.isdigit().

@@ -471,6 +471,7 @@ main (int argc,
     }
 
   _srt_setenv_disable_gio_modules ();
+  _srt_setenv_apply_umu_aliases ();
   _srt_unblock_signals ();
 
   if (!run (opt_runtime_optional, argc, argv, &error))

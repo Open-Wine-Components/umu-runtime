@@ -184,6 +184,7 @@ main (int argc,
 
   subproc_environ = g_get_environ ();
   _srt_setenv_disable_gio_modules ();
+  _srt_setenv_apply_umu_aliases ();
 
   if (!_srt_cli_init ("umu-runtime-check-requirements", G_LOG_DOMAIN,
                       (SRT_LOG_FLAGS_DIVERT_STDOUT

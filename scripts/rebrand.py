@@ -33,7 +33,9 @@ SKIP_FILE = re.compile(
     r"|\.reuse/dep5$|NEWS$|.*\.(png|jpg|gif|ico|gpg|gz|xz|bz2|zst|tar|so|a|o|deb|pyc)$)"
 )
 # Lines with copyright or SPDX attribution are never edited.
-SKIP_LINE = re.compile(r"(?i)copyright|SPDX-FileCopyrightText|©")
+# Lines marked "rebrand:keep" (e.g. the umu alias code naming the upstream
+# variables it maps) are never edited either.
+SKIP_LINE = re.compile(r"(?i)copyright|SPDX-FileCopyrightText|©|rebrand:keep")
 
 # Interfaces and real-Steam/Valve names that keep their spelling. Matched
 # text is shielded from the rename rules below.

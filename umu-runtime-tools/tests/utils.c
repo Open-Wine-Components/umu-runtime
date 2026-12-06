@@ -1778,6 +1778,35 @@ test_search_path_append (Fixture *f,
 }
 
 static void
+test_umu_aliases (Fixture *f,
+                  gconstpointer context)
+{
+  g_unsetenv ("STEAM_COMPAT_DATA_PATH");
+  g_setenv ("UMU_COMPAT_DATA_PATH", "/pfx", TRUE);
+  g_setenv ("STEAM_COMPAT_APP_ID", "5", TRUE);
+  g_setenv ("UMU_COMPAT_APP_ID", "9", TRUE);
+  g_unsetenv ("SteamAppId");
+  g_setenv ("UMU_APP_ID", "42", TRUE);
+  g_unsetenv ("UMU_LINUX_RUNTIME_LOG");
+  g_setenv ("STEAM_LINUX_RUNTIME_LOG", "1", TRUE);          /* rebrand:keep */
+  g_unsetenv ("UMU_RUNTIME_LIBRARY_PATH");
+  g_setenv ("STEAM_RUNTIME_LIBRARY_PATH", "/a:/b", TRUE);   /* rebrand:keep */
+  g_unsetenv ("UMU_RUNTIME_SCOUT");
+  g_setenv ("STEAM_RUNTIME_SCOUT", "/scout", TRUE);
+
+  _srt_setenv_apply_umu_aliases ();
+
+  g_assert_cmpstr (g_getenv ("STEAM_COMPAT_DATA_PATH"), ==, "/pfx");
+  /* An interface variable that is already set wins over its alias */
+  g_assert_cmpstr (g_getenv ("STEAM_COMPAT_APP_ID"), ==, "5");
+  g_assert_cmpstr (g_getenv ("SteamAppId"), ==, "42");
+  g_assert_cmpstr (g_getenv ("UMU_LINUX_RUNTIME_LOG"), ==, "1");
+  g_assert_cmpstr (g_getenv ("UMU_RUNTIME_LIBRARY_PATH"), ==, "/a:/b");
+  /* The Steam client's own STEAM_RUNTIME_SCOUT is not renamed */
+  g_assert_null (g_getenv ("UMU_RUNTIME_SCOUT"));
+}
+
+static void
 test_str_is_integer (Fixture *f,
                      gconstpointer context)
 {
@@ -2128,6 +2157,8 @@ main (int argc,
               setup, test_string_replace_suffix, teardown);
   g_test_add ("/utils/syslog_level_parse", Fixture, NULL,
               setup, test_syslog_level_parse, teardown);
+  g_test_add ("/utils/umu-aliases", Fixture, NULL,
+              setup, test_umu_aliases, teardown);
   g_test_add ("/utils/uevent-field", Fixture, NULL,
               setup, test_uevent_field, teardown);
 

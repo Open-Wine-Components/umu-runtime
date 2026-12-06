@@ -320,6 +320,7 @@ main (int argc,
     goto out;
 
   _srt_setenv_disable_gio_modules ();
+  _srt_setenv_apply_umu_aliases ();
 
   if (argc >= 2 && strcmp (argv[1], "--") == 0)
     {

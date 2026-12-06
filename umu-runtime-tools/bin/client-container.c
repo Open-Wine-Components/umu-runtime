@@ -480,6 +480,7 @@ run (int argc,
   g_clear_pointer (&context, g_option_context_free);
 
   _srt_setenv_disable_gio_modules ();
+  _srt_setenv_apply_umu_aliases ();
 
   if (argc >= 2 && strcmp (argv[1], "--") == 0)
     {

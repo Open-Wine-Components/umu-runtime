@@ -32,16 +32,25 @@ Rebuilt packages keep Valve's version and gain a `+umu4.1` suffix, so they
 sort above Valve's `+bsrt4.N` builds of the same source.
 
 Branding is renamed throughout, including the runtime's internal names:
-Steam/steam becomes umu and Valve/valve becomes OWC/owc. The runtime
-codename `steamrt` becomes `umurt` (`umurt4_platform_*`, `/usr/lib/umurt`,
-`os-release ID=umurt`, archive `UmuLinuxRuntime_4.tar.xz`), with matching
-changes in umu-runtime-tools (our pressure-vessel fork) and in umu-launcher's
-`umu-runtime` branch. Proton builds that ask for the upstream runtime
-appids 4183110 and 4185400 are mapped to umurt4 by umu-launcher.
+Steam/steam becomes umu and Valve/valve becomes OWC/owc, and the runtime
+codename `steamrt` becomes `umurt`. Interfaces that GE-Proton, games and
+the Steam client use (`STEAM_COMPAT_*`, `SteamAppId`, ...) keep their
+names, and umu-runtime also accepts umu aliases for them
+(`UMU_COMPAT_*`, `UMU_APP_ID`, ...). See [docs/rebrand.md](docs/rebrand.md)
+for the full rules, and
+[docs/proton-umu-aliases.md](docs/proton-umu-aliases.md) for what Proton
+itself would need to accept the umu names outside umu-runtime.
 
-Names that point at upstream (Valve's servers, source package names we
-download, the upstream version history in package versions, and the
-trademark notice above) are left as they are.
+## Folders
+
+| Folder | Upstream | What it is |
+|---|---|---|
+| `umu-runtime-tools/` | steam-runtime-tools v0.20261110.0 | pressure-vessel, the launcher service, system-info, `populate-depot.py` |
+| `umurt/` | steamrt steamrt/4.20261029.0 | metapackages, apt preferences and hooks that define the runtime |
+| `flatdeb-umu/` | flatdeb-steam v0.20261005.0 | builds the Platform and Sdk images |
+
+They are git subtrees: `git subtree pull --prefix=<folder> <upstream> <tag> --squash`
+brings in a new upstream version, then `scripts/rebrand.py` is re-run.
 
 ## Building a package locally
 

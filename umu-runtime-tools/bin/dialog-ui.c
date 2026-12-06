@@ -23,6 +23,40 @@
 #include <SDL_syswm.h>
 #include <X11/Xlib.h>
 
+/*
+ * Like getenv(), but for a UMU_RUNTIME_* name also accept the upstream
+ * UMU_RUNTIME_* spelling, as _srt_setenv_apply_umu_aliases() does for
+ * programs that use GLib.
+ */
+static const char *
+getenv_umu (const char *name)
+{
+    static const char umu_prefix[] = "UMU_RUNTIME_";
+    char legacy[256];
+    const char *value = getenv(name);
+
+    if (value != NULL || strncmp(name, umu_prefix, sizeof(umu_prefix) - 1) != 0)
+        return value;
+
+    snprintf(legacy, sizeof(legacy), "STEAM_RUNTIME_%s",       /* rebrand:keep */
+             name + sizeof(umu_prefix) - 1);
+    return getenv(legacy);
+}
+
+/* getenv_bool() with the same fallback as getenv_umu() */
+static bool
+getenv_umu_bool (const char *name,
+                 bool def)
+{
+    const char *value = getenv_umu(name);
+
+    if (value == NULL || *value == '\0')
+        return def;
+
+    return strcmp(value, "0") != 0;
+}
+
+
 #define THIS_PROGRAM "umu-runtime-dialog-ui"
 
 #define trace(...) SDL_LogVerbose(SDL_LOG_CATEGORY_APPLICATION, __VA_ARGS__);
@@ -37,7 +71,7 @@ static int check_features (char *features)
     char *token;
 
     if (strcmp0(getenv("XDG_CURRENT_DESKTOP"), "gamescope") == 0
-        && strcmp0(getenv("UMU_RUNTIME_DIALOG__FORCE_GAMESCOPE"), "1") != 0) {
+        && strcmp0(getenv_umu("UMU_RUNTIME_DIALOG__FORCE_GAMESCOPE"), "1") != 0) {
         return SDL_SetError("This implementation does not yet work under Gamescope");
     }
 
@@ -241,7 +275,7 @@ dialog_set_app_id(Dialog *self)
         return;
     }
 
-    appid_str = getenv("UMU_RUNTIME_DIALOG__FORCE_APPID");
+    appid_str = getenv_umu("UMU_RUNTIME_DIALOG__FORCE_APPID");
 
     if (appid_str != NULL) {
         appid = strtoul(appid_str, NULL, 10);
@@ -478,7 +512,7 @@ dialog_new(const char *title)
     self->progress = -1.0f;
 
     if (strcmp0(getenv("XDG_CURRENT_DESKTOP"), "gamescope") == 0
-        || getenv_bool("UMU_RUNTIME_DIALOG_FULLSCREEN", false)) {
+        || getenv_umu_bool("UMU_RUNTIME_DIALOG_FULLSCREEN", false)) {
         info("Going to full-screen");
         flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
     }
@@ -1029,7 +1063,7 @@ main (int argc,
         }
     }
 
-    if (opt_verbosity < 2 && getenv_bool("UMU_RUNTIME_VERBOSE", false)) {
+    if (opt_verbosity < 2 && getenv_umu_bool("UMU_RUNTIME_VERBOSE", false)) {
         opt_verbosity = 2;
     }
 
