@@ -1,0 +1,187 @@
+#!/usr/bin/make -f
+# Copyright © 2019-2020 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+# (see debian/copyright)
+
+export LC_ALL=C.UTF-8
+
+include /usr/share/dpkg/default.mk
+
+ifeq ($(shell dpkg --compare-versions `c++ -dumpversion || echo 0` ge 4.8 || echo old),old)
+export CC = gcc-4.8
+export CXX = g++-4.8
+endif
+
+meson_options =
+
+ifeq ($(DEB_DISTRIBUTION),UNRELEASED)
+meson_options += --werror
+endif
+
+gtk_doc_with_cflags := $(shell \
+	if gtkdoc-scangobj --help 2>&1 | grep '[-]-cflags' >/dev/null; then \
+		echo enabled; \
+	else \
+		echo disabled; \
+	fi \
+)
+dh_options :=
+ifeq ($(gtk_doc_with_cflags),disabled)
+dh_options += -Nlibsteam-runtime-tools-0-doc
+endif
+
+# Ideally we'd use /usr/lib/os-release here, but scout doesn't have that
+suite := $(shell . /etc/os-release; echo $$VERSION_CODENAME)
+is_scout := false
+ifeq ($(suite),scout)
+export DEB_BUILD_PROFILES += pkg.steamrt.scout
+is_scout := true
+endif
+
+%:
+	dh $@ $(dh_options)
+
+override_dh_clean:
+	dh_clean
+	MESON_DIST_ROOT=$(CURDIR) build-aux/set-version.py $(DEB_VERSION_UPSTREAM)
+
+# We open-code the Meson clean, configure, build, test, install steps
+# because the debhelper in SteamRT 1 'scout' is too old to have built-in
+# knowledge of Meson.
+
+override_dh_auto_clean:
+	rm -fr _build
+	rm -fr debian/locales
+
+libexecdir := libexec
+pkglibexecdir := $(libexecdir)/steam-runtime-tools-0
+libdir := lib/$(DEB_HOST_MULTIARCH)
+pkglibdir := $(libdir)/steam-runtime-tools-0
+DESTDIR := $(CURDIR)/debian/tmp
+relocatable_pkglibdir := $(CURDIR)/debian/libsteam-runtime-tools-0-relocatable-libs/usr/$(pkglibdir)
+
+override_dh_auto_configure:
+	if ! meson _build \
+		--prefix=/usr \
+		--libexecdir=$(libexecdir) \
+		--libdir=$(libdir) \
+		-Dgtk_doc=$(gtk_doc_with_cflags) \
+		-Dintrospection=disabled \
+		-Dlibcurl_compat=$(is_scout) \
+		-Dman=enabled \
+		-Dmultiarch_tuple=$(DEB_HOST_MULTIARCH) \
+		-Dpressure_vessel=true \
+		-Dsrcdir=src \
+		-Dui=enabled \
+		-Dversion=$(DEB_VERSION) \
+		$(meson_options) \
+	; then \
+		cat _build/meson-logs/meson-log.txt; \
+		exit 1; \
+	fi
+
+override_dh_auto_build:
+	ninja -v -C _build
+
+override_dh_auto_test:
+ifeq ($(filter nocheck,$(DEB_BUILD_OPTIONS)),)
+	debian/check-version-number.sh $(CURDIR)/_build $(DEB_VERSION_UPSTREAM)
+	mkdir debian/locales
+	localedef -f UTF-8 -i en_US --no-archive debian/locales/en_US.UTF-8
+	if ! env \
+		G_MESSAGES_DEBUG=all \
+		LC_ALL=en_US.UTF-8 \
+		LOCPATH=$(CURDIR)/debian/locales \
+	meson test -C _build; then \
+		cat _build/meson-logs/testlog.txt; \
+		exit 1; \
+	fi
+endif
+
+override_dh_auto_install:
+	DESTDIR=$(DESTDIR) ninja -C _build install
+ifeq ($(is_scout),true)
+	# meson in scout is too old for install_symlink()
+	ln -fnsv \
+		../libexec/steam-runtime-tools-0/logger-0.bash \
+		$(DESTDIR)/usr/bin/srt-logger-0.bash
+	ln -fnsv \
+		../libexec/steam-runtime-tools-0/$(DEB_HOST_MULTIARCH)-srt-launcher-service \
+		$(DESTDIR)/usr/bin/steam-runtime-launcher-service
+endif
+	set -e; for x in $(DESTDIR)/usr/libexec/installed-tests/steam-runtime-tools-0/*; do \
+		if [ -f "$$x" ] \
+		&& cmp -s "$$x" \
+			$(DESTDIR)/usr/libexec/steam-runtime-tools-0/$(DEB_HOST_MULTIARCH)-true; \
+		then \
+			ln -fnsv ../../steam-runtime-tools-0/$(DEB_HOST_MULTIARCH)-true "$$x"; \
+		fi; \
+	done
+
+override_dh_install:
+ifeq ($(is_scout),true)
+	ln -fnsv libcurl.so.4 $(DESTDIR)/usr/$(libdir)/libsteam-runtime-our-libcurl.so.4
+	ln -fnsv libcurl-gnutls.so.4 $(DESTDIR)/usr/$(libdir)/libsteam-runtime-our-libcurl-gnutls.so.4
+endif
+	dh_install
+
+override_dh_shlibdeps:
+	dh_shlibdeps \
+		-plibsteam-runtime-tools-0-relocatable-libs \
+		-- \
+		-prelocatable \
+		-e$(DESTDIR)/usr/bin/steam-runtime-check-requirements \
+		-e$(DESTDIR)/usr/bin/steam-runtime-system-info \
+		-e$(DESTDIR)/usr/$(pkglibexecdir)/$(DEB_HOST_MULTIARCH)-check-locale \
+		$(NULL)
+	dh_shlibdeps \
+		-Xlibsteam-runtime-shim-libcurl \
+		-Xusr/libexec/installed-tests/steam-runtime-tools-0/libcurl-compat \
+		$(NULL)
+
+override_dh_link:
+	dh_link
+	:
+	install -d $(relocatable_pkglibdir)
+	ln -fnsv ../libsteam-runtime-tools-0.so.0 $(relocatable_pkglibdir)
+	LD_LIBRARY_PATH='$(DESTDIR)/usr/$(libdir)' \
+	$(DESTDIR)/usr/$(pkglibexecdir)/$(DEB_HOST_MULTIARCH)-capsule-capture-libs \
+		--container / \
+		--dest $(relocatable_pkglibdir) \
+		--link-target / \
+		--no-glibc \
+		--provider / \
+		only-dependencies:path:$(DESTDIR)/usr/bin/steam-runtime-check-requirements \
+		only-dependencies:path:$(DESTDIR)/usr/bin/steam-runtime-system-info \
+		only-dependencies:path:$(DESTDIR)/usr/$(pkglibexecdir)/$(DEB_HOST_MULTIARCH)-capsule-capture-libs \
+		only-dependencies:path:$(DESTDIR)/usr/$(pkglibexecdir)/$(DEB_HOST_MULTIARCH)-check-locale \
+		$(NULL)
+	:
+	# Make the links in $(pkglibdir) relative. This is contrary
+	# to Debian policy, but is what we need for the LD_LIBRARY_PATH
+	# Steam Runtime, where GLib is in /lib.
+	# Also make them point to the SONAME if possible.
+	set -e; \
+	cd $(relocatable_pkglibdir); \
+	for link in lib*; do \
+		target="$$(readlink -v "$$link")"; \
+		echo "before: $$link -> $$target"; \
+		by_soname="$${target%/*}/$$link"; \
+		if ! [ -e "$$by_soname" ]; then \
+			echo "$$by_soname does not exist"; \
+		elif ! command test "$$target" -ef "$$by_soname"; then \
+			echo "$$target is not the same file as $$by_soname"; \
+		else \
+			target="$$by_soname"; \
+		fi; \
+		case "$$target" in \
+			(/*) \
+				target="../../../..$${target}"; \
+				;; \
+		esac; \
+		echo "after:  $$link -> $$target"; \
+		ln -fnsv "$${target}" "$${link}"; \
+	done
+
+override_dh_missing:
+	dh_missing --fail-missing
