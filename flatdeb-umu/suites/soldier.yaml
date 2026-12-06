@@ -1,0 +1,70 @@
+---
+# Copyright 2017-2026 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+additional_base_packages:
+  - steamrt-archive-keyring
+  - steamrt-customizations
+apt_components:
+  - main
+  - contrib
+  - non-free
+can_merge_usr: after_sysroot
+has_automatic_dbgsym: true
+strip_source_version_suffix: '\+bsrt2[.~].*'
+bootstrap_keyring: '77e11517-debian-archive-buster-stable.gpg'
+signed_by:
+  - /usr/share/keyrings/debian-archive-keyring.gpg
+sources:
+  - label: debian
+    apt_uri: 'http://archive.debian.org/debian'
+    apt_suite: 'buster'
+  - label: debian-debug
+    apt_uri: 'http://archive.debian.org/debian-debug'
+    apt_suite: 'buster-debug'
+    keyrings:
+      - /usr/share/keyrings/debian-archive-keyring.gpg
+    deb-src: false
+
+  # buster-updates not included here:
+  # in practice, for every package we ship that exists in buster-updates,
+  # there is a newer version in either buster or debian-security anyway
+
+  - label: debian-security
+    apt_uri: 'http://archive.debian.org/debian-security'
+    # This would be called buster-security in newer suites,
+    # but Debian 10 is old enough to have this confusing name
+    apt_suite: 'buster/updates'
+
+  # Extra source code from older Debian, referenced by Built-Using
+  - label: extra-source
+    build_apt_uri: http://repo.steampowered.com/steamrt2/extra-source
+    apt_uri: https://repo.steampowered.com/steamrt2/extra-source
+    apt_suite: buster-extra-source
+    deb: false
+    deb-src: true
+    keyrings:
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+
+  - label: steamrt
+    build_apt_uri: 'http://repo.steampowered.com/steamrt2/apt'
+    apt_uri: 'https://repo.steampowered.com/steamrt2/apt'
+    keyrings:
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+  - label: steamrt-runtime-overlay
+    build_apt_uri: 'http://repo.steampowered.com/steamrt2/apt'
+    apt_uri: 'https://repo.steampowered.com/steamrt2/apt'
+    apt_suite: soldier-runtime-overlay
+    keyrings:
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+...

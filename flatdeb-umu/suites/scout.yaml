@@ -1,0 +1,53 @@
+---
+# Copyright 2017-2021 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+additional_base_packages:
+  - apt-transport-https
+  - apt
+  - libapt-pkg4.12
+  - steamrt-archive-keyring
+apt_components:
+  - main
+can_merge_usr: after_sysroot
+has_automatic_dbgsym: true
+debootstrap_script: unstable
+mmdebstrap_hook_dirs:
+  - mmdebstrap/hooks/jessie-or-older
+strip_source_version_suffix: '\+b?srt[0-9~].*'
+sources:
+  - label: steamrt
+    build_apt_uri: 'http://repo.steampowered.com/steamrt1/apt'
+    apt_uri: 'https://repo.steampowered.com/steamrt1/apt'
+    keyrings:
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+    apt_components:
+      - main
+  - label: steamrt-debug
+    build_apt_uri: 'http://repo.steampowered.com/steamrt1/apt'
+    apt_uri: 'https://repo.steampowered.com/steamrt1/apt'
+    keyrings:
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+    apt_components:
+      - main/debug
+    deb: true
+    deb-src: false
+  - label: ubuntu
+    for_build: false
+    for_final: true
+    apt_uri: 'http://old-releases.ubuntu.com/ubuntu'
+    apt_suite: 'precise'
+    keyrings:
+      - 'ubuntu-archive-keyring.gpg'
+    apt_components:
+      - main
+      - restricted
+      - universe
+      - multiverse

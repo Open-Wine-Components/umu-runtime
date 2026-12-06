@@ -1,0 +1,61 @@
+---
+# Copyright 2017-2026 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+additional_base_packages:
+  - steamrt-archive-keyring
+  - steamrt-customizations
+apt_components:
+  - main
+  - contrib
+  - non-free
+can_merge_usr: after_sysroot
+has_automatic_dbgsym: true
+strip_source_version_suffix: '\+bsrt3[.~].*'
+bootstrap_keyring: '0d6c9793-debian-archive-bullseye-stable.gpg'
+signed_by:
+  - /usr/share/keyrings/debian-archive-keyring.gpg
+sources:
+  - label: debian
+    apt_uri: 'http://archive.debian.org/debian'
+    apt_suite: 'bullseye'
+  - label: debian-debug
+    apt_uri: 'http://archive.debian.org/debian-debug'
+    apt_suite: 'bullseye-debug'
+    deb-src: false
+
+  # bullseye-updates not included here:
+  # in practice, for every package we ship that exists in -updates,
+  # there is a newer version in -security anyway
+
+  - label: debian-security
+    apt_uri: 'http://archive.debian.org/debian-security'
+    apt_suite: 'bullseye-security'
+    # EOL was 2026-08-31
+    check-valid-until: false
+  - label: debian-security-debug
+    apt_uri: 'http://archive.debian.org/debian-security-debug'
+    apt_suite: 'bullseye-security-debug'
+    deb-src: false
+    # EOL was 2026-08-31
+    check-valid-until: false
+
+  - label: steamrt
+    build_apt_uri: 'http://repo.steampowered.com/steamrt3/apt'
+    apt_uri: 'https://repo.steampowered.com/steamrt3/apt'
+    keyrings:
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+  - label: steamrt-runtime-overlay
+    build_apt_uri: 'http://repo.steampowered.com/steamrt3/apt'
+    apt_uri: 'https://repo.steampowered.com/steamrt3/apt'
+    apt_suite: sniper-runtime-overlay
+    keyrings:
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+...

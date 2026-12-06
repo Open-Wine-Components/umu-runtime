@@ -1,0 +1,226 @@
+{{/*
+Copyright 2018-2021 Collabora Ltd.
+SPDX-License-Identifier: MIT
+*/}}
+
+{{- $architecture := or .architecture "amd64" -}}
+{{- /* Use a YAML list here */ -}}
+{{- $components := or .components "" -}}
+{{- $suite := or .suite "stretch" -}}
+{{- $foreignarchs := or .foreignarchs "" -}}
+{{- $apt_source := or .apt_source (printf "deb http://deb.debian.org/debian %s %s" $suite $components) -}}
+{{- $mergedusr := or .mergedusr "false" }}
+{{- $mmdebstrap_args := or .mmdebstrap_args "" }}
+{{- $additional_base_packages := or .additional_base_packages "" -}}
+{{- $build_id := or .build_id "" -}}
+{{- $include := or .include "" -}}
+{{- $variant := or .variant "Minimal base system" -}}
+{{- $variant_id := or .variant_id "base" -}}
+{{- $artifact_prefix := or .artifact_prefix (printf "base-%s-%s" $suite $architecture) -}}
+{{- $ospack := or .ospack (printf "%s.tar.gz" $artifact_prefix) -}}
+{{- $apt_tarball := or .apt_tarball (printf "%s.flatdeb-build-apt.tar.gz" $artifact_prefix) -}}
+{{- $strip_source_version_suffix := or .strip_source_version_suffix "" -}}
+
+architecture: {{ $architecture }}
+
+actions:
+  - action: run
+    label: mmdebstrap
+    chroot: false
+    command: |
+      set -eux
+      mmdebstrap \
+          --hook-directory "$RECIPEDIR/base" \
+          --arch "{{ $architecture }}" \
+          --components "{{ $components }}" \
+          {{ if $include }} --include "{{ $include }}" {{ end }} \
+          {{ if eq $mergedusr "true" }}--merged-usr{{ else }}--no-merged-usr{{ end }} \
+          --variant=minbase \
+          --verbose \
+          {{ if $mmdebstrap_args }}{{ $mmdebstrap_args }}{{ end }} \
+          "{{ $suite }}" \
+          "$ROOTDIR" \
+          "{{ $apt_source }}" \
+          ${NULL+}
+
+  - action: overlay
+    source: suites/{{ $suite }}/overlay
+
+  - action: run
+    label: list build apt configuration
+    chroot: false
+    command: >
+      set -e;
+      find "$ROOTDIR/etc/apt" -ls;
+      head -n10000
+      "$ROOTDIR/etc/apt/apt.conf"
+      "$ROOTDIR/etc/apt/apt.conf.d"/*
+      "$ROOTDIR/etc/apt/preferences"
+      "$ROOTDIR/etc/apt/preferences.d"/*
+      "$ROOTDIR/etc/apt/sources.list"
+      "$ROOTDIR/etc/apt/sources.list.d"/*
+      "$ROOTDIR/etc/debian_chroot"
+      "$ROOTDIR/lib/os-release"
+      || true;
+      ls -l
+      "$ROOTDIR/etc/apt/auth.conf.d"/*
+      "$ROOTDIR/etc/apt/keyrings"
+      "$ROOTDIR/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/usr/share/keyrings"
+      || true;
+
+  {{ if $additional_base_packages }}
+  - action: run
+    label: additional base packages
+    chroot: false
+    command: |
+      set -eux
+      install -d -m755 "$ROOTDIR/run"
+      echo "{{ $additional_base_packages }}" > "$ROOTDIR/run/packages.yaml"
+      "$RECIPEDIR/apt-install" \
+          --debug \
+          --update \
+          --without-recommends \
+          "$ROOTDIR" \
+          "$ROOTDIR/run/packages.yaml"
+      echo "end"
+  {{ end }}
+
+  - action: run
+    label: disable-services
+    chroot: false
+    command: 'echo; "$RECIPEDIR/disable-services" "$ROOTDIR"'
+
+  - action: run
+    label: clean-up-base
+    chroot: false
+    command: 'echo; "$RECIPEDIR/clean-up-base" "$ROOTDIR"'
+
+  {{ if eq $mergedusr "after_debootstrap" }}
+  - action: run
+    label: usrmerge
+    chroot: false
+    command: 'echo; "$RECIPEDIR/usrmerge" "$ROOTDIR"'
+  {{ end }}
+
+  - action: run
+    label: apt update
+    chroot: true
+    command: 'apt-get -y -q -oAcquire::Retries=3 update'
+
+  - action: run
+    label: apt dist-upgrade
+    chroot: true
+    command: 'echo; DEBIAN_FRONTEND=noninteractive apt-get -y -q -oAcquire::Retries=3 dist-upgrade'
+
+  - action: run
+    label: write-manifest
+    chroot: false
+    command: |
+      set -e
+      echo
+      "$RECIPEDIR/write-manifest" "$ROOTDIR"
+      "$RECIPEDIR/list-required-source-code" \
+        --output="$ARTIFACTDIR/{{ $artifact_prefix }}.source-required.txt" \
+        --sysroot="$ROOTDIR" \
+        --strip-source-version-suffix="{{ $strip_source_version_suffix }}" \
+        ${NULL+}
+      cp "$ROOTDIR/usr/manifest.dpkg" "$ARTIFACTDIR/{{ $artifact_prefix }}.manifest.dpkg"
+      cp "$ROOTDIR/usr/manifest.dpkg.built-using" "$ARTIFACTDIR/{{ $artifact_prefix }}.manifest.dpkg.built-using"
+      cp "$ROOTDIR/usr/manifest.deb822.gz" "$ARTIFACTDIR/{{ $artifact_prefix }}.manifest.deb822.gz"
+      cp "$ROOTDIR/etc/apt/sources.list" "$ARTIFACTDIR/{{ $artifact_prefix }}.flatdeb-build.sources.list"
+
+      if test -e "$ROOTDIR/etc/os-release" && ! test -e "$ROOTDIR/usr/lib/os-release"; then
+        rm -f "$ROOTDIR/usr/lib/os-release"
+        mv "$ROOTDIR/etc/os-release" "$ROOTDIR/usr/lib/os-release"
+        ln -fns ../usr/lib/os-release "$ROOTDIR/etc/os-release"
+      fi
+
+      if test -e "$ROOTDIR/usr/lib/os-release"; then
+        "$RECIPEDIR/set-build-id" \
+          --build-id="{{ $build_id }}" \
+          --variant="{{ $variant }}" \
+          --variant-id="{{ $variant_id }}" \
+          "$ROOTDIR"
+
+        cp "$ROOTDIR/usr/lib/os-release" "$ARTIFACTDIR/{{ $artifact_prefix }}.os-release.txt"
+      fi
+
+  # No point in archiving these
+  - action: run
+    label: clean-up-before-pack
+    chroot: false
+    command: 'echo; "$RECIPEDIR/clean-up-before-pack" "$ROOTDIR"'
+
+  - action: run
+    label: pack base tarball
+    chroot: false
+    command: >
+      set -eux;
+      echo;
+      tar -cf "$ARTIFACTDIR/{{ $ospack }}"
+      --anchored
+      --exclude="./dev"
+      --exclude="./etc/apt/apt.conf"
+      --exclude="./etc/apt/apt.conf.d/flatdeb-build-*"
+      --exclude="./etc/apt/auth.conf"
+      --exclude="./etc/apt/auth.conf.d/flatdeb-build-*"
+      --exclude="./etc/apt/keyrings/flatdeb-build-*"
+      --exclude="./etc/apt/preferences"
+      --exclude="./etc/apt/preferences.d/flatdeb-build-*"
+      --exclude="./etc/apt/sources.list"
+      --exclude="./etc/apt/sources.list.d/flatdeb-build-*"
+      --exclude="./etc/apt/trusted.gpg"
+      --exclude="./etc/apt/trusted.gpg.d/flatdeb-build-*"
+      --exclude="./var/lib/apt/lists"
+      --numeric-owner
+      --sort=name
+      --use-compress-program="pigz -n --rsyncable"
+      -C "$ROOTDIR"
+      --transform="s,^./,,"
+      .
+
+  - action: run
+    label: pack apt tarball
+    chroot: false
+    command: >
+      set -e;
+      echo;
+      tar -cf "$ARTIFACTDIR/{{ $apt_tarball }}"
+      --numeric-owner
+      --sort=name
+      --use-compress-program="pigz -n --rsyncable"
+      -C "$ROOTDIR"
+      --transform="s,^./,,"
+      etc/apt
+      var/lib/apt/lists
+
+  - action: run
+    label: manifests
+    chroot: false
+    command: >
+      set -e;
+      cd "$ROOTDIR";
+      head -n10000
+      usr/manifest.dpkg
+      usr/manifest.dpkg.built-using
+
+  - action: run
+    label: metadata
+    chroot: false
+    command: >
+      set -e;
+      cd "$ROOTDIR";
+      head -n10000
+      etc/apt/apt.conf
+      etc/apt/apt.conf.d/*
+      etc/apt/sources.list
+      etc/apt/sources.list.d/*
+      etc/debian_chroot
+      usr/lib/os-release
+      || true;
+      ls -l
+      "$ROOTDIR/etc/apt/keyrings"
+      "$ROOTDIR/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/usr/share/keyrings"
+      || true;

@@ -1,0 +1,559 @@
+{{/*
+Copyright 2018-2023 Collabora Ltd.
+SPDX-License-Identifier: MIT
+*/}}
+
+{{- $apt_debug := or .apt_debug false -}}
+{{- $architecture := or .architecture "amd64" -}}
+{{- $foreignarchs := or .foreignarchs "" -}}
+{{- $suite := or .suite "stretch" -}}
+{{- $flatpak_arch := or .flatpak_arch $architecture -}}
+{{- $packages := or .packages "" -}}
+{{- $pre_apt_script := or .pre_apt_script "" -}}
+{{- $post_script := or .post_script "" -}}
+{{- $sdk := or .sdk false -}}
+{{- $sdk_packages := or .sdk_packages "" -}}
+{{- $sdk_pre_apt_script := or .sdk_pre_apt_script "" -}}
+{{- $sdk_post_script := or .sdk_post_script "" -}}
+{{- $platform_pre_apt_script := or .platform_pre_apt_script "" -}}
+{{- $platform_post_script := or .platform_post_script "" -}}
+{{- $platform_minimize_script := or .platform_minimize_script "" -}}
+{{- $strip_source_version_suffix := or .strip_source_version_suffix "" -}}
+{{- $build_id := or .build_id "" -}}
+{{- $variant := or .variant "" -}}
+{{- $variant_id := or .variant_id "" -}}
+{{- $ospack := or .ospack (printf "base-%s-%s.tar.gz" $suite $architecture) -}}
+{{- $ospack_source_required := or .ospack_source_required (printf "base-%s-%s.source-required.txt" $suite $architecture) -}}
+{{- $apt_tarball := or .apt_tarball (printf "base-%s-%s.flatdeb-build-apt.tar.gz" $suite $architecture) -}}
+{{- $runtime := .runtime -}}
+{{- $runtime_branch := or .runtime_branch "master" -}}
+{{- $artifact_prefix := or .artifact_prefix (printf "%s-%s-%s" $runtime $flatpak_arch $runtime_branch) -}}
+{{- $sysroot_prefix := or .sysroot_prefix (printf "%s-sysroot" $artifact_prefix) -}}
+{{- $sysroot_tarball := or .sysroot_tarball "" -}}
+{{- $ostree_prefix := or .ostree_prefix (printf "%s-runtime" $artifact_prefix) -}}
+{{- $ostree_tarball := or .ostree_tarball "" -}}
+{{- $ddeb_directory := or .ddeb_directory "" -}}
+{{- $ddeb_include_executables := or .ddeb_include_executables "" -}}
+{{- $sources_directory := or .sources_directory "" -}}
+{{- $collect_source_code := or .collect_source_code false -}}
+{{- $sources_prefix := or .sources_prefix (printf "%s-sources" $artifact_prefix) -}}
+{{- $sources_tarball := or .sources_tarball "" -}}
+{{- $debug_symbols := or .debug_symbols false -}}
+{{- $automatic_dbgsym := or .automatic_dbgsym false -}}
+{{- $debug_prefix := or .debug_prefix (printf "%s-debug" $artifact_prefix) -}}
+{{- $debug_tarball := or .debug_tarball "" -}}
+
+architecture: {{ $architecture }}
+
+actions:
+  - action: unpack
+    compression: gz
+    file: {{ $ospack }}
+
+  - action: unpack
+    compression: gz
+    file: {{ $apt_tarball }}
+
+  {{ if $foreignarchs }}
+  - action: run
+    label: add-foreign-architectures
+    chroot: true
+    command: |
+      set -eux
+      for a in {{ $foreignarchs }}; do
+        dpkg --add-architecture "$a"
+      done
+  {{ end }}
+
+  # TODO: This duplicates what we should have done in debos-base.yaml
+  - action: run
+    label: disable-services
+    chroot: false
+    command: 'echo; "$RECIPEDIR/disable-services" "$ROOTDIR"'
+
+  # TODO: This duplicates what we should have done in debos-base.yaml
+  - action: run
+    label: clean-up-base
+    chroot: false
+    command: 'echo; "$RECIPEDIR/clean-up-base" "$ROOTDIR"'
+
+  - action: run
+    label: prepare-runtime
+    chroot: false
+    command: 'echo; "$RECIPEDIR/prepare-runtime" "$ROOTDIR"'
+
+  {{ if $pre_apt_script }}
+  - action: run
+    label: pre_apt_script
+    chroot: true
+    script: '{{ $pre_apt_script }}'
+  {{ end }}
+
+  {{ if $sdk }}
+  {{ if $sdk_pre_apt_script }}
+  - action: run
+    label: sdk_pre_apt_script
+    chroot: true
+    script: '{{ $sdk_pre_apt_script }}'
+  {{ end }}{{/* $sdk_pre_apt_script */}}
+  {{ else }}{{/* platform */}}
+  {{ if $platform_pre_apt_script }}
+  - action: run
+    label: platform_pre_apt_script
+    chroot: true
+    script: '{{ $platform_pre_apt_script }}'
+  {{ end }}{{/* $platform_pre_apt_script */}}
+  {{ end }}{{/* platform */}}
+
+  {{ if $packages }}
+  - action: run
+    label: apt-install
+    chroot: false
+    command: echo; $RECIPEDIR/apt-install {{ if $apt_debug }}--debug{{ end }} "$ROOTDIR" "$RECIPEDIR/runtimes/{{ $runtime }}/packages.yaml"
+  {{ end }}
+
+  {{ if $sdk }}
+  - action: run
+    label: copy manifests from platform
+    chroot: false
+    command: |
+      set -e
+      echo
+      if [ -e "$RECIPEDIR/manifest.dpkg.platform" ]; then
+        cp "$RECIPEDIR/manifest.dpkg.platform" "$ROOTDIR/usr"
+      fi
+      if [ -e "$RECIPEDIR/manifest.dpkg.built-using.platform" ]; then
+        cp "$RECIPEDIR/manifest.dpkg.built-using.platform" "$ROOTDIR/usr"
+      fi
+      if [ -e "$RECIPEDIR/manifest.platform.deb822.gz" ]; then
+        cp "$RECIPEDIR/manifest.platform.deb822.gz" "$ROOTDIR/usr"
+      fi
+  {{ end }}
+
+  # We do this as a separate step in case it involves removing any
+  # of the common packages, or replacing automatic debug symbols with
+  # legacy debug symbols that might have more coverage
+  {{ if $sdk }}
+  {{ if $sdk_packages }}
+  - action: run
+    label: apt-install
+    chroot: false
+    command: echo; $RECIPEDIR/apt-install {{ if $apt_debug }}--debug{{ end }} "$ROOTDIR" "$RECIPEDIR/runtimes/{{ $runtime }}/sdk_packages.yaml"
+  {{ end }}{{/* sdk_packages */}}
+  # Do this after the apt-install for SDK packages, so that we can
+  # re-download things like libc6-dbg
+  {{ if $debug_symbols }}
+  {{ if or $debug_tarball $ddeb_directory }}
+  # Downloading -dbgsym packages needs the SDK manifest
+  - action: run
+    label: write-manifest
+    chroot: false
+    command: |
+      set -e
+      echo
+      "$RECIPEDIR/write-manifest" "$ROOTDIR"
+  - action: run
+    label: download -dbgsym packages
+    chroot: false
+    command: |
+      set -e
+      echo
+      {{ if $ddeb_directory }}
+      target="$ARTIFACTDIR/{{ $ddeb_directory }}"
+      {{ else }}
+      target="/scratch/ddebs"
+      {{ end }}
+      install -d "$target"
+      "$RECIPEDIR/collect-dbgsym" \
+        {{ if $apt_debug }}--debug{{ end }} \
+        --download="$target" \
+        {{ if $ddeb_include_executables }}--include-executables{{ end }} \
+        --sysroot="$ROOTDIR" \
+        --platform-manifest="$ROOTDIR/usr/manifest.dpkg.platform" \
+        --sdk-manifest="$ROOTDIR/usr/manifest.dpkg" \
+        ${NULL+}
+  {{ end }}{{/* $debug_tarball or $ddeb_directory */}}
+  {{ end }}{{/* $debug_symbols */}}
+  {{ end }}
+
+  {{ if $post_script }}
+  - action: run
+    label: post_script
+    chroot: true
+    script: '{{ $post_script }}'
+  {{ end }}{{/* $post_script */}}
+
+  {{ if $sdk }}
+  {{ if $sdk_post_script }}
+  - action: run
+    label: sdk_post_script
+    chroot: true
+    script: '{{ $sdk_post_script }}'
+  {{ end }}{{/* $sdk_post_script */}}
+  {{ else }}{{/* platform */}}
+  {{ if $platform_post_script }}
+  - action: run
+    label: platform_post_script
+    chroot: true
+    script: '{{ $platform_post_script }}'
+  {{ end }}{{/* $platform_post_script */}}
+  {{ end }}{{/* platform */}}
+
+  - action: run
+    label: purge-conffiles
+    chroot: false
+    command: 'echo; "$RECIPEDIR/purge-conffiles" "$ROOTDIR"'
+
+  - action: run
+    label: write-manifest
+    chroot: false
+    command: |
+      set -e
+      echo
+      # We might have already done this in the case of the SDK, but it's
+      # harmless to do it again
+      "$RECIPEDIR/write-manifest" "$ROOTDIR"
+      "$RECIPEDIR/list-required-source-code" \
+        --output="$ARTIFACTDIR/{{ $artifact_prefix }}.source-required.txt" \
+        --sysroot="$ROOTDIR" \
+        --strip-source-version-suffix="{{ $strip_source_version_suffix }}" \
+        ${NULL+}
+      cp "$ROOTDIR/usr/manifest.dpkg" "$ARTIFACTDIR/{{ $artifact_prefix }}.manifest.dpkg"
+      cp "$ROOTDIR/usr/manifest.dpkg.built-using" "$ARTIFACTDIR/{{ $artifact_prefix }}.manifest.dpkg.built-using"
+      cp "$ROOTDIR/usr/manifest.deb822.gz" "$ARTIFACTDIR/{{ $artifact_prefix }}.manifest.deb822.gz"
+
+      if test -e "$ROOTDIR/usr/lib/os-release"; then
+        "$RECIPEDIR/set-build-id" \
+          --build-id="{{ $build_id }}" \
+          --variant="{{ $variant }}" \
+          --variant-id="{{ $variant_id }}" \
+          "$ROOTDIR"
+
+        cp "$ROOTDIR/usr/lib/os-release" "$ARTIFACTDIR/{{ $artifact_prefix }}.os-release.txt"
+      fi
+
+  {{ if and $sdk $collect_source_code }}
+  - action: run
+    label: collect-source-code
+    chroot: false
+    command: |
+      set -e
+      echo
+      {{ if $sources_directory }}
+      dir="$ARTIFACTDIR/{{ $sources_directory }}"
+      {{ else }}
+      dir="/scratch/src"
+      {{ end }}
+      install -d "$dir"
+      install -m644 \
+        "$RECIPEDIR/runtimes/{{ $runtime }}/flatpak-overlay/src/metadata" \
+        "$dir/metadata"
+      "$RECIPEDIR/collect-source-code" \
+        --output="$dir" \
+        --sysroot="$ROOTDIR" \
+        "$ARTIFACTDIR/{{ $ospack_source_required }}" \
+        "$ARTIFACTDIR/{{ $artifact_prefix }}.source-required.txt" \
+        ${NULL+}
+  {{ end }}{{/* $sdk and $collect_source_code */}}
+
+  {{ if not $sdk }}
+  - action: run
+    label: copy manifest for SDK
+    chroot: false
+    command: 'echo; cp "$ROOTDIR/usr/manifest.dpkg" "$RECIPEDIR/manifest.dpkg.platform"'
+  - action: run
+    label: copy manifest for SDK
+    chroot: false
+    command: 'echo; cp "$ROOTDIR/usr/manifest.dpkg.built-using" "$RECIPEDIR/manifest.dpkg.built-using.platform"'
+  - action: run
+    label: copy manifest for SDK
+    chroot: false
+    command: 'echo; mv "$ROOTDIR/usr/manifest.deb822.gz" "$RECIPEDIR/manifest.platform.deb822.gz"'
+  {{ end }}{{/* platform */}}
+
+  - action: run
+    label: remove build-only apt configuration
+    chroot: false
+    command: |
+      set -e
+      echo
+      rm -frv "$ROOTDIR/etc/apt/apt.conf.d"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/auth.conf.d"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/keyrings"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/preferences"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/sources.list.d"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/trusted.gpg"
+      rm -frv "$ROOTDIR/etc/apt/trusted.gpg.d"/flatdeb-build-*
+      rm -frv "$ROOTDIR/etc/apt/trusted.gpg~"
+
+  - action: overlay
+    source: runtimes/{{ $runtime }}/apt-overlay
+
+  - action: run
+    label: list final apt configuration
+    chroot: false
+    command: >
+      set -e;
+      find "$ROOTDIR/etc/apt" -ls;
+      head -n10000
+      "$ROOTDIR/etc/apt/apt.conf"
+      "$ROOTDIR/etc/apt/apt.conf.d"/*
+      "$ROOTDIR/etc/apt/preferences"
+      "$ROOTDIR/etc/apt/preferences.d"/*
+      "$ROOTDIR/etc/apt/sources.list"
+      "$ROOTDIR/etc/apt/sources.list.d"/*
+      "$ROOTDIR/etc/debian_chroot"
+      "$ROOTDIR/lib/os-release"
+      || true;
+      ls -l
+      "$ROOTDIR/etc/apt/auth.conf.d"/*
+      "$ROOTDIR/etc/apt/keyrings"
+      "$ROOTDIR/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/usr/share/keyrings"
+      || true;
+
+  - action: run
+    label: save final sources.list
+    chroot: false
+    command: |
+      set -e
+      echo
+      cp "$ROOTDIR/etc/apt/sources.list" "$ARTIFACTDIR/{{ $artifact_prefix }}.sources.list"
+
+  - action: run
+    label: try-apt-get-update
+    chroot: true
+    command: |
+      set -e
+      apt-get -q -oAcquire::Retries=3 update || true
+
+  - action: run
+    label: put-ldconfig-in-path
+    chroot: false
+    command: 'echo; "$RECIPEDIR/put-ldconfig-in-path" "$ROOTDIR"'
+
+  {{ if $sysroot_tarball }}
+  - action: run
+    label: check uid/gid mapping
+    chroot: true
+    command: |
+      set -e
+      echo
+      cd "$ROOTDIR"
+      if test -n "$(find . -xdev -path ./script -prune -o '(' -uid +99 -o -gid +99 ')' -print)"; then
+        echo "Warning: these files have a dynamically-allocated UID/GID"
+        echo "         which could cause problems for schroot:"
+        find . -xdev -path ./script -prune -o '(' -uid +99 -o -gid +99 ')' -ls
+      fi
+  {{ end }}
+
+  - action: run
+    label: clean-up-before-pack
+    chroot: false
+    command: 'echo; "$RECIPEDIR/clean-up-before-pack" "$ROOTDIR"'
+
+  {{ if $sysroot_tarball }}
+  - action: run
+    label: pack sysroot tarball
+    chroot: false
+    command: >
+      set -e;
+      echo;
+      tar -cf "$ARTIFACTDIR/{{ $sysroot_tarball }}"
+      --numeric-owner
+      --sort=name
+      --use-compress-program="pigz -n --rsyncable"
+      -C "$ROOTDIR"
+      --exclude="./dev"
+      --exclude="./script"
+      --exclude="./src"
+      --exclude="./usr/lib/debug"
+      --transform="s,^./,,"
+      .
+  {{ end }}{{/* $sysroot_tarball */}}
+
+  {{ if $ostree_tarball }}
+  - action: run
+    label: usrmerge
+    chroot: false
+    command: 'echo; "$RECIPEDIR/usrmerge" "$ROOTDIR"'
+
+  {{ if not $sdk }}
+  - action: run
+    label: platformize
+    chroot: false
+    command: 'echo; "$RECIPEDIR/platformize" "$ROOTDIR"'
+
+  {{ if $platform_minimize_script }}
+  - action: run
+    label: platform_minimize_script
+    chroot: true
+    script: '{{ $platform_minimize_script }}'
+  {{ end }}{{/* $platform_minimize_script */}}
+
+  # platformize might have removed packages: remove their conffiles too
+  - action: run
+    label: purge-conffiles
+    chroot: false
+    command: 'echo; "$RECIPEDIR/purge-conffiles" "$ROOTDIR"'
+
+  - action: run
+    label: dpkg --purge dpkg
+    chroot: true
+    command: 'echo; dpkg --purge --force-remove-essential --force-depends dpkg'
+  {{ end }}{{/* platform */}}
+
+  - action: overlay
+    source: runtimes/{{ $runtime }}/flatpak-overlay
+
+  - action: run
+    label: symlink-alternatives
+    chroot: false
+    command: 'echo; "$RECIPEDIR/symlink-alternatives" "$ROOTDIR"'
+
+  {{ if $sdk }}
+  - action: run
+    label: make-flatpak-friendly --sdk
+    chroot: false
+    command: 'echo; "$RECIPEDIR/make-flatpak-friendly" --sdk "$ROOTDIR"'
+  {{ else }}{{/* platform */}}
+  - action: run
+    label: make-flatpak-friendly
+    chroot: false
+    command: 'echo; "$RECIPEDIR/make-flatpak-friendly" "$ROOTDIR"'
+  {{ end }}{{/* platform */}}
+
+  # TODO: Move zoneinfo, locales into extensions
+  # TODO: Hook point for GL, instead of just Mesa
+  # TODO: GStreamer extension
+  # TODO: Icon theme, Gtk theme extension
+  # TODO: VAAPI extension
+  # TODO: SDK extension
+  # TODO: ca-certificates extension to get newer certs?
+
+  - action: run
+    label: pack ostree tarball
+    chroot: false
+    command: >
+      set -e;
+      echo;
+      etc=; var=;
+      if [ -e "$ROOTDIR/etc" ]; then etc=etc; fi;
+      if [ -e "$ROOTDIR/var" ]; then var=var; fi;
+      tar -cf "$ARTIFACTDIR/{{ $ostree_tarball }}"
+      --numeric-owner
+      --sort=name
+      --use-compress-program="pigz -n --rsyncable"
+      --transform='s,^usr(/|$),files\1,Sx;s,^(etc|var)(/|$),files/\1\2,Sx'
+      -C "$ROOTDIR"
+      metadata ${etc} usr ${var}
+  {{ end }}{{/* $ostree_tarball */}}
+
+  {{ if $sdk }}
+  {{ if and $collect_source_code $sources_tarball }}
+  - action: run
+    label: pack source code
+    chroot: false
+    command: |
+      set -eux
+      {{ if $sources_directory }}
+      dir="$ARTIFACTDIR/{{ $sources_directory }}"
+      {{ else }}
+      dir="/scratch/src"
+      {{ end }}
+      tar -cf "$ARTIFACTDIR/{{ $sources_tarball }}" \
+        --numeric-owner \
+        --sort=name \
+        --transform='s,^./,files/,;s,^files/metadata$,metadata,' \
+        --use-compress-program="pigz -n --rsyncable" \
+        -C "$dir" \
+        .
+  {{ end }}{{/* $collect_source_code and $sources_tarball */}}
+
+  {{ if and $debug_symbols $debug_tarball }}
+  - action: run
+    label: create -dbgsym tarball
+    chroot: false
+    command: |
+      set -eux
+      {{ if $ddeb_directory }}
+      ddeb_directory="$ARTIFACTDIR/{{ $ddeb_directory }}"
+      {{ else }}
+      ddeb_directory="/scratch/ddebs"
+      {{ end }}
+      rm -fr /scratch/dbgsym
+      install -d /scratch/dbgsym/sysroot/usr/lib/debug
+      "$RECIPEDIR/unpack-dbgsym" "$ddeb_directory" /scratch/dbgsym/sysroot
+      install -m644 "$ROOTDIR/debug/metadata" /scratch/dbgsym/metadata
+      mv /scratch/dbgsym/sysroot/usr/lib/debug /scratch/dbgsym/files
+      rm -fr /scratch/dbgsym/sysroot
+      "$RECIPEDIR/dbgsym-use-build-id" --debug-dir /scratch/dbgsym/files
+      tar -cf "$ARTIFACTDIR/{{ $debug_tarball }}" \
+        --numeric-owner \
+        --sort=name \
+        --use-compress-program="pigz -n --rsyncable" \
+        -C /scratch/dbgsym \
+        files metadata
+      rm -fr /scratch/dbgsym
+  {{ end }}{{/* $debug_symbols and $debug_tarball */}}
+
+  {{ if $collect_source_code }}
+  - action: run
+    label: list of included source code
+    chroot: false
+    command: |
+      set -e
+      cd "$ARTIFACTDIR"
+      dir="{{ or $sources_directory "/scratch/src" }}"
+      cp -v "$dir/Sources.gz" "{{ $sources_prefix }}.deb822.gz"
+      cp -v "$dir/sources.txt" "{{ $sources_prefix }}.sources.txt"
+  {{ end }}{{/* $collect_source_code */}}
+
+  - action: run
+    label: list of missing source code
+    chroot: false
+    command: >
+      set -e;
+      cd "$ARTIFACTDIR";
+      dir="{{ or $sources_directory "/scratch/src" }}"
+      test ! -e "$dir/MISSING.txt" ||
+      cp -v "$dir/MISSING.txt"
+      "{{ $sources_prefix }}.MISSING.txt"
+  {{ end }}{{/* $sdk */}}
+
+  - action: run
+    label: manifests
+    chroot: false
+    command: >
+      set -e;
+      cd "$ARTIFACTDIR";
+      head -n10000
+      "$ROOTDIR/usr/manifest.dpkg"
+      "$ROOTDIR/usr/manifest.dpkg.built-using"
+      {{ or $sources_directory "/scratch/src" }}/sources.txt
+      || true
+
+  - action: run
+    label: metadata
+    chroot: false
+    command: >
+      set -e;
+      cd "$ARTIFACTDIR";
+      head -n10000
+      "$ROOTDIR/etc/apt/apt.conf"
+      "$ROOTDIR/etc/apt/apt.conf.d"/*
+      "$ROOTDIR/etc/apt/preferences"
+      "$ROOTDIR/etc/apt/preferences.d"/*
+      "$ROOTDIR/etc/apt/sources.list"
+      "$ROOTDIR/etc/apt/sources.list.d"/*
+      "$ROOTDIR/etc/debian_chroot"
+      "$ROOTDIR/usr/lib/os-release"
+      {{ or $sources_directory "/scratch/src" }}/MISSING.txt
+      "$ROOTDIR/metadata"
+      || true;
+      ls -l
+      "$ROOTDIR/etc/apt/auth.conf.d"/*
+      "$ROOTDIR/etc/apt/keyrings"
+      "$ROOTDIR/etc/apt/trusted.gpg.d"
+      "$ROOTDIR/usr/share/keyrings"
+      || true;
