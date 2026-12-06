@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: MIT
+#
+# Rebuild the umu-runtime 4 source packages listed in packages.list for
+# amd64, i386 and arm64. Results are uploaded as workflow artifacts named
+# pkg-<source>-<arch>; publishing to the apt repository is a separate step.
+name: Build packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Space-separated source packages, or 'all' for every 'rebuild' entry"
+        default: all
+      valve_bootstrap:
+        description: "Use Valve's steamrt4 apt suite for build-deps missing from trixie"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      stage1: ${{ steps.plan.outputs.stage1 }}
+      stage2: ${{ steps.plan.outputs.stage2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          WANTED: ${{ inputs.packages }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          wanted = os.environ["WANTED"].split()
+          stages = {"1": [], "2": []}
+          for line in open("packages.list"):
+              f = line.split()
+              if len(f) != 3 or f[0].startswith("#") or f[2] != "rebuild":
+                  continue
+              if wanted != ["all"] and f[0] not in wanted:
+                  continue
+              stages[f[1]].append(f[0])
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              for n, pkgs in stages.items():
+                  print(f"stage{n}={json.dumps(pkgs)}", file=out)
+              print(stages)
+          EOF
+
+  stage1:
+    needs: plan
+    if: needs.plan.outputs.stage1 != '[]'
+    uses: ./.github/workflows/build-one-stage.yml
+    with:
+      packages: ${{ needs.plan.outputs.stage1 }}
+      valve_bootstrap: ${{ inputs.valve_bootstrap }}
+
+  stage2:
+    needs: [plan, stage1]
+    if: ${{ !cancelled() && needs.plan.outputs.stage2 != '[]' && needs.stage1.result != 'failure' }}
+    uses: ./.github/workflows/build-one-stage.yml
+    with:
+      packages: ${{ needs.plan.outputs.stage2 }}
+      valve_bootstrap: ${{ inputs.valve_bootstrap }}
+      use_earlier_stages: true

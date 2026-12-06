@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: MIT
+#
+# Reusable: build a list of source packages for every architecture.
+name: Build one stage
+
+on:
+  workflow_call:
+    inputs:
+      packages:
+        description: JSON list of source package names
+        type: string
+        required: true
+      valve_bootstrap:
+        type: boolean
+        default: true
+      use_earlier_stages:
+        description: Install build-deps from packages built earlier in this run
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages) }}
+        target:
+          - { arch: amd64, runner: ubuntu-24.04, platform: linux/amd64, source: 1 }
+          - { arch: i386, runner: ubuntu-24.04, platform: linux/386, source: 0 }
+          - { arch: arm64, runner: ubuntu-24.04-arm, platform: linux/arm64, source: 0 }
+    name: ${{ matrix.package }} (${{ matrix.target.arch }})
+    runs-on: ${{ matrix.target.runner }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+              /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+
+      - name: Fetch packages from earlier stages
+        if: inputs.use_earlier_stages
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pkg-*-${{ matrix.target.arch }}
+          path: local-repo
+          merge-multiple: true
+
+      - name: Fetch arch-independent packages from earlier stages
+        if: inputs.use_earlier_stages && matrix.target.arch != 'amd64'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pkg-*-amd64
+          path: local-repo-all
+          merge-multiple: true
+
+      - name: Build
+        run: |
+          mkdir -p local-repo
+          # Only the Architecture: all packages from the amd64 build are usable
+          # on other architectures.
+          if [ -d local-repo-all ]; then
+              find local-repo-all -name '*_all.deb' -exec cp -t local-repo {} +
+          fi
+          docker run --rm --platform ${{ matrix.target.platform }} \
+              -v "$PWD:/work" -w /work \
+              -e BUILD_SOURCE=${{ matrix.target.source }} \
+              -e VALVE_BOOTSTRAP=${{ inputs.valve_bootstrap && '1' || '0' }} \
+              -e LOCAL_REPO=/work/local-repo \
+              -e OUT=/work/out \
+              docker.io/library/debian:trixie \
+              scripts/build-package.sh "${{ matrix.package }}"
+          sudo chown -R "$(id -u):$(id -g)" out 2>/dev/null || mkdir -p out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pkg-${{ matrix.package }}-${{ matrix.target.arch }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 30

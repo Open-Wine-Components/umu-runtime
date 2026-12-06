@@ -1,0 +1,39 @@
+# Source packages carried by umu-runtime 4 on top of Debian 13 (trixie).
+#
+# Upstream image these are taken from (repo.steampowered.com/steamrt4/images/
+# <version>/sources/). Bump this to pick up a new Valve runtime release.
+#
+# Columns: source  stage  mode
+#   stage  build order; a stage may build-depend on packages from earlier ones
+#   mode   rebuild = Valve's source rebuilt unchanged except a changelog entry
+#          fork    = needs umu-runtime changes (branding, keys, apt pins);
+#                    built from our own fork, not from Valve's .dsc
+#          skip    = not built yet
+#
+# image-version 4.0.20261110.268882
+
+alsa-plugins            1  rebuild
+base-files              1  rebuild
+bash                    1  rebuild
+cairo                   1  rebuild
+curl                    1  rebuild
+dconf                   1  rebuild
+dxvk                    1  rebuild
+gdb                     1  rebuild
+libsdl3                 1  rebuild
+libsndfile              1  rebuild
+mesa                    1  rebuild
+openal-soft             1  rebuild
+pipewire                1  rebuild
+tiff                    1  rebuild
+vkd3d                   1  rebuild
+deb-build-snapshot      1  rebuild
+libsdl3-image           2  rebuild
+libsdl3-mixer           2  rebuild
+libsdl3-net             2  rebuild
+sdl2-compat             2  rebuild
+steamrt                 1  fork
+steamrt-archive-keyring 1  fork
+steam-runtime-tools     1  fork
+# SDK only and very heavy; the SDK can use trixie's llvm until this is needed.
+llvm-toolchain-21       1  skip
