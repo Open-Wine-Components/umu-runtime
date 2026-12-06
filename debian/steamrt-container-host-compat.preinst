@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    (install|upgrade)
+        for exe in pulseaudio steam xdg-email xdg-open; do
+            dpkg-divert --add --package steamrt-container-host-compat \
+                --rename --divert "/usr/bin/${exe}.real" "/usr/bin/${exe}"
+        done
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

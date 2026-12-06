@@ -1,0 +1,481 @@
+Source: steamrt
+Section: devel
+Priority: extra
+Maintainer: Valve Corporation <linux@steampowered.com>
+Build-Depends:
+ clang (>= 1:19),
+ debhelper-compat (= 13),
+ gcc (>= 4:14),
+ libc6-dev (>= 2.36),
+ libglib2.0-dev,
+ meson (>= 0.56),
+ python3:native,
+ python3-yaml:native,
+Standards-Version: 3.9.2
+Homepage: https://repo.steampowered.com/
+Vcs-Git: https://gitlab.steamos.cloud/steamrt/steamrt.git
+Vcs-Browser: https://gitlab.steamos.cloud/steamrt/steamrt
+
+Package: steamrt-container
+Architecture: any
+Section: misc
+Depends:
+ ca-certificates,
+ curl,
+ file,
+ flatpak-xdg-utils,
+ gdbserver,
+ libnotify-bin,
+ libopenxr-utils,
+ libx11-data,
+ locales,
+ netbase,
+ pciutils,
+ python-is-python3,
+ python3,
+ steam-runtime-tools-bin (>= 0.20210331.0),
+ steamrt-archive-keyring,
+ steamrt-container-host-compat,
+ steamrt-customizations (>= ${source:Version}),
+ steamrt-libs (= ${binary:Version}),
+ steamrt-toolbx (>= ${source:Version}),
+ usr-is-merged,
+ vainfo,
+ vulkan-tools,
+ waffle-utils,
+ xterm,
+ xz-utils,
+Description: Executables for Steam Runtime containers
+ This metapackage installs the executables that should be available in
+ Steam Runtime containers.
+
+Package: steamrt-container-host-compat
+Architecture: any
+Multi-Arch: same
+Section: misc
+Pre-Depends:
+ dpkg (>= 1.15.4),
+ libc6,
+Conflicts:
+ ibus-anthy,
+ ibus-hangul,
+Depends:
+ flatpak-xdg-utils,
+ steam-runtime-tools-bin (>= 0.20210331.0),
+Provides:
+ dconf-service,
+ dbus-session-bus,
+ dbus-system-bus,
+Description: Host system compatibility for Steam Runtime containers
+ This package contains symbolic links and mount points to make the
+ Steam Runtime more compatible with having parts of the library stack
+ come from the host system.
+
+Package: steamrt-crossbuild-amd64
+Architecture: any
+Section: devel
+Depends:
+ binutils-x86-64-linux-gnu,
+ cpp-x86-64-linux-gnu,
+ crossbuild-essential-amd64,
+ g++-x86-64-linux-gnu,
+ gcc-x86-64-linux-gnu,
+ qemu-user [!amd64],
+Description: Cross development metapackage for steam-runtime - amd64
+ This meta-package provides development tools for cross-building against
+ the Steam Runtime, including cross-compiler-style toolchain files.
+
+Package: steamrt-crossbuild-arm64
+Architecture: any
+Section: devel
+Depends:
+ binutils-aarch64-linux-gnu,
+ cpp-aarch64-linux-gnu,
+ crossbuild-essential-arm64,
+ g++-aarch64-linux-gnu,
+ gcc-aarch64-linux-gnu,
+ qemu-user [!arm64],
+Description: Cross development metapackage for steam-runtime - arm64
+ This meta-package provides development tools for cross-building against
+ the Steam Runtime, including cross-compiler-style toolchain files.
+
+Package: steamrt-crossbuild-i386
+Architecture: any
+Section: devel
+Depends:
+ binutils-i686-linux-gnu,
+ crossbuild-essential-i386,
+ qemu-user [!amd64 !i386],
+Breaks:
+ steamrt-dev (<< 4.20251212.0~),
+Replaces:
+ steamrt-dev (<< 4.20251212.0~),
+Description: Cross development metapackage for steam-runtime - i386
+ This meta-package provides development tools for cross-building against
+ the Steam Runtime, including cross-compiler-style toolchain files.
+
+Package: steamrt-dev
+Architecture: any
+Depends:
+ afdko,
+ apt-utils,
+ aptitude,
+ autoconf,
+ automake,
+ autopoint,
+ bear,
+ binutils,
+ bison,
+ bsdextrautils,
+ bsdutils,
+ bubblewrap,
+ build-essential,
+ busybox,
+ bzip2,
+ ccache,
+ clang (>= 1:${steamrt:clang-major}),
+ clang (<< 1:${steamrt:clang-major-plus-one}),
+ cmake,
+ cpio,
+ curl,
+ deb-build-snapshot,
+ debhelper,
+ devscripts,
+ dh-autoreconf,
+ dpkg-dev,
+ fakeroot,
+ fish,
+ flex,
+ flip,
+ fonts-dejavu-core,
+ g++,
+ g++-${steamrt:gcc-major}-multilib [amd64 i386],
+ gcc (>= 4:${steamrt:gcc-major}),
+ gcc (<< 4:${steamrt:gcc-major-plus-one}),
+ gcc-${steamrt:gcc-major}-multilib [amd64 i386],
+ gdb,
+ gdb-multiarch,
+ gdbserver,
+ gir1.2-glib-2.0,
+ git,
+ glslang-tools,
+ gperf,
+ less,
+ libcap2-bin,
+ libjson-perl,
+ libjson-xs-perl,
+ libsdl2-compat-tests,
+ libsdl3-image-tests,
+ libsdl3-mixer-tests,
+ libsdl3-net-tests,
+ libsdl3-tests,
+ libsdl3-ttf-tests,
+ libsteam-runtime-tools-0-tests,
+ libtool,
+ libtool-bin,
+ lldb,
+ llvm,
+ ltrace,
+ make,
+ meson,
+ mold,
+ mount,
+ nano,
+ ninja-build,
+ passwd,
+ perl,
+ pkgconf,
+ procps,
+ psmisc,
+ python3-debian,
+ python3-pefile,
+ python3-requests,
+ python3-vdf,
+ python3-yaml,
+ rsync,
+ scons,
+ spirv-tools,
+ sqopv,
+ steamrt-container (= ${binary:Version}),
+ steamrt-crossbuild-i386 (= ${binary:Version}) [amd64],
+ steamrt-libdevel (= ${binary:Version}),
+ steamrt-libdevel-non-multiarch (= ${binary:Version}),
+ steamrt-libs (= ${binary:Version}),
+ strace,
+ sudo,
+ time,
+ tini,
+ unzip,
+ vainfo,
+ vdpauinfo,
+ vkd3d-compiler (>= 2.1),
+ wget,
+ x11-utils,
+ xauth,
+ xvfb,
+ xz-utils,
+ zip,
+ ${misc:Depends},
+ ${shlibs:Depends},
+Suggests:
+ steamrt-libdebug (= ${binary:Version}),
+ steamrt-libdebug-non-multiarch (= ${binary:Version}),
+Description: Development metapackage for steam-runtime.
+ This meta-package provides development tools building against
+ the steam-runtime.
+
+Package: steamrt-customizations
+Multi-Arch: foreign
+Architecture: all
+Depends:
+ ${misc:Depends},
+Description: Steam Runtime customizations
+ This package installs various Steam Runtime specific files, mostly
+ configuration changes.
+
+Package: steamrt-libdebug
+Multi-Arch: same
+Architecture: any
+Section: debug
+Depends:
+ libc6-dbg,
+ libstdc++6-${steamrt:gcc-major}-dbg,
+ ${misc:Depends},
+ ${shlibs:Depends},
+Description: Detached debug symbols for steam-runtime - multiarch
+ This metapackage provides detached debug symbols for libraries in the
+ Steam Runtime that can be parallel-installed for both amd64 and i386
+ in the same container or chroot.
+ .
+ Automatic detached debug symbols (*-dbgsym) are not included: these
+ can be installed in a more automated way by carrying out mechanical
+ transformations to the list of installed packages, and ignoring any
+ missing packages.
+
+Package: steamrt-libdebug-non-multiarch
+Architecture: any
+Section: debug
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Description: Detached debug symbols for steam-runtime - non-multiarch
+ This metapackage provides detached debug symbols for libraries in the
+ Steam Runtime that cannot be parallel-installed for both amd64 and i386
+ in the same container or chroot. It is currently empty.
+
+Package: steamrt-libdevel
+Multi-Arch: same
+Architecture: any
+Depends:
+ libacl1-dev [!i386],
+ libasound2-dev,
+ libatk-bridge2.0-dev [!i386],
+ libatk1.0-dev [!i386],
+ libatspi2.0-dev [!i386],
+ libattr1-dev [!i386],
+ libbz2-dev [!i386],
+ libc6-dev (>= 2.36),
+ libcairo2-dev [!i386],
+ libcap-dev [!i386],
+ libcups2-dev,
+ libcurl4-openssl-dev (>= 7.86.0) [!i386],
+ libdav1d-dev,
+ libdbus-1-dev,
+ libdecor-0-dev [!i386],
+ libdrm-dev,
+ libdxvk-native-dev [!i386],
+ libear,
+ libegl-dev,
+ libelf-dev,
+ libexpat1-dev [!i386],
+ libffi-dev (>= 3.4.4),
+ libfl-dev,
+ libflac-dev,
+ libfontconfig-dev,
+ libfreetype-dev,
+ libgbm-dev,
+ libgcrypt20-dev,
+ libgdk-pixbuf-2.0-dev [!i386],
+ libgl-dev,
+ libgles-dev,
+ libglib2.0-dev,
+ libgmp-dev,
+ libgnutls28-dev,
+ libgpg-error-dev,
+ libgraphene-1.0-dev,
+ libgudev-1.0-dev,
+ libharfbuzz-dev [!i386],
+ libibus-1.0-dev [!i386],
+ libice-dev [!i386],
+ libicu-dev [!i386],
+ libidn2-dev [!i386],
+ libisl-dev,
+ libjpeg62-turbo-dev [!i386],
+ libjson-glib-dev,
+ libmpc-dev,
+ libmpfr-dev,
+ libmpg123-dev,
+ libnghttp2-dev,
+ libnotify-dev [!i386],
+ libogg-dev,
+ libopenal-dev [!i386],
+ libopenblas-dev [!i386],
+ libopenblas-pthread-dev [!i386],
+ libopenxr-dev [!i386],
+ libopus-dev [!i386],
+ libopusfile-dev,
+ libosmesa6-dev,
+ libp11-kit-dev [!i386],
+ libpango1.0-dev [!i386],
+ libpci-dev [!i386],
+ libpcsclite-dev,
+ libpipewire-0.3-dev,
+ libpixman-1-dev [!i386],
+ libpng-dev [!i386],
+ libpulse-dev,
+ libsamplerate0-dev [!i386],
+ libsdl2-dev (>= 2.32.66-2~),
+ libsdl3-dev [!i386],
+ libsdl3-image-dev [!i386],
+ libsdl3-mixer-dev [!i386],
+ libsdl3-net-dev [!i386],
+ libsdl3-ttf-dev (>= 3.2.2) [!i386],
+ libselinux1-dev,
+ libsm-dev [!i386],
+ libsndfile1-dev [!i386],
+ libsoup-3.0-dev,
+ libspa-0.2-dev,
+ libspeex-dev [!i386],
+ libspeexdsp-dev [!i386],
+ libsqlite3-dev,
+ libssl-dev [!i386],
+ libstdc++-${steamrt:gcc-major}-dev,
+ libsteam-runtime-tools-0-dev [!i386],
+ libsystemd-dev,
+ libtasn1-6-dev [!i386],
+ libtbb-dev [!i386],
+ libtheora-dev,
+ libtiff-dev [!i386],
+ libudev-dev,
+ libusb-1.0-0-dev,
+ libutfcpp-dev,
+ libv4l-dev,
+ libva-dev,
+ libvdpau-dev,
+ libvkd3d-dev (>= 2.1) [!i386],
+ libvorbis-dev,
+ libvpx-dev,
+ libvulkan-dev,
+ libwaffle-dev,
+ libwayland-dev [!i386],
+ libwebp-dev [!i386],
+ libx11-dev,
+ libx11-xcb-dev,
+ libxau-dev [!i386],
+ libxcb-composite0-dev [!i386],
+ libxcb-cursor-dev [!i386],
+ libxcb-damage0-dev [!i386],
+ libxcb-dpms0-dev [!i386],
+ libxcb-dri2-0-dev [!i386],
+ libxcb-dri3-dev [!i386],
+ libxcb-ewmh-dev [!i386],
+ libxcb-glx0-dev [!i386],
+ libxcb-icccm4-dev [!i386],
+ libxcb-image0-dev [!i386],
+ libxcb-keysyms1-dev [!i386],
+ libxcb-present-dev [!i386],
+ libxcb-randr0-dev [!i386],
+ libxcb-record0-dev [!i386],
+ libxcb-render-util0-dev [!i386],
+ libxcb-render0-dev [!i386],
+ libxcb-res0-dev [!i386],
+ libxcb-screensaver0-dev [!i386],
+ libxcb-shape0-dev [!i386],
+ libxcb-shm0-dev [!i386],
+ libxcb-sync-dev [!i386],
+ libxcb-util-dev [!i386],
+ libxcb-xf86dri0-dev [!i386],
+ libxcb-xfixes0-dev [!i386],
+ libxcb-xinerama0-dev [!i386],
+ libxcb-xinput-dev [!i386],
+ libxcb-xkb-dev [!i386],
+ libxcb-xtest0-dev [!i386],
+ libxcb-xv0-dev [!i386],
+ libxcb-xvmc0-dev [!i386],
+ libxcb1-dev,
+ libxcomposite-dev,
+ libxcursor-dev,
+ libxdamage-dev [!i386],
+ libxdmcp-dev [!i386],
+ libxext-dev,
+ libxfixes-dev,
+ libxft-dev [!i386],
+ libxi-dev,
+ libxinerama-dev,
+ libxkbcommon-x11-dev [!i386],
+ libxkbfile-dev [!i386],
+ libxml2-dev [!i386],
+ libxmu-dev [!i386],
+ libxpm-dev [!i386],
+ libxpresent-dev [!i386],
+ libxrandr-dev,
+ libxrender-dev,
+ libxshmfence-dev,
+ libxss-dev [!i386],
+ libxt-dev [!i386],
+ libxtst-dev [!i386],
+ libxxf86vm-dev,
+ pkgconf,
+ spirv-headers,
+ uuid-dev [!i386],
+ x11proto-dev,
+ xtrans-dev,
+ zlib1g-dev,
+Description: Development metapackage for steam-runtime - multiarch
+ This metapackage provides development files to build games against
+ libraries in the Steam Runtime. The libraries depended on by this
+ package are available for "multiarch" installation for both amd64 and
+ i386 in the same container or chroot.
+
+Package: steamrt-libdevel-non-multiarch
+Architecture: any
+Depends:
+ glslang-dev,
+ libnspr4-dev [!i386],
+ libnss3-dev [!i386],
+ ${misc:Depends},
+ ${shlibs:Depends},
+Description: Development metapackage for steam-runtime - non-multiarch
+ This metapackage provides development files to build games against
+ libraries in the Steam Runtime. The libraries depended on by this
+ package are not available for "multiarch" installation, and are only
+ provided for the primary architecture.
+
+Package: steamrt-libs
+Multi-Arch: same
+Architecture: any
+Section: libs
+Depends:
+ ${steamrt:Libs},
+ libdecor-0-plugin-1-cairo [!i386],
+ libdrm2 (>= 2.4.114~),
+ libsdl2-2.0-0 (>= 2.32.66-2~) [!i386],
+ libsdl3-0 (>= 3.4),
+ libsteam-runtime-tools-0-0 (>= 0.20191112) [!i386],
+Description: Library metapackage for Steam Runtime
+ This metapackage provides the libraries and plugins available to games
+ in the Steam Runtime.
+
+Package: steamrt-toolbx
+Multi-Arch: foreign
+Architecture: all
+Depends:
+ libcap2-bin,
+ libnss-myhostname,
+ mount,
+ passwd,
+ sudo,
+Description: Executables for Toolbx-compatible containers
+ This metapackage installs the necessary basic executables
+ (other than Essential packages such as coreutils)
+ to make a Steam Runtime container compatible with Toolbx.

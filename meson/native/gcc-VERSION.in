@@ -1,0 +1,9 @@
+# Copyright © 2018-2025 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+
+[constants]
+gcc_suffix = '-@VERSION@'
+
+[binaries]
+c = 'gcc' + gcc_suffix
+cpp = 'g++' + gcc_suffix

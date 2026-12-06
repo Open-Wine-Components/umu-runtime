@@ -1,0 +1,12 @@
+#!/bin/sh
+# Copyright © 2019-2026 Collabora Ltd.
+# SPDX-License-Identifier: BSD-3-Clause
+# (See debian/copyright)
+
+set -eux
+
+if [ -z "${AUTOPKGTEST_TESTBED_ARCH-}" ]; then
+    AUTOPKGTEST_TESTBED_ARCH="$(dpkg --print-architecture)"
+fi
+
+exec dpkg-architecture -a"$AUTOPKGTEST_TEST_ARCH" --force -c prove -v tests/cross-sdk/*.t

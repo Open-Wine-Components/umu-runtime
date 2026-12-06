@@ -1,0 +1,6 @@
+[constants]
+gcc_suffix = ''
+
+[binaries]
+c = 'gcc' + gcc_suffix
+cpp = 'g++' + gcc_suffix

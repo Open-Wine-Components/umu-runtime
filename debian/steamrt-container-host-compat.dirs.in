@@ -1,0 +1,11 @@
+# Ensure mount points so we can bring all these in from the host
+# system too, if necessary.
+usr/lib/${DEB_HOST_MULTIARCH}/gconv
+usr/lib/gconv
+usr/lib/locale
+usr/lib${DEB_HOST_ARCH_BITS}/gconv
+usr/share/drirc.d
+usr/share/i18n
+usr/share/libdrm
+[amd64] usr/x86_64-pc-linux-gnu/lib/gconv
+[i386]  usr/i686-pc-linux-gnu/lib/gconv

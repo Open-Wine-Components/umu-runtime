@@ -1,0 +1,5 @@
+# Make
+/hello
+
+# Meson, CMake
+/build

@@ -1,0 +1,29 @@
+# Existing symlink target               Name of symlink
+# ------------------------------------- -----------------------------------
+
+# Tell fontconfig where to look for host's fonts
+etc/fonts/conf.avail/50-flatpak.conf    etc/fonts/conf.d/50-flatpak.conf
+
+# Create a steam symlink to the stub executable steam-runtime-steam-remote
+usr/bin/steam-runtime-steam-remote      usr/bin/steam
+
+# Create a xdg-open symlink to the alternative executable steam-runtime-urlopen
+usr/bin/steam-runtime-urlopen           usr/bin/xdg-open
+
+# Arch Linux 32-bit biarch glibc looks for locales in
+# /usr/lib32/locale. We might need to use the host system glibc when
+# pressure-vessel brings in the host graphics drivers.
+usr/lib/locale                          usr/lib${DEB_HOST_ARCH_BITS}/locale
+
+# Implement xdg-email by talking to xdg-desktop-portal
+usr/libexec/flatpak-xdg-utils/xdg-email usr/bin/xdg-email
+
+# Implement flatpak-spawn --host by talking to Flatpak, if installed
+# (Toolbx wants this)
+usr/libexec/flatpak-xdg-utils/flatpak-spawn usr/bin/flatpak-spawn
+
+# Create symlinks to support the non-standard Exherbo library paths
+[amd64] usr/lib/locale                  usr/x86_64-pc-linux-gnu/lib/locale
+[amd64] lib64/ld-linux-x86-64.so.2      usr/x86_64-pc-linux-gnu/lib/ld-linux-x86-64.so.2
+[i386]  usr/lib/locale                  usr/i686-pc-linux-gnu/lib/locale
+[i386]  lib/ld-linux.so.2               usr/i686-pc-linux-gnu/lib/ld-linux.so.2

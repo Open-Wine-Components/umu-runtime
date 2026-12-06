@@ -1,0 +1,4 @@
+libtbbmalloc.so.2 libtbbmalloc2 #MINVER#
+# No symbols listed here yet
+libtbbmalloc_proxy.so.2 libtbbmalloc2 #MINVER#
+# No symbols listed here yet
