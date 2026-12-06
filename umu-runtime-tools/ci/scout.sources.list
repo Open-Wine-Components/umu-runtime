@@ -1,0 +1,6 @@
+deb https://repo.steampowered.com/steamrt1/apt scout main
+deb https://repo.steampowered.com/steamrt1/apt scout_beta main
+deb-src https://repo.steampowered.com/steamrt1/apt scout main
+deb-src https://repo.steampowered.com/steamrt1/apt scout_beta main
+deb https://old-releases.ubuntu.com/ubuntu precise main restricted universe multiverse
+deb-src https://old-releases.ubuntu.com/ubuntu precise main restricted universe multiverse
