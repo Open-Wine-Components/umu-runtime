@@ -1,0 +1,54 @@
+---
+# Copyright 2017-2025 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+additional_base_packages:
+  - steamrt-archive-keyring
+  - steamrt-customizations
+  - usr-is-merged
+apt_components:
+  - main
+  - contrib
+  - non-free
+can_merge_usr: true
+has_automatic_dbgsym: true
+strip_source_version_suffix: '\+bsrt[34][.~].*'
+bootstrap_keyring: '8dd47936-debian-archive-bullseye-automatic.gpg'
+signed_by:
+  - /usr/share/keyrings/debian-archive-keyring.gpg
+sources:
+  - label: debian
+    apt_uri: 'http://deb.debian.org/debian'
+    apt_suite: 'bookworm'
+  - label: debian-debug
+    apt_uri: 'http://deb.debian.org/debian-debug'
+    apt_suite: 'bookworm-debug'
+    deb-src: false
+
+  - label: debian-security
+    apt_uri: 'http://deb.debian.org/debian-security'
+    apt_suite: 'bookworm-security'
+  - label: debian-security-debug
+    apt_uri: 'http://deb.debian.org/debian-security-debug'
+    apt_suite: 'bookworm-security-debug'
+    deb-src: false
+
+  - label: steamrt
+    build_apt_uri: 'http://repo.steampowered.com/steamrt4/apt'
+    apt_uri: 'https://repo.steampowered.com/steamrt4/apt'
+    keyrings:
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+  - label: steamrt-runtime-overlay
+    build_apt_uri: 'http://repo.steampowered.com/steamrt4/apt'
+    apt_uri: 'https://repo.steampowered.com/steamrt4/apt'
+    apt_suite: medic-runtime-overlay
+    keyrings:
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-steam-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+...

@@ -1,0 +1,230 @@
+#!/bin/bash
+
+# Copyright © 2016-2017 Simon McVittie
+# Copyright © 2017-2018 Collabora Ltd.
+#
+# SPDX-License-Identifier: MIT
+#
+# Permission is hereby granted, free of charge, to any person obtaining
+# a copy of this software and associated documentation files (the
+# "Software"), to deal in the Software without restriction, including
+# without limitation the rights to use, copy, modify, merge, publish,
+# distribute, sublicense, and/or sell copies of the Software, and to
+# permit persons to whom the Software is furnished to do so, subject to
+# the following conditions:
+#
+# The above copyright notice and this permission notice shall be included
+# in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+# IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+# CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+# TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+# SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+# Disable services in a chroot.
+
+set -e
+set -u
+set -o pipefail
+
+me="$(basename "$0")"
+safe_path=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
+
+if [ "$#" != 1 ] || [ "$1" = '--help' ] || [ "x$(id -u)" != x0 ] ||
+        ! [ -d "$1" ]; then
+    echo "$me: Usage:" >&2
+    echo "    $me SYSROOT" >&2
+    echo "" >&2
+    echo "Run this script as root." >&2
+    exit 2
+fi
+
+sysroot="$1"
+cd "$sysroot"
+sysroot="$(pwd)"
+
+in_chroot_simple () {
+    chroot -- "$sysroot" /usr/bin/env \
+        PATH="$safe_path" \
+        "$@"
+}
+
+in_chroot () {
+    local var
+
+    for var in ftp_proxy http_proxy https_proxy no_proxy; do
+        if [ -n "${!var-}" ]; then
+            set -- "${var}=${!var}" "$@"
+        fi
+    done
+
+    systemd-nspawn --directory="$sysroot" --as-pid2 --pipe --tmpfs=/run/lock \
+    --register=no -- /usr/bin/env \
+    DEBIAN_FRONTEND=noninteractive \
+    PATH="$safe_path" \
+    SUDO_FORCE_REMOVE=yes \
+    "$@"
+}
+
+list_packages_ignore_arch () {
+    # ${} here is interpreted by dpkg-query
+    # shellcheck disable=SC2016
+    in_chroot_simple dpkg-query --show -f '${Package}\n' | LC_ALL=C sort -u
+}
+
+is_installed () {
+    local status
+    # ${} here is interpreted by dpkg-query
+    # shellcheck disable=SC2016
+    if ! status="$(in_chroot_simple dpkg-query --show -f '${Status}\n' "$@")"; then
+        return 1
+    fi
+    case "$status" in
+        (*\ not-installed)
+            return 1
+            ;;
+        (*\ config-files)
+            return 1
+            ;;
+    esac
+    return 0
+}
+
+# shellcheck disable=SC2016
+dpkg_version=$(in_chroot_simple dpkg-query --show -f '${Version}\n' dpkg)
+declare -a force_remove=(--force-remove-essential --force-depends)
+
+if in_chroot_simple dpkg --compare-versions "${dpkg_version}" ge 1.20.1; then
+    force_remove+=(--force-remove-protected)
+fi
+
+declare -a unwanted=()
+
+echo "Packages installed at the moment:"
+list_packages_ignore_arch | sed -e 's/^/- /'
+
+for package in \
+    aptitude \
+    fakeroot \
+    libfakeroot \
+; do \
+    if is_installed "$package"; then
+        unwanted+=("$package")
+    fi
+done
+
+if [ -n "${unwanted[*]}" ]; then
+    echo "Packages we will remove (before autoremove):"
+    for p in "${unwanted[@]}"; do
+        echo "- $p"
+    done
+
+    in_chroot apt-get -q -y purge "${unwanted[@]}"
+fi
+
+in_chroot apt-get -q -y --purge autoremove
+
+echo "Packages installed before destroying Essential set:"
+list_packages_ignore_arch | sed -e 's/^/- /'
+
+unwanted=()
+
+# These are Essential (or at least important) but serve no
+# purpose in an immutable runtime with no init. Note that
+# order is important: adduser needs to be removed before
+# debconf, and sudo before lsb-base.
+# We remove these particular packages first because
+# they try to invoke other packages we want to remove in
+# their postrm maintainer scripts.
+for package in \
+    adduser \
+    apt \
+    apt-transport-https \
+    gnupg \
+    ifupdown \
+    initramfs-tools \
+    initramfs-tools-bin \
+    initscripts \
+    sudo \
+    lsb-base \
+    module-init-tools \
+    plymouth \
+    tcpd \
+    udev \
+; do \
+    if is_installed "$package"; then
+        unwanted+=("$package")
+    fi
+done
+
+if ! is_installed python; then
+    unwanted+=(python-minimal python2.7-minimal)
+fi
+
+if ! ( is_installed gnupg || is_installed gnupg2 || is_installed gnupg1 ); then
+    unwanted+=(gpgv)
+fi
+
+if [ -n "${unwanted[*]}" ]; then
+    echo "Packages we will forcibly remove (first round):"
+    for p in "${unwanted[@]}"; do
+        echo "- $p"
+    done
+
+    in_chroot dpkg --purge "${force_remove[@]}" "${unwanted[@]}"
+fi
+
+unwanted=()
+
+for package in \
+    busybox-initramfs \
+    debconf \
+    debian-archive-keyring \
+    e2fsprogs \
+    init \
+    init-system-helpers \
+    insserv \
+    iproute \
+    iproute2 \
+    login \
+    mount \
+    mountall \
+    passwd \
+    systemd \
+    systemd-sysv \
+    sysv-rc \
+    ubuntu-archive-keyring \
+    ubuntu-keyring \
+    upstart \
+; do \
+    if is_installed "$package"; then
+        unwanted+=("$package")
+    fi
+done
+
+if [ -n "${unwanted[*]}" ]; then
+    echo "Packages we will forcibly remove (second round):"
+    for p in "${unwanted[@]}"; do
+        echo "- $p"
+    done
+
+    in_chroot dpkg --purge "${force_remove[@]}" "${unwanted[@]}"
+fi
+
+unwanted=()
+
+if ! is_installed perl; then
+    unwanted+=(perl-base)
+fi
+
+if [ -n "${unwanted[*]}" ]; then
+    echo "Packages we will forcibly remove (third round):"
+    for p in "${unwanted[@]}"; do
+        echo "- $p"
+    done
+
+    in_chroot dpkg --purge "${force_remove[@]}" "${unwanted[@]}"
+fi

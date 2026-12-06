@@ -1,0 +1,19 @@
+---
+# Copyright 2017-2019 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+apt_components:
+  - main
+  - contrib
+  - non-free
+sources:
+  - apt_uri: 'http://repo.steampowered.com/steamos'
+    keyring: 'valve-archive-keyring.gpg'
+  - apt_uri: 'http://deb.debian.org/debian'
+    apt_suite: 'jessie'
+    keyring: 'debian-archive-keyring.gpg'
+  - apt_uri: 'http://repo.steampowered.com/steam'
+    apt_suite: 'precise'
+    keyring: 'valve-steam-keyring.gpg'
+    apt_components:
+      - steam
+...

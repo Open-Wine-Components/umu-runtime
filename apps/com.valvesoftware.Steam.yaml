@@ -1,0 +1,52 @@
+---
+# Copyright 2017 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+id: com.valvesoftware.Steam
+branch: scout_beta
+runtime: com.valvesoftware.SteamRuntime.Platform
+runtime-version: scout_beta
+sdk: com.valvesoftware.SteamRuntime.Sdk
+command: steam
+tags:
+  - proprietary
+modules:
+  - name: steam-launcher
+    x-flatdeb-apt-packages:
+      - steam-launcher
+    sources:
+      - type: file
+        path: subprojects/flatdeb/deb-buildapi/configure
+        dest: '.'
+      - type: file
+        path: subprojects/flatdeb/deb-buildapi/Makefile
+
+finish-args:
+  - --allow=multiarch
+  - --device=all
+  - --persist=.steam
+  - --share=ipc
+  - --share=network
+  - --socket=pulseaudio
+  - --socket=system-bus
+  - --socket=x11
+  - --talk-name=org.freedesktop.NetworkManager
+  - --talk-name=org.gnome.SettingsDaemon
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # FIXME: This should be the runtime's job, but requires a generic way
+  # to detect which flavour of GL driver selection is in use. Maybe one
+  # day glvnd will save us all.
+  - --env=LD_LIBRARY_PATH=/app/lib:/usr/lib/x86_64-linux-gnu/mesa:/usr/lib/i386-linux-gnu/mesa
+  # Assume the Flatpak runtime provides all the libraries needed
+  - --env=STEAM_RUNTIME=0
+
+cleanup-commands:
+  - sed -i -e '2,$s,/usr/,/app/,g' /app/bin/steam
+  - sed -i -e 's,/usr/bin/steam,/app/bin/steam,g' /app/share/applications/*.desktop
+  - sed -i -e 's,[$]STEAMPACKAGE[.]desktop,com.valvesoftware.Steam.desktop,g' /app/bin/steam
+  # Allow launching in beta mode by running with --command=
+  - ln -s steam /app/bin/steambeta
+  - ln -s steamdeps /app/bin/steambetadeps
+rename-desktop-file: steam.desktop
+rename-icon: steam
+desktop-file-name-prefix: "flatdeb "
+...

@@ -1,0 +1,22 @@
+---
+# Copyright 2017-2018 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+id: org.debian.packages.mesa_utils
+branch: master
+runtime: net.debian.flatpak.Games.Platform
+sdk: net.debian.flatpak.Games.Sdk
+command: glxgears
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --device=dri
+modules:
+  - name: mesa-utils
+    x-flatdeb-apt-packages:
+      - mesa-utils
+    sources:
+      - type: file
+        path: deb-buildapi/configure
+      - type: file
+        path: deb-buildapi/Makefile
+...
