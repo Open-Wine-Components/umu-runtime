@@ -10,7 +10,7 @@ soldier:
 	./populate-depot.py --ssh --depot=depot scout='{"version": "latest-steam-client-main-branch"}' soldier
 
 clean:
-	rm -fr depot/pressure-vessel depot/com.valvesoftware.SteamRuntime.*
+	rm -fr depot/pressure-vessel depot/com.owc.UmuRuntime.*
 
 check:
 	prove -v tests/*.sh

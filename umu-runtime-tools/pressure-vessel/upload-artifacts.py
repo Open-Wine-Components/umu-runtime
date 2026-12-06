@@ -369,7 +369,7 @@ class Uploader:
         app1070560.mkdir()
 
         for f in (
-            'SteamLinuxRuntime.tar.xz',
+            'UmuLinuxRuntime.tar.xz',
         ):
             a = Path('_build', 'scout-layered', f)
             os.link(str(a), app1070560 / f)

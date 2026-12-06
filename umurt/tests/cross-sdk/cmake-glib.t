@@ -48,7 +48,7 @@ for cc in \
             ;;
     esac
 
-    toolchain="/usr/share/steamrt/cmake/${gnu_tuple}-${cc}.cmake"
+    toolchain="/usr/share/umurt/cmake/${gnu_tuple}-${cc}.cmake"
 
     if \
         mkdir "$tmpdir/b" \

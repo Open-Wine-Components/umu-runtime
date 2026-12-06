@@ -5,8 +5,8 @@
 
 #include "wrap-preload.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/libdl-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/libdl-internal.h"
 #include "libglnx.h"
 
 #include <string.h>

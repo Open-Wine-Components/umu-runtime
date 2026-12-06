@@ -1,3 +1,3 @@
-debian/steamrt-container-host-compat.dirs
-debian/steamrt-container-host-compat.links
-debian/steamrt-dev.links
+debian/umurt-container-host-compat.dirs
+debian/umurt-container-host-compat.links
+debian/umurt-dev.links

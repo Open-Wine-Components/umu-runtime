@@ -16,7 +16,7 @@ test -d /usr/lib/locale
 test -d /usr/share/i18n
 test -d /usr/share/libdrm
 
-if dpkg-query -W steamrt-container-host-compat:amd64; then
+if dpkg-query -W umurt-container-host-compat:amd64; then
     test -d /usr/lib64
     test -d /usr/lib64/gconv
     test -d /usr/lib64/locale
@@ -24,7 +24,7 @@ if dpkg-query -W steamrt-container-host-compat:amd64; then
 
     # Arch Linux uses a non-standard ELF interpreter for some binaries in
     # the glibc package. We can't create this from
-    # steamrt-container-host-compat, because that breaks dpkg-shlibdeps.
+    # umurt-container-host-compat, because that breaks dpkg-shlibdeps.
     ln -fns /lib64/ld-linux-x86-64.so.2 /usr/lib/ld-linux-x86-64.so.2
 
     if ! [ -e /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 ] \
@@ -38,7 +38,7 @@ if dpkg-query -W steamrt-container-host-compat:amd64; then
     test -e /usr/x86_64-pc-linux-gnu/lib/ld-linux-x86-64.so.2
 fi
 
-if dpkg-query -W steamrt-container-host-compat:i386; then
+if dpkg-query -W umurt-container-host-compat:i386; then
     test -d /usr/lib32
     test -d /usr/lib32/gconv
     test -d /usr/lib32/locale

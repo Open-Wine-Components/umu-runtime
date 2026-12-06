@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-dialog-ui
+title: umu-runtime-dialog-ui
 section: 1
 ...
 
@@ -10,40 +10,40 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-dialog-ui - user interface implementation for **steam-runtime-dialog**(1)
+umu-runtime-dialog-ui - user interface implementation for **umu-runtime-dialog**(1)
 
 # SYNOPSIS
 
-**steam-runtime-dialog-ui**
+**umu-runtime-dialog-ui**
 **--check-features=**_FEATURES_
 
-**steam-runtime-dialog-ui**
+**umu-runtime-dialog-ui**
 **--error**|**--warning**|**--info**
 [*OPTIONS*...]
 
-**steam-runtime-dialog-ui**
+**umu-runtime-dialog-ui**
 **--progress**
 [*OPTIONS*...]
 
 # DESCRIPTION
 
-**steam-runtime-dialog-ui** is a sample implementation of a user interface
-dialog for **steam-runtime-dialog**(1).
+**umu-runtime-dialog-ui** is a sample implementation of a user interface
+dialog for **umu-runtime-dialog**(1).
 
-It is intended to be invoked via **steam-runtime-dialog**(1) and not directly.
+It is intended to be invoked via **umu-runtime-dialog**(1) and not directly.
 
 # MODES
 
 Exactly one mode argument must be provided.
-See **steam-runtime-dialog**(1) for a list of the possible modes.
+See **umu-runtime-dialog**(1) for a list of the possible modes.
 
 # OPTIONS
 
-See **steam-runtime-dialog**(1) for a list of the possible options.
+See **umu-runtime-dialog**(1) for a list of the possible options.
 
 # ENVIRONMENT
 
-`STEAM_RUNTIME_DIALOG_FULLSCREEN`
+`UMU_RUNTIME_DIALOG_FULLSCREEN`
 :   If set to a non-empty value other than `0`, the user interface will be
     displayed full-screen.
 

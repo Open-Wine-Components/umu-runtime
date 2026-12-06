@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#include "steam-runtime-tools/libc-utils-internal.h"
+#include "umu-runtime-tools/libc-utils-internal.h"
 
 static const char this_module[] = THIS_MODULE;
 
@@ -90,7 +90,7 @@ call_get_version_or_warn (void *handle,
 
   if (get_version_ptr != NULL)
     {
-      if (getenv ("STEAM_RUNTIME_DEBUG") != NULL)
+      if (getenv ("UMU_RUNTIME_DEBUG") != NULL)
         fprintf (stderr, "%s[%d]/%s: found loaded-from-origin.so version %s%s\n",
                  program_invocation_short_name, getpid (), this_module, get_version_ptr (), suffix);
     }

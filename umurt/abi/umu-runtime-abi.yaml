@@ -1,0 +1,1109 @@
+---
+# This file describes the ABI of the Umu Runtime.
+# See umurt_abi.py for information on parsing it.
+
+architectures:
+  x86_64-linux-gnu:
+    dpkg_name: amd64
+  i386-linux-gnu:
+    dpkg_name: i386
+    subset: true
+
+shared_libraries:
+  - libacl.so.1
+  - libasound.so.2:
+      deb: libasound2t64
+      multiarch: true   # for Proton
+  - libasyncns.so.0
+  - libatspi.so.0:            # for Chromium/Electron/CEF
+      deb: libatspi2.0-0t64
+  - libatk-1.0.so.0:          # for Chromium, etc.
+      deb: libatk1.0-0t64
+  - libatk-bridge-2.0.so.0:   # for Chromium, etc.
+      deb: libatk-bridge2.0-0t64
+  - libatomic.so.1
+  - libattr.so.1
+  - libblas.so.3:
+      deb: libopenblas0-pthread
+  - libbrotlicommon.so.1:
+      deb: libbrotli1
+      multiarch: true   # for freetype
+  - libbrotlidec.so.1:
+      deb: libbrotli1
+      multiarch: true   # for freetype
+  - libbrotlienc.so.1:
+      deb: libbrotli1
+      multiarch: true   # for freetype
+  - libbsd.so.0
+  - libbz2.so.1.0:
+      deb: libbz2-1.0
+      multiarch: true   # for freetype
+      aliases:
+        - libbz2.so.1
+  - libcairo.so.2       # for Chromium, etc.
+  - libcairo-gobject.so.2
+  - libcap.so.2
+  - libc.so.6: &libc6
+      deb: libc6
+      from_host_system: true
+      generate_dependency: false
+      multiarch: true   # core toolchain
+      public_symbol_versions:
+        - '!GLIBC_PRIVATE'
+        - 'GLIBC_*'
+        - '!GCC_*'
+        - '!'
+        - '!*'
+      public_symbols:
+        - '!*@GLIBC_PRIVATE'
+        - '!malloc_get_state@*'
+        - '!malloc_set_state@*'
+        - '*@GLIBC_*'
+        - '!*@GCC_*'
+        - '!'
+        - '!*'
+      # This is hard-coded in capsule-capture-libs, and is only duplicated
+      # here for consistency
+      compare_by:
+        - versions
+        - symbols
+        - name
+  - libBrokenLocale.so.1: *libc6
+  - libanl.so.1: *libc6
+  - libdl.so.2: *libc6
+  - libm.so.6: *libc6
+  - libnsl.so.1: *libc6
+  - libpthread.so.0: *libc6
+  - libresolv.so.2: *libc6
+  - librt.so.1: *libc6
+  - libthread_db.so.1:
+      deb: libc6
+      # http://timetobleed.com/notes-about-an-odd-esoteric-yet-incredibly-useful-library-libthread_db/
+      check_loadable: false
+      from_host_system: true
+      generate_dependency: false
+  - libutil.so.1: *libc6
+  - libcrypt.so.1:
+      deb: libcrypt1
+      public_symbol_versions:
+        - 'XCRYPT_*'
+        - '!GLIBC_PRIVATE'
+        - 'GLIBC_*'
+        - '!'
+        - '!*'
+      public_symbols:
+        - '*'
+      # This is hard-coded in capsule-capture-libs, and is only duplicated
+      # here for consistency
+      compare_by:
+        - versions
+        - symbols
+        - name
+  - libcups.so.2:       # for Proton, but also Chromium, etc.
+      deb: libcups2t64
+      multiarch: true   # dlopen'd by Proton
+  - libcurl.so.4:
+      deb: libcurl4t64
+      public_symbol_versions:
+        - 'CURL_OPENSSL_4'
+        - '!HIDDEN'
+        - '!'
+        - '!*'
+      public_symbols:
+        - '!curl_jmpenv'
+        - 'curl_*'
+        - '!Curl_*'
+        - '!'
+        - '!*'
+  - libcurl-gnutls.so.4:
+      deb: libcurl3t64-gnutls
+      aliases:
+        - libcurl-gnutls.so.3
+      public_symbol_versions:
+        - 'CURL_GNUTLS_3'
+        - '!HIDDEN'
+        - '!'
+        - '!*'
+      public_symbols:
+        - '!curl_jmpenv'
+        - 'curl_*'
+        - '!Curl_*'
+        - '!'
+        - '!*'
+      multiarch: true   # for libproxy
+  - libdav1d.so.7:
+      multiarch: true   # for Proton
+  - libdbus-1.so.3:
+      multiarch: true   # dlopen'd by Proton
+      public_symbol_versions:
+        - '!LIBDBUS_PRIVATE_*'
+        - 'LIBDBUS_1_3'
+        - '!'
+        - '*'
+      public_symbols:
+        - '!_dbus_*'
+        - '!dbus_internal_*'
+        - 'dbus_*'
+        - '!'
+        - '!*'
+  - libdecor-0.so.0:
+      multiarch: true   # for SDL
+  - libdeflate.so.0
+  - libdrm.so.2:
+      compare_by:
+        - symbols
+      multiarch: true   # for Proton
+      public_symbols:
+        - '!drmAllocCpy'
+        - '!drmModeReplaceFB'
+        - '!drmSetDebugMsgFunction'
+        - 'drm*'
+        - '!'
+        - '*'
+  - libdrm_amdgpu.so.1:
+      multiarch: true   # for Proton
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - 'amdgpu_*'
+        - '!'
+        - '*'
+  - libdrm_intel.so.1:
+      only_architectures:
+        - i386-linux-gnu
+        - x86_64-linux-gnu
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - '!drm_mm*'
+        - 'drm_intel_*'
+        - '!'
+        - '*'
+  - libdrm_nouveau.so.2:
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - '!abi16_*'
+        - '!nouveau_debug'
+        - '!nouveau_object_find'
+        - 'nouveau_*'
+        - '!'
+        - '*'
+  - libdrm_radeon.so.1:
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - '!bof_*'
+        - 'radeon_*'
+        - '!'
+        - '*'
+  - libduktape.so.207:
+      multiarch: true   # for libproxy
+  - libdxvk_dxgi.so.0:
+      public_symbols:
+        - '*'   # explicit ABI control via *.sym
+  - libdxvk_d3d8.so.0:
+      public_symbols:
+        - '*'   # explicit ABI control via *.sym
+  - libdxvk_d3d9.so.0:
+      public_symbols:
+        - '*'   # explicit ABI control via *.sym
+  - libdxvk_d3d10core.so.0:
+      public_symbols:
+        - '*'   # explicit ABI control via *.sym
+  - libdxvk_d3d11.so.0:
+      public_symbols:
+        - '*'   # explicit ABI control via *.sym
+  - libedit.so.2:
+      check_loadable: false
+      from_host_system: true
+      generate_dependency: false
+      compare_by:
+        - symbols
+      public_symbols:
+        - '!__ct*'
+        - '!c_*'
+        - '!ce_*'
+        - '!ch_*'
+        - '!ct_*'
+        - '!cv_*'
+        - '!ed_*'
+        - '!el_editmode'
+        - '!el_match'
+        - '!el_read*'
+        - '!em_*'
+        - '!fgetln'
+        - '!fn_complete2'
+        - '!func__get'
+        - '!help__get'
+        - '!hist_*'
+        - '!keymacro_*'
+        - '!libedit_*'
+        - '!map_*'
+        - '!nvis'
+        - '!parse_*'
+        - '!prompt_*'
+        - '!re_*'
+        - '!read_finish'
+        - '!read_init'
+        - '!read_prepare'
+        - '!reallocarr'
+        - '!rl_did_startup_hook'
+        - '!rl_prompt_saved'
+        - '!search_*'
+        - '!sig_*'
+        - '!snvis'
+        - '!str*'
+        - '!svis'
+        - '!terminal_*'
+        - '!tty_*'
+        - '!unvis'
+        - '!vi_*'
+        - '!vis'
+        - '!wcsdup'
+        - '_el_fn_complete'
+        - '_el_fn_sh_complete'
+        - '_rl_*'
+        - 'add_history'
+        - 'append_history'
+        - 'clear_history'
+        - 'completion_matches'
+        - 'current_history'
+        - 'el_*'
+        - 'emacs_*'
+        - 'filename_completion_function'
+        - 'fn_*'
+        - 'free_history_entry'
+        - 'get_history_event'
+        - 'history'
+        - 'history_*'
+        - 'max_input_history'
+        - 'next_history'
+        - 'previous_history'
+        - 'read_history'
+        - 'readline'
+        - 'readline_echoing_p'
+        - 'remove_history'
+        - 'replace_history_entry'
+        - 'rl_*'
+        - 'stifle_history'
+        - 'tilde_expand'
+        - 'tok_*'
+        - 'unstifle_history'
+        - 'username_completion_function'
+        - 'using_history'
+        - 'where_history'
+        - 'write_history'
+        - '!'
+        - '!*'
+  - libEGL.so.1:
+      multiarch: true   # for Proton
+  - libelf.so.1:
+      deb: libelf1t64
+      multiarch: true   # for libumu-runtime-tools-0-helpers
+  - libexpat.so.1:
+      multiarch: true   # for fontconfig
+  - libexpatw.so.1:
+      deb: libexpat1
+      multiarch: true   # for fontconfig
+  - libffi.so.8:
+      multiarch: true   # for GLib
+  - libFLAC.so.14:
+      multiarch: true   # for libsndfile
+  - libfl.so.2:
+      # Relies on host application providing yylex() symbol
+      check_loadable: false
+  - libfontconfig.so.1:
+      multiarch: true   # dlopen'd by Proton
+  - libfreetype.so.6:
+      multiarch: true   # dlopen'd by Proton
+  - libfribidi.so.0:
+      multiarch: true   # for SDL
+  - libgbm.so.1:
+      from_host_system: true
+      multiarch: true   # for Proton
+  - libgcc_s.so.1:
+      compare_by:
+        - versions
+        - symbols
+      multiarch: true   # core toolchain
+      public_symbols:
+        - '*'
+      public_symbol_versions:
+        - '*'
+  - libgcrypt.so.20:
+      multiarch: true   # dlopen'd by Proton and libsystemd
+  - libgdk_pixbuf-2.0.so.0    # for libnotify
+  - libGL.so.1:
+      from_host_system: true
+      multiarch: true   # for umu-runtime-tools, dlopen'd by Proton
+  - libGLX.so.0:
+      from_host_system: true
+      multiarch: true   # for Proton
+  - libgio-2.0.so.0:
+      deb: libglib2.0-0t64
+      multiarch: true   # for umu-runtime-tools and Proton
+  - libglib-2.0.so.0:
+      deb: libglib2.0-0t64
+      multiarch: true   # for umu-runtime-tools and Proton
+      public_symbols:
+        - '!glib__private__'
+        - '!glib_gettext'
+        - '!g_set_user_dirs'
+        - '!__glib_*'
+        - 'g_*'
+        - 'glib_*'
+        - '!'
+        - '!*'
+  - libgmodule-2.0.so.0:
+      deb: libglib2.0-0t64
+      multiarch: true   # for umu-runtime-tools and Proton
+      public_symbols:
+        - 'g_*'
+        - '!'
+        - '!*'
+  - libgobject-2.0.so.0:
+      deb: libglib2.0-0t64
+      multiarch: true   # for umu-runtime-tools and Proton
+      public_symbols:
+        - 'g_*'
+        - '!'
+        - '!*'
+  - libgthread-2.0.so.0:
+      deb: libglib2.0-0t64
+      multiarch: true   # for umu-runtime-tools and Proton
+      public_symbols:
+        - 'g_*'
+        - '!'
+        - '!*'
+  - libgmp.so.10:
+      multiarch: true   # dlopen'd by Proton
+  - libgnutls.so.30:
+      deb: libgnutls30t64
+      multiarch: true   # dlopen'd by Proton
+  - libgomp.so.1
+  - libgpg-error.so.0:
+      multiarch: true   # for libgcrypt
+  - libgraphene-1.0.so.0:
+      multiarch: true   # for Proton
+  - libgudev-1.0.so.0:
+      multiarch: true   # for Proton
+  - libharfbuzz.so.0:
+      deb: libharfbuzz0b
+  - libharfbuzz-gobject.so.0
+  - libharfbuzz-icu.so.0
+  - libhogweed.so.6:
+      deb: libhogweed6t64
+      multiarch: true   # for GNUTLS
+  - libICE.so.6
+  - libicudata.so.76:
+      deb: libicu76
+  - libicui18n.so.76:
+      deb: libicu76
+  - libicuio.so.76:
+      deb: libicu76
+  - libicutest.so.76:
+      deb: libicu76
+  - libicutu.so.76:
+      deb: libicu76
+  - libicuuc.so.76:
+      deb: libicu76
+  - libidn2.so.0
+  - libitm.so.1:
+      hidden_dependencies:
+        # On at least some OSs, for example Arch, for __gxx_personality_v0
+        - libstdc++.so.6
+  - libjpeg.so.62:
+      deb: libjpeg62-turbo
+  - libjson-glib-1.0.so.0:
+      multiarch: true   # for libumu-runtime-tools-0-helpers
+  - liblapack.so.3:
+      deb: libopenblas0-pthread
+  - liblz4.so.1         # for apt
+  - liblzma.so.5:       # for libtiff, and some graphics stacks require it
+      multiarch: true
+  - libmd.so.0          # for dpkg and libbsd
+  - libmount.so.1:
+      multiarch: true   # for GLib
+  - libmpg123.so.0:
+      deb: libmpg123-0t64
+      multiarch: true   # for Proton
+  - libnettle.so.8:
+      deb: libnettle8t64
+      multiarch: true   # for Proton
+  - libnghttp2.so.14:
+      multiarch: true   # for Proton's libsoup, steamrt/tasks#969
+  - libnghttp3.so.9:
+      multiarch: true   # for libcurl, steamrt/tasks#969
+  - libngtcp2.so.16:
+      multiarch: true   # for libcurl, steamrt/tasks#969
+  - libngtcp2_crypto_gnutls.so.8:
+      multiarch: true   # for libcurl, steamrt/tasks#969
+  - libnotify.so.4
+  - libnspr4.so         # for Chromium, etc.
+  - libnss3.so          # for Chromium, etc.
+  - libnssutil3.so:     # for Chromium, etc.
+      deb: libnss3
+  - libOSMesa.so.8:
+      aliases:
+        - libOSMesa.so.6
+      deb: libosmesa6
+      multiarch: true   # dlopen'd by Proton
+  - libogg.so.0:
+      multiarch: true   # for Proton
+  - libopenal.so.1
+  - libopenblas.so.0:
+      deb: libopenblas0-pthread
+  - libopenxr_loader.so.1:
+      public_symbols:
+        - 'xr*'
+        - '!'
+        - '!*'
+  - libopus.so.0:
+      multiarch: true
+  - libopusfile.so.0
+  - libopusurl.so.0:
+      deb: libopusfile0
+  - libp11-kit.so.0:
+      multiarch: true   # for GNUTLS
+  - libpango-1.0.so.0   # for Chromium, etc., or games rendering text
+  - libpangocairo-1.0.so.0
+  - libpangoft2-1.0.so.0
+  - libpangoxft-1.0.so.0
+  - libpci.so.3
+  - libpcsclite.so.1:
+      multiarch: true   # for Proton
+  - libpcsclite_real.so.1:
+      deb: libpcsclite1
+      multiarch: true   # for Proton
+  - libpipewire-0.3.so.0:
+      deb: libpipewire-0.3-0t64
+      multiarch: true
+  - libpixman-1.so.0
+  - libplc4.so:
+      deb: libnspr4
+  - libplds4.so:
+      deb: libnspr4
+  - libpng16.so.16:
+      deb: libpng16-16t64
+      multiarch: true   # for freetype
+  - libproxy.so.1:
+      deb: libproxy1v5
+      multiarch: true   # for glib-networking, for Proton
+  - libpsl.so.5:
+      deb: libpsl5t64
+      multiarch: true   # for Proton
+  - libpulse.so.0:
+      multiarch: true   # for Proton
+  - libpulse-mainloop-glib.so.0:
+      multiarch: true   # goes with libpulse.so.0
+  - libpulse-simple.so.0:
+      deb: libpulse0
+      multiarch: true   # goes with libpulse.so.0
+  - libquadmath.so.0:
+      only_architectures:
+        - i386-linux-gnu
+        - x86_64-linux-gnu
+  - libsamplerate.so.0
+  - libSDL2-2.0.so.0:
+      multiarch: true   # for Proton
+      public_symbols:
+        - 'SDL_*'
+        # https://github.com/libsdl-org/SDL/issues/3984 aka
+        # https://bugzilla.libsdl.org/show_bug.cgi?id=5463
+        - '!org_kde_kwin_*'
+        - '!qt_*'
+        - '!wl_*'
+        - '!xdg_*'
+        - '!zwp_*'
+        - '!zxdg_*'
+        - '!'
+        - '!*'
+  - libSDL3.so.0:
+      multiarch: true   # for Proton, indirectly via sdl2-compat
+      public_symbols:
+        - 'SDL_*'
+        - '!JNI_*'
+        - '!'
+        - '!*'
+      public_symbol_versions:
+        - 'SDL3_0.0.0'
+        - '!'
+        - '*'
+  - libSDL3_image.so.0:
+      public_symbols:
+        - 'IMG_*'
+        - '!'
+        - '!*'
+      public_symbol_versions:
+        - 'SDL3_image_0.0.0'
+        - '!'
+        - '*'
+  - libSDL3_mixer.so.0:
+      public_symbols:
+        - 'MIX_*'
+        - '!'
+        - '!*'
+      public_symbol_versions:
+        - 'SDL3_mixer_0.0.0'
+        - '!'
+        - '*'
+  - libSDL3_net.so.0:
+      public_symbols:
+        - 'NET_*'
+        - '!'
+        - '!*'
+      public_symbol_versions:
+        - 'SDL3_net_0.0.0'
+        - '!'
+        - '*'
+  - libSDL3_ttf.so.0:
+      public_symbols:
+        - 'TTF_*'
+        - '!'
+        - '!*'
+      public_symbol_versions:
+        - 'SDL3_ttf_0.0.0'
+        - '!'
+        - '*'
+  - libselinux.so.1:
+      multiarch: true   # for GLib
+  - libSM.so.6
+  - libsmime3.so:       # for Chromium, etc.
+      deb: libnss3
+  - libsndfile.so.1:
+      multiarch: true   # for libpulse
+  - libsoup-3.0.so.0:
+      multiarch: true   # for Proton, steamrt/tasks#753
+  - libspeex.so.1
+  - libspeexdsp.so.1
+  - libsqlite3.so.0:
+      multiarch: true   # for Proton's libsoup, steamrt/tasks#969
+  - libcrypto.so.3:
+      deb: libssl3t64
+      compare_by:
+        - name
+        - versions
+  - libssh2.so.1:
+      deb: libssh2-1t64
+      multiarch: true   # for Proton
+  - libssl.so.3:
+      deb: libssl3t64
+      compare_by:
+        - name
+        - versions
+  - libssl3.so:
+      deb: libnss3
+  - libstdc++.so.6:
+      compare_by:
+        - versions
+      multiarch: true   # core toolchain, and in particular for Proton
+  - libumu-runtime-tools-0.so.0
+  - libsystemd.so.0
+  - libtasn1.so.6
+  - libtbb.so.12
+  - libtbbmalloc.so.2
+  - libtbbmalloc_proxy.so.2:
+      deb: libtbbmalloc2
+  - libtheora.so.0:
+      multiarch: true   # for Proton
+  - libtheoradec.so.1:
+      multiarch: true   # for Proton
+  - libtheoraenc.so.1:
+      multiarch: true   # for Proton
+  - libtiff.so.6
+  - libtinfo.so.6:
+      compare_by:
+        - versions
+  - libudev.so.1:
+      multiarch: true   # for Proton
+  - libusb-1.0.so.0:
+      multiarch: true   # for Proton
+  - libuuid.so.1:
+      multiarch: true   # for vrclient.so
+  - libv4l2.so.0:
+      deb: libv4l-0t64
+      multiarch: true   # dlopen'd by Proton
+  - libva-drm.so.2:
+      multiarch: true   # for Proton
+  - libva-glx.so.2:
+      multiarch: true   # goes with libva.so.2
+  - libva-x11.so.2:
+      multiarch: true   # for libumu-runtime-tools-0-helpers
+  - libva-wayland.so.2:
+      multiarch: true   # goes with libva.so.2
+  - libva.so.2:
+      multiarch: true   # for libumu-runtime-tools-0-helpers and Proton
+  - libvdpau.so.1:
+      multiarch: true   # for libumu-runtime-tools-0-helpers
+  - libvkd3d-shader.so.1:
+      public_symbols:
+        - 'vkd3d_*'
+        - '!'
+        - '!*'
+      public_symbol_versions:
+        - 'VKD3D_*'
+        - '!'
+        - '!*'
+  - libvkd3d-utils.so.1:
+      public_symbols:
+        - 'vkd3d_*'
+        - 'D3D*'
+        - '!'
+        - '!*'
+      public_symbol_versions:
+        - 'VKD3D_*'
+        - '!'
+        - '!*'
+  - libvkd3d.so.1:
+      public_symbols:
+        - 'vkd3d_*'
+        - '!'
+        - '!*'
+      public_symbol_versions:
+        - 'VKD3D_*'
+        - '!'
+        - '!*'
+  - libvorbis.so.0:
+      deb: libvorbis0a
+      multiarch: true   # for Proton
+  - libvorbisenc.so.2:
+      multiarch: true   # for Proton
+  - libvorbisfile.so.3:
+      multiarch: true   # for Proton
+  - libvpx.so.9:
+      multiarch: true   # for Proton
+  - libvulkan.so.1:
+      multiarch: true   # dlopen'd by Proton
+  - libwaffle-1.so.0:
+      multiarch: true   # for libumu-runtime-tools-0-helpers
+  - libwayland-client.so.0:
+      compare_by:
+        - name
+        - symbols
+      multiarch: true   # for Proton
+      public_symbols:
+        # Removed in 2017
+        - '!wl_map_for_each'
+        - '!wl_map_init'
+        - '!wl_map_insert_at'
+        - '!wl_map_insert_new'
+        - '!wl_map_lookup'
+        - '!wl_map_lookup_flags'
+        - '!wl_map_release'
+        - '!wl_map_remove'
+        - '!wl_map_reserve_new'
+        # wl_* is public API, except as above
+        - 'wl_*'
+        - '!'
+        - '!*'
+  - libwayland-cursor.so.0:
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - 'wl_cursor_*'
+        - '!'
+        - '!*'
+      multiarch: true   # for Proton
+  - libwayland-egl.so.1:
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - 'wl_egl_*'
+        - '!'
+        - '!*'
+      multiarch: true   # for Proton
+  - libwayland-server.so.0:
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        # Removed in 2017
+        - '!wl_map_for_each'
+        - '!wl_map_init'
+        - '!wl_map_insert_at'
+        - '!wl_map_insert_new'
+        - '!wl_map_lookup'
+        - '!wl_map_lookup_flags'
+        - '!wl_map_release'
+        - '!wl_map_remove'
+        - '!wl_map_reserve_new'
+        # wl_* is public API, except as above
+        - 'wl_*'
+        - '!'
+        - '!*'
+      multiarch: true   # goes with libwayland-client.so.0
+  - libwebp.so.7:
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - 'VP8*'
+        - 'WebP*'
+        - '!'
+        - '!*'
+  - libwebpdemux.so.2:
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - 'WebP*'
+        - '!'
+        - '!*'
+  - libwebpmux.so.3:
+      compare_by:
+        - name
+        - symbols
+      public_symbols:
+        - 'WebP*'
+        - '!'
+        - '!*'
+  - libX11.so.6:
+      multiarch: true   # for Proton
+  - libX11-xcb.so.1:
+      multiarch: true   # for Proton
+  - libXau.so.6:
+      multiarch: true   # gets pulled in by dependencies
+  - libXaw.so.7:
+      aliases:
+        - libXaw7.so.7
+  - libxcb-composite.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_composite_*'
+        - '!'
+        - '!*'
+  - libxcb-cursor.so.0:
+      compare_by:
+        - symbols
+        - name
+      public_symbols:
+        - 'xcb_cursor_*'
+        - '!'
+        - 'xcb_*'
+        - '!*'
+  - libxcb-damage.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_damage_*'
+        - '!'
+        - '!*'
+  - libxcb-dpms.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_dpms_*'
+        - '!'
+        - '!*'
+  - libxcb-dri2.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_dri2_*'
+        - '!'
+        - '!*'
+  - libxcb-dri3.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-ewmh.so.2:
+      compare_by:
+        - symbols
+        - name
+      public_symbols:
+        - 'xcb_ewmh_*'
+        - '!'
+        - 'xcb_*'
+        - '!*'
+  - libxcb-glx.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-icccm.so.4:
+      compare_by:
+        - symbols
+        - name
+      public_symbols:
+        - 'xcb_icccm_*'
+        - '!'
+        - 'xcb_*'
+        - '!*'
+  - libxcb-image.so.0:
+      compare_by:
+        - symbols
+        - name
+      public_symbols:
+        - 'xcb_create_pixmap_from_bitmap_data'
+        - 'xcb_image_*'
+        - '!'
+        - 'xcb_*'
+        - '!*'
+  - libxcb-keysyms.so.1:
+      compare_by:
+        - symbols
+        - name
+      public_symbols:
+        - 'xcb_is_*_key'
+        - 'xcb_key_*'
+        - 'xcb_refresh_keyboard_mapping'
+        - '!'
+        - 'xcb_*'
+        - '!*'
+  - libxcb-present.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-randr.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-record.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_record_*'
+        - '!'
+        - '!*'
+  - libxcb-render.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-render-util.so.0:
+      compare_by:
+        - symbols
+        - name
+      public_symbols:
+        - 'xcb_render_util_*'
+        - '!'
+        - 'xcb_*'
+        - '!*'
+  - libxcb-res.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_res_*'
+        - '!'
+        - '!*'
+  - libxcb-screensaver.so.0
+  - libxcb-shape.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '*'
+  - libxcb-shm.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_shm_*'
+        - '!'
+        - '!*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-sync.so.1:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-util.so.1:
+      compare_by:
+        - symbols
+        - name
+      public_symbols:
+        - 'xcb_*'
+        - '!'
+        - '!*'
+  - libxcb-xf86dri.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_xf86dri_*'
+        - '!'
+        - '!*'
+  - libxcb-xfixes.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-xinerama.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_xinerama_*'
+        - '!'
+        - '!*'
+  - libxcb-xinput.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_input_*'
+        - '!'
+        - '!*'
+  - libxcb-xkb.so.1:
+      compare_by:
+        - symbols
+      public_symbols:
+        - '!xcb_xkb_get_map_map_alignment_pad'
+        - '!xcb_xkb_get_map_map_alignment_pad_2'
+        - '!xcb_xkb_get_map_map_alignment_pad_2_end'
+        - '!xcb_xkb_get_map_map_alignment_pad_2_length'
+        - '!xcb_xkb_get_map_map_alignment_pad_3'
+        - '!xcb_xkb_get_map_map_alignment_pad_3_end'
+        - '!xcb_xkb_get_map_map_alignment_pad_3_length'
+        - '!xcb_xkb_get_map_map_alignment_pad_4'
+        - '!xcb_xkb_get_map_map_alignment_pad_4_end'
+        - '!xcb_xkb_get_map_map_alignment_pad_4_length'
+        - '!xcb_xkb_get_map_map_alignment_pad_end'
+        - '!xcb_xkb_get_map_map_alignment_pad_length'
+        - '!xcb_xkb_get_names_value_list_alignment_pad'
+        - '!xcb_xkb_get_names_value_list_alignment_pad_end'
+        - '!xcb_xkb_get_names_value_list_alignment_pad_length'
+        - 'xcb_xkb_*'
+        - '!'
+        - '!*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxcb-xtest.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_test_*'
+        - '!'
+        - '!*'
+  - libxcb-xv.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_xv_*'
+        - '!'
+        - '!*'
+  - libxcb-xvmc.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'xcb_xvmc_*'
+        - '!'
+        - '!*'
+  - libxcb.so.1:
+      compare_by:
+        - symbols
+      multiarch: true   # for Proton
+      public_symbols:
+        - '*'
+      multiarch: true   # gets pulled in by dependencies
+  - libxkbcommon.so.0:  # needed by Chromium, etc.
+      compare_by:
+        - versions  # 0.5.0+
+        - name      # only works for 1.8.0+
+        - symbols
+      multiarch: true   # for SDL
+      public_symbol_versions:
+        - 'V_*'
+        - '!'
+        - '*'
+      public_symbols:
+        - 'xkb_*'
+        - '!'
+        - '!*'
+  - libxkbcommon-x11.so.0:
+      # We need to avoid ABI mismatch between libxkbcommon.so.0 and this,
+      # which has caused crashes in the past (steamrt/tasks#530)
+      compare_by:
+        - versions  # 0.5.0+
+        - name      # only works for 1.8.0+
+        - symbols
+      multiarch: true   # coupled to libxkbcommon.so.0, steamrt/tasks#531
+      public_symbol_versions:
+        - 'V_*'
+        - '!'
+        - '*'
+      public_symbols:
+        - 'xkb_x11_*'
+        - '!'
+        - '!*'
+  - libXNVCtrl.so.0:
+      compare_by:
+        - symbols
+      public_symbols:
+        - 'XNVCTRL*'
+        - 'XNVCtrl*'
+        - '!pNV_ID'
+        - '!NV_ID'
+        - '!'
+        - '!*'
+  - libXcomposite.so.1:
+      multiarch: true   # dlopen'd by Proton
+  - libXcursor.so.1:
+      multiarch: true   # dlopen'd by Proton
+  - libXdamage.so.1
+  - libXdmcp.so.6:
+      multiarch: true   # gets pulled in by dependencies
+  - libXext.so.6:
+      multiarch: true   # for Proton
+  - libXfixes.so.3:
+      multiarch: true   # dlopen'd by Proton
+  - libXft.so.2
+  - libXi.so.6:
+      multiarch: true   # dlopen'd by Proton
+  - libXinerama.so.1:
+      multiarch: true   # dlopen'd by Proton
+  - libxkbfile.so.1
+  - libxml2.so.2:
+      deb: libxml2
+  - libXmu.so.6
+  - libXpm.so.4
+  - libXpresent.so.1
+  - libXrandr.so.2:
+      multiarch: true   # dlopen'd by Proton
+  - libXrender.so.1:
+      multiarch: true   # dlopen'd by Proton
+  - libXss.so.1:
+      multiarch: true   # for SDL
+  - libXt.so.6:
+      deb: libxt6t64
+  - libXtst.so.6:
+      multiarch: true   # for SDL
+  - libXxf86vm.so.1:
+      multiarch: true   # dlopen'd by Proton
+  - libz.so.1:
+      deb: zlib1g
+      multiarch: true   # for Proton
+
+extra_debs:
+  libs:
+    - dconf-gsettings-backend
+    - glib-networking
+    - libasound2-plugins
+    - libgl1-mesa-dri
+    - libnss-myhostname
+    - libumu-runtime-tools-0-helpers
+    - pipewire
+
+private_libraries:
+  - libinproctrace.so:
+      deb: gdbserver
+  - libVkLayer_*.so:
+      deb: libvulkan1
+  - libpulsecommon-*.so:
+      deb: libpulse0
+  - libnss_*.so.2:
+      deb: libc6
+
+...

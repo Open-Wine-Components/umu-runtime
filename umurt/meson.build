@@ -3,7 +3,7 @@
 # (See debian/copyright)
 
 project(
-    'steamrt', 'c',
+    'umurt', 'c',
     default_options: [
         'c_std=c99',
         'warning_level=3',
@@ -12,7 +12,7 @@ project(
 )
 
 major_version = '4'
-codename = 'steamrt' + major_version
+codename = 'umurt' + major_version
 debian_codename = 'trixie'
 
 gcc_major = run_command('gcc', '-dumpversion', check: true).stdout().strip()
@@ -25,7 +25,7 @@ gcc_versions = [gcc_major]
 clang_versions = [clang_major]
 
 # https://wiki.debian.org/ArchitectureSpecificsMemo#Summary
-steamrt_cross_architectures = [
+umurt_cross_architectures = [
     {
         # In practice the same as uname -m
         'CMAKE_SYSTEM_PROCESSOR': 'aarch64',

@@ -29,7 +29,7 @@
  * This helper is a complementary of `inspect-library` and depends on `libelf`.
  *
  * For a usage example see `srt_check_library_presence` in
- * `steam-runtime-tools/library.c`.
+ * `umu-runtime-tools/library.c`.
  */
 
 #include <argz.h>
@@ -51,7 +51,7 @@
 
 #include <inspect-library-utils.h>
 
-#include "steam-runtime-tools/libc-utils-internal.h"
+#include "umu-runtime-tools/libc-utils-internal.h"
 
 static void
 clear_with_freev (void *pp)
@@ -393,7 +393,7 @@ main (int argc,
              * inspired by `ostree --version` and `docker version` */
             printf (
                 "%s:\n"
-                " Package: steam-runtime-tools\n"
+                " Package: umu-runtime-tools\n"
                 " Version: %s\n",
                 argv[0], VERSION);
             return 0;

@@ -1,4 +1,4 @@
-/* pressure-vessel-verify — verify SteamLinuxRuntime_* against a manifest
+/* pressure-vessel-verify — verify UmuLinuxRuntime_* against a manifest
  *
  * Copyright © 2023 Collabora Ltd.
  * SPDX-License-Identifier: LGPL-2.1-or-later
@@ -12,9 +12,9 @@
 
 #include "libglnx.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "mtree.h"
 
@@ -68,7 +68,7 @@ run (int argc,
     return FALSE;
 
   context = g_option_context_new ("DIRECTORY\n"
-                                  "DIRECTORY is SteamLinuxRuntime_sniper or similar.\n");
+                                  "DIRECTORY is UmuLinuxRuntime_sniper or similar.\n");
   g_option_context_add_main_entries (context, options, NULL);
 
   if (!_srt_cli_option_context_parse (context, original_stdout,

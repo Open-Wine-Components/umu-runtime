@@ -23,7 +23,7 @@ fi
     "${AUTOPKGTEST_TMP}/relocatable-install"
 
 if [ "$primary_arch" = amd64 ] \
-    && dpkg-query -W libsteam-runtime-tools-0-helpers:i386 \
+    && dpkg-query -W libumu-runtime-tools-0-helpers:i386 \
 ; then
     "$PYTHON" pressure-vessel/build-relocatable-install.py \
         --allow-missing-sources \

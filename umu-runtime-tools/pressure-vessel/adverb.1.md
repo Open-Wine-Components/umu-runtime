@@ -43,7 +43,7 @@ pv-adverb - wrap processes in various ways
 
 # DESCRIPTION
 
-**pv-adverb** acts as the top-level process inside a Steam Linux Runtime
+**pv-adverb** acts as the top-level process inside a Umu Linux Runtime
 container
 (the direct child of **bwrap**(1))
 with any other processes that will run inside the container,
@@ -271,10 +271,10 @@ process-associated record lock (**F_SETLK** or **F_SETLKW**) on older
 kernels.
 
 These locks interact in the expected way with **bwrap**(1),
-**flatpak**(1) and other parts of **steam-runtime-tools**.
+**flatpak**(1) and other parts of **umu-runtime-tools**.
 It is unspecified whether they exclude the **flock**(2) locks used
 by util-linux **flock**(1) or not, so using those locks on lock
-files used by **steam-runtime-tools** should be avoided.
+files used by **umu-runtime-tools** should be avoided.
 
 </dd>
 <dt>
@@ -523,7 +523,7 @@ to preserve Steam's traditional behaviour for native Linux games (where
 all background processes must exit before the game is considered to have
 exited).
 
-When running **steam-runtime-launcher-service** in a container, the adverb looks
+When running **umu-runtime-launcher-service** in a container, the adverb looks
 more like this:
 
     bwrap \
@@ -534,10 +534,10 @@ more like this:
         --lock-file=/path/to/runtime/.ref \
         --terminate-timeout=10 \
         -- \
-    /path/to/steam-runtime-launcher-service ...
+    /path/to/umu-runtime-launcher-service ...
 
-so that when the **steam-runtime-launcher-service** is terminated by
-**steam-runtime-launch-client --terminate**, or when the **bwrap** process
+so that when the **umu-runtime-launcher-service** is terminated by
+**umu-runtime-launch-client --terminate**, or when the **bwrap** process
 receives a fatal signal, the **pv-adverb** process will
 gracefully terminate any remaining child/descendant processes before
 exiting itself.

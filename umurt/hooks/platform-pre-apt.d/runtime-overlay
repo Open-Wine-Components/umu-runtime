@@ -5,5 +5,5 @@
 
 set -eux
 
-rm -f /etc/apt/preferences.d/*steamrt-no-runtime-overlay.pref
+rm -f /etc/apt/preferences.d/*umurt-no-runtime-overlay.pref
 apt-get -y full-upgrade

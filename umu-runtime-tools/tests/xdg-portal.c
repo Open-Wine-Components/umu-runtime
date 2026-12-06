@@ -23,17 +23,17 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-/* Include this before steam-runtime-tools.h so that its backport of
+/* Include this before umu-runtime-tools.h so that its backport of
  * G_DEFINE_AUTOPTR_CLEANUP_FUNC will be visible to it */
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <glib.h>
 #include <glib/gstdio.h>
 #include <glib-object.h>
 
-#include "steam-runtime-tools/xdg-portal-internal.h"
+#include "umu-runtime-tools/xdg-portal-internal.h"
 #include "test-utils.h"
 
 static const char *argv0;

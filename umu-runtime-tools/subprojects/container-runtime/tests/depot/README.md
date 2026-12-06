@@ -12,9 +12,9 @@ SteamOS 2 'brewmaster', and should work on Debian 8 'jessie' or later
 (confirmed on Debian 9) and on Ubuntu 14.04 'trusty' or later.
 
 The depot directory `depot/` must have been pre-populated with at least
-`com.valvesoftware.SteamRuntime.Platform-amd64,i386-scout-runtime.tar.gz`
-and `com.valvesoftware.SteamRuntime.Platform-amd64,i386-scout-buildid.txt`.
-This is normally done by CI infrastructure while building Steam Runtime
+`com.owc.UmuRuntime.Platform-amd64,i386-scout-runtime.tar.gz`
+and `com.owc.UmuRuntime.Platform-amd64,i386-scout-buildid.txt`.
+This is normally done by CI infrastructure while building Umu Runtime
 releases.
 
 To run the tests manually, use:
@@ -22,7 +22,7 @@ To run the tests manually, use:
     ./tests/depot/pressure-vessel.py
 
 Note that this will write to the `depot/` directory. If this is not
-desired, copy the whole `SteamLinuxRuntime` directory elsewhere and run
+desired, copy the whole `UmuLinuxRuntime` directory elsewhere and run
 the test in the copy.
 
 The debian/ directory provides the basic layout of a Debian source
@@ -67,20 +67,20 @@ in the test system, like this:
     --env=TEST_CONTAINER_RUNTIME_ARCHITECTURES=amd64 \
     ...
 
-Testing inside a `LD_LIBRARY_PATH` Steam Runtime
+Testing inside a `LD_LIBRARY_PATH` Umu Runtime
 ------------------------------------------------
 
 You can expand test coverage by setting the environment variable
 `TEST_CONTAINER_RUNTIME_LD_LIBRARY_PATH_RUNTIME` to the path to an
-unpacked `LD_LIBRARY_PATH` Steam Runtime, so that files like
+unpacked `LD_LIBRARY_PATH` Umu Runtime, so that files like
 `${TEST_CONTAINER_RUNTIME_LD_LIBRARY_PATH_RUNTIME}/run.sh` and
 `${TEST_CONTAINER_RUNTIME_LD_LIBRARY_PATH_RUNTIME}/version.txt` exist.
 This emulates what will happen when `pressure-vessel` is run as a
 Steam compatibility tool from inside the Steam client, which is
-itself running under the `LD_LIBRARY_PATH` Steam Runtime.
+itself running under the `LD_LIBRARY_PATH` Umu Runtime.
 
 If using `autopkgtest`, you will need to ask autopkgtest to copy the
-unpacked Steam Runtime into the test system and use the path on the
+unpacked Umu Runtime into the test system and use the path on the
 test system, something like this:
 
     autopkgtest \

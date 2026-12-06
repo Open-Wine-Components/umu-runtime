@@ -1,5 +1,5 @@
 /*
- * steam-runtime-dialog-ui: Basic implementation of a Zenity-like UI
+ * umu-runtime-dialog-ui: Basic implementation of a Zenity-like UI
  * Copyright 2024 Collabora Ltd.
  * SPDX-License-Identifier: MIT
  */
@@ -15,15 +15,15 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "steam-runtime-tools/libc-utils-internal.h"
-#include "steam-runtime-tools/sdl-ttf-utils-internal.h"
-#include "steam-runtime-tools/sdl-utils-internal.h"
+#include "umu-runtime-tools/libc-utils-internal.h"
+#include "umu-runtime-tools/sdl-ttf-utils-internal.h"
+#include "umu-runtime-tools/sdl-utils-internal.h"
 
 #include <SDL.h>
 #include <SDL_syswm.h>
 #include <X11/Xlib.h>
 
-#define THIS_PROGRAM "steam-runtime-dialog-ui"
+#define THIS_PROGRAM "umu-runtime-dialog-ui"
 
 #define trace(...) SDL_LogVerbose(SDL_LOG_CATEGORY_APPLICATION, __VA_ARGS__);
 #define debug(...) SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, __VA_ARGS__);
@@ -37,7 +37,7 @@ static int check_features (char *features)
     char *token;
 
     if (strcmp0(getenv("XDG_CURRENT_DESKTOP"), "gamescope") == 0
-        && strcmp0(getenv("STEAM_RUNTIME_DIALOG__FORCE_GAMESCOPE"), "1") != 0) {
+        && strcmp0(getenv("UMU_RUNTIME_DIALOG__FORCE_GAMESCOPE"), "1") != 0) {
         return SDL_SetError("This implementation does not yet work under Gamescope");
     }
 
@@ -241,7 +241,7 @@ dialog_set_app_id(Dialog *self)
         return;
     }
 
-    appid_str = getenv("STEAM_RUNTIME_DIALOG__FORCE_APPID");
+    appid_str = getenv("UMU_RUNTIME_DIALOG__FORCE_APPID");
 
     if (appid_str != NULL) {
         appid = strtoul(appid_str, NULL, 10);
@@ -478,7 +478,7 @@ dialog_new(const char *title)
     self->progress = -1.0f;
 
     if (strcmp0(getenv("XDG_CURRENT_DESKTOP"), "gamescope") == 0
-        || getenv_bool("STEAM_RUNTIME_DIALOG_FULLSCREEN", false)) {
+        || getenv_bool("UMU_RUNTIME_DIALOG_FULLSCREEN", false)) {
         info("Going to full-screen");
         flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
     }
@@ -858,7 +858,7 @@ static void usage(int code)
     FILE *stream = (code == EXIT_SUCCESS ? stdout : stderr);
 
     fprintf(stream, "Usage: %s [OPTIONS]\n", THIS_PROGRAM);
-    fprintf(stream, "Options are the same as for steam-runtime-dialog.\n");
+    fprintf(stream, "Options are the same as for umu-runtime-dialog.\n");
     exit(code);
 }
 
@@ -1000,7 +1000,7 @@ main (int argc,
 
             case OPTION_VERSION:
                 printf("%s:\n", THIS_PROGRAM);
-                printf(" Package: steam-runtime-tools\n");
+                printf(" Package: umu-runtime-tools\n");
                 printf(" Version: %s\n", VERSION);
                 ret = EXIT_SUCCESS;
                 goto out;
@@ -1029,7 +1029,7 @@ main (int argc,
         }
     }
 
-    if (opt_verbosity < 2 && getenv_bool("STEAM_RUNTIME_VERBOSE", false)) {
+    if (opt_verbosity < 2 && getenv_bool("UMU_RUNTIME_VERBOSE", false)) {
         opt_verbosity = 2;
     }
 

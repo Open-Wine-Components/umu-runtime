@@ -19,10 +19,10 @@
 
 #include "graphics-provider.h"
 
-#include "steam-runtime-tools/profiling-internal.h"
-#include "steam-runtime-tools/resolve-in-sysroot-internal.h"
-#include "steam-runtime-tools/system-info-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/profiling-internal.h"
+#include "umu-runtime-tools/resolve-in-sysroot-internal.h"
+#include "umu-runtime-tools/system-info-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "enumtypes.h"
 #include "utils.h"
@@ -648,7 +648,7 @@ pv_graphics_provider_create_system_info (PvGraphicsProvider *self,
       if (n > 0)
         _srt_system_info_set_multiarch_quarks (system_info, archs, n);
       /* else (unlikely) fall back to using the native architecture of
-       * libsteam-runtime-tools */
+       * libumu-runtime-tools */
     }
 
   _srt_system_info_set_check_flags (system_info, flags);

@@ -6,12 +6,12 @@
 
 #include "runtime-module.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/graphics-drivers-internal.h"
-#include "steam-runtime-tools/graphics-drivers-json-based-internal.h"
-#include "steam-runtime-tools/profiling-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/graphics-drivers-internal.h"
+#include "umu-runtime-tools/graphics-drivers-json-based-internal.h"
+#include "umu-runtime-tools/profiling-internal.h"
 
 const char *
 icd_kind_to_string (IcdKind kind)

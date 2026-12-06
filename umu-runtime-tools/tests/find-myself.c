@@ -23,19 +23,19 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <glib.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 /*
  * Usage: copy the compiled executable into some random prefix and
  * run it.
  *
  * If you put it in /prefix/bin, /prefix/libexec or
- * /prefix/libexec/steam-runtime-tools-0, it should say that its prefix
+ * /prefix/libexec/umu-runtime-tools-0, it should say that its prefix
  * is /prefix.
  */
 

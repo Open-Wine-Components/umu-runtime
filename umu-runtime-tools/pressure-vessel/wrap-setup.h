@@ -22,10 +22,10 @@
 
 #include <glib.h>
 
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/bwrap-internal.h"
-#include "steam-runtime-tools/env-overlay-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/bwrap-internal.h"
+#include "umu-runtime-tools/env-overlay-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "bwrap.h"
 #include "flatpak-bwrap-private.h"

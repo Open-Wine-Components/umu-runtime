@@ -30,12 +30,12 @@ configure_file(
 )
 
 gnome.gtkdoc(
-  'steam-runtime-tools-0',
-  main_xml : 'steam-runtime-tools.xml',
+  'umu-runtime-tools-0',
+  main_xml : 'umu-runtime-tools.xml',
   namespace : 'srt',
   mode : 'none',
-  src_dir : ['steam-runtime-tools'],
-  dependencies : libsteamrt_dep,
+  src_dir : ['umu-runtime-tools'],
+  dependencies : libumurt_dep,
   ignore_headers : [
     'flatpak-systemd-dbus-generated.h',
     'launcher1.h',

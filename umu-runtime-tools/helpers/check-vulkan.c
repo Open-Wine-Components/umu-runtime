@@ -37,10 +37,10 @@
 #include <gio/gio.h>
 #include <json-glib/json-glib.h>
 
-#include <steam-runtime-tools/glib-backports-internal.h>
-#include <steam-runtime-tools/json-glib-backports-internal.h>
-#include <steam-runtime-tools/json-utils-internal.h>
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/json-glib-backports-internal.h>
+#include <umu-runtime-tools/json-utils-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 
 static const int WIDTH = 200;
 static const int HEIGHT = 200;
@@ -1468,7 +1468,7 @@ int main (int argc,
       /* Output version number as YAML for machine-readability,
        * inspired by `ostree --version` and `docker version` */
       g_print ("%s:\n"
-               " Package: steam-runtime-tools\n"
+               " Package: umu-runtime-tools\n"
                " Version: %s\n",
                argv[0], VERSION);
       return EXIT_SUCCESS;

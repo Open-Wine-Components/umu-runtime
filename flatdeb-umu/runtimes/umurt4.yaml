@@ -1,0 +1,166 @@
+---
+# Copyright © 2013-2016 Valve Corporation
+# Copyright © 2017-2025 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+
+id_prefix: com.owc.UmuRuntime
+toolbx: true
+
+add_packages_multiarch:
+  - umurt-container-host-compat
+  - umurt-libs
+
+add_packages:
+  - umurt-container
+
+post_script: |
+  set -eux
+
+  if [ -d /usr/lib/umurt/hooks/runtime.d ]; then
+    run-parts -v /usr/lib/umurt/hooks/runtime.d
+  else
+    echo WARNING: remove fallback for older umurt metapackage
+    # TODO: remove this fallback
+
+  if [ -e /usr/share/i18n/locales/en_US ]; then
+    echo "en_US.UTF-8 UTF-8" > /etc/locale.gen
+    localedef -v -i en_US -c -f UTF-8 en_US.UTF-8 || :
+    test -e /usr/lib/locale/locale-archive
+  fi
+
+  test -d /usr/lib/gconv
+  test -d /usr/lib/locale
+  test -d /usr/share/i18n
+  test -d /usr/share/libdrm
+  if dpkg-query -W umurt-container-host-compat:amd64; then
+    test -d /usr/lib64
+    test -d /usr/lib64/gconv
+    test -d /usr/lib64/locale
+    test -d /usr/lib/x86_64-linux-gnu/gconv
+    # Arch Linux uses a non-standard ELF interpreter for some binaries in
+    # the glibc package. We can't create this from
+    # umurt-container-host-compat, because that breaks dpkg-shlibdeps.
+    ln -fns /lib64/ld-linux-x86-64.so.2 /usr/lib/ld-linux-x86-64.so.2
+    if ! [ -e /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 ] \
+      && ! [ -L /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 ] \
+    ; then
+      install -d /usr/lib/x86_64-linux-gnu
+      ln -s /lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 \
+        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+    fi
+    test -e /usr/x86_64-pc-linux-gnu/lib/ld-linux-x86-64.so.2
+  fi
+  if dpkg-query -W umurt-container-host-compat:i386; then
+    test -d /usr/lib32
+    test -d /usr/lib32/gconv
+    test -d /usr/lib32/locale
+    test -d /usr/lib/i386-linux-gnu/gconv
+    if ! [ -e /usr/lib/i386-linux-gnu/ld-linux.so.2 ] \
+      && ! [ -L /usr/lib/i386-linux-gnu/ld-linux.so.2 ] \
+    ; then
+      install -d /usr/lib/i386-linux-gnu
+      ln -s /lib/i386-linux-gnu/ld-linux.so.2 \
+        /usr/lib/i386-linux-gnu/ld-linux.so.2
+    fi
+    test -e /usr/i686-pc-linux-gnu/lib/ld-linux.so.2
+  fi
+  # https://github.com/ValveSoftware/steam-runtime/issues/302
+  # https://github.com/ValveSoftware/steam-for-linux/issues/6310
+  for prefix in /usr /usr/local; do
+    install -d "${prefix}/share/steam"
+    ln -fns "/run/host${prefix}/share/steam/compatibilitytools.d" \
+                     "${prefix}/share/steam/compatibilitytools.d"
+  done
+
+  fi
+
+platform:
+  pre_apt_script: |
+    set -eux
+
+    if [ -d /usr/lib/umurt/hooks/platform-pre-apt.d ]; then
+      run-parts -v /usr/lib/umurt/hooks/platform-pre-apt.d
+    else
+      echo WARNING: remove fallback for older umurt metapackage
+      # TODO: remove this fallback
+
+    rm -f /etc/apt/preferences.d/*umurt-no-runtime-overlay.pref
+    apt-get -y full-upgrade
+
+    fi
+
+  post_script: |
+    set -eux
+
+    if [ -d /usr/lib/umurt/hooks/platform.d ]; then
+      run-parts -v /usr/lib/umurt/hooks/platform.d
+    fi
+
+  minimize_script: |
+    set -eux
+
+    if [ -d /usr/lib/umurt/hooks/platform-minimize.d ]; then
+      run-parts -v /usr/lib/umurt/hooks/platform-minimize.d
+    else
+      echo WARNING: remove fallback for older umurt metapackage
+      # TODO: remove this fallback
+
+    # libapparmor1: Only needed by sudo, which we removed
+    # login.defs: Provides /etc/login.defs, which we'll delete anyway
+    # openssl-provider-legacy: Only needed for obsolete/insecure algorithms
+    # sqv: Only needed by apt, which we removed
+    dpkg \
+        --force-depends \
+        --force-remove-essential \
+        --force-remove-protected \
+        --purge \
+        libapparmor1 \
+        login.defs \
+        openssl-provider-legacy \
+        sqv \
+        ${NULL+}
+
+    fi
+
+sdk:
+  add_packages_multiarch:
+    - umurt-libdebug:
+        debug_symbols: true
+    - umurt-libdevel
+
+  add_packages:
+    - umurt-dev
+    - umurt-libdebug-non-multiarch:
+        debug_symbols: true
+
+  post_script: |
+    set -eux
+
+    if [ -d /usr/lib/umurt/hooks/sdk.d ]; then
+      run-parts -v /usr/lib/umurt/hooks/sdk.d
+    else
+      echo WARNING: remove fallback for older umurt metapackage
+      # TODO: remove this fallback
+
+    for bin in \
+      dos2unix \
+      ifconfig \
+      ip \
+      nc \
+      ping \
+      ping6 \
+      route \
+      telnet \
+      traceroute \
+      traceroute6 \
+      unix2dos \
+      vi \
+      xxd \
+    ; do
+      if [ -e /bin/busybox ] && ! [ -e "/bin/$bin" ] && ! [ -e "/usr/bin/$bin" ]; then
+        ln -fnsv busybox "/bin/$bin"
+      fi
+    done
+
+    fi
+...

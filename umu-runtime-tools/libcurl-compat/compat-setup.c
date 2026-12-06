@@ -2,7 +2,7 @@
  * Copyright © 2022 Collabora Ltd.
  * SPDX-License-Identifier: MIT
  *
- * Configure the LD_LIBRARY_PATH Steam Runtime to use the most
+ * Configure the LD_LIBRARY_PATH Umu Runtime to use the most
  * widely-compatible libcurl ABI that we can.
  */
 
@@ -14,10 +14,10 @@
 
 #include <glib.h>
 #include <gio/gio.h>
-#include <steam-runtime-tools/steam-runtime-tools.h>
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include <umu-runtime-tools/umu-runtime-tools.h>
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 static void
 log_compat (const char *description,
@@ -204,7 +204,7 @@ run (gboolean runtime_optional,
   if (argc < 2)
     {
       g_set_error (error, G_OPTION_ERROR, G_OPTION_ERROR_FAILED,
-                   "Path to LD_LIBRARY_PATH Steam Runtime is required");
+                   "Path to LD_LIBRARY_PATH Umu Runtime is required");
       return FALSE;
     }
 
@@ -220,7 +220,7 @@ run (gboolean runtime_optional,
   else
     subdir_prefix = "pinned_libs";
 
-  /* If we're already running under the Steam Runtime, escape from it
+  /* If we're already running under the Umu Runtime, escape from it
    * so that we can look at the system copy of libcurl. */
 
   env = g_getenv ("SYSTEM_LD_LIBRARY_PATH");
@@ -241,12 +241,12 @@ run (gboolean runtime_optional,
     }
 
   runtime = argv[1];
-  g_debug ("Using Steam Runtime in \"%s\"", runtime);
+  g_debug ("Using Umu Runtime in \"%s\"", runtime);
   scout_expectations = g_build_filename (runtime,
-                                         "usr/lib/steamrt/expectations",
+                                         "usr/lib/umurt/expectations",
                                          NULL);
   upstream_expectations = g_build_filename (runtime,
-                                            "usr/lib/steamrt/libcurl-compat/expectations",
+                                            "usr/lib/umurt/libcurl-compat/expectations",
                                             NULL);
 
   if (!g_file_test (scout_expectations, G_FILE_TEST_IS_DIR))
@@ -312,8 +312,8 @@ run (gboolean runtime_optional,
 
           soname = g_strdup_printf ("libcurl%s.so.4", suffix);
           old_soname = g_strdup_printf ("libcurl%s.so.3", suffix);
-          system = g_strdup_printf ("libsteam-runtime-system-libcurl%s.so.4", suffix);
-          shim_path = g_strdup_printf ("../usr/lib/%s/libsteam-runtime-shim-libcurl%s.so.4",
+          system = g_strdup_printf ("libumu-runtime-system-libcurl%s.so.4", suffix);
+          shim_path = g_strdup_printf ("../usr/lib/%s/libumu-runtime-shim-libcurl%s.so.4",
                                        multiarch_tuple, suffix);
           upstream_abi_compat = srt_system_info_check_library (upstream_abi,
                                                                multiarch_tuple,
@@ -374,7 +374,7 @@ run (gboolean runtime_optional,
                * shim library, which will load both our library and the
                * system library; but only do this if we can successfully
                * create the dependency file and the
-               * libsteam-runtime-system-libcurl.so.4 symlink first,
+               * libumu-runtime-system-libcurl.so.4 symlink first,
                * otherwise it will fail at runtime. */
               if (!record_dependency (path, real_path, runtime, word_size,
                                       soname, &local_error)
@@ -452,7 +452,7 @@ main (int argc,
 
   setlocale (LC_ALL, "");
 
-  if (!_srt_cli_init ("steam-runtime-libcurl-compat-setup", G_LOG_DOMAIN,
+  if (!_srt_cli_init ("umu-runtime-libcurl-compat-setup", G_LOG_DOMAIN,
                       SRT_LOG_FLAGS_DIVERT_STDOUT,
                       &original_stdout, NULL, &error))
     {

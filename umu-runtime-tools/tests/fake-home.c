@@ -33,8 +33,8 @@
 #include <glib/gstdio.h>
 
 #include "test-utils.h"
-#include <steam-runtime-tools/steam-runtime-tools.h>
-#include "steam-runtime-tools/utils-internal.h"
+#include <umu-runtime-tools/umu-runtime-tools.h>
+#include "umu-runtime-tools/utils-internal.h"
 
 /**
  * fake_home_new:
@@ -74,7 +74,7 @@ fake_home_new (const gchar *home)
   fake_home->create_amd64_folders = TRUE;
   fake_home->create_root_symlink = TRUE;
   fake_home->create_steam_symlink = TRUE;
-  fake_home->create_steamrt_files = TRUE;
+  fake_home->create_umurt_files = TRUE;
   fake_home->add_environments = TRUE;
   fake_home->has_debian_bug_916303 = FALSE;
   fake_home->testing_beta_client = FALSE;
@@ -215,7 +215,7 @@ const gchar *mime_cache =
         goto out;
     }
 
-  if (f->create_steamrt_files)
+  if (f->create_umurt_files)
     {
       run = g_build_filename (f->runtime, "run.sh", NULL);
       create_and_close (run, 0755);
@@ -277,9 +277,9 @@ const gchar *mime_cache =
   f->env = g_environ_setenv (f->env, "HOME", f->home, TRUE);
   f->env = g_environ_setenv (f->env, _SRT_XDG_DATA_HOME_VAR, local_share, TRUE);
   /* Make sure we don't find /etc/os-release or /usr/lib/os-release
-   * if we happen to be in a Steam Runtime container */
+   * if we happen to be in a Umu Runtime container */
   f->sysroot = g_strdup (f->home);
-  /* Make sure steam-runtime-system-info doesn't do that either */
+  /* Make sure umu-runtime-system-info doesn't do that either */
   f->env = g_environ_setenv (f->env, "SRT_TEST_SYSROOT", f->home, TRUE);
 
   if (f->add_environments)

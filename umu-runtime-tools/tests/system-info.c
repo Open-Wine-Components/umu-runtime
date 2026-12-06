@@ -25,12 +25,12 @@
 
 #include <libglnx.h>
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include <steam-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
 
-#include "steam-runtime-tools/system-info-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/system-info-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include <glib.h>
 #include <glib/gstdio.h>
@@ -670,7 +670,7 @@ auto_expectations (Fixture *f,
                    gconstpointer context)
 {
   SrtSystemInfo *info;
-  gchar *steam_runtime = NULL;
+  gchar *umu_runtime = NULL;
   GList *libraries = NULL;
   SrtLibraryIssues issues;
   gchar **env;
@@ -684,8 +684,8 @@ auto_expectations (Fixture *f,
 #endif
 
   env = g_get_environ ();
-  steam_runtime = g_build_filename (f->sysroots, "fake-steam-runtime", NULL);
-  env = g_environ_setenv (env, "STEAM_RUNTIME", steam_runtime, TRUE);
+  umu_runtime = g_build_filename (f->sysroots, "fake-umu-runtime", NULL);
+  env = g_environ_setenv (env, "STEAM_RUNTIME", umu_runtime, TRUE);
 
   info = srt_system_info_new (NULL);
   srt_system_info_set_environ (info, env);
@@ -698,7 +698,7 @@ auto_expectations (Fixture *f,
 
   g_object_unref (info);
   g_strfreev (env);
-  g_free (steam_runtime);
+  g_free (umu_runtime);
 }
 
 static void
@@ -1206,7 +1206,7 @@ static const SrtRuntimeIssues ignore_runtime_issues = (SRT_RUNTIME_ISSUES_ON_NON
                                                        | SRT_RUNTIME_ISSUES_ON_UNKNOWN_FILESYSTEM);
 
 static void
-steam_runtime (Fixture *f,
+umu_runtime (Fixture *f,
                gconstpointer context)
 {
   SrtSystemInfo *info;
@@ -1271,7 +1271,7 @@ steam_runtime (Fixture *f,
 }
 
 static void
-steam_runtime_missing (Fixture *f,
+umu_runtime_missing (Fixture *f,
                        gconstpointer context)
 {
   SrtSystemInfo *info;
@@ -1316,7 +1316,7 @@ steam_runtime_missing (Fixture *f,
 }
 
 static void
-steam_runtime_pinned (Fixture *f,
+umu_runtime_pinned (Fixture *f,
                       gconstpointer context)
 {
   SrtSystemInfo *info;
@@ -1391,7 +1391,7 @@ runtime_disabled_or_missing (Fixture *f,
   FakeHome *fake_home;
 
   fake_home = fake_home_new (fake_home_path);
-  fake_home->create_steamrt_files = FALSE;
+  fake_home->create_umurt_files = FALSE;
   fake_home_create_structure (fake_home);
 
   info = srt_system_info_new (NULL);
@@ -1406,7 +1406,7 @@ runtime_disabled_or_missing (Fixture *f,
 
   /* Set the runtime to a relative position.
    * Test if we can revover using the expected path.
-   * We didn't create SteamRT files so expect to receive a "not_runtime"
+   * We didn't create UmuRT files so expect to receive a "not_runtime"
    * issue. */
   fake_home->env = g_environ_setenv (fake_home->env, "STEAM_RUNTIME", "my/not/absolute/runtime/path", TRUE);
   fake_home_apply_to_system_info (fake_home, info);
@@ -1481,7 +1481,7 @@ runtime_version (Fixture *f,
   g_assert_cmpint (issues, ==, SRT_RUNTIME_ISSUES_UNOFFICIAL);
 
   /* Check version with a custom prefix and multiple underscores */
-  g_file_set_contents (version, "custom_steam_runtime_0.20190711.3", -1, &error);
+  g_file_set_contents (version, "custom_umu_runtime_0.20190711.3", -1, &error);
   g_assert_no_error (error);
   fake_home_apply_to_system_info (fake_home, info);
   issues = srt_system_info_get_runtime_issues (info) & ~ignore_runtime_issues;
@@ -1531,7 +1531,7 @@ runtime_version (Fixture *f,
   g_assert_cmpstr (dup_version, ==, "");
 
   /* Check expected version with custom prefix */
-  g_file_set_contents (version, "my-custom_steam_runtime_0.20190711.3", -1, &error);
+  g_file_set_contents (version, "my-custom_umu_runtime_0.20190711.3", -1, &error);
   g_assert_no_error (error);
   srt_system_info_set_expected_runtime_version (info, "0.20190711.3");
   issues = srt_system_info_get_runtime_issues (info) & ~ignore_runtime_issues;
@@ -1931,7 +1931,7 @@ os_debian_unstable (Fixture *f,
 }
 
 static void
-os_steamrt (Fixture *f,
+os_umurt (Fixture *f,
             gconstpointer context)
 {
   SrtSystemInfo *info;
@@ -1940,10 +1940,10 @@ os_steamrt (Fixture *f,
   gchar *s;
   SrtRuntimeIssues runtime_issues;
 
-  if (_srt_tests_skip_if_really_in_steam_runtime ())
+  if (_srt_tests_skip_if_really_in_umu_runtime ())
     return;
 
-  sysroot = g_build_filename (f->sysroots, "steamrt", NULL);
+  sysroot = g_build_filename (f->sysroots, "umurt", NULL);
 
   info = srt_system_info_new (NULL);
   srt_system_info_set_sysroot (info, sysroot);
@@ -1954,7 +1954,7 @@ os_steamrt (Fixture *f,
   g_free (s);
 
   s = srt_system_info_dup_os_id (info);
-  g_assert_cmpstr (s, ==, "steamrt");
+  g_assert_cmpstr (s, ==, "umurt");
   g_free (s);
 
   strv = srt_system_info_dup_os_id_like (info, FALSE);
@@ -1966,18 +1966,18 @@ os_steamrt (Fixture *f,
 
   strv = srt_system_info_dup_os_id_like (info, TRUE);
   g_assert_nonnull (strv);
-  g_assert_cmpstr (strv[0], ==, "steamrt");
+  g_assert_cmpstr (strv[0], ==, "umurt");
   g_assert_cmpstr (strv[1], ==, "ubuntu");
   g_assert_cmpstr (strv[2], ==, "debian");
   g_assert_cmpstr (strv[3], ==, NULL);
   g_strfreev (strv);
 
   s = srt_system_info_dup_os_name (info);
-  g_assert_cmpstr (s, ==, "Steam Runtime");
+  g_assert_cmpstr (s, ==, "Umu Runtime");
   g_free (s);
 
   s = srt_system_info_dup_os_pretty_name (info);
-  g_assert_cmpstr (s, ==, "Steam Runtime 1 (scout)");
+  g_assert_cmpstr (s, ==, "Umu Runtime 1 (scout)");
   g_free (s);
 
   s = srt_system_info_dup_os_variant (info);
@@ -1985,7 +1985,7 @@ os_steamrt (Fixture *f,
   g_free (s);
 
   s = srt_system_info_dup_os_variant_id (info);
-  g_assert_cmpstr (s, ==, "com.valvesoftware.steamruntime.platform-amd64_i386-scout");
+  g_assert_cmpstr (s, ==, "com.owc.umuruntime.platform-amd64_i386-scout");
   g_free (s);
 
   s = srt_system_info_dup_os_version_codename (info);
@@ -2013,7 +2013,7 @@ os_steamrt (Fixture *f,
 }
 
 static void
-os_steamrt3c (Fixture *f,
+os_umurt3c (Fixture *f,
               gconstpointer context)
 {
   g_autoptr(SrtSystemInfo) info = NULL;
@@ -2022,10 +2022,10 @@ os_steamrt3c (Fixture *f,
   g_autofree gchar *s = NULL;
   SrtRuntimeIssues runtime_issues;
 
-  if (_srt_tests_skip_if_really_in_steam_runtime ())
+  if (_srt_tests_skip_if_really_in_umu_runtime ())
     return;
 
-  sysroot = g_build_filename (f->sysroots, "steamrt3c", NULL);
+  sysroot = g_build_filename (f->sysroots, "umurt3c", NULL);
 
   info = srt_system_info_new (NULL);
   srt_system_info_set_sysroot (info, sysroot);
@@ -2036,7 +2036,7 @@ os_steamrt3c (Fixture *f,
   g_clear_pointer (&s, g_free);
 
   s = srt_system_info_dup_os_id (info);
-  g_assert_cmpstr (s, ==, "steamrt");
+  g_assert_cmpstr (s, ==, "umurt");
   g_clear_pointer (&s, g_free);
 
   strv = srt_system_info_dup_os_id_like (info, FALSE);
@@ -2047,17 +2047,17 @@ os_steamrt3c (Fixture *f,
 
   strv = srt_system_info_dup_os_id_like (info, TRUE);
   g_assert_nonnull (strv);
-  g_assert_cmpstr (strv[0], ==, "steamrt");
+  g_assert_cmpstr (strv[0], ==, "umurt");
   g_assert_cmpstr (strv[1], ==, "debian");
   g_assert_cmpstr (strv[2], ==, NULL);
   g_clear_pointer (&strv, g_strfreev);
 
   s = srt_system_info_dup_os_name (info);
-  g_assert_cmpstr (s, ==, "Steam Runtime");
+  g_assert_cmpstr (s, ==, "Umu Runtime");
   g_clear_pointer (&s, g_free);
 
   s = srt_system_info_dup_os_pretty_name (info);
-  g_assert_cmpstr (s, ==, "Steam Runtime 3c (steamrt3c)");
+  g_assert_cmpstr (s, ==, "Umu Runtime 3c (umurt3c)");
   g_clear_pointer (&s, g_free);
 
   s = srt_system_info_dup_os_variant (info);
@@ -2065,11 +2065,11 @@ os_steamrt3c (Fixture *f,
   g_clear_pointer (&s, g_free);
 
   s = srt_system_info_dup_os_variant_id (info);
-  g_assert_cmpstr (s, ==, "com.valvesoftware.steamruntime.platform-amd64_i386-steamrt3c");
+  g_assert_cmpstr (s, ==, "com.owc.umuruntime.platform-amd64_i386-umurt3c");
   g_clear_pointer (&s, g_free);
 
   s = srt_system_info_dup_os_version_codename (info);
-  g_assert_cmpstr (s, ==, "steamrt3c");
+  g_assert_cmpstr (s, ==, "umurt3c");
   g_clear_pointer (&s, g_free);
 
   s = srt_system_info_dup_os_version_id (info);
@@ -2089,7 +2089,7 @@ os_steamrt3c (Fixture *f,
 }
 
 static void
-os_steamrt_unofficial (Fixture *f,
+os_umurt_unofficial (Fixture *f,
                        gconstpointer context)
 {
   SrtSystemInfo *info;
@@ -2098,10 +2098,10 @@ os_steamrt_unofficial (Fixture *f,
   gchar *s;
   SrtRuntimeIssues runtime_issues;
 
-  if (_srt_tests_skip_if_really_in_steam_runtime ())
+  if (_srt_tests_skip_if_really_in_umu_runtime ())
     return;
 
-  sysroot = g_build_filename (f->sysroots, "steamrt-unofficial", NULL);
+  sysroot = g_build_filename (f->sysroots, "umurt-unofficial", NULL);
 
   info = srt_system_info_new (NULL);
   srt_system_info_set_sysroot (info, sysroot);
@@ -2113,7 +2113,7 @@ os_steamrt_unofficial (Fixture *f,
   g_free (s);
 
   s = srt_system_info_dup_os_id (info);
-  g_assert_cmpstr (s, ==, "steamrt");
+  g_assert_cmpstr (s, ==, "umurt");
   g_free (s);
 
   strv = srt_system_info_dup_os_id_like (info, FALSE);
@@ -2125,18 +2125,18 @@ os_steamrt_unofficial (Fixture *f,
 
   strv = srt_system_info_dup_os_id_like (info, TRUE);
   g_assert_nonnull (strv);
-  g_assert_cmpstr (strv[0], ==, "steamrt");
+  g_assert_cmpstr (strv[0], ==, "umurt");
   g_assert_cmpstr (strv[1], ==, "ubuntu");
   g_assert_cmpstr (strv[2], ==, "debian");
   g_assert_cmpstr (strv[3], ==, NULL);
   g_strfreev (strv);
 
   s = srt_system_info_dup_os_name (info);
-  g_assert_cmpstr (s, ==, "Steam Runtime");
+  g_assert_cmpstr (s, ==, "Umu Runtime");
   g_free (s);
 
   s = srt_system_info_dup_os_pretty_name (info);
-  g_assert_cmpstr (s, ==, "Steam Runtime 1 (scout)");
+  g_assert_cmpstr (s, ==, "Umu Runtime 1 (scout)");
   g_free (s);
 
   s = srt_system_info_dup_os_variant (info);
@@ -2144,7 +2144,7 @@ os_steamrt_unofficial (Fixture *f,
   g_free (s);
 
   s = srt_system_info_dup_os_variant_id (info);
-  g_assert_cmpstr (s, ==, "com.valvesoftware.steamruntime.platform-amd64_i386-scout");
+  g_assert_cmpstr (s, ==, "com.owc.umuruntime.platform-amd64_i386-scout");
   g_free (s);
 
   s = srt_system_info_dup_os_version_codename (info);
@@ -2183,7 +2183,7 @@ os_invalid_os_release (Fixture *f,
   gchar *s;
   SrtRuntimeIssues runtime_issues;
 
-  if (_srt_tests_skip_if_really_in_steam_runtime ())
+  if (_srt_tests_skip_if_really_in_umu_runtime ())
     return;
 
   sysroot = g_build_filename (f->sysroots, "invalid-os-release", NULL);
@@ -2198,7 +2198,7 @@ os_invalid_os_release (Fixture *f,
   g_free (s);
 
   s = srt_system_info_dup_os_id (info);
-  g_assert_cmpstr (s, ==, "steamrt");
+  g_assert_cmpstr (s, ==, "umurt");
   g_free (s);
 
   strv = srt_system_info_dup_os_id_like (info, FALSE);
@@ -2207,7 +2207,7 @@ os_invalid_os_release (Fixture *f,
 
   strv = srt_system_info_dup_os_id_like (info, TRUE);
   g_assert_nonnull (strv);
-  g_assert_cmpstr (strv[0], ==, "steamrt");
+  g_assert_cmpstr (strv[0], ==, "umurt");
   g_assert_cmpstr (strv[1], ==, NULL);
   g_strfreev (strv);
 
@@ -2361,19 +2361,19 @@ overrides (Fixture *f,
   gsize i;
   gboolean seen_link;
 
-  sysroot = g_build_filename (f->sysroots, "steamrt", NULL);
+  sysroot = g_build_filename (f->sysroots, "umurt", NULL);
 
   info = srt_system_info_new (NULL);
   srt_system_info_set_sysroot (info, sysroot);
   check_os_release (info);
 
   s = srt_system_info_dup_os_id (info);
-  g_assert_cmpstr (s, ==, "steamrt");
+  g_assert_cmpstr (s, ==, "umurt");
   g_free (s);
 
   output = srt_system_info_list_pressure_vessel_overrides (info, &issues);
 
-  /* In the steamrt test overrides folder we expect to have a symbolic
+  /* In the umurt test overrides folder we expect to have a symbolic
    * link to "/run/host/usr/lib/libgcc_s.so.1" */
   seen_link = FALSE;
   /* The output is not guaranteed to be ordered */
@@ -2423,7 +2423,7 @@ overrides_issues (Fixture *f,
   gsize i;
   gboolean seen_link;
 
-  sysroot = g_build_filename (f->sysroots, "steamrt-overrides-issues", NULL);
+  sysroot = g_build_filename (f->sysroots, "umurt-overrides-issues", NULL);
 
   info = srt_system_info_new (NULL);
   srt_system_info_set_sysroot (info, sysroot);
@@ -2443,7 +2443,7 @@ overrides_issues (Fixture *f,
   output = srt_system_info_list_pressure_vessel_overrides (info, &issues);
   g_assert_nonnull (output);
 
-  /* In the steamrt test overrides folder we expect to have a symbolic
+  /* In the umurt test overrides folder we expect to have a symbolic
    * link to "/run/host/usr/lib/libgcc_s.so.1" */
   seen_link = FALSE;
   /* The output is not guaranteed to be ordered */
@@ -5614,12 +5614,12 @@ main (int argc,
   g_test_add ("/system-info/multiarch_tuples_handling", Fixture, NULL,
               setup, multiarch_tuples_handling, teardown);
 
-  g_test_add ("/system-info/steam_runtime", Fixture, NULL,
-              setup, steam_runtime, teardown);
-  g_test_add ("/system-info/steam_runtime_missing", Fixture, NULL,
-              setup, steam_runtime_missing, teardown);
-  g_test_add ("/system-info/steam_runtime_pinned", Fixture, NULL,
-              setup, steam_runtime_pinned, teardown);
+  g_test_add ("/system-info/umu_runtime", Fixture, NULL,
+              setup, umu_runtime, teardown);
+  g_test_add ("/system-info/umu_runtime_missing", Fixture, NULL,
+              setup, umu_runtime_missing, teardown);
+  g_test_add ("/system-info/umu_runtime_pinned", Fixture, NULL,
+              setup, umu_runtime_pinned, teardown);
   g_test_add ("/system-info/runtime_disabled_or_missing", Fixture, NULL,
               setup, runtime_disabled_or_missing, teardown);
   g_test_add ("/system-info/runtime_version", Fixture, NULL,
@@ -5643,12 +5643,12 @@ main (int argc,
   g_test_add ("/system-info/os/flatpak-on-debian-unstable", Fixture,
               "flatpak-example/run/host",
               setup, os_debian_unstable, teardown);
-  g_test_add ("/system-info/os/steamrt", Fixture, NULL,
-              setup, os_steamrt, teardown);
-  g_test_add ("/system-info/os/steamrt3c", Fixture, NULL,
-              setup, os_steamrt3c, teardown);
-  g_test_add ("/system-info/os/steamrt-unofficial", Fixture, NULL,
-              setup, os_steamrt_unofficial, teardown);
+  g_test_add ("/system-info/os/umurt", Fixture, NULL,
+              setup, os_umurt, teardown);
+  g_test_add ("/system-info/os/umurt3c", Fixture, NULL,
+              setup, os_umurt3c, teardown);
+  g_test_add ("/system-info/os/umurt-unofficial", Fixture, NULL,
+              setup, os_umurt_unofficial, teardown);
   g_test_add ("/system-info/os/invalid-os-release", Fixture, NULL,
               setup, os_invalid_os_release, teardown);
   g_test_add ("/system-info/os/no-os-release", Fixture, NULL,

@@ -1,0 +1,39 @@
+Explanation: @codename@ is the default release
+Package: *
+Pin: release o=Open-Wine-Components,n=@codename@
+Pin-Priority: 900
+
+# Example:
+# Explanation: pin some package from unstable to fix a bug
+# Package: src:foo:any
+# Pin: version 1.2.3
+# Pin-Priority: 900
+
+Explanation: Don't let packages from Debian unstable override the
+Explanation: version from testing
+Package: *
+Pin: release o=Debian,n=sid
+Pin-Priority: 90
+
+Explanation: Don't let packages from Debian overrides the version that has
+Explanation: gone through QA in UmuRT, unless specifically requested
+Package: *
+Pin: release o=Debian
+Pin-Priority: 100
+
+Explanation: De-prioritize packages from internal archival copies of Debian
+Explanation: This should be the same priority as for o=Debian, above
+Package: *
+Pin: release o=Open-Wine-Components,n=@debian_codename@*
+Pin-Priority: 100
+
+Explanation: Otherwise prefer packages that are distributed from a Valve repository
+Package: *
+Pin: release o=Open-Wine-Components
+Pin-Priority: 800
+
+Explanation: Eventual user defined repositories will have the same priority
+Explanation: as the default @codename@ release
+Package: *
+Pin: release n=*
+Pin-Priority: 900

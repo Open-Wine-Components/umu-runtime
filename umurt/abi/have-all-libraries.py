@@ -8,7 +8,7 @@ import os
 import subprocess
 import sys
 
-from steamrt_abi import AbiData
+from umurt_abi import AbiData
 
 
 logger = logging.getLogger('have-all-libraries')
@@ -22,7 +22,7 @@ def main() -> None:
     abi = AbiData(
         os.path.join(
             os.path.dirname(__file__),
-            'steam-runtime-abi.yaml',
+            'umu-runtime-abi.yaml',
         ),
         native_architecture,
     )

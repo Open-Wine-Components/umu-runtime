@@ -34,16 +34,16 @@
 #include <glib/gstdio.h>
 #include <gio/gio.h>
 
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/env-overlay-internal.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/file-lock-internal.h"
-#include "steam-runtime-tools/launcher-internal.h"
-#include "steam-runtime-tools/process-manager-internal.h"
-#include "steam-runtime-tools/profiling-internal.h"
-#include "steam-runtime-tools/steam-runtime-tools.h"
-#include "steam-runtime-tools/system-info-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/env-overlay-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/file-lock-internal.h"
+#include "umu-runtime-tools/launcher-internal.h"
+#include "umu-runtime-tools/process-manager-internal.h"
+#include "umu-runtime-tools/profiling-internal.h"
+#include "umu-runtime-tools/umu-runtime-tools.h"
+#include "umu-runtime-tools/system-info-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "libglnx.h"
 
 #include "adverb-preload.h"
@@ -831,7 +831,7 @@ main (int argc,
       bindir = g_build_filename (opt_prefix, "bin", NULL);
       pkglibexecdir = g_build_filename (opt_prefix,
                                         "libexec",
-                                        "steam-runtime-tools-" _SRT_API_MAJOR,
+                                        "umu-runtime-tools-" _SRT_API_MAJOR,
                                         NULL);
     }
 

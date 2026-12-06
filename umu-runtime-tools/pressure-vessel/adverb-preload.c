@@ -6,8 +6,8 @@
 #include "config.h"
 #include "adverb-preload.h"
 
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "utils.h"
 

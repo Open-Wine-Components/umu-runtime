@@ -30,10 +30,10 @@
 #include <glib-unix.h>
 #include <libglnx.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/input-device.h"
-#include "steam-runtime-tools/input-device-internal.h"
-#include "steam-runtime-tools/simple-input-device-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/input-device.h"
+#include "umu-runtime-tools/input-device-internal.h"
+#include "umu-runtime-tools/simple-input-device-internal.h"
 
 typedef struct _MockInputDevice MockInputDevice;
 typedef struct _MockInputDeviceClass MockInputDeviceClass;

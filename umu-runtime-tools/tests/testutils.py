@@ -437,7 +437,7 @@ class BaseTest(unittest.TestCase):
         are represented as as expected as symlinks
         in the runtime `overrides` dir.
 
-        `modules` is part of the steam-runtime-system-info report
+        `modules` is part of the umu-runtime-system-info report
         from the host system, a list of dicts with at least a
         library_path member.
         '''

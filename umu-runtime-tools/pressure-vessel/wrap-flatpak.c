@@ -32,7 +32,7 @@ get_subsandbox_adverb (const char *launch_executable)
   FlatpakBwrap *ret = flatpak_bwrap_new (flatpak_bwrap_empty_env);
 
   flatpak_bwrap_add_arg (ret, launch_executable);
-  /* Tell steam-runtime-launch-client to send its whole environment
+  /* Tell umu-runtime-launch-client to send its whole environment
    * to the subsandbox, except for the parts that we edit later.
    * This effectively matches bwrap's behaviour. */
   flatpak_bwrap_add_arg (ret, "--pass-env-matching=*");
@@ -88,7 +88,7 @@ pv_wrap_check_flatpak (const char *tools_dir,
     g_info ("Running under Flatpak, version %s", flatpak_version);
 
   launch_executable = g_build_filename (tools_dir,
-                                        "steam-runtime-launch-client",
+                                        "umu-runtime-launch-client",
                                         NULL);
 
   if (flatpak_version != NULL && strverscmp (flatpak_version, "1.11.0") >= 0)
@@ -148,7 +148,7 @@ pv_wrap_check_flatpak (const char *tools_dir,
   else
     {
       return glnx_throw (error,
-                         "pressure-vessel (SteamLinuxRuntime) cannot be run "
+                         "pressure-vessel (UmuLinuxRuntime) cannot be run "
                          "in Flatpak 1.10.x or older. For Proton 5.13+, "
                          "unofficial community builds that do not use "
                          "pressure-vessel are available.");

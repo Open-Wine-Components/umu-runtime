@@ -30,7 +30,7 @@
 
 #include <libglnx.h>
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <errno.h>
 #include <stdio.h>
@@ -41,13 +41,13 @@
 
 #include <json-glib/json-glib.h>
 
-#include <steam-runtime-tools/architecture-internal.h>
-#include <steam-runtime-tools/cli-internal.h>
-#include <steam-runtime-tools/json-glib-backports-internal.h>
-#include <steam-runtime-tools/json-utils-internal.h>
-#include <steam-runtime-tools/os-internal.h>
-#include <steam-runtime-tools/system-info-internal.h>
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/architecture-internal.h>
+#include <umu-runtime-tools/cli-internal.h>
+#include <umu-runtime-tools/json-glib-backports-internal.h>
+#include <umu-runtime-tools/json-utils-internal.h>
+#include <umu-runtime-tools/os-internal.h>
+#include <umu-runtime-tools/system-info-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 
 static void
 jsonify_flags (JsonBuilder *builder,
@@ -1160,7 +1160,7 @@ main (int argc,
 
   _srt_setenv_disable_gio_modules ();
 
-  if (!_srt_cli_init ("steam-runtime-system-info", G_LOG_DOMAIN,
+  if (!_srt_cli_init ("umu-runtime-system-info", G_LOG_DOMAIN,
                       (SRT_LOG_FLAGS_DIVERT_STDOUT
                        | SRT_LOG_FLAGS_OPTIONALLY_JOURNAL),
                       &original_stdout_fd, NULL, &error))
@@ -1177,7 +1177,7 @@ main (int argc,
         { "expectations", '\0',
           G_OPTION_FLAG_NONE, G_OPTION_ARG_FILENAME, &expectations,
           "Directory containing details of expected libraries"
-          " [default: $STEAM_RUNTIME/usr/lib/steamrt or /usr/lib/steamrt]",
+          " [default: $STEAM_RUNTIME/usr/lib/umurt or /usr/lib/umurt]",
           "PATH" },
         { "ignore-extra-drivers", '\0',
           G_OPTION_FLAG_REVERSE, G_OPTION_ARG_NONE, &opt_extra_drivers,
@@ -1257,7 +1257,7 @@ main (int argc,
   builder = json_builder_new ();
   json_builder_begin_object (builder);
 
-  json_builder_set_member_name (builder, "steam-runtime-system-info");
+  json_builder_set_member_name (builder, "umu-runtime-system-info");
   json_builder_begin_object (builder);
     {
       json_builder_set_member_name (builder, "version");

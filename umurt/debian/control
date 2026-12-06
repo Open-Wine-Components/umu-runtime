@@ -1,4 +1,4 @@
-Source: steamrt
+Source: umurt
 Section: devel
 Priority: extra
 Maintainer: Valve Corporation <linux@steampowered.com>
@@ -12,11 +12,11 @@ Build-Depends:
  python3:native,
  python3-yaml:native,
 Standards-Version: 3.9.2
-Homepage: https://repo.steampowered.com/
-Vcs-Git: https://gitlab.steamos.cloud/steamrt/steamrt.git
-Vcs-Browser: https://gitlab.steamos.cloud/steamrt/steamrt
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Vcs-Git: https://github.com/Open-Wine-Components/umu-runtime
+Vcs-Browser: https://github.com/Open-Wine-Components/umu-runtime
 
-Package: steamrt-container
+Package: umurt-container
 Architecture: any
 Section: misc
 Depends:
@@ -33,23 +33,23 @@ Depends:
  pciutils,
  python-is-python3,
  python3,
- steam-runtime-tools-bin (>= 0.20210331.0),
- steamrt-archive-keyring,
- steamrt-container-host-compat,
- steamrt-customizations (>= ${source:Version}),
- steamrt-libs (= ${binary:Version}),
- steamrt-toolbx (>= ${source:Version}),
+ umu-runtime-tools-bin (>= 0.20210331.0),
+ umurt-archive-keyring,
+ umurt-container-host-compat,
+ umurt-customizations (>= ${source:Version}),
+ umurt-libs (= ${binary:Version}),
+ umurt-toolbx (>= ${source:Version}),
  usr-is-merged,
  vainfo,
  vulkan-tools,
  waffle-utils,
  xterm,
  xz-utils,
-Description: Executables for Steam Runtime containers
+Description: Executables for Umu Runtime containers
  This metapackage installs the executables that should be available in
- Steam Runtime containers.
+ Umu Runtime containers.
 
-Package: steamrt-container-host-compat
+Package: umurt-container-host-compat
 Architecture: any
 Multi-Arch: same
 Section: misc
@@ -61,17 +61,17 @@ Conflicts:
  ibus-hangul,
 Depends:
  flatpak-xdg-utils,
- steam-runtime-tools-bin (>= 0.20210331.0),
+ umu-runtime-tools-bin (>= 0.20210331.0),
 Provides:
  dconf-service,
  dbus-session-bus,
  dbus-system-bus,
-Description: Host system compatibility for Steam Runtime containers
+Description: Host system compatibility for Umu Runtime containers
  This package contains symbolic links and mount points to make the
- Steam Runtime more compatible with having parts of the library stack
+ Umu Runtime more compatible with having parts of the library stack
  come from the host system.
 
-Package: steamrt-crossbuild-amd64
+Package: umurt-crossbuild-amd64
 Architecture: any
 Section: devel
 Depends:
@@ -83,9 +83,9 @@ Depends:
  qemu-user [!amd64],
 Description: Cross development metapackage for steam-runtime - amd64
  This meta-package provides development tools for cross-building against
- the Steam Runtime, including cross-compiler-style toolchain files.
+ the Umu Runtime, including cross-compiler-style toolchain files.
 
-Package: steamrt-crossbuild-arm64
+Package: umurt-crossbuild-arm64
 Architecture: any
 Section: devel
 Depends:
@@ -97,9 +97,9 @@ Depends:
  qemu-user [!arm64],
 Description: Cross development metapackage for steam-runtime - arm64
  This meta-package provides development tools for cross-building against
- the Steam Runtime, including cross-compiler-style toolchain files.
+ the Umu Runtime, including cross-compiler-style toolchain files.
 
-Package: steamrt-crossbuild-i386
+Package: umurt-crossbuild-i386
 Architecture: any
 Section: devel
 Depends:
@@ -107,14 +107,14 @@ Depends:
  crossbuild-essential-i386,
  qemu-user [!amd64 !i386],
 Breaks:
- steamrt-dev (<< 4.20251212.0~),
+ umurt-dev (<< 4.20251212.0~),
 Replaces:
- steamrt-dev (<< 4.20251212.0~),
+ umurt-dev (<< 4.20251212.0~),
 Description: Cross development metapackage for steam-runtime - i386
  This meta-package provides development tools for cross-building against
- the Steam Runtime, including cross-compiler-style toolchain files.
+ the Umu Runtime, including cross-compiler-style toolchain files.
 
-Package: steamrt-dev
+Package: umurt-dev
 Architecture: any
 Depends:
  afdko,
@@ -133,8 +133,8 @@ Depends:
  busybox,
  bzip2,
  ccache,
- clang (>= 1:${steamrt:clang-major}),
- clang (<< 1:${steamrt:clang-major-plus-one}),
+ clang (>= 1:${umurt:clang-major}),
+ clang (<< 1:${umurt:clang-major-plus-one}),
  cmake,
  cpio,
  curl,
@@ -149,10 +149,10 @@ Depends:
  flip,
  fonts-dejavu-core,
  g++,
- g++-${steamrt:gcc-major}-multilib [amd64 i386],
- gcc (>= 4:${steamrt:gcc-major}),
- gcc (<< 4:${steamrt:gcc-major-plus-one}),
- gcc-${steamrt:gcc-major}-multilib [amd64 i386],
+ g++-${umurt:gcc-major}-multilib [amd64 i386],
+ gcc (>= 4:${umurt:gcc-major}),
+ gcc (<< 4:${umurt:gcc-major-plus-one}),
+ gcc-${umurt:gcc-major}-multilib [amd64 i386],
  gdb,
  gdb-multiarch,
  gdbserver,
@@ -170,7 +170,7 @@ Depends:
  libsdl3-net-tests,
  libsdl3-tests,
  libsdl3-ttf-tests,
- libsteam-runtime-tools-0-tests,
+ libumu-runtime-tools-0-tests,
  libtool,
  libtool-bin,
  lldb,
@@ -196,11 +196,11 @@ Depends:
  scons,
  spirv-tools,
  sqopv,
- steamrt-container (= ${binary:Version}),
- steamrt-crossbuild-i386 (= ${binary:Version}) [amd64],
- steamrt-libdevel (= ${binary:Version}),
- steamrt-libdevel-non-multiarch (= ${binary:Version}),
- steamrt-libs (= ${binary:Version}),
+ umurt-container (= ${binary:Version}),
+ umurt-crossbuild-i386 (= ${binary:Version}) [amd64],
+ umurt-libdevel (= ${binary:Version}),
+ umurt-libdevel-non-multiarch (= ${binary:Version}),
+ umurt-libs (= ${binary:Version}),
  strace,
  sudo,
  time,
@@ -218,33 +218,33 @@ Depends:
  ${misc:Depends},
  ${shlibs:Depends},
 Suggests:
- steamrt-libdebug (= ${binary:Version}),
- steamrt-libdebug-non-multiarch (= ${binary:Version}),
+ umurt-libdebug (= ${binary:Version}),
+ umurt-libdebug-non-multiarch (= ${binary:Version}),
 Description: Development metapackage for steam-runtime.
  This meta-package provides development tools building against
  the steam-runtime.
 
-Package: steamrt-customizations
+Package: umurt-customizations
 Multi-Arch: foreign
 Architecture: all
 Depends:
  ${misc:Depends},
-Description: Steam Runtime customizations
- This package installs various Steam Runtime specific files, mostly
+Description: Umu Runtime customizations
+ This package installs various Umu Runtime specific files, mostly
  configuration changes.
 
-Package: steamrt-libdebug
+Package: umurt-libdebug
 Multi-Arch: same
 Architecture: any
 Section: debug
 Depends:
  libc6-dbg,
- libstdc++6-${steamrt:gcc-major}-dbg,
+ libstdc++6-${umurt:gcc-major}-dbg,
  ${misc:Depends},
  ${shlibs:Depends},
 Description: Detached debug symbols for steam-runtime - multiarch
  This metapackage provides detached debug symbols for libraries in the
- Steam Runtime that can be parallel-installed for both amd64 and i386
+ Umu Runtime that can be parallel-installed for both amd64 and i386
  in the same container or chroot.
  .
  Automatic detached debug symbols (*-dbgsym) are not included: these
@@ -252,7 +252,7 @@ Description: Detached debug symbols for steam-runtime - multiarch
  transformations to the list of installed packages, and ignoring any
  missing packages.
 
-Package: steamrt-libdebug-non-multiarch
+Package: umurt-libdebug-non-multiarch
 Architecture: any
 Section: debug
 Depends:
@@ -260,10 +260,10 @@ Depends:
  ${shlibs:Depends},
 Description: Detached debug symbols for steam-runtime - non-multiarch
  This metapackage provides detached debug symbols for libraries in the
- Steam Runtime that cannot be parallel-installed for both amd64 and i386
+ Umu Runtime that cannot be parallel-installed for both amd64 and i386
  in the same container or chroot. It is currently empty.
 
-Package: steamrt-libdevel
+Package: umurt-libdevel
 Multi-Arch: same
 Architecture: any
 Depends:
@@ -349,8 +349,8 @@ Depends:
  libspeexdsp-dev [!i386],
  libsqlite3-dev,
  libssl-dev [!i386],
- libstdc++-${steamrt:gcc-major}-dev,
- libsteam-runtime-tools-0-dev [!i386],
+ libstdc++-${umurt:gcc-major}-dev,
+ libumu-runtime-tools-0-dev [!i386],
  libsystemd-dev,
  libtasn1-6-dev [!i386],
  libtbb-dev [!i386],
@@ -433,11 +433,11 @@ Depends:
  zlib1g-dev,
 Description: Development metapackage for steam-runtime - multiarch
  This metapackage provides development files to build games against
- libraries in the Steam Runtime. The libraries depended on by this
+ libraries in the Umu Runtime. The libraries depended on by this
  package are available for "multiarch" installation for both amd64 and
  i386 in the same container or chroot.
 
-Package: steamrt-libdevel-non-multiarch
+Package: umurt-libdevel-non-multiarch
 Architecture: any
 Depends:
  glslang-dev,
@@ -447,26 +447,26 @@ Depends:
  ${shlibs:Depends},
 Description: Development metapackage for steam-runtime - non-multiarch
  This metapackage provides development files to build games against
- libraries in the Steam Runtime. The libraries depended on by this
+ libraries in the Umu Runtime. The libraries depended on by this
  package are not available for "multiarch" installation, and are only
  provided for the primary architecture.
 
-Package: steamrt-libs
+Package: umurt-libs
 Multi-Arch: same
 Architecture: any
 Section: libs
 Depends:
- ${steamrt:Libs},
+ ${umurt:Libs},
  libdecor-0-plugin-1-cairo [!i386],
  libdrm2 (>= 2.4.114~),
  libsdl2-2.0-0 (>= 2.32.66-2~) [!i386],
  libsdl3-0 (>= 3.4),
- libsteam-runtime-tools-0-0 (>= 0.20191112) [!i386],
-Description: Library metapackage for Steam Runtime
+ libumu-runtime-tools-0-0 (>= 0.20191112) [!i386],
+Description: Library metapackage for Umu Runtime
  This metapackage provides the libraries and plugins available to games
- in the Steam Runtime.
+ in the Umu Runtime.
 
-Package: steamrt-toolbx
+Package: umurt-toolbx
 Multi-Arch: foreign
 Architecture: all
 Depends:
@@ -478,4 +478,4 @@ Depends:
 Description: Executables for Toolbx-compatible containers
  This metapackage installs the necessary basic executables
  (other than Essential packages such as coreutils)
- to make a Steam Runtime container compatible with Toolbx.
+ to make a Umu Runtime container compatible with Toolbx.

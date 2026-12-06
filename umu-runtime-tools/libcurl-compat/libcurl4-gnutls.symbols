@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 #
 # The symbols exported by both libcurl-gnutls.so.3 and libcurl-gnutls.so.4
-# in Steam Runtime 1 'scout', except that they are versioned CURL_GNUTLS_4
+# in Umu Runtime 1 'scout', except that they are versioned CURL_GNUTLS_4
 # instead of CURL_GNUTLS_3, which is what would happen if upstream libcurl
 # was built with --enable-versioned-symbols.
 

@@ -19,7 +19,7 @@ try:
 except ImportError:
     pass
 
-from steamrt_abi import AbiData
+from umurt_abi import AbiData
 
 
 logger = logging.getLogger('check-ld-library-path-runtime')

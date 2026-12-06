@@ -27,7 +27,7 @@ from testutils import (
 
 logger = logging.getLogger('test-launcher')
 
-LAUNCHER_IFACE = "com.steampowered.PressureVessel.Launcher1"
+LAUNCHER_IFACE = "com.owc.umu.PressureVessel.Launcher1"
 LAUNCHER_PATH = "/com/steampowered/PressureVessel/Launcher1"
 
 DBUS_NAME_DBUS = "org.freedesktop.DBus"
@@ -89,7 +89,7 @@ class TestLauncher(BaseTest):
                     os.path.join(
                         self.top_builddir,
                         'bin',
-                        'steam-runtime-launcher-service'
+                        'umu-runtime-launcher-service'
                     ),
                 ]
 
@@ -97,7 +97,7 @@ class TestLauncher(BaseTest):
                 os.path.join(
                     self.top_builddir,
                     'bin',
-                    'steam-runtime-launch-client',
+                    'umu-runtime-launch-client',
                 ),
             ]
             self.launch_as_bytes = [s.encode('utf-8') for s in self.launch]
@@ -1262,7 +1262,7 @@ class TestLauncher(BaseTest):
 
             if invalid_name:
                 unique = unique.replace('-', '.') + '.0'
-                well_known_name = 'com.steampowered.App' + unique.replace(
+                well_known_name = 'com.owc.umu.App' + unique.replace(
                     '.', '_',
                 )
             elif mode == 'outside-custom':
@@ -1270,11 +1270,11 @@ class TestLauncher(BaseTest):
                 mode_arg = '--bus-name=com.example.Test'
             elif mode == '--alongside-steam':
                 well_known_name = (
-                    'com.steampowered.PressureVessel.LaunchAlongsideSteam'
+                    'com.owc.umu.PressureVessel.LaunchAlongsideSteam'
                 )
             else:
                 assert mode in ('--inside-app', '--session'), mode
-                well_known_name = 'com.steampowered.App' + unique
+                well_known_name = 'com.owc.umu.App' + unique
 
             if mode == 'outside-custom':
                 set_app_id = [
@@ -1407,7 +1407,7 @@ class TestLauncher(BaseTest):
             )
             self.needs_dbus()
             unique = '_' + uuid.uuid4().hex
-            well_known_name = 'com.steampowered.PressureVessel.Test.' + unique
+            well_known_name = 'com.owc.umu.PressureVessel.Test.' + unique
             only_first_well_known_name = well_known_name + '.First'
             only_second_well_known_name = well_known_name + '.Second'
 

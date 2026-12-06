@@ -30,7 +30,7 @@
 #include <getopt.h>
 #include <link.h>
 
-#include "steam-runtime-tools/libc-utils-internal.h"
+#include "umu-runtime-tools/libc-utils-internal.h"
 
 #define argz_add_or_die(...) \
 do { \

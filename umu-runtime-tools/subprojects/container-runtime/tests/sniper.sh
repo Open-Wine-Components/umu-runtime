@@ -37,7 +37,7 @@ fi
 if [ -n "${IMAGES_DOWNLOAD_URL-}" ] && [ -n "${IMAGES_DOWNLOAD_CREDENTIAL-}" ]; then
     populate_depot_args=( \
         "${populate_depot_args[@]}" \
-        --images-uri "${IMAGES_DOWNLOAD_URL}"/steamrt-SUITE/snapshots \
+        --images-uri "${IMAGES_DOWNLOAD_URL}"/umurt-SUITE/snapshots \
     )
 elif [ -n "${IMAGES_SSH_HOST-}" ] && [ -n "${IMAGES_SSH_PATH-}" ]; then
     populate_depot_args=( \
@@ -84,7 +84,7 @@ rm -fr "depots/test-sniper-$mode"
 mkdir -p "depots/test-sniper-$mode"
 python3 ./populate-depot.py \
     --depot="depots/test-sniper-$mode" \
-    --depot-archive=depots/SteamLinuxRuntime_sniper.tar.xz \
+    --depot-archive=depots/UmuLinuxRuntime_sniper.tar.xz \
     --fast \
     --no-include-archives \
     --pressure-vessel-archive=.cache/pressure-vessel-bin.tar.gz \
@@ -186,7 +186,7 @@ for depot_id in "${depot_ids[@]}"; do
 
         if [ "$path" = bin ]; then
             in_bin=depots/test-sniper-${mode}/${path_prefix}bin/srt-logger-0.bash
-            in_libexec=depots/test-sniper-${mode}/${path_prefix}pressure-vessel/libexec/steam-runtime-tools-0/logger-0.bash
+            in_libexec=depots/test-sniper-${mode}/${path_prefix}pressure-vessel/libexec/umu-runtime-tools-0/logger-0.bash
 
             if [ -L "$in_bin" ] && [ "$(realpath "$in_bin")" = "$(realpath "$in_libexec")" ]; then
                 echo "# $in_bin is a symlink to the same file as $in_libexec"
@@ -211,12 +211,12 @@ for depot_id in "${depot_ids[@]}"; do
 
     for path in \
         pressure-vessel/bin/pressure-vessel-wrap \
-        pressure-vessel/libexec/steam-runtime-tools-0/i386-linux-gnu-exec \
-        pressure-vessel/libexec/steam-runtime-tools-0/x86_64-linux-gnu-exec \
+        pressure-vessel/libexec/umu-runtime-tools-0/i386-linux-gnu-exec \
+        pressure-vessel/libexec/umu-runtime-tools-0/x86_64-linux-gnu-exec \
         pressure-vessel-arm64/bin/pressure-vessel-wrap \
-        pressure-vessel-arm64/libexec/steam-runtime-tools-0/aarch64-linux-gnu-exec \
-        pressure-vessel-arm64/libexec/steam-runtime-tools-0/i386-linux-gnu-exec \
-        pressure-vessel-arm64/libexec/steam-runtime-tools-0/x86_64-linux-gnu-exec \
+        pressure-vessel-arm64/libexec/umu-runtime-tools-0/aarch64-linux-gnu-exec \
+        pressure-vessel-arm64/libexec/umu-runtime-tools-0/i386-linux-gnu-exec \
+        pressure-vessel-arm64/libexec/umu-runtime-tools-0/x86_64-linux-gnu-exec \
     ; do
         if ! [ -e "depots/test-sniper-${mode}-merged/${path%%/*}" ]; then
             # Depots that don't have pressure-vessel/ are not expected

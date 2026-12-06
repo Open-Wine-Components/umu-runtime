@@ -23,11 +23,11 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-/* Include it before steam-runtime-tools.h so that its backport of
+/* Include it before umu-runtime-tools.h so that its backport of
  * G_DEFINE_AUTOPTR_CLEANUP_FUNC will be visible to it */
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <string.h>
 #include <unistd.h>
@@ -35,10 +35,10 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 
-#include "steam-runtime-tools/bwrap-internal.h"
-#include "steam-runtime-tools/container-internal.h"
-#include "steam-runtime-tools/system-info-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/bwrap-internal.h"
+#include "umu-runtime-tools/container-internal.h"
+#include "umu-runtime-tools/system-info-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "test-utils.h"
 
 static const char *argv0;
@@ -232,12 +232,12 @@ static const ContainerTest container_tests[] =
   },
   {
     .description = "Has /run/pressure-vessel",
-    .sysroot = "steamrt",
+    .sysroot = "umurt",
     .type = SRT_CONTAINER_TYPE_PRESSURE_VESSEL,
   },
   {
     .description = "Has a Docker-looking /proc/1/cgroup",
-    .sysroot = "steamrt-unofficial",
+    .sysroot = "umurt-unofficial",
     .type = SRT_CONTAINER_TYPE_DOCKER,
   },
   {
@@ -271,7 +271,7 @@ test_containers (Fixture *f,
       srt_system_info_set_sysroot (info, sysroot);
       /* Skip the detailed check for Flatpak issues - we don't expect this
        * to pass when we're not really in a Flatpak app. This is tested
-       * using mock steam-runtime-launch-client executables in
+       * using mock umu-runtime-launch-client executables in
        * test_flatpak_issues(). */
       _srt_system_info_set_check_flags (info, SRT_CHECK_FLAGS_NO_HELPERS);
 

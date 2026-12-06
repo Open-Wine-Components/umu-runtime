@@ -1,6 +1,6 @@
 version = 1
-SPDX-PackageName = "steam-runtime-tools"
-SPDX-PackageDownloadLocation = "https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/"
+SPDX-PackageName = "umu-runtime-tools"
+SPDX-PackageDownloadLocation = "https://github.com/Open-Wine-Components/umu-runtime/"
 
 [[annotations]]
 path = "debian/**"

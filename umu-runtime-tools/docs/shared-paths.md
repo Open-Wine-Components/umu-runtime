@@ -260,12 +260,12 @@ This is not done by default, and is not currently compatible with Steam
 Cloud auto-sync.
 If this mode is enabled, then the home directory is unshared, and a
 game-specific private directory named similar to
-`~/.var/app/com.steampowered.App1234` outside the container is mapped
+`~/.var/app/com.owc.umu.App1234` outside the container is mapped
 to the home directory inside the container.
 Developers of Flatpak apps will recognise this as similar to how
 `flatpak build-finish --persist=.` would behave.
 
-The private directory itself, such as `~/.var/app/com.steampowered.App1234`,
+The private directory itself, such as `~/.var/app/com.owc.umu.App1234`,
 is also shared at its own path.
 
 Even if the home directory is generally unshared, some individual
@@ -310,7 +310,7 @@ except for `/var/tmp`.
 `/var/tmp` is treated specially.
 If it is not shared, then it is a bind-mount or symbolic link pointing to
 a medium-term temporary directory in the game-specific private home
-directory, such as `~/.var/app/com.steampowered.App1234/.cache/tmp`
+directory, such as `~/.var/app/com.owc.umu.App1234/.cache/tmp`
 (this is consistent with Flatpak's behaviour).
 
 ## <a name="usually-not-shared"></a>Only shared for Steam Client

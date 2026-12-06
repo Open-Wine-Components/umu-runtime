@@ -26,9 +26,9 @@
 
 #include <ftw.h>
 
-#include "steam-runtime-tools/profiling-internal.h"
-#include "steam-runtime-tools/resolve-in-sysroot-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/profiling-internal.h"
+#include "umu-runtime-tools/resolve-in-sysroot-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "flatpak-utils-base-private.h"
 
 #include <gio/gunixinputstream.h>

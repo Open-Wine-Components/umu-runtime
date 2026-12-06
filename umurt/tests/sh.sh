@@ -17,7 +17,7 @@ for shell_script in \
         debian/tests/cross-sdk \
         debian/tests/platform \
         debian/tests/sdk \
-        debian/tests/steamrt-crossbuild-* \
+        debian/tests/umurt-crossbuild-* \
         tests/*.sh \
         tests/cross-sdk/*.t \
         tests/platform/*.t \

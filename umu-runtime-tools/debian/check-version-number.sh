@@ -15,7 +15,7 @@ unset LANGUAGE
 builddir="$1"
 expected="$2"
 
-"$builddir/bin/steam-runtime-system-info" --version > debian/version.txt
+"$builddir/bin/umu-runtime-system-info" --version > debian/version.txt
 
 case "$2" in
     (*[-a-zA-Z+~]*)

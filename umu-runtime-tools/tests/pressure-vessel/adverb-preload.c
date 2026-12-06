@@ -5,8 +5,8 @@
 
 #include <glib.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "libglnx.h"
 
 #include "adverb-preload.h"

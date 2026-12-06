@@ -1,4 +1,4 @@
-# Steam Runtime distribution assumptions
+# Umu Runtime distribution assumptions
 
 <!-- This document:
 Copyright 2022-2026 Collabora Ltd.
@@ -10,8 +10,8 @@ SPDX-License-Identifier: MIT
 ## Introduction
 
 This document describes some assumptions that are known to be made by
-the Steam Runtime, the Steam container runtime framework
-([Steam Linux Runtime][], [pressure-vessel][]),
+the Umu Runtime, the Steam container runtime framework
+([Umu Linux Runtime][], [pressure-vessel][]),
 and/or Steam itself.
 
 As a general, high-level rule of thumb, if something is true in all of
@@ -27,37 +27,37 @@ Steam games:
 - The [container runtime framework][container runtime],
     implemented in terms of containers launched by the pressure-vessel tool.
     Instances of this can be found in
-    `.../steamapps/common/SteamLinuxRuntime_4`,
-    `.../steamapps/common/SteamLinuxRuntime_sniper` and/or
-    `.../steamapps/common/SteamLinuxRuntime_soldier`.
-    [Steam Linux Runtime 4.0][steamrt4]
+    `.../steamapps/common/UmuLinuxRuntime_4`,
+    `.../steamapps/common/UmuLinuxRuntime_sniper` and/or
+    `.../steamapps/common/UmuLinuxRuntime_soldier`.
+    [Umu Linux Runtime 4.0][umurt4]
     is based on Debian 13.
-    [Steam Linux Runtime 3.0 'sniper'][sniper]
+    [Umu Linux Runtime 3.0 'sniper'][sniper]
     is based on Debian 11.
-    [Steam Linux Runtime 2.0 'soldier'][soldier]
+    [Umu Linux Runtime 2.0 'soldier'][soldier]
     is based on Debian 10.
     There is also a special-purpose container runtime used by the
     Steam Client itself,
-    [Steam Runtime 3c][steamrt3c],
+    [Umu Runtime 3c][umurt3c],
     installed in
-    `~/.steam/root/steamrt64/pv-runtime/steam-runtime-steamrt`.
+    `~/.steam/root/umurt64/pv-runtime/umu-runtime-umurt`.
 
-- The [traditional Steam Runtime][ldlp],
+- The [traditional Umu Runtime][ldlp],
     implemented in terms of `LD_LIBRARY_PATH`,
-    is only used for [Steam Runtime 1 'scout'][scout].
-    The [Legacy Steam Runtime][] packages this as a compatibility tool,
-    found in `.../steamapps/common/LegacySteamRuntime`,
+    is only used for [Umu Runtime 1 'scout'][scout].
+    The [Legacy Umu Runtime][] packages this as a compatibility tool,
+    found in `.../steamapps/common/LegacyUmuRuntime`,
     with the actual `LD_LIBRARY_PATH` runtime in
-    found in `.../steamapps/common/LegacySteamRuntime/steam-runtime`.
+    found in `.../steamapps/common/LegacyUmuRuntime/steam-runtime`.
     In the default 32-bit Steam Client,
     `~/.steam/root/ubuntu12_32/steam-runtime` is another copy of scout.
 
 To improve long-term compatibility with older native Linux games, there
 is also a special container runtime
-[`.../steamapps/common/SteamLinuxRuntime`][scout-on-soldier],
-referred to as `Steam Linux Runtime 1.0 (scout)`,
-which starts a Steam Runtime 2 'soldier' container and then uses a
-Steam Runtime 1 'scout' environment inside that container.
+[`.../steamapps/common/UmuLinuxRuntime`][scout-on-soldier],
+referred to as `Umu Linux Runtime 1.0 (scout)`,
+which starts a Umu Runtime 2 'soldier' container and then uses a
+Umu Runtime 1 'scout' environment inside that container.
 This behaves like a combination of 'soldier' and 'scout'.
 
 ## Audience
@@ -73,8 +73,8 @@ If a particular assumption is troublesome for a particular operating system,
 we can discuss whether it can be avoided.
 For example, the container runtime framework has several special cases
 intended to benefit Flatpak, Exherbo, NixOS and Guix.
-Please contact the Steam Runtime maintainers via
-[its Github issue tracker][Steam Runtime issues]
+Please contact the Umu Runtime maintainers via
+[its Github issue tracker][Umu Runtime issues]
 if a similar special-case would be beneficial.
 
 ## Execution environment
@@ -125,7 +125,7 @@ of the following sets of paths:
 * `/usr/x86_64-pc-linux-gnu/lib` and `/usr/i686-pc-linux-gnu/lib`,
     as used on Exherbo
 * more paths can be added if necessary,
-    [contact the maintainers][Steam Runtime issues]
+    [contact the maintainers][Umu Runtime issues]
 
 The container runtime assumes that the canonicalized paths of all
 libraries in those locations are below either those locations (preferred),
@@ -139,7 +139,7 @@ its list of additional library paths from one of these locations:
 * `/etc/ld-x86_64-pc-linux-gnu.path` or
     `/etc/ld-i686-pc-linux-gnu.path`, as used on Exherbo
 * more paths can be added if necessary,
-    [contact the maintainers][Steam Runtime issues]
+    [contact the maintainers][Umu Runtime issues]
 
 The glibc locale data conventionally stored in `/usr/lib/locale` is
 assumed to be found in one of the following paths:
@@ -148,7 +148,7 @@ assumed to be found in one of the following paths:
 * `/usr/x86_64-pc-linux-gnu/lib/locale` and/or
     `/usr/i686-pc-linux-gnu/lib/locale`, as used on Exherbo
 * more paths can be added if necessary,
-    [contact the maintainers][Steam Runtime issues]
+    [contact the maintainers][Umu Runtime issues]
 
 The glibc locale data conventionally stored in `/usr/share/i18n` is
 assumed to be found in that directory.
@@ -182,10 +182,10 @@ paths, for example:
 * D-Bus session bus (recommended): as described by `$DBUS_SESSION_BUS_ADDRESS`,
     or `$XDG_RUNTIME_DIR/bus`
 * PulseAudio (recommended): as described by `$PULSE_SERVER`, or see
-    `pressure-vessel/flatpak-run.c` in `steam-runtime-tools` source code
+    `pressure-vessel/flatpak-run.c` in `umu-runtime-tools` source code
     for the full search path
 * Pipewire (optional): `$XDG_RUNTIME_DIR/pipewire-0`, or see
-    `pressure-vessel/wrap-pipewire.c` in `steam-runtime-tools` source code
+    `pressure-vessel/wrap-pipewire.c` in `umu-runtime-tools` source code
     for the full search path
 
 ## ABIs
@@ -236,7 +236,7 @@ ELF interpreter:
 * `/usr/i686-pc-linux-gnu/lib/ld-linux.so.2`, as used on Exherbo
 * A path below `/gnu/store` or `/nix`
 * more paths can be added if necessary,
-    [contact the maintainers][Steam Runtime issues]
+    [contact the maintainers][Umu Runtime issues]
 
 ## Shared libraries
 
@@ -254,7 +254,7 @@ There are three ways this can happen:
     - `/etc/ld-x86_64-pc-linux-gnu.cache` or
         `/etc/ld-i686-pc-linux-gnu.cache`, as used on Exherbo
     - more paths can be added if necessary,
-        [contact the maintainers][Steam Runtime issues]
+        [contact the maintainers][Umu Runtime issues]
 3. Each executable or shared library that directly depends on the library
     can list the library's directory in its `DT_RUNPATH` ELF header
 
@@ -295,13 +295,13 @@ and `i386-linux-gnu` ABIs:
 * `libva.so.2`
 * `libvulkan.so.1`
 
-The Steam Runtime assumes that running `/sbin/ldconfig -XNv` will list
+The Umu Runtime assumes that running `/sbin/ldconfig -XNv` will list
 all of the directories that were searched while building the `ld.so`
 cache, and the libraries that they contain, in the same format that is
 used on typical distributions such as Debian.
 This command does not need to list libraries in the `LD_LIBRARY_PATH`.
 
-Normally, the Steam Runtime assumes that `/sbin/ldconfig -XNv` lists
+Normally, the Umu Runtime assumes that `/sbin/ldconfig -XNv` lists
 all library directories and libraries, both `i386` and `x86_64`.
 As an exception to this to support Exherbo, if
 `/etc/ld-x86_64-pc-linux-gnu.cache` and
@@ -312,13 +312,13 @@ then it will run
 `/usr/x86_64-pc-linux-gnu/bin/ldconfig -XNv` and
 `/usr/i686-pc-linux-gnu/bin/ldconfig -XNv` and combine their results.
 Similar exceptions for other distributions can be added if necessary
-by [opening a Steam Runtime issue][Steam Runtime issues].
+by [opening a Umu Runtime issue][Umu Runtime issues].
 
 On entry to Steam code, shared libraries that are shipped with Steam
-itself, including the Steam Runtime in
+itself, including the Umu Runtime in
 `~/.steam/root/ubuntu12_32/steam-runtime`, should **not** be in the
 `LD_LIBRARY_PATH`.
-The Steam startup scripts will add the Steam Runtime
+The Steam startup scripts will add the Umu Runtime
 to the `LD_LIBRARY_PATH` automatically, and doing this redundantly
 might cause additional problems.
 
@@ -329,16 +329,16 @@ configured so that `ld.so` will read from one of those paths).
 It is assumed to be possible to mix `i386` and `x86_64` libraries in a
 single `ld.so.cache`.
 
-The operating system should not edit the Steam Runtime in-place or
+The operating system should not edit the Umu Runtime in-place or
 attempt to disable it.
 
 For the `LD_LIBRARY_PATH`-based 'scout' runtime, the
 operating system may provide shared libraries that are newer than
-the corresponding libraries in the Steam Runtime, backwards-compatible
-with the Steam Runtime libraries, and have the same `DT_SONAME` ELF header.
+the corresponding libraries in the Umu Runtime, backwards-compatible
+with the Umu Runtime libraries, and have the same `DT_SONAME` ELF header.
 If it does, those libraries will generally be used in preference to
-the corresponding libraries in the Steam Runtime.
-For example, an operating system wishing to replace the Steam Runtime's
+the corresponding libraries in the Umu Runtime.
+For example, an operating system wishing to replace the Umu Runtime's
 `usr/lib/i386-linux-gnu/libfontconfig.so.1` with a newer or patched
 version can provide its own 32-bit (`i386`) version of
 `libfontconfig.so.1`, with an equal or newer version.
@@ -347,7 +347,7 @@ These will be used automatically.
 In general, it is not possible to "downgrade" a shared library in a
 supportable way, because this would break games' expectations.
 The operating system should not attempt to force use of a shared library
-that is an older version than the one in the Steam Runtime.
+that is an older version than the one in the Umu Runtime.
 
 In constrast to the `LD_LIBRARY_PATH`-based runtime,
 the container runtime will usually *not* use newer shared libraries,
@@ -375,7 +375,7 @@ The framework currently knows about the following pairs:
 
 For systems where `${LIB}` has an unsupported pair of expansions that are
 different for 64- and 32-bit code, please
-[contact the maintainers][Steam Runtime issues]: it is straightforward to
+[contact the maintainers][Umu Runtime issues]: it is straightforward to
 add to this list.
 
 For systems where `${LIB}` has the same expansion for 64- and 32-bit
@@ -387,7 +387,7 @@ CPUs (those that do not have all the features of Intel Haswell).
 
 ## Graphics drivers
 
-The Steam Runtime is not able to provide graphics drivers that are
+The Umu Runtime is not able to provide graphics drivers that are
 compatible with every host operating system, so the operating system
 must provide these.
 Libraries that are tightly coupled to the graphics drivers, such as
@@ -504,21 +504,21 @@ On entry to Steam code, the following environment variables should
 * `STEAM_RUNTIME` *(debug) (internal)*
 * `STEAM_RUNTIME_SCOUT` *(debug)*
 * `STEAM_RUNTIME_HEAVY` *(debug) (obsolete)*
-* `STEAM_RUNTIME_DEBUG` *(debug)*
-* `STEAM_RUNTIME_DEBUG_DIR` *(debug)*
-* `STEAM_RUNTIME_LIBRARY_PATH` *(internal)*
+* `UMU_RUNTIME_DEBUG` *(debug)*
+* `UMU_RUNTIME_DEBUG_DIR` *(debug)*
+* `UMU_RUNTIME_LIBRARY_PATH` *(internal)*
 * `STEAM_RUNTIME_PREFER_HOST_LIBRARIES` *(obsolete)*
 
 Variables marked *(debug)* can be set for development and debugging,
 but this is unsupported, and should not be done routinely by end users
 or by "official" packages.
-Variables marked *(internal)* are intended to be set by the Steam Runtime
+Variables marked *(internal)* are intended to be set by the Umu Runtime
 infrastructure, and setting them externally is likely to cause problems.
 For historical reasons, `STEAM_RUNTIME` has a mixture of both of these roles.
 
 ## Command-line tools
 
-Steam and the Steam Runtime infrastructure assume that some common
+Steam and the Umu Runtime infrastructure assume that some common
 command-line tools are available at their conventional locations:
 
 * `/bin/sh`
@@ -569,11 +569,11 @@ such as Fedora and Debian.
 
 ## Checking these assumptions
 
-The `steam-runtime-system-info` command-line tool can automatically
+The `umu-runtime-system-info` command-line tool can automatically
 check for various common issues, as well as providing information
 about the drivers, libraries, etc. that will be used.
 It is used as the implementation of several of the compatibility checks
-in Steam's *Help -> Steam Runtime Diagnostics*.
+in Steam's *Help -> Umu Runtime Diagnostics*.
 
 All of the diagnostic commands described in this section should be run
 from the same environment in which Steam will be run.
@@ -582,45 +582,45 @@ such as NixOS, these commands should be run inside that container.
 Similarly, in Flatpak, these commands should be run inside the shell
 provided by `flatpak run --command=bash com.valvesoftware.Steam`.
 
-`steam-runtime-system-info` is primarily designed to be run inside a
-Steam Runtime environment, either `LD_LIBRARY_PATH` or container.
+`umu-runtime-system-info` is primarily designed to be run inside a
+Umu Runtime environment, either `LD_LIBRARY_PATH` or container.
 
-For the scout `LD_LIBRARY_PATH` runtime, *Help -> Steam Runtime Diagnostics*
+For the scout `LD_LIBRARY_PATH` runtime, *Help -> Umu Runtime Diagnostics*
 does the equivalent of these shell commands, to enter the scout
 environment and inspect it:
 
 ```
 ~/.steam/root/ubuntu12_32/steam-runtime/setup.sh
-~/.steam/root/ubuntu12_32/steam-runtime/run.sh -- steam-runtime-system-info
+~/.steam/root/ubuntu12_32/steam-runtime/run.sh -- umu-runtime-system-info
 ```
 
 For the soldier and sniper container runtimes,
-*Help -> Steam Runtime Diagnostics* does
+*Help -> Umu Runtime Diagnostics* does
 the equivalent of this, to enter the container environment and inspect it:
 
 ```
-.../steamapps/common/SteamLinuxRuntime_soldier/run -- steam-runtime-system-info
+.../steamapps/common/UmuLinuxRuntime_soldier/run -- umu-runtime-system-info
 ```
 
-or an equivalent command for `SteamLinuxRuntime_sniper`.
+or an equivalent command for `UmuLinuxRuntime_sniper`.
 
 The output is in JSON format.
 Potential issues are diagnosed as non-empty lists labelled `issues`.
 
 To check for operating system compatibility with Steam assumptions,
-a standalone version of `steam-runtime-system-info` is available
+a standalone version of `umu-runtime-system-info` is available
 as part of the pressure-vessel tool.
-This can be downloaded as part of the `SteamLinuxRuntime_soldier`
+This can be downloaded as part of the `UmuLinuxRuntime_soldier`
 container tool, or directly from
-<https://repo.steampowered.com/pressure-vessel/snapshots/latest/>,
+<https://open-wine-components.github.io/umu-runtime/pressure-vessel/snapshots/latest/>,
 and run as:
 
 ```
-.../pressure-vessel/bin/steam-runtime-system-info
+.../pressure-vessel/bin/umu-runtime-system-info
 ```
 
 When run like this, some of the reported issues can safely be ignored,
-because the tool normally expects to be run from within a Steam Runtime
+because the tool normally expects to be run from within a Umu Runtime
 environment, but in this case it is not:
 
 * `steam-installation` -> `issues` -> `steamscript-not-in-environment`
@@ -636,15 +636,15 @@ these checks when run outside Steam.
 ## Debugging the container runtime on unusual distributions
 
 If the container runtime is not working correctly on a particular
-distribution, please contact the Steam Runtime maintainers via
-[its Github issue tracker][Steam Runtime issues]
+distribution, please contact the Umu Runtime maintainers via
+[its Github issue tracker][Umu Runtime issues]
 and provide the information requested in the issue template
-(see [Reporting SteamLinuxRuntime bugs][]).
+(see [Reporting UmuLinuxRuntime bugs][]).
 
 It is usually best to start by trying a relatively small and simple
 native Linux game, preferably a well-known free or demo game,
 by forcing it to run under the
-*Steam Linux Runtime 1.0 (scout)* compatibility tool.
+*Umu Linux Runtime 1.0 (scout)* compatibility tool.
 Some games that have been particularly useful in the past for this include:
 
 * [Floating Point][] (very small, low hardware requirements, 32-bit, OpenGL)
@@ -652,21 +652,21 @@ Some games that have been particularly useful in the past for this include:
 * [Life is Strange, episode 1][Life is Strange] (32-bit, OpenGL)
 * [Aperture Desk Job][] (64-bit, Vulkan)
 
-Setting the environment variable `STEAM_LINUX_RUNTIME_LOG=1` makes
-the Steam Linux Runtime infrastructure write more verbose output to a
+Setting the environment variable `UMU_LINUX_RUNTIME_LOG=1` makes
+the Umu Linux Runtime infrastructure write more verbose output to a
 log file, matching the pattern
-`steamapps/common/SteamLinuxRuntime_*/var/slr-*.log`.
+`steamapps/common/UmuLinuxRuntime_*/var/slr-*.log`.
 The log file's name will include the Steam app ID, if available.
 The game's standard output and standard error are also redirected to
 this log file.
-A symbolic link `steamapps/common/SteamLinuxRuntime_*/var/slr-latest.log`
+A symbolic link `steamapps/common/UmuLinuxRuntime_*/var/slr-latest.log`
 is also created, pointing to the most recently-created log.
 
-The environment variable `STEAM_LINUX_RUNTIME_VERBOSE=1` can be exported
-to make the Steam Linux Runtime even more verbose, which is useful when
+The environment variable `UMU_LINUX_RUNTIME_VERBOSE=1` can be exported
+to make the Umu Linux Runtime even more verbose, which is useful when
 debugging an issue.
 This variable does not change the logging destination: if
-`STEAM_LINUX_RUNTIME_LOG` is set to `1`, the Steam Linux Runtime will
+`UMU_LINUX_RUNTIME_LOG` is set to `1`, the Umu Linux Runtime will
 write messages to its log file, or if not, it will write messages to
 whatever standard error stream it inherits from Steam.
 
@@ -692,12 +692,12 @@ container runtime on a new distribution, in particular:
 [EGL ICD enumeration]: https://github.com/NVIDIA/libglvnd/blob/v1.4.0/src/EGL/icd_enumeration.md
 [FHS]: https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard
 [Floating Point]: https://store.steampowered.com/app/302380/Floating_Point/
-[Legacy Steam Runtime]: legacy-steam-runtime.md
+[Legacy Umu Runtime]: legacy-umu-runtime.md
 [Life is Strange]: https://store.steampowered.com/app/319630/Life_is_Strange__Episode_1/
 [Proton documentation]: https://github.com/ValveSoftware/Proton/
-[Reporting SteamLinuxRuntime bugs]: https://github.com/ValveSoftware/steam-runtime/blob/master/doc/reporting-steamlinuxruntime-bugs.md
-[Steam Linux Runtime]: container-runtime.md
-[Steam Runtime issues]: https://github.com/ValveSoftware/steam-runtime/issues
+[Reporting UmuLinuxRuntime bugs]: https://github.com/ValveSoftware/steam-runtime/blob/master/doc/reporting-steamlinuxruntime-bugs.md
+[Umu Linux Runtime]: container-runtime.md
+[Umu Runtime issues]: https://github.com/ValveSoftware/steam-runtime/issues
 [Team Fortress 2]: https://store.steampowered.com/app/440/Team_Fortress_2/
 [Vulkan Driver Interface]: https://github.com/KhronosGroup/Vulkan-Loader/blob/sdk-1.2.198/docs/LoaderDriverInterface.md
 [bubblewrap]: https://github.com/containers/bubblewrap
@@ -714,8 +714,8 @@ container runtime on a new distribution, in particular:
 [scout]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/scout/README.md
 [sniper]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/sniper/README.md
 [soldier]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/soldier/README.md
-[steamrt3c]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt3c/README.md
-[steamrt4]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt4/README.md
+[umurt3c]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt3c/README.md
+[umurt4]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt4/README.md
 [steam-runtime#791]: https://github.com/ValveSoftware/steam-runtime/issues/791
 [systemd]: https://systemd.io/
 [user namespace requirements]: https://github.com/flatpak/flatpak/wiki/User-namespace-requirements

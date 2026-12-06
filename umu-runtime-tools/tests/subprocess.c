@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include "steam-runtime-tools/subprocess-internal.h"
+#include "umu-runtime-tools/subprocess-internal.h"
 
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "test-utils.h"
 
 typedef struct
@@ -114,7 +114,7 @@ test_basic (Fixture *f,
                                             NULL,     /* emulator server */
                                             NULL,     /* envp */
                                             "/path/to/bin",
-                                            "/path/to/libexec/steam-runtime-tools-0",
+                                            "/path/to/libexec/umu-runtime-tools-0",
                                             NULL,     /* sysroot */
                                             SRT_TEST_FLAGS_NONE,
                                             NULL);   /* cwd */
@@ -124,10 +124,10 @@ test_basic (Fixture *f,
   g_assert_cmpstr (_srt_subprocess_runner_get_bin_path (runner),
                    ==, "/path/to/bin");
   g_assert_cmpstr (_srt_subprocess_runner_get_helpers_path (runner),
-                   ==, "/path/to/libexec/steam-runtime-tools-0");
+                   ==, "/path/to/libexec/umu-runtime-tools-0");
   path = _srt_subprocess_runner_resolve_helpers_path (runner, &f->error);
   g_assert_no_error (f->error);
-  g_assert_cmpstr (path, ==, "/path/to/libexec/steam-runtime-tools-0");
+  g_assert_cmpstr (path, ==, "/path/to/libexec/umu-runtime-tools-0");
   g_assert_cmpint (_srt_subprocess_runner_get_test_flags (runner),
                    ==, SRT_TEST_FLAGS_NONE);
 
@@ -141,7 +141,7 @@ test_basic (Fixture *f,
   g_assert_cmpstr (g_environ_getenv (environ_copy, "PATH"),
                    ==, g_getenv ("PATH"));
   g_assert_cmpstr (bin_path_copy, ==, "/path/to/bin");
-  g_assert_cmpstr (helpers_path_copy, ==, "/path/to/libexec/steam-runtime-tools-0");
+  g_assert_cmpstr (helpers_path_copy, ==, "/path/to/libexec/umu-runtime-tools-0");
   g_assert_cmpint (flags_copy, ==, SRT_TEST_FLAGS_NONE);
 
   /* We don't actually assert that the command is not logged, only that

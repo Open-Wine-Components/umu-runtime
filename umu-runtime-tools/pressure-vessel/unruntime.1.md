@@ -21,7 +21,7 @@ pressure-vessel-unruntime - run Steam games in a bubblewrap container
 
 # DESCRIPTION
 
-**pressure-vessel-unruntime** escapes from the Steam Runtime to run
+**pressure-vessel-unruntime** escapes from the Umu Runtime to run
 **pressure-vessel-wrap** with its own bundled libraries.
 
 # OPTIONS
@@ -142,13 +142,13 @@ in **pressure-vessel-unruntime**.
 
 # EXAMPLE
 
-    $ steam steam://install/1070560     # Steam Linux Runtime 1.0 (scout)
+    $ steam steam://install/1070560     # Umu Linux Runtime 1.0 (scout)
     $ steam steam://install/302380      # Floating Point, a small free game
     $ rm -fr ~/tmp/scout
     $ mkdir -p ~/tmp/scout
     $ tar \
         -C ~/tmp/scout \
-        -xzvf ~/.steam/steamapps/common/SteamLinuxRuntime/com.valvesoftware.SteamRuntime.Platform-amd64,i386-scout-runtime.tar.gz
+        -xzvf ~/.steam/steamapps/common/UmuLinuxRuntime/com.owc.UmuRuntime.Platform-amd64,i386-scout-runtime.tar.gz
 
 In Steam, disable all Steam compatibility tools for Floating Point, and
 set its launch options to:
@@ -164,9 +164,9 @@ In the resulting `xterm`(1), you can explore the container interactively,
 then type `"$@"` to run the game itself.
 
 For more joined-up integration with Steam, install
-Steam Linux Runtime 1.0 (scout) (`steam://install/1070560`),
+Umu Linux Runtime 1.0 (scout) (`steam://install/1070560`),
 configure a native Linux game in Steam to be run with the
-`Steam Linux Runtime 1.0 (scout)` "compatibility tool",
+`Umu Linux Runtime 1.0 (scout)` "compatibility tool",
 and reset the launch options to be empty.
 
 <!-- vim:set sw=4 sts=4 et: -->

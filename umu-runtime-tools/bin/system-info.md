@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-system-info
+title: umu-runtime-system-info
 section: 1
 ...
 
@@ -10,11 +10,11 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-system-info - examine the Steam runtime environment and diagnose potential issues
+umu-runtime-system-info - examine the Steam runtime environment and diagnose potential issues
 
 # SYNOPSIS
 
-**steam-runtime-system-info**
+**umu-runtime-system-info**
 [**--expectations** *PATH*]
 [**--verbose**]
 
@@ -30,8 +30,8 @@ steam-runtime-system-info - examine the Steam runtime environment and diagnose p
 </dt><dd>
 
 Path to a directory containing details of the libraries that are
-expected to be available. By default, _$STEAM_RUNTIME_**/usr/lib/steamrt**
-or **/usr/lib/steamrt** is used.
+expected to be available. By default, _$UMU_RUNTIME_**/usr/lib/umurt**
+or **/usr/lib/umurt** is used.
 
 </dd>
 <dt>
@@ -74,8 +74,8 @@ expected libraries that loaded successfully.
 The output is a JSON *object* (mapping, dictionary) with the following
 keys:
 
-**steam-runtime-system-info**
-:   An object describing the version of **steam-runtime-system-info** used,
+**umu-runtime-system-info**
+:   An object describing the version of **umu-runtime-system-info** used,
     with these keys:
 
     **version**
@@ -113,13 +113,13 @@ keys:
         some circumstances.
 
     **steamscript_path**
-    :   A string: if **steam-runtime-system-info** was run by Steam,
+    :   A string: if **umu-runtime-system-info** was run by Steam,
         the absolute path to the "bootstrapper" script used to launch
         Steam, typically **/usr/bin/steam** or **/usr/games/steam**.
         Otherwise, or if unavailable, it is **null**.
 
     **steamscript_version**
-    :   A string: if **steam-runtime-system-info** was run by Steam,
+    :   A string: if **umu-runtime-system-info** was run by Steam,
         the version of the "bootstrapper" script used to launch
         Steam, for example **1.0.0.66** or **1.0.0.66-2/Debian**.
         Otherwise, or if unavailable, it is **null**.
@@ -188,14 +188,14 @@ keys:
             its realpath() is not the equivalent of `~/.steam/root`.
 
 **runtime**
-:   An object describing the `LD_LIBRARY_PATH`-based Steam Runtime.
+:   An object describing the `LD_LIBRARY_PATH`-based Umu Runtime.
     The keys are strings:
 
     **path**
-    :   A string: the absolute path to the Steam Runtime.
+    :   A string: the absolute path to the Umu Runtime.
 
     **version**
-    :   The version number of the Steam Runtime, for example
+    :   The version number of the Umu Runtime, for example
         `0.20190711.3`.
 
     **ok**
@@ -209,20 +209,20 @@ keys:
         Runtime.
 
         **unknown** (or **internal-error** in older reports)
-        :   An error occurred while checking the Steam Runtime.
+        :   An error occurred while checking the Umu Runtime.
 
         **disabled**
-        :   The Steam Runtime has been explicitly disabled. This is
-            intended for use by game and Steam Runtime developers, and
+        :   The Umu Runtime has been explicitly disabled. This is
+            intended for use by game and Umu Runtime developers, and
             is not supported.
 
         **not-runtime**
         :   The **STEAM_RUNTIME** environment variable does not point
-            to a directory that looks like a Steam Runtime.
+            to a directory that looks like a Umu Runtime.
 
         **unofficial**
         :   The **STEAM_RUNTIME** environment variable points to an
-            unofficial Steam Runtime build.
+            unofficial Umu Runtime build.
 
         **unexpected-location**
         :   The **STEAM_RUNTIME** environment variable points to a Steam
@@ -234,12 +234,12 @@ keys:
             Runtime that was not the expected version.
 
         **not-in-ld-path**
-        :   The Steam Runtime does not appear in the **LD_LIBRARY_PATH**.
-            Libraries from the Steam Runtime will not be found correctly.
+        :   The Umu Runtime does not appear in the **LD_LIBRARY_PATH**.
+            Libraries from the Umu Runtime will not be found correctly.
 
         **not-in-path**
-        :   The Steam Runtime does not appear in the **PATH**.
-            Executables from the Steam Runtime will not be found correctly.
+        :   The Umu Runtime does not appear in the **PATH**.
+            Executables from the Umu Runtime will not be found correctly.
 
         **not-in-environment**
         :   The **STEAM_RUNTIME** environment variable is not set.
@@ -251,22 +251,22 @@ keys:
             in particular the Mesa graphics drivers.
 
         **on-network-filesystem**
-        :   The Steam Runtime is stored on a networked filesystem,
+        :   The Umu Runtime is stored on a networked filesystem,
             which might make metadata operations unexpectedly slow.
 
         **on-non-unix-filesystem**
-        :   The Steam Runtime is stored on a non-Unix filesystem
+        :   The Umu Runtime is stored on a non-Unix filesystem
             which might not preserve permissions, ownership and other metadata.
 
         **on-unknown-filesystem**
-        :   The Steam Runtime is stored on a filesystem not known
+        :   The Umu Runtime is stored on a filesystem not known
             to the diagnostic tool, or a virtual filesystem
             such as FUSE or overlayfs which could be backed
             by an unknown underlying filesystem.
 
     **overrides**
     :   An object representing the libraries that have been
-        overridden when the Steam Runtime is running in a
+        overridden when the Umu Runtime is running in a
         `pressure-vessel` container.
         These libraries are taken from the host system, instead of being
         taken from the container like all other libraries.
@@ -282,9 +282,9 @@ keys:
 
     **pinned_libs_32**
     :   An object representing the `i386-linux-gnu` libraries that have been
-        "pinned" when the Steam Runtime is running in an
+        "pinned" when the Umu Runtime is running in an
         `LD_LIBRARY_PATH`-based environment.
-        These libraries are taken from the Steam Runtime, even if a library
+        These libraries are taken from the Umu Runtime, even if a library
         of the same SONAME exists on the host system.
 
         **list**
@@ -298,27 +298,27 @@ keys:
 
     **pinned_libs_64**
     :   An object representing the `x86_64-linux-gnu` libraries that have been
-        "pinned" when the Steam Runtime is running in an
+        "pinned" when the Umu Runtime is running in an
         `LD_LIBRARY_PATH`-based environment.
         The format is the same as for **pinned_libs_32**.
 
 **os-release**
 :   An object describing the operating system or container in which
-    **steam-runtime-system-info** was run. The keys and values are
+    **umu-runtime-system-info** was run. The keys and values are
     strings, and any field that is not known is omitted.
 
-    If **steam-runtime-system-info** is run under a user-space emulation
+    If **umu-runtime-system-info** is run under a user-space emulation
     framework such as FEX-Emu, then the information shown here will reflect
     the execution environment that is presented to programs of the same
-    architecture as **steam-runtime-system-info**, which is not necessarily
+    architecture as **umu-runtime-system-info**, which is not necessarily
     the same as the machine on which the emulator is running.
     Information about the real machine, if available, is shown in
     **virtualization** → **host** → **os-release**.
 
     **id**
     :   A short lower-case string identifying the operating system,
-        for example **debian** or **arch**. In a Steam Runtime
-        chroot or container this will be **steamrt**.
+        for example **debian** or **arch**. In a Umu Runtime
+        chroot or container this will be **umurt**.
 
         This is the **ID** from **os-release**(5).
         If **os-release**(5) is not available, future versions of this
@@ -326,7 +326,7 @@ keys:
 
     **id_like**
     :   An array of short lower-case strings identifying operating systems
-        that this one was derived from. For example, Steam Runtime 1 'scout'
+        that this one was derived from. For example, Umu Runtime 1 'scout'
         is derived from Ubuntu, which is itself derived from Debian, so
         in a scout chroot or container this will be **["ubuntu", "debian"]**.
 
@@ -359,7 +359,7 @@ keys:
     **version_id**
     :   A short machine-readable string identifying the operating system,
         for example **10** for Debian 10 'buster'. In a
-        Steam Runtime 1 'scout' chroot or container this will be **1**.
+        Umu Runtime 1 'scout' chroot or container this will be **1**.
         In rolling releases like Debian testing/unstable and Arch Linux,
         this is likely to be omitted. It is not guaranteed to be numeric.
 
@@ -370,7 +370,7 @@ keys:
     **version_codename**
     :   A short string identifying the operating system release codename,
         for example **buster** for Debian 10 'buster'. In a
-        Steam Runtime 1 'scout' chroot or container this will be **scout**
+        Umu Runtime 1 'scout' chroot or container this will be **scout**
         if present.
 
         In rolling releases like Debian testing/unstable and Arch Linux,
@@ -389,8 +389,8 @@ keys:
         systems with only non-image-based installation methods this will
         usually be omitted.
 
-        In a Steam Runtime 1 'scout' chroot or container, if present this
-        identifies the Steam Runtime build on which the chroot or container
+        In a Umu Runtime 1 'scout' chroot or container, if present this
+        identifies the Umu Runtime build on which the chroot or container
         is based, such as **0.20190926.0** for an official build or
         **tools-test-0.20190926.0** for an unofficial build (but, again, it
         might have been upgraded since then).
@@ -401,9 +401,9 @@ keys:
     :   A short machine-readable string identifying the variant or edition
         of the operating system, such as **workstation**.
 
-        In a Steam Runtime 1 'scout' chroot or container built from a
+        In a Umu Runtime 1 'scout' chroot or container built from a
         Flatpak-style runtime, this will currently be something like
-        **com.valvesoftware.steamruntime.platform-amd64_i386-scout**.
+        **com.owc.umuruntime.platform-amd64_i386-scout**.
 
         This is the **VARIANT_ID** from **os-release**(5).
 
@@ -411,7 +411,7 @@ keys:
     :   A human-readable string identifying the variant or edition
         of the operating system, such as **Workstation Edition**.
 
-        In a Steam Runtime 1 'scout' chroot or container built from a
+        In a Umu Runtime 1 'scout' chroot or container built from a
         Flatpak-style runtime, this will usually be **Platform** or **SDK**.
 
         This is the **VARIANT** from **os-release**(5).
@@ -956,14 +956,14 @@ keys:
         in the expected location.
         This indicates that either locale data is not installed, or this
         operating system does not put it in the expected location.
-        The Steam Runtime might be unable to generate extra locales if needed.
+        The Umu Runtime might be unable to generate extra locales if needed.
 
     **i18n-locales-en-us-missing**
     :   The **locales/en_US** file describing the USA English locale was
         not found in the expected location. This indicates that either
         locale data is not installed, or this operating system does not
         put it in the expected location, or only a partial set of locale
-        source data is available. The Steam Runtime will be unable to
+        source data is available. The Umu Runtime will be unable to
         generate extra locales if needed.
 
 **locales**
@@ -1305,7 +1305,7 @@ keys:
 # EXIT STATUS
 
 0
-:   **steam-runtime-system-info** ran successfully. Note that this does
+:   **umu-runtime-system-info** ran successfully. Note that this does
     not mean that Steam games will run successfully: inspect the JSON
     output to see whether there are problems.
 
@@ -1314,14 +1314,14 @@ Nonzero
 
 # EXAMPLES
 
-To examine the Steam Runtime:
+To examine the Umu Runtime:
 
     $ ~/.local/share/Steam/ubuntu12_32/steam-runtime/setup.sh
     Pins up-to-date!
     $ env \
     PATH="$(~/.local/share/Steam/ubuntu12_32/steam-runtime/setup.sh --print-bin-path):$PATH" \
     ~/.local/share/Steam/ubuntu12_32/steam-runtime/run.sh \
-    steam-runtime-system-info
+    umu-runtime-system-info
 
 Or change the launch options for a Steam game to:
 
@@ -1329,7 +1329,7 @@ Or change the launch options for a Steam game to:
 
 then launch the game, and in the resulting **xterm**, run
 
-    $ steam-runtime-system-info
+    $ umu-runtime-system-info
 
 (Note that Steam will not consider the game to have exited until the
 **xterm** is closed.)

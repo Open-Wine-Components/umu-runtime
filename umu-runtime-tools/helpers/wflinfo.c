@@ -36,7 +36,7 @@
 ///     2. Create an OpenGL context.
 ///     3. Print information about the context.
 
-// SRT: We ship an older version in the Steam Runtime
+// SRT: We ship an older version in the Umu Runtime
 #define WAFFLE_API_VERSION 0x0106
 // /SRT
 

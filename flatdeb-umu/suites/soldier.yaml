@@ -2,8 +2,8 @@
 # Copyright 2017-2026 Collabora Ltd.
 # SPDX-License-Identifier: MIT
 additional_base_packages:
-  - steamrt-archive-keyring
-  - steamrt-customizations
+  - umurt-archive-keyring
+  - umurt-customizations
 apt_components:
   - main
   - contrib
@@ -37,34 +37,34 @@ sources:
 
   # Extra source code from older Debian, referenced by Built-Using
   - label: extra-source
-    build_apt_uri: http://repo.steampowered.com/steamrt2/extra-source
-    apt_uri: https://repo.steampowered.com/steamrt2/extra-source
+    build_apt_uri: https://open-wine-components.github.io/umu-runtime/umurt2/extra-source
+    apt_uri: https://open-wine-components.github.io/umu-runtime/umurt2/extra-source
     apt_suite: buster-extra-source
     deb: false
     deb-src: true
     keyrings:
       - '8abddd96-valve-archive-steamos-release-key.gpg'
-      - 'c948c57e-steam-runtime-2025.gpg'
+      - 'c948c57e-umu-runtime-2025.gpg'
     final_keyrings:
-      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+      - /usr/share/keyrings/umurt-archive-keyring.gpg
 
-  - label: steamrt
-    build_apt_uri: 'http://repo.steampowered.com/steamrt2/apt'
-    apt_uri: 'https://repo.steampowered.com/steamrt2/apt'
+  - label: umurt
+    build_apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt2/apt'
+    apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt2/apt'
     keyrings:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
-      - 'c948c57e-steam-runtime-2025.gpg'
+      - 'c948c57e-umu-runtime-2025.gpg'
     final_keyrings:
-      - /usr/share/keyrings/steamrt-archive-keyring.gpg
-  - label: steamrt-runtime-overlay
-    build_apt_uri: 'http://repo.steampowered.com/steamrt2/apt'
-    apt_uri: 'https://repo.steampowered.com/steamrt2/apt'
+      - /usr/share/keyrings/umurt-archive-keyring.gpg
+  - label: umurt-runtime-overlay
+    build_apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt2/apt'
+    apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt2/apt'
     apt_suite: soldier-runtime-overlay
     keyrings:
       - 'd0bbf5ae-valve-archive-builder.gpg'
       - '8abddd96-valve-archive-steamos-release-key.gpg'
-      - 'c948c57e-steam-runtime-2025.gpg'
+      - 'c948c57e-umu-runtime-2025.gpg'
     final_keyrings:
-      - /usr/share/keyrings/steamrt-archive-keyring.gpg
+      - /usr/share/keyrings/umurt-archive-keyring.gpg
 ...

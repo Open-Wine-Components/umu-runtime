@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-check-requirements
+title: umu-runtime-check-requirements
 section: 1
 ...
 
@@ -10,11 +10,11 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-check-requirements - perform checks to ensure that the Steam client requirements are met
+umu-runtime-check-requirements - perform checks to ensure that the Steam client requirements are met
 
 # SYNOPSIS
 
-**steam-runtime-check-requirements**
+**umu-runtime-check-requirements**
 
 # DESCRIPTION
 
@@ -55,7 +55,7 @@ Unstructured diagnostic messages appear on standard error.
 # EXIT STATUS
 
 0
-:   **steam-runtime-check-requirements** ran successfully and all the Steam
+:   **umu-runtime-check-requirements** ran successfully and all the Steam
     client requirements are met.
 
 71 (`EX_OSERR` from `sysexits.h`)

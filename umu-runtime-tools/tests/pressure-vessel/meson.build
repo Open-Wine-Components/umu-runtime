@@ -53,7 +53,7 @@ foreach helper : helpers
       gio_unix,
       json_glib,
       libglnx_dep,
-      test_utils_static_libsteamrt_dep,
+      test_utils_static_libumurt_dep,
     ],
     link_with : [
       pressure_vessel_utils,
@@ -110,9 +110,9 @@ foreach test_info : compiled_tests
     dependencies : [
       gio_unix,
       libglnx_dep,
-      # Keep libsteamrt_dep at the bottom to avoid linking errors with Scout
+      # Keep libumurt_dep at the bottom to avoid linking errors with Scout
       pv_dep,
-      test_utils_static_libsteamrt_dep,
+      test_utils_static_libumurt_dep,
     ],
     include_directories : pv_include_dirs,
     install : get_option('installed_tests'),
@@ -173,7 +173,7 @@ if get_option('installed_tests')
   )
 
   # This file is used in .gitlab-ci.yml to enumerate the available tests
-  # without having to rebuild all of steam-runtime-tools on each host OS
+  # without having to rebuild all of umu-runtime-tools on each host OS
   test_conf = configuration_data()
   test_conf.set('TESTS', '\n'.join(containers_tests))
   configure_file(

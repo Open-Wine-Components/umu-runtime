@@ -100,7 +100,7 @@ int main (int argc,
              * inspired by `ostree --version` and `docker version` */
             printf (
                 "%s:\n"
-                " Package: steam-runtime-tools\n"
+                " Package: umu-runtime-tools\n"
                 " Version: %s\n",
                 argv[0], VERSION);
             return 0;

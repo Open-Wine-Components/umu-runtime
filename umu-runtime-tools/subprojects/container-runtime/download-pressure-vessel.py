@@ -24,7 +24,7 @@ logger = logging.getLogger('download-pressure-vessel')
 
 
 DEFAULT_PRESSURE_VESSEL_URI = (
-    'https://repo.steampowered.com/pressure-vessel/snapshots'
+    'https://open-wine-components.github.io/umu-runtime/pressure-vessel/snapshots'
 )
 
 
@@ -35,7 +35,7 @@ class InvocationError(Exception):
 class PressureVesselRelease:
     @staticmethod
     def check_valid_version(v: str) -> None:
-        # This is the same rule used to validate Steam Runtime version numbers
+        # This is the same rule used to validate Umu Runtime version numbers
         if not v or not v[0].isdigit():
             raise ValueError(
                 f'PV version {v!r} does not start with a digit'
@@ -52,7 +52,7 @@ class PressureVesselRelease:
 
     @staticmethod
     def check_valid_alias(a: str) -> None:
-        # This is the same rule used to validate Steam Runtime aliases,
+        # This is the same rule used to validate Umu Runtime aliases,
         # although in practice we're unlikely to create aliases other
         # than 'latest' for pressure-vessel
         if not a or not a[0].isalpha():

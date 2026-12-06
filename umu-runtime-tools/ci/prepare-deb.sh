@@ -21,21 +21,21 @@ chmod +x /usr/sbin/policy-rc.d
 echo "Acquire::Languages \"none\";" > /etc/apt/apt.conf.d/90nolanguages
 echo 'force-unsafe-io' > /etc/dpkg/dpkg.cfg.d/autopkgtest
 
-if [ -e "$STEAMRT_CI_APT_AUTH_CONF" ]; then
+if [ -e "$UMURT_CI_APT_AUTH_CONF" ]; then
     # We can't use /etc/apt/auth.conf.d in scout, only in >= soldier.
     # It can be root:root in apt >= 1.5~beta2 (>= soldier) or in
     # apt << 1.1~exp8 (scout).
-    chown root:root "$STEAMRT_CI_APT_AUTH_CONF"
-    chmod 0600 "$STEAMRT_CI_APT_AUTH_CONF"
+    chown root:root "$UMURT_CI_APT_AUTH_CONF"
+    chmod 0600 "$UMURT_CI_APT_AUTH_CONF"
 
     # shellcheck source=/dev/null
     case "$(. /usr/lib/os-release; echo "${VERSION_CODENAME-${VERSION}}")" in
         (*scout*)
-            ln -fns "$STEAMRT_CI_APT_AUTH_CONF" /etc/apt/auth.conf
+            ln -fns "$UMURT_CI_APT_AUTH_CONF" /etc/apt/auth.conf
             ;;
         (*)
             install -d /etc/apt/auth.conf.d
-            ln -fns "$STEAMRT_CI_APT_AUTH_CONF" /etc/apt/auth.conf.d/ci.conf
+            ln -fns "$UMURT_CI_APT_AUTH_CONF" /etc/apt/auth.conf.d/ci.conf
             ;;
     esac
 fi
@@ -45,14 +45,14 @@ trust_ci_key_globally=
 
 # shellcheck source=/dev/null
 suite="$(. /usr/lib/os-release; echo "${VERSION_CODENAME-${VERSION}}")"
-steamrt_n="$suite"
+umurt_n="$suite"
 
 case "$suite" in
     (soldier)
         if [ -n "${SOLDIER_APT_SOURCES_FILE-}" ]; then
             cp "${SOLDIER_APT_SOURCES_FILE}" /etc/apt/sources.list
         fi
-        steamrt_n=steamrt2
+        umurt_n=umurt2
         trust_ci_key_globally=1
         ;;
 
@@ -60,26 +60,26 @@ case "$suite" in
         if [ -n "${SNIPER_APT_SOURCES_FILE-}" ]; then
             cp "${SNIPER_APT_SOURCES_FILE}" /etc/apt/sources.list
         fi
-        steamrt_n=steamrt3
+        umurt_n=umurt3
         trust_ci_key_globally=1
         ;;
 
-    (steamrt3c)
-        if [ -n "${STEAMRT3C_APT_SOURCES_FILE-}" ]; then
-            cp "${STEAMRT3C_APT_SOURCES_FILE}" /etc/apt/sources.list
+    (umurt3c)
+        if [ -n "${UMURT3C_APT_SOURCES_FILE-}" ]; then
+            cp "${UMURT3C_APT_SOURCES_FILE}" /etc/apt/sources.list
         fi
         trust_ci_key_globally=1
         ;;
 
-    (steamrt4)
-        if [ -n "${STEAMRT4_APT_SOURCES_FILE-}" ]; then
-            cp "${STEAMRT4_APT_SOURCES_FILE}" /etc/apt/sources.list
+    (umurt4)
+        if [ -n "${UMURT4_APT_SOURCES_FILE-}" ]; then
+            cp "${UMURT4_APT_SOURCES_FILE}" /etc/apt/sources.list
         fi
         ;;
 
-    (steamrt5)
-        if [ -n "${STEAMRT5_APT_SOURCES_FILE-}" ]; then
-            cp "${STEAMRT5_APT_SOURCES_FILE}" /etc/apt/sources.list
+    (umurt5)
+        if [ -n "${UMURT5_APT_SOURCES_FILE-}" ]; then
+            cp "${UMURT5_APT_SOURCES_FILE}" /etc/apt/sources.list
         fi
         ;;
 
@@ -90,7 +90,7 @@ case "$suite" in
         # scout needs some special-cases for its beta suite,
         # but the beta is configured in ci/scout.sources.list anyway
         add_beta=
-        steamrt_n=steamrt1
+        umurt_n=umurt1
         suite=scout
         trust_ci_key_globally=1
 
@@ -100,18 +100,18 @@ case "$suite" in
         update-alternatives --set cpp-bin /usr/bin/cpp-4.6
         ;;
 
-    (steamrt[0-9]*)
+    (umurt[0-9]*)
         ;;
 
     (*)
-        # Assumed to be Debian or Ubuntu rather than the Steam Runtime
+        # Assumed to be Debian or Ubuntu rather than the Umu Runtime
         add_beta=
-        steamrt_n=
+        umurt_n=
         ;;
 esac
 
 case "$suite" in
-    (steamrt3c)
+    (umurt3c)
         # Workaround for https://bugs.debian.org/1147093
         sed -i -e '/bullseye-security/d' /etc/apt/sources.list
         # If the file contents came from a CI variable,
@@ -132,29 +132,29 @@ esac
 # Because we're using beta Docker images, we won't necessarily be able to
 # install build-dependencies without multiarch skew unless we add the beta
 # apt sources as well
-if [ -n "$add_beta" ] && [ -n "$steamrt_n" ]; then
+if [ -n "$add_beta" ] && [ -n "$umurt_n" ]; then
     echo "deb" \
-        "[signed-by=/usr/share/keyrings/steamrt-archive-keyring.gpg]" \
-        "https://repo.steampowered.com/$steamrt_n/apt" \
+        "[signed-by=/usr/share/keyrings/umurt-archive-keyring.gpg]" \
+        "https://open-wine-components.github.io/umu-runtime/$umurt_n/apt" \
         "${suite}_beta main contrib non-free" \
-        > /etc/apt/sources.list.d/steamrt-beta.list
+        > /etc/apt/sources.list.d/umurt-beta.list
 fi
 
-if [ -n "$steamrt_n" ] && [ -n "${STEAMRT_CI_APT_PGP_TRUSTED_FILE}" ]; then
+if [ -n "$umurt_n" ] && [ -n "${UMURT_CI_APT_PGP_TRUSTED_FILE}" ]; then
     if [ -n "$trust_ci_key_globally" ]; then
         mkdir -p /etc/apt/trusted.gpg.d/
         gpg --dearmor \
-            < "${STEAMRT_CI_APT_PGP_TRUSTED_FILE}" \
-            > /etc/apt/trusted.gpg.d/steamrt-ci.gpg
+            < "${UMURT_CI_APT_PGP_TRUSTED_FILE}" \
+            > /etc/apt/trusted.gpg.d/umurt-ci.gpg
     fi
 
-    # STEAMRT4_APT_SOURCES_FILE, etc. are assumed to use
-    # [signed-by=/etc/apt/keyrings/steamrt-ci.gpg]
+    # UMURT4_APT_SOURCES_FILE, etc. are assumed to use
+    # [signed-by=/etc/apt/keyrings/umurt-ci.gpg]
     # where necessary
     mkdir -p /etc/apt/keyrings/
     gpg --dearmor \
-        < "${STEAMRT_CI_APT_PGP_TRUSTED_FILE}" \
-        > /etc/apt/keyrings/steamrt-ci.gpg
+        < "${UMURT_CI_APT_PGP_TRUSTED_FILE}" \
+        > /etc/apt/keyrings/umurt-ci.gpg
 fi
 
 apt-get -y update

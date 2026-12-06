@@ -25,11 +25,11 @@
 
 #include <libglnx.h>
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include <steam-runtime-tools/glib-backports-internal.h>
-#include <steam-runtime-tools/json-glib-backports-internal.h>
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/json-glib-backports-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 
 #include <glib.h>
 #include <glib/gstdio.h>
@@ -127,7 +127,7 @@ libraries_presence (Fixture *f,
   g_autofree gchar *expectations_in = g_build_filename (f->srcdir, "expectations", NULL);
   const gchar *argv[] =
     {
-      "steam-runtime-system-info", "--expectations", expectations_in, NULL
+      "umu-runtime-system-info", "--expectations", expectations_in, NULL
     };
 
   result = g_spawn_sync (NULL,    /* working directory */
@@ -255,7 +255,7 @@ libraries_missing (Fixture *f,
   g_autofree gchar *expectations_in = g_build_filename (f->srcdir, "expectations_with_missings", NULL);
   const gchar *argv[] =
     {
-      "steam-runtime-system-info", "--expectations", expectations_in, NULL
+      "umu-runtime-system-info", "--expectations", expectations_in, NULL
     };
 
   result = g_spawn_sync (NULL,    /* working directory */
@@ -363,7 +363,7 @@ libraries_presence_verbose (Fixture *f,
       /* We assert that there was nothing on stderr, so don't let
        * g_debug() break that assumption */
       "env", "G_MESSAGES_DEBUG=",
-      "steam-runtime-system-info", "--expectations", expectations_in, "--verbose", NULL
+      "umu-runtime-system-info", "--expectations", expectations_in, "--verbose", NULL
     };
 
   result = g_spawn_sync (NULL,    /* working directory */
@@ -420,7 +420,7 @@ libraries_presence_verbose (Fixture *f,
 }
 
 /*
- * Test `steam-runtime-system-info` with no additional arguments
+ * Test `umu-runtime-system-info` with no additional arguments
  */
 static void
 no_arguments (Fixture *f,
@@ -434,7 +434,7 @@ no_arguments (Fixture *f,
   g_autoptr(GError) error = NULL;
   g_autofree gchar *output = NULL;
   g_autoptr(SrtSystemInfo) info = srt_system_info_new (NULL);
-  const gchar *argv[] = { "steam-runtime-system-info", NULL };
+  const gchar *argv[] = { "umu-runtime-system-info", NULL };
 
   result = g_spawn_sync (NULL,    /* working directory */
                          (gchar **) argv,
@@ -499,7 +499,7 @@ steam_presence (Fixture *f,
   const gchar *script_path_member = NULL;
   const gchar *script_version = NULL;
   const gchar *version = NULL;
-  const gchar *argv[] = { "steam-runtime-system-info", NULL };
+  const gchar *argv[] = { "umu-runtime-system-info", NULL };
   FakeHome *fake_home;
 
   fake_home = fake_home_new (NULL);
@@ -621,7 +621,7 @@ steam_issues (Fixture *f,
   const gchar *script_path = NULL;
   const gchar *script_version = NULL;
   const gchar *version = NULL;
-  const gchar *argv[] = { "steam-runtime-system-info", NULL };
+  const gchar *argv[] = { "umu-runtime-system-info", NULL };
   FakeHome *fake_home;
   size_t i, n;
   SrtRuntimeIssues runtime_issues = SRT_RUNTIME_ISSUES_NONE;
@@ -629,7 +629,7 @@ steam_issues (Fixture *f,
   fake_home = fake_home_new (NULL);
   fake_home->create_pinning_libs = FALSE;
   fake_home->create_steam_symlink = FALSE;
-  fake_home->create_steamrt_files = FALSE;
+  fake_home->create_umurt_files = FALSE;
   fake_home_create_structure (fake_home);
 
   fake_home->env = g_environ_unsetenv (fake_home->env, "STEAMSCRIPT");
@@ -762,7 +762,7 @@ json_parsing (Fixture *f,
       g_autofree gchar *expectation = NULL;
       g_auto(GStrv) envp = NULL;
       g_autoptr(GError) error = NULL;
-      const gchar *argv[] = { "steam-runtime-system-info", "--verbose", NULL };
+      const gchar *argv[] = { "umu-runtime-system-info", "--verbose", NULL };
 
       g_test_message ("%s: input=%s output=%s", test->description, test->input_name, test->output_name);
 
@@ -798,7 +798,7 @@ json_parsing (Fixture *f,
 }
 
 /*
- * Test `steam-runtime-system-info --help` and `--version`.
+ * Test `umu-runtime-system-info --help` and `--version`.
  */
 static void
 test_help_and_version (Fixture *f,
@@ -812,7 +812,7 @@ test_help_and_version (Fixture *f,
   const gchar *argv[] = {
       "env",
       "LC_ALL=C",
-      "steam-runtime-system-info",
+      "umu-runtime-system-info",
       "--version",
       NULL
   };
@@ -894,7 +894,7 @@ test_unblocks_sigchld (Fixture *f,
       "--",
       "env",
       "G_DEBUG=fatal_criticals",
-      "steam-runtime-system-info",
+      "umu-runtime-system-info",
       "--expectations",
       expectations_in,
       NULL

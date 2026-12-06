@@ -25,15 +25,15 @@
 # TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-id_prefix: com.valvesoftware.SteamRuntime
+id_prefix: com.owc.UmuRuntime
 toolbx: true
 
 add_packages_multiarch:
-  - steamrt-container-host-compat
-  - steamrt-libs
+  - umurt-container-host-compat
+  - umurt-libs
 
 add_packages:
-  - steamrt-container
+  - umurt-container
 
   # This needs to be installed to be able to remove sudo
   - sysv-rc
@@ -41,10 +41,10 @@ add_packages:
 post_script: |
   set -eux
 
-  if [ -d /usr/lib/steamrt/hooks/runtime.d ]; then
-    run-parts -v /usr/lib/steamrt/hooks/runtime.d
+  if [ -d /usr/lib/umurt/hooks/runtime.d ]; then
+    run-parts -v /usr/lib/umurt/hooks/runtime.d
   else
-    echo WARNING: remove fallback for older steamrt metapackage
+    echo WARNING: remove fallback for older umurt metapackage
     # TODO: remove this fallback
 
   if ! [ -L /bin ]; then
@@ -61,14 +61,14 @@ post_script: |
   test -d /usr/lib/locale
   test -d /usr/share/i18n
   test -d /usr/share/libdrm
-  if dpkg-query -W steamrt-container-host-compat:amd64; then
+  if dpkg-query -W umurt-container-host-compat:amd64; then
     test -d /usr/lib64
     test -d /usr/lib64/gconv
     test -d /usr/lib64/locale
     test -d /usr/lib/x86_64-linux-gnu/gconv
     # Arch Linux uses a non-standard ELF interpreter for some binaries in
     # the glibc package. We can't create this from
-    # steamrt-container-host-compat, because that breaks dpkg-shlibdeps.
+    # umurt-container-host-compat, because that breaks dpkg-shlibdeps.
     ln -fns /lib64/ld-linux-x86-64.so.2 /usr/lib/ld-linux-x86-64.so.2
     if ! [ -e /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 ] \
       && ! [ -L /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 ] \
@@ -79,7 +79,7 @@ post_script: |
     fi
     test -e /usr/x86_64-pc-linux-gnu/lib/ld-linux-x86-64.so.2
   fi
-  if dpkg-query -W steamrt-container-host-compat:i386; then
+  if dpkg-query -W umurt-container-host-compat:i386; then
     test -d /usr/lib32
     test -d /usr/lib32/gconv
     test -d /usr/lib32/locale
@@ -107,10 +107,10 @@ platform:
   post_script: |
     set -eux
 
-    if [ -d /usr/lib/steamrt/hooks/platform.d ]; then
-      run-parts -v /usr/lib/steamrt/hooks/platform.d
+    if [ -d /usr/lib/umurt/hooks/platform.d ]; then
+      run-parts -v /usr/lib/umurt/hooks/platform.d
     else
-      echo WARNING: remove fallback for older steamrt metapackage
+      echo WARNING: remove fallback for older umurt metapackage
       # TODO: remove this fallback
 
     if [ -x /usr/bin/python3.5 ] && ! [ -e /usr/bin/python3 ]; then
@@ -120,29 +120,29 @@ platform:
     fi
 
   minimize_script: |
-    if [ -d /usr/lib/steamrt/hooks/platform-minimize.d ]; then
-      run-parts -v /usr/lib/steamrt/hooks/platform-minimize.d
+    if [ -d /usr/lib/umurt/hooks/platform-minimize.d ]; then
+      run-parts -v /usr/lib/umurt/hooks/platform-minimize.d
     fi
 
 sdk:
   add_packages_multiarch:
-    - steamrt-libdebug:
+    - umurt-libdebug:
         debug_symbols: true
-    - steamrt-libdevel
+    - umurt-libdevel
 
   add_packages:
-    - steamrt-dev
-    - steamrt-libdebug-non-multiarch:
+    - umurt-dev
+    - umurt-libdebug-non-multiarch:
         debug_symbols: true
-    - steamrt-libdevel-non-multiarch
+    - umurt-libdevel-non-multiarch
 
   post_script: |
     set -eux
 
-    if [ -d /usr/lib/steamrt/hooks/sdk.d ]; then
-      run-parts -v /usr/lib/steamrt/hooks/sdk.d
+    if [ -d /usr/lib/umurt/hooks/sdk.d ]; then
+      run-parts -v /usr/lib/umurt/hooks/sdk.d
     else
-      echo WARNING: remove fallback for older steamrt metapackage
+      echo WARNING: remove fallback for older umurt metapackage
       # TODO: remove this fallback
 
     for bin in \

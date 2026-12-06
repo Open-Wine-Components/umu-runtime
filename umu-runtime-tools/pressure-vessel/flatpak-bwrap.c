@@ -48,7 +48,7 @@
 #include "flatpak-utils-private.h"
 #include "flatpak-utils-base-private.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
 static void
 clear_fd (gpointer data)

@@ -16,7 +16,7 @@ if [ -n "${IMAGES_DOWNLOAD_URL-}" ] && [ -n "${IMAGES_DOWNLOAD_CREDENTIAL-}" ]; 
     suites="scout soldier"
     set -- \
         --credential-env IMAGES_DOWNLOAD_CREDENTIAL \
-        --images-uri "${IMAGES_DOWNLOAD_URL}"/steamrt-SUITE/snapshots \
+        --images-uri "${IMAGES_DOWNLOAD_URL}"/umurt-SUITE/snapshots \
         ${NULL+}
 else
     suites="scout=latest-steam-client-public-beta soldier=latest-container-runtime-public-beta"

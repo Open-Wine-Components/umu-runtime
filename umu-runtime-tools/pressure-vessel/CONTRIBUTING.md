@@ -37,7 +37,7 @@ It's OK to depend on these from the host system:
         This version is available in (at least) Debian 8+, Ubuntu 16.04+,
         RHEL 8+, openSUSE 42.1+, SteamOS 2+.
   * GNU libc
-      - glibc 2.15 (SteamRT 1 'scout', Ubuntu 12.04 'precise') is
+      - glibc 2.15 (UmuRT 1 'scout', Ubuntu 12.04 'precise') is
         a hard dependency, and we currently compile against this version
         This version is available in (at least) Debian 8+, Ubuntu 12.04+,
         RHEL 7+, openSUSE 42.1+, SteamOS 1+.
@@ -52,7 +52,7 @@ It's OK to depend on these from the host system:
     on Debian, runtime-configurable but not required by default on Arch)
       - It can be the version bundled in Flatpak, or standalone
 
-We bundle libraries from the Steam Runtime 1 'scout' for other
+We bundle libraries from the Umu Runtime 1 'scout' for other
 dependencies. See `build-relocatable-install.py` for those. This means
 we can only rely on those libraries being at least as new as the ones
 in scout, which are pretty old.

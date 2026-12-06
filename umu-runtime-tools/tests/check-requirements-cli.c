@@ -23,11 +23,11 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <libglnx.h>
 
-#include <steam-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
 
 #include <glib.h>
 #include <glib/gstdio.h>
@@ -96,7 +96,7 @@ test_arguments_validation (Fixture *f,
   GError *error = NULL;
   gchar *output = NULL;
   gchar *diagnostics = NULL;
-  const gchar *argv[] = { "steam-runtime-check-requirements", NULL, NULL };
+  const gchar *argv[] = { "umu-runtime-check-requirements", NULL, NULL };
 
   ret = g_spawn_sync (NULL,    /* working directory */
                       (gchar **) argv,
@@ -176,7 +176,7 @@ test_arguments_validation (Fixture *f,
 }
 
 /*
- * Test `steam-runtime-check-requirements --help` and `--version`.
+ * Test `umu-runtime-check-requirements --help` and `--version`.
  */
 static void
 test_help_and_version (Fixture *f,
@@ -190,7 +190,7 @@ test_help_and_version (Fixture *f,
   const gchar *argv[] = {
       "env",
       "LC_ALL=C",
-      "steam-runtime-check-requirements",
+      "umu-runtime-check-requirements",
       "--version",
       NULL
   };

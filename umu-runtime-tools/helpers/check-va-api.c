@@ -38,7 +38,7 @@
 #include <va/va.h>
 #include <va/va_x11.h>
 
-#include "steam-runtime-tools/libc-utils-internal.h"
+#include "umu-runtime-tools/libc-utils-internal.h"
 
 static void
 clear_display (Display **displayp)
@@ -601,7 +601,7 @@ main (int argc,
              * inspired by `ostree --version` and `docker version` */
             printf (
                 "%s:\n"
-                " Package: steam-runtime-tools\n"
+                " Package: umu-runtime-tools\n"
                 " Version: %s\n",
                 argv[0], VERSION);
             return 0;

@@ -30,11 +30,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/env-overlay-internal.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/profiling-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/env-overlay-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/profiling-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "libglnx.h"
 
 #include "bwrap.h"
@@ -131,7 +131,7 @@ main (int argc,
   if (is_ldlp_runtime ())
     {
       usage_error (error,
-                   "This program should not be run in the Steam Runtime. "
+                   "This program should not be run in the Umu Runtime. "
                    "Use pressure-vessel-unruntime instead.");
       goto out;
     }
@@ -439,7 +439,7 @@ main (int argc,
             goto out;
         }
 
-      /* steam-runtime-system-info uses this to detect pressure-vessel, so we
+      /* umu-runtime-system-info uses this to detect pressure-vessel, so we
        * need to create it even if it will be empty */
       flatpak_bwrap_add_args (bwrap_filesystem_arguments,
                               "--dir",
@@ -663,7 +663,7 @@ main (int argc,
       else
         {
           g_assert (self->flatpak_subsandbox != NULL);
-          /* steam-runtime-launch-client currently hard-codes this */
+          /* umu-runtime-launch-client currently hard-codes this */
           g_warning ("Process ID namespace is always shared when using a "
                      "Flatpak subsandbox");
         }
@@ -802,13 +802,13 @@ main (int argc,
 
   _srt_env_overlay_set (container_env, "PWD", NULL);
 
-  /* Put Steam Runtime environment variables back, if /usr is mounted
+  /* Put Umu Runtime environment variables back, if /usr is mounted
    * from the host. */
   if (self->runtime == NULL)
     {
-      g_debug ("Making Steam Runtime available...");
+      g_debug ("Making Umu Runtime available...");
 
-      /* We need libraries from the Steam Runtime, so make sure that's
+      /* We need libraries from the Umu Runtime, so make sure that's
        * visible (it should never need to be read/write though) */
       if (self->options.env_if_host != NULL)
         {

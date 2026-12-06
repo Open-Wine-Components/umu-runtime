@@ -8,10 +8,10 @@
 
 #include <stdbool.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 #include "libglnx.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include "graphics-provider.h"
 #include "runtime-flags.h"

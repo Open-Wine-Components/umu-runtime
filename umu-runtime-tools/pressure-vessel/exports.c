@@ -21,7 +21,7 @@
 
 #include <ftw.h>
 
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 
 #include "flatpak-context-private.h"
 

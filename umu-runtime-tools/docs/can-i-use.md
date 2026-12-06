@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 -->
 
 A cheat-sheet for nice things that we can or cannot have in various
-branches of the Steam Runtime.
+branches of the Umu Runtime.
 
 ## apt and dpkg features
 
@@ -14,8 +14,8 @@ We have:
 
 * scout: dpkg 1.17.5 (backport), apt 1.0.9.8.6 (backport)
 * soldier: dpkg 1.19.8, apt 1.8.2.3 (from Debian 10)
-* sniper/steamrt3c: dpkg 1.20.13, apt 2.2.4 (from Debian 11)
-* steamrt4: dpkg 1.22.21, apt 3.0.3 (from Debian 13)
+* sniper/umurt3c: dpkg 1.20.13, apt 2.2.4 (from Debian 11)
+* umurt4: dpkg 1.22.21, apt 3.0.3 (from Debian 13)
 
 In software that runs on the host system (`steam-launcher`),
 we can expect to find:
@@ -60,17 +60,17 @@ therefore we can use:
 * `sources.list.d/*.sources` embeds ASCII-armored PGP keys (apt ≥ 2.3.10)
     * NO: scout
     * NO: soldier
-    * NO: sniper/steamrt3c
+    * NO: sniper/umurt3c
     * NO: Ubuntu 20.04 or older
-    * YES: steamrt4 and up
+    * YES: umurt4 and up
     * YES: Ubuntu 22.04 and up
     * YES: Debian 12 and up
 
 * `dpkg-build-api (= 1)` (dpkg ≥ 1.22.0)
-    * NO: sniper/steamrt3c or older
+    * NO: sniper/umurt3c or older
     * NO: Ubuntu 22.04 or older
     * NO: Debian 12 or older
-    * YES: steamrt4 and up
+    * YES: umurt4 and up
     * YES: Ubuntu 24.04 and up
     * YES: Debian 13 and up
 
@@ -80,8 +80,8 @@ We have:
 
 * scout: debhelper 9.20131227 (backport)
 * soldier: debhelper 12.1.1 (from Debian 10)
-* sniper/steamrt3c: debhelper 13.3.4 (from Debian 11)
-* steamrt4: debhelper 13.24.2 (from Debian 13)
+* sniper/umurt3c: debhelper 13.3.4 (from Debian 11)
+* umurt4: debhelper 13.24.2 (from Debian 13)
 
 therefore we can use:
 
@@ -111,8 +111,8 @@ therefore we can use:
 * `dh-sequence-single-binary` (≥ 13.5):
     * NO: scout
     * NO: soldier
-    * NO: sniper/steamrt3c
-    * YES: steamrt4 and up
+    * NO: sniper/umurt3c
+    * YES: umurt4 and up
 
 ## glibc
 
@@ -121,8 +121,8 @@ We have:
 * scout: eglibc 2.15 (from Ubuntu 12.04) in the SDK, 2.31 in SLR 1.0,
   OS's version in legacy runtime
 * soldier: 2.28 (from Debian 10) in the SDK, 2.31 (from Debian 11) at runtime
-* sniper/steamrt3c: 2.31 (from Debian 11)
-* steamrt4: 2.41 (from Debian 13)
+* sniper/umurt3c: 2.31 (from Debian 11)
+* umurt4: 2.41 (from Debian 13)
 
 For software that runs on the host system (such as `steam-launcher`),
 see <https://repology.org/project/glibc/versions>.
@@ -163,8 +163,8 @@ We have:
 
 * scout: 2.58.3 (backport from Debian 10)
 * soldier: 2.58.3 (from Debian 10)
-* sniper/steamrt3c: 2.66.8 (from Debian 11)
-* steamrt4: 2.84.x (from Debian 13)
+* sniper/umurt3c: 2.66.8 (from Debian 11)
+* umurt4: 2.84.x (from Debian 13)
 
 plus backports via `libglnx` in selected projects.
 
@@ -174,8 +174,8 @@ We have:
 
 * scout: 3.18.4 (backport from Debian 11)
 * soldier: 3.18.4 (backport from Debian 11)
-* sniper/steamrt3c: 3.25.1 (backport from Debian 12)
-* steamrt4: 3.31.x (from Debian 13)
+* sniper/umurt3c: 3.25.1 (backport from Debian 12)
+* umurt4: 3.31.x (from Debian 13)
 
 ## Meson
 
@@ -183,8 +183,8 @@ We have:
 
 * scout: 0.56.2 (backport from Debian 11)
 * soldier: 1.0.1 (backport from Debian 12)
-* sniper/steamrt3c: 1.0.1 (backport from Debian 12)
-* steamrt4: 1.7.x (from Debian 13)
+* sniper/umurt3c: 1.0.1 (backport from Debian 12)
+* umurt4: 1.7.x (from Debian 13)
 
 ## Python
 
@@ -192,8 +192,8 @@ We have:
 
 * scout: 2.7, 3.2 (default), 3.5 (backport)
 * soldier: 2.7, 3.7 (from Debian 10)
-* sniper/steamrt3c: 3.9 (from Debian 11)
-* steamrt4: 3.13 (from Debian 13)
+* sniper/umurt3c: 3.9 (from Debian 11)
+* umurt4: 3.13 (from Debian 13)
 
 For software that runs on the host system (such as `steam-launcher`),
 see <https://repology.org/project/python/versions>.
@@ -277,7 +277,7 @@ Therefore we can use:
     * NO: scout
     * NO: soldier
     * NO: Ubuntu 20.04
-    * NO: sniper/steamrt3c
-    * YES: steamrt4 and up
+    * NO: sniper/umurt3c
+    * YES: umurt4 and up
     * YES: any supportable Debian release
     * YES: Ubuntu 22.04 and up

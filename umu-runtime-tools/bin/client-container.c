@@ -11,11 +11,11 @@
 
 #include "libglnx.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/launcher-interface-internal.h"
-#include "steam-runtime-tools/process-manager-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/launcher-interface-internal.h"
+#include "umu-runtime-tools/process-manager-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 static const char this_program_name[] = "srt-client-container";
 
@@ -86,7 +86,7 @@ container_manager_init (ContainerManager *self,
 
       if (!_srt_string_replace_suffix (run_script, "/pressure-vessel", "/run"))
         return glnx_throw (error,
-                           "Unable to find steamrt*c runtime above %s",
+                           "Unable to find umurt*c runtime above %s",
                            prefix);
     }
 
@@ -256,7 +256,7 @@ launcher_service_manager_init (LauncherServiceManager *self,
       self->exe = g_strdup_printf ("%s/%s-srt-launcher-service",
                                    pkglibexecdir, _SRT_MULTIARCH);
 #else
-      self->exe = g_strdup_printf ("%s/bin/steam-runtime-launcher-service",
+      self->exe = g_strdup_printf ("%s/bin/umu-runtime-launcher-service",
                                    prefix);
 #endif
     }

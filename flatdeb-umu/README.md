@@ -8,25 +8,25 @@ SPDX-License-Identifier: MIT
 
 [flatdeb](https://salsa.debian.org/smcv/flatdeb) builds Flatpak-style
 runtimes from Debian packages. This repository sets it up for the
-Steam Runtime.
+Umu Runtime.
 
-How this fits into the overall Steam Runtime project
+How this fits into the overall Umu Runtime project
 ----------------------------------------------------
 
-1. Build .deb packages for the content of the Steam Runtime, from
+1. Build .deb packages for the content of the Umu Runtime, from
     the source code in e.g.
-    <https://repo.steampowered.com/steamrt-images-scout/snapshots/latest-container-runtime-depot/sources/>.
+    <https://open-wine-components.github.io/umu-runtime/umurt-images-scout/snapshots/latest-container-runtime-depot/sources/>.
     This is not part of this git repository.
 
 2. For `scout` only: Put together the .deb packages into the
-    `LD_LIBRARY_PATH`-based Steam Runtime.
+    `LD_LIBRARY_PATH`-based Umu Runtime.
     This git repository is not relevant for this step.
 
 3. Put together the .deb packages into a Flatpak-style container runtime.
     This step is done by the code in this git repository. The choice of
     the actual packages to include is mostly delegated to
-    [steamrt](https://gitlab.steamos.cloud/steamrt/steamrt), which has
-    a branch for each major version of the Steam Runtime.
+    [umurt](https://github.com/Open-Wine-Components/umu-runtime), which has
+    a branch for each major version of the Umu Runtime.
 
 4. To make the runtime suitable for running Steam games and Proton on
     (almost) any GNU/Linux machine, turn it into a Steampipe depot
@@ -34,7 +34,7 @@ How this fits into the overall Steam Runtime project
     all of the pressure-vessel tool's dependencies except glibc, and some
     scripts and Steam manifests to hold the whole thing together.
     This is controlled by the `populate-depot.py` script in
-    [steam-runtime-tools](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools).
+    [umu-runtime-tools](https://github.com/Open-Wine-Components/umu-runtime).
 
 Building Flatpak-style runtimes
 -------------------------------
@@ -80,15 +80,15 @@ Then you can run something like this:
 Output appears in `~/.cache/flatdeb`, unless overridden with
 `run.py --build-area=…`.
 
-Depending on the current state of the Steam Runtime development cycle,
+Depending on the current state of the Umu Runtime development cycle,
 the `scout` runtime as configured here might require unreleased packages;
 roll back recent commits if necessary.
 
 Some of the runtimes visible in `suites/` and `runtimes/` are not
 currently available to the public: they represent possible future
 development. Please see
-<https://gitlab.steamos.cloud/steamrt/steamrt/> for more information
-about the various branches of the Steam Runtime.
+<https://github.com/Open-Wine-Components/umu-runtime/> for more information
+about the various branches of the Umu Runtime.
 
 Options
 -------
@@ -107,7 +107,7 @@ include:
 
     Official builds use `--generate-source-directory=sources`, resulting
     in the `./sources` directory, for example
-    <https://repo.steampowered.com/steamrt-images-scout/snapshots/latest-container-runtime-depot/sources/>.
+    <https://open-wine-components.github.io/umu-runtime/umurt-images-scout/snapshots/latest-container-runtime-depot/sources/>.
 
 * `--debug-symbols`: Gather up detached debugging symbols in the SDK's
     `/usr/lib/debug`, but break them off into `*-debug.tar.gz` instead
@@ -122,8 +122,8 @@ include:
 
     Official builds do this, to produce the `-sysroot.tar.gz` that we
     publish. It's also what we use to make the official Docker containers
-    ([scout](https://gitlab.steamos.cloud/steamrt/scout/sdk),
-    [soldier](https://gitlab.steamos.cloud/steamrt/soldier/sdk)).
+    ([scout](https://github.com/Open-Wine-Components/umu-runtime/sdk),
+    [soldier](https://github.com/Open-Wine-Components/umu-runtime/sdk)).
 
 * `--ostree-commit`: Commit a Flatpak runtime to an OSTree repository
     in `~/.cache/flatdeb/repo`. It's the same as what you would get by
@@ -155,7 +155,7 @@ include:
 Building Flatpak apps
 ---------------------
 
-The original concept for this code was to use Steam Runtime 1 'scout'
+The original concept for this code was to use Umu Runtime 1 'scout'
 to make a Flatpak runtime, then package the Steam client (the main Steam app)
 to run as a Flatpak app in that runtime. For various reasons, this never
 happened, and the focus shifted towards running individual games in

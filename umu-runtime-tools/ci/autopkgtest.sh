@@ -31,12 +31,12 @@ case "$(. /usr/lib/os-release; echo "${VERSION_CODENAME-${VERSION}}")" in
     (scout)
         # Ensure that each of these projects has
         # CI/CD Settings -> Job token permissions -> Allowlist ->
-        #   steamrt/steam-runtime-tools -> Fine-grained -> Repositories -> Read
+        #   umurt/umu-runtime-tools -> Fine-grained -> Repositories -> Read
         # This can be dropped if we stop running autopkgtest in scout.
-        git clone --branch steam/for-ci "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.steamos.cloud/steamrt/packaging/autopkgtest.git" "$tempdir/autopkgtest"
-        git clone --branch debian/buster "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.steamos.cloud/steamrt/packaging/chardet.git" "$tempdir/chardet"
-        git clone --branch debian/buster "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.steamos.cloud/steamrt/packaging/python-debian.git" "$tempdir/python-debian"
-        git clone --branch debian/buster "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.steamos.cloud/steamrt/packaging/six.git" "$tempdir/six"
+        git clone --branch steam/for-ci "https://gitlab-ci-token:${CI_JOB_TOKEN}@github.com/Open-Wine-Components/umu-runtime/autopkgtest.git" "$tempdir/autopkgtest"
+        git clone --branch debian/buster "https://gitlab-ci-token:${CI_JOB_TOKEN}@github.com/Open-Wine-Components/umu-runtime/chardet.git" "$tempdir/chardet"
+        git clone --branch debian/buster "https://gitlab-ci-token:${CI_JOB_TOKEN}@github.com/Open-Wine-Components/umu-runtime/python-debian.git" "$tempdir/python-debian"
+        git clone --branch debian/buster "https://gitlab-ci-token:${CI_JOB_TOKEN}@github.com/Open-Wine-Components/umu-runtime/six.git" "$tempdir/six"
 
         export PYTHONPATH="$tempdir/chardet:$tempdir/python-debian/lib:$tempdir/six"
         set -- python3.5 "$tempdir/autopkgtest/runner/autopkgtest"
@@ -66,19 +66,19 @@ esac
 # Install the packages under test. We're not too worried about
 # minimal dependencies here
 dpkg -i \
-debian/tmp/artifacts/build/libsteam-runtime-tools-0-0_*.deb \
-debian/tmp/artifacts/build/libsteam-runtime-tools-0-0-dbgsym_*_*.*deb \
-debian/tmp/artifacts/build/libsteam-runtime-tools-0-dev_*.deb \
-debian/tmp/artifacts/build/libsteam-runtime-tools-0-helpers_*.deb \
-debian/tmp/artifacts/build/libsteam-runtime-tools-0-helpers-dbgsym_*_*.*deb \
-debian/tmp/artifacts/build/libsteam-runtime-tools-0-tests_*_"$primary_arch".deb \
+debian/tmp/artifacts/build/libumu-runtime-tools-0-0_*.deb \
+debian/tmp/artifacts/build/libumu-runtime-tools-0-0-dbgsym_*_*.*deb \
+debian/tmp/artifacts/build/libumu-runtime-tools-0-dev_*.deb \
+debian/tmp/artifacts/build/libumu-runtime-tools-0-helpers_*.deb \
+debian/tmp/artifacts/build/libumu-runtime-tools-0-helpers-dbgsym_*_*.*deb \
+debian/tmp/artifacts/build/libumu-runtime-tools-0-tests_*_"$primary_arch".deb \
 debian/tmp/artifacts/build/pressure-vessel-relocatable_*_"$primary_arch".deb \
 debian/tmp/artifacts/build/pressure-vessel-relocatable-dbgsym_*_"$primary_arch".*deb \
 ${x86:+debian/tmp/artifacts/build/pressure-vessel-libs*.deb} \
-debian/tmp/artifacts/build/steam-runtime-tools-bin_*_"$primary_arch".deb \
-debian/tmp/artifacts/build/steam-runtime-tools-bin-dbgsym_*_"$primary_arch".*deb \
-debian/tmp/artifacts/build/steam-runtime-tools-minimal_*_"$primary_arch".deb \
-debian/tmp/artifacts/build/steam-runtime-tools-minimal-dbgsym_*_"$primary_arch".*deb \
+debian/tmp/artifacts/build/umu-runtime-tools-bin_*_"$primary_arch".deb \
+debian/tmp/artifacts/build/umu-runtime-tools-bin-dbgsym_*_"$primary_arch".*deb \
+debian/tmp/artifacts/build/umu-runtime-tools-minimal_*_"$primary_arch".deb \
+debian/tmp/artifacts/build/umu-runtime-tools-minimal-dbgsym_*_"$primary_arch".*deb \
 ${NULL+}
 apt-get -y -f install
 

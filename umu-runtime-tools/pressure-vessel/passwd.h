@@ -9,8 +9,8 @@
 #include <grp.h>
 #include <pwd.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/resolve-in-sysroot-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/resolve-in-sysroot-internal.h"
 
 /* Mock data to be used during unit-testing */
 typedef struct

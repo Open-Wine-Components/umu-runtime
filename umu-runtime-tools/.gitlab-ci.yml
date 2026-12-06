@@ -47,26 +47,26 @@ variables:
     DEBIAN_FRONTEND: noninteractive
 
     SCOUT_DOCKER_REGISTRY: '${CI_REGISTRY}'
-    SCOUT_DOCKER_IMAGE: steamrt/scout/sdk:beta
-    SCOUT_I386_DOCKER_IMAGE: steamrt/scout/sdk/i386:beta
+    SCOUT_DOCKER_IMAGE: umurt/scout/sdk:beta
+    SCOUT_I386_DOCKER_IMAGE: umurt/scout/sdk/i386:beta
     SCOUT_APT_SOURCES_FILE: 'ci/scout.sources.list'
     SOLDIER_DOCKER_REGISTRY: '${CI_REGISTRY}'
-    SOLDIER_DOCKER_IMAGE: steamrt/soldier/sdk:beta
+    SOLDIER_DOCKER_IMAGE: umurt/soldier/sdk:beta
     SOLDIER_APT_SOURCES_FILE: ''
     SNIPER_DOCKER_REGISTRY: '${CI_REGISTRY}'
-    SNIPER_DOCKER_IMAGE: steamrt/sniper/sdk:beta
+    SNIPER_DOCKER_IMAGE: umurt/sniper/sdk:beta
     SNIPER_APT_SOURCES_FILE: ''
-    STEAMRT3C_DOCKER_REGISTRY: '${CI_REGISTRY}'
-    STEAMRT3C_DOCKER_IMAGE: 'steamrt/steamrt3c/sdk:beta'
-    STEAMRT3C_DOCKER_IMAGE_ARM64: 'steamrt/steamrt3c/sdk/arm64:beta'
-    STEAMRT3C_APT_SOURCES_FILE: ''
-    STEAMRT4_DOCKER_REGISTRY: '${CI_REGISTRY}'
-    STEAMRT4_DOCKER_IMAGE: 'steamrt/steamrt4/sdk:beta'
-    STEAMRT4_APT_SOURCES_FILE: ''
-    # There's no public Docker image for SteamRT 5 right now
-    STEAMRT5_DOCKER_REGISTRY: ''
-    STEAMRT5_DOCKER_IMAGE: ''
-    STEAMRT5_APT_SOURCES_FILE: ''
+    UMURT3C_DOCKER_REGISTRY: '${CI_REGISTRY}'
+    UMURT3C_DOCKER_IMAGE: 'umurt/umurt3c/sdk:beta'
+    UMURT3C_DOCKER_IMAGE_ARM64: 'umurt/umurt3c/sdk/arm64:beta'
+    UMURT3C_APT_SOURCES_FILE: ''
+    UMURT4_DOCKER_REGISTRY: '${CI_REGISTRY}'
+    UMURT4_DOCKER_IMAGE: 'umurt/umurt4/sdk:beta'
+    UMURT4_APT_SOURCES_FILE: ''
+    # There's no public Docker image for UmuRT 5 right now
+    UMURT5_DOCKER_REGISTRY: ''
+    UMURT5_DOCKER_IMAGE: ''
+    UMURT5_APT_SOURCES_FILE: ''
     # Set non-empty to allow
     CI_ALLOW_MISSING_SOURCES: ''
 
@@ -77,7 +77,7 @@ variables:
     STEAM_CI_TMPDIR: "${CI_PROJECT_DIR}/_build/tmpdir"
 
     # These need to be configured in
-    # https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/settings/ci_cd
+    # https://github.com/Open-Wine-Components/umu-runtime/-/settings/ci_cd
     # Hostname of the machine that receives pressure-vessel releases
     PRESSURE_VESSEL_CI_UPLOAD_HOST: ''
     # Create a File variable with the public key(s) of P_V_CI_UPLOAD_HOST,
@@ -98,10 +98,10 @@ variables:
     # Create a File variable with a private key authorized for P_V_CI_UPLOAD_USER
     PRESSURE_VESSEL_CI_UPLOAD_SSH_PRIVATE_KEY_FILE: ''
     # Create a File variable in netrc format as per apt_auth.conf(5)
-    STEAMRT_CI_APT_AUTH_CONF: ''
+    UMURT_CI_APT_AUTH_CONF: ''
     # Create a File variable with the result of
     # gpg --export -a KEYID [KEYID...]
-    STEAMRT_CI_APT_PGP_TRUSTED_FILE: ''
+    UMURT_CI_APT_PGP_TRUSTED_FILE: ''
 
 default:
     before_script: &common_before_script
@@ -135,7 +135,7 @@ package:source:
     stage: prepare
     # Any SDK image is fine here, but preferably one with dpkg-dev
     # and deb-build-snapshot preinstalled
-    image: '${STEAMRT4_DOCKER_REGISTRY}/${STEAMRT4_DOCKER_IMAGE}'
+    image: '${UMURT4_DOCKER_REGISTRY}/${UMURT4_DOCKER_IMAGE}'
     before_script:
         - *common_before_script
         - ./ci/prepare-deb.sh
@@ -177,26 +177,26 @@ package:scout:i386:
         BUILD_IMAGE: '${SCOUT_DOCKER_REGISTRY}/${SCOUT_I386_DOCKER_IMAGE}'
         STEAM_CI_DEB_BUILD: any     # debuild --build=any, aka -B
 
-package:steamrt3c:amd64:
+package:umurt3c:amd64:
     extends: .build_deb
     variables:
-        BUILD_IMAGE: '${STEAMRT3C_DOCKER_REGISTRY}/${STEAMRT3C_DOCKER_IMAGE}'
+        BUILD_IMAGE: '${UMURT3C_DOCKER_REGISTRY}/${UMURT3C_DOCKER_IMAGE}'
         STEAM_CI_DEB_BUILD: binary
 
-package:steamrt3c:arm64:
+package:umurt3c:arm64:
     extends: .build_deb
     tags:
         - docker
         - linux
         - aarch64
     variables:
-        BUILD_IMAGE: '${STEAMRT3C_DOCKER_REGISTRY}/${STEAMRT3C_DOCKER_IMAGE_ARM64}'
+        BUILD_IMAGE: '${UMURT3C_DOCKER_REGISTRY}/${UMURT3C_DOCKER_IMAGE_ARM64}'
         STEAM_CI_DEB_BUILD: any
 
-package:steamrt3c:i386:
+package:umurt3c:i386:
     extends: .build_deb
     variables:
-        BUILD_IMAGE: '${STEAMRT3C_DOCKER_REGISTRY}/${STEAMRT3C_DOCKER_IMAGE}'
+        BUILD_IMAGE: '${UMURT3C_DOCKER_REGISTRY}/${UMURT3C_DOCKER_IMAGE}'
         HOST_ARCH: i386
         STEAM_CI_DEB_BUILD: any
 
@@ -212,10 +212,10 @@ package:sniper:amd64:
         BUILD_IMAGE: '${SNIPER_DOCKER_REGISTRY}/${SNIPER_DOCKER_IMAGE}'
         STEAM_CI_DEB_BUILD: binary
 
-package:steamrt4:amd64:
+package:umurt4:amd64:
     extends: .build_deb
     variables:
-        BUILD_IMAGE: '${STEAMRT4_DOCKER_REGISTRY}/${STEAMRT4_DOCKER_IMAGE}'
+        BUILD_IMAGE: '${UMURT4_DOCKER_REGISTRY}/${UMURT4_DOCKER_IMAGE}'
         STEAM_CI_DEB_BUILD: binary
 
 build:devel:
@@ -262,7 +262,7 @@ build:devel:
     artifacts:
         paths:
             - _build/devel/meson-logs/*.txt
-            - _build/scout-layered/SteamLinuxRuntime.tar.xz
+            - _build/scout-layered/UmuLinuxRuntime.tar.xz
         when: always
 
 build:coverage:
@@ -420,8 +420,8 @@ relocatable-install:arm64:
         - aarch64
     needs:
         - package:source
-        - package:steamrt3c:arm64
-    image: '${STEAMRT3C_DOCKER_REGISTRY}/${STEAMRT3C_DOCKER_IMAGE_ARM64}'
+        - package:umurt3c:arm64
+    image: '${UMURT3C_DOCKER_REGISTRY}/${UMURT3C_DOCKER_IMAGE_ARM64}'
     variables:
         RELOCATABLE_INSTALL_ARCHS: arm64
     artifacts:
@@ -438,10 +438,10 @@ relocatable-install:arm64,amd64,i386:
         - aarch64
     needs:
         - package:source
-        - package:steamrt3c:arm64
-        - package:steamrt3c:amd64
-        - package:steamrt3c:i386
-    image: '${STEAMRT3C_DOCKER_REGISTRY}/${STEAMRT3C_DOCKER_IMAGE_ARM64}'
+        - package:umurt3c:arm64
+        - package:umurt3c:amd64
+        - package:umurt3c:i386
+    image: '${UMURT3C_DOCKER_REGISTRY}/${UMURT3C_DOCKER_IMAGE_ARM64}'
     variables:
         RELOCATABLE_INSTALL_ARCHS: arm64,amd64,i386
         JOB_BUILD_DEPENDENCIES: qemu-user
@@ -451,7 +451,7 @@ relocatable-install:arm64,amd64,i386:
             - _build/pressure-vessel-arm64+amd64+i386+src.tar.gz
         when: on_success
 
-# TODO: Will be replaced by relocatable-install:x86-steamrt3c
+# TODO: Will be replaced by relocatable-install:x86-umurt3c
 # when the Steam client depends on glibc 2.31
 relocatable-install:
     extends: .relocatable_install
@@ -475,13 +475,13 @@ relocatable-install:
 # (We're temporarily still shipping the scout build even though Steam
 # officially already requires glibc 2.31, to give users of older distros
 # an even longer grace period to upgrade.)
-relocatable-install:x86-steamrt3c:
+relocatable-install:x86-umurt3c:
     extends: .relocatable_install
     needs:
         - package:source
-        - package:steamrt3c:amd64
-        - package:steamrt3c:i386
-    image: '${STEAMRT3C_DOCKER_REGISTRY}/${STEAMRT3C_DOCKER_IMAGE}'
+        - package:umurt3c:amd64
+        - package:umurt3c:i386
+    image: '${UMURT3C_DOCKER_REGISTRY}/${UMURT3C_DOCKER_IMAGE}'
     variables:
         RELOCATABLE_INSTALL_ARCHS: amd64,i386
     artifacts:
@@ -583,16 +583,16 @@ autopkgtest:scout:amd64:
         paths:
             - debian/tmp/artifacts/autopkgtest
 
-autopkgtest:steamrt3c:arm64:
+autopkgtest:umurt3c:arm64:
     stage: test
     tags:
         - docker
         - linux
         - aarch64
-    image: '${STEAMRT3C_DOCKER_REGISTRY}/${STEAMRT3C_DOCKER_IMAGE_ARM64}'
+    image: '${UMURT3C_DOCKER_REGISTRY}/${UMURT3C_DOCKER_IMAGE_ARM64}'
     needs:
         - package:source
-        - package:steamrt3c:arm64
+        - package:umurt3c:arm64
     script:
         - ./ci/prepare-deb.sh
         - ./ci/autopkgtest.sh
@@ -607,7 +607,7 @@ deploy:
         - package:source
         - package:scout:amd64
         - package:scout:i386
-        - package:steamrt3c:arm64
+        - package:umurt3c:arm64
         - relocatable-install
         - relocatable-install:arm64
         - relocatable-install:arm64,amd64,i386
@@ -631,7 +631,7 @@ deploy:
         # To debug changes to this CI step, change this to when: on_success
         # or when: manual, and push to a protected branch
         - when: never
-    image: '${STEAMRT4_DOCKER_REGISTRY}/${STEAMRT4_DOCKER_IMAGE}'
+    image: '${UMURT4_DOCKER_REGISTRY}/${UMURT4_DOCKER_IMAGE}'
     before_script:
         - *common_before_script
         - ./ci/prepare-deb.sh devscripts openssh-client rsync
@@ -712,24 +712,24 @@ test-populate-depot:debian-13:
             - "_build/depots/*/VERSIONS.txt"
             - "_build/depots/*/mtree.txt.gz"
 
-SteamLinuxRuntime_soldier:
+UmuLinuxRuntime_soldier:
     extends: .manual-test-depot
     variables:
         SUITE: soldier
 
-SteamLinuxRuntime_sniper:
+UmuLinuxRuntime_sniper:
     extends: .manual-test-depot
     variables:
         SUITE: sniper
 
-SteamLinuxRuntime_4:
+UmuLinuxRuntime_4:
     extends: .manual-test-depot
     variables:
-        SUITE: steamrt4
+        SUITE: umurt4
 
-steam-runtime-steamrt:steamrt3c:
+umu-runtime-umurt:umurt3c:
     extends: .manual-test-depot
     variables:
-        SUITE: steamrt3c
+        SUITE: umurt3c
 
 # vim:set sw=4 sts=4 et:

@@ -36,7 +36,7 @@ export G_MESSAGES_DEBUG=all
 
 fail=
 
-for t in /usr/share/installed-tests/steam-runtime-tools-0/*.test; do
+for t in /usr/share/installed-tests/umu-runtime-tools-0/*.test; do
     exec="$(sed -ne 's/^Exec=//p' "$t")"
     $exec || fail=yes
 done

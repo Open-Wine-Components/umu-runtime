@@ -25,21 +25,21 @@ but in practice,
 
 **srt-client-container**
 *OPTIONS*
-**-- …/steamrt64/steam**
+**-- …/umurt64/steam**
 [*ARGUMENTS...*]
 
 # DESCRIPTION
 
 **srt-client-container** is primarily used to run the Steam Client main
-executable inside a `steamrt3c` container.
+executable inside a `umurt3c` container.
 
 As well as the container itself,
 it is also responsible for running an instance of
-**steam-runtime-launcher-service**(1),
+**umu-runtime-launcher-service**(1),
 and setting environment variables so that whenever either the Steam Client
-or a child process of the **steam-runtime-launcher-service**
-runs `steam-runtime-launch-client --alongside-steam`,
-it is that instance of **steam-runtime-launcher-service** that will be
+or a child process of the **umu-runtime-launcher-service**
+runs `umu-runtime-launch-client --alongside-steam`,
+it is that instance of **umu-runtime-launcher-service** that will be
 contacted.
 
 Instead of running the actual Steam Client,
@@ -56,7 +56,7 @@ for debugging purposes.
 
 </dt><dd>
 
-Use the given *SCRIPT* as the entry point for a `steamrt3c` container.
+Use the given *SCRIPT* as the entry point for a `umurt3c` container.
 It must accept the same options as **pressure-vessel-wrap**(1).
 The default is to assume that **srt-client-container** is in the
 `pressure-vessel/` subdirectory of a container runtime,
@@ -122,9 +122,9 @@ If set to 1, same as `SRT_LOG=timestamp`
 
 If set,
 use this executable instead of automatically selecting a nearby
-`libexec/steam-runtime-tools-0/${architecture}-srt-launcher-service`
+`libexec/umu-runtime-tools-0/${architecture}-srt-launcher-service`
 or
-`bin/steam-runtime-launcher-service`
+`bin/umu-runtime-launcher-service`
 executable.
 
 </dd>
@@ -149,20 +149,20 @@ affecting how output is recorded. See source code for details.
 
 </dt><dd>
 
-Set to the bus name of the accompanying **steam-runtime-launcher-service**
+Set to the bus name of the accompanying **umu-runtime-launcher-service**
 instance,
-in both the Steam Runtime container and the
-**steam-runtime-launcher-service**.
+in both the Umu Runtime container and the
+**umu-runtime-launcher-service**.
 
 The result is that if the *COMMAND* starts another command using
-`steam-runtime-launcher-service --alongside-steam -- OTHER`,
+`umu-runtime-launcher-service --alongside-steam -- OTHER`,
 or if any command that is a descendant of the
-**steam-runtime-launcher-service** does the same thing,
+**umu-runtime-launcher-service** does the same thing,
 then the command *OTHER* will be run by the
-**steam-runtime-launcher-service** that was started by
+**umu-runtime-launcher-service** that was started by
 **srt-client-container**
 (as opposed to any other instance of
-`steam-runtime-launcher-service --alongside-steam` that might exist),
+`umu-runtime-launcher-service --alongside-steam` that might exist),
 as long as none of the descendant processes overwrite
 the `SRT_LAUNCHER_SERVICE_ALONGSIDE_STEAM` environment variable.
 
@@ -175,7 +175,7 @@ The standard output from *COMMAND* is printed on standard output.
 
 The standard error from *COMMAND* is printed on standard error.
 Diagnostic messages from **srt-client-container**,
-**steam-runtime-launcher-service**,
+**umu-runtime-launcher-service**,
 **pressure-vessel**,
 etc. may also be printed on standard error.
 
@@ -185,16 +185,16 @@ etc. may also be printed on standard error.
 
 If the *COMMAND* exits or is killed by a signal,
 **srt-client-container** will terminate its
-**steam-runtime-launcher-service** child with `SIGTERM`,
+**umu-runtime-launcher-service** child with `SIGTERM`,
 then exit with a representation of the exit status of the *COMMAND*.
 
-If the **steam-runtime-launcher-service** child exits or crashes,
+If the **umu-runtime-launcher-service** child exits or crashes,
 a new instance will be started with the same D-Bus name,
 hopefully minimizing disruption to the *COMMAND*.
 
 If **srt-client-container** exits or crashes for any reason,
 both the container that contains the *COMMAND*
-and the **steam-runtime-launcher-service** child will be killed by `SIGTERM`.
+and the **umu-runtime-launcher-service** child will be killed by `SIGTERM`.
 Normally this results in the *COMMAND* also being killed by `SIGTERM`.
 
 # EXIT STATUS
@@ -207,18 +207,18 @@ The exit status is similar to **env**(1):
 125
 :   Invalid arguments were given,
     or **srt-client-container** failed to start,
-    or **steam-runtime-launcher-service** failed to start.
+    or **umu-runtime-launcher-service** failed to start.
 
 126
 :   Either the *COMMAND*,
     the pressure-vessel container entry point,
-    or the **steam-runtime-launcher-service** was found
+    or the **umu-runtime-launcher-service** was found
     but could not be executed.
 
 127
 :   Either the *COMMAND*,
     the pressure-vessel container entry point,
-    or the **steam-runtime-launcher-service** was not found.
+    or the **umu-runtime-launcher-service** was not found.
 
 255
 :   The *COMMAND* or the pressure-vessel container entry point
@@ -240,18 +240,18 @@ Any value
 # EXAMPLES
 
     cd ~/.steam/root
-    steamrt="$(pwd)/steamrt64/pv-runtime/steam-runtime-steamrt"
-    pv="$steamrt/pressure-vessel"
+    umurt="$(pwd)/umurt64/pv-runtime/umu-runtime-umurt"
+    pv="$umurt/pressure-vessel"
 
-    $pv/libexec/steam-runtime-tools-0/srt-client-container \
+    $pv/libexec/umu-runtime-tools-0/srt-client-container \
         -- \
-        steam-runtime-launch-client --alongside-steam -- pstree -Tahlp
+        umu-runtime-launch-client --alongside-steam -- pstree -Tahlp
 
-    $pv/libexec/steam-runtime-tools-0/srt-client-container \
-        --pv-entry-point="$steamrt/run"
+    $pv/libexec/umu-runtime-tools-0/srt-client-container \
+        --pv-entry-point="$umurt/run"
         --pv-option=--devel \
         --pv-option=--runtime=…/sdk/files \
         -- \
-        steamrt64/steam
+        umurt64/steam
 
 <!-- vim:set sw=4 sts=4 et: -->

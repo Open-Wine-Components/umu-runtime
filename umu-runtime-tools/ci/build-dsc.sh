@@ -4,7 +4,7 @@
 
 set -eux
 
-# This assumes a Steam Runtime SDK where the deb-build-snapshot package
+# This assumes a Umu Runtime SDK where the deb-build-snapshot package
 # is available. If we want to run this step on a generic container image
 # (like Debian) we will have to install deb-build-snapshot from git instead.
 apt-get install -y --no-install-recommends \

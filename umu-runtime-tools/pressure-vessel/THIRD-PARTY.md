@@ -9,30 +9,30 @@ SPDX-License-Identifier: MIT
 pressure-vessel includes the capsule-capture-libs utility from libcapsule,
 which is licensed under [LGPL-2.1-or-later][]. Complete source code can
 be obtained from the same place as pressure-vessel, or from
-<https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/>.
+<https://github.com/Open-Wine-Components/umu-runtime/>.
 
 pressure-vessel includes bubblewrap (bwrap), which is licensed under
 [LGPL-2.0-or-later][]. Complete source code can
 be obtained from the same place as pressure-vessel, or from
-<https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/>.
+<https://github.com/Open-Wine-Components/umu-runtime/>.
 
 pressure-vessel incorporates code from GNOME libglnx, variously licensed
 under [LGPL-2.0-or-later][] and [LGPL-2.1-or-later][].
 Complete source code can be obtained from the same place as
 pressure-vessel, or from
-<https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/>.
+<https://github.com/Open-Wine-Components/umu-runtime/>.
 
 pressure-vessel incorporates code from Flatpak, licensed under
 [LGPL-2.1-or-later][]. Complete source code can be obtained from the
 same place as pressure-vessel, or from
-<https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/>.
+<https://github.com/Open-Wine-Components/umu-runtime/>.
 
-pressure-vessel includes the steam-runtime-tools library and utilities,
+pressure-vessel includes the umu-runtime-tools library and utilities,
 which contain code licensed under the [Apache-2.0][], [BSD-2-Clause][],
 [LGPL-2.1-or-later][], [MIT][] and [Zlib][] licenses. See
-steam-runtime-tools.txt. Complete source code can be obtained from the
+umu-runtime-tools.txt. Complete source code can be obtained from the
 same place as pressure-vessel, or from
-<https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/>.
+<https://github.com/Open-Wine-Components/umu-runtime/>.
 
 Binary releases of pressure-vessel include the following third-party
 programs and libraries:
@@ -72,7 +72,7 @@ Depending on build configuration, some builds also include:
 - libuuid.so.1 from util-linux: [BSD-3-Clause][]. See `util-linux_*.txt`.
 
 Complete source code can be obtained from
-<https://repo.steampowered.com/pressure-vessel/>.
+<https://open-wine-components.github.io/umu-runtime/pressure-vessel/>.
 
 [Apache-2.0]: https://spdx.org/licenses/Apache-2.0.html
 [BSD-2-Clause]: https://spdx.org/licenses/BSD-2-Clause.html

@@ -17,12 +17,12 @@ ideally contains at least:
     libraries inside the container)
 * steam-runtime:
     An LD_LIBRARY_PATH runtime, which we use to find versions of
-    steam-runtime-system-info and capsule-capture-libs that can run
+    umu-runtime-system-info and capsule-capture-libs that can run
     on the host system
 * scout/files:
-    The Platform merged-/usr from the SteamLinuxRuntime depot
+    The Platform merged-/usr from the UmuLinuxRuntime depot
 * soldier/files:
-    The Platform merged-/usr from the SteamLinuxRuntime depot
+    The Platform merged-/usr from the UmuLinuxRuntime depot
 * scout_sysroot, soldier_sysroot:
     An SDK sysroot like the one recommended for the Docker container
 * scout_sysroot_usrmerge:
@@ -48,9 +48,9 @@ that was built against scout:
         --allow-missing-sources
     ./tests/pressure-vessel/soldier-usr.py  # etc.
 
-or against the SteamLinuxRuntime depot that gets uploaded to the Steam CDN:
+or against the UmuLinuxRuntime depot that gets uploaded to the Steam CDN:
 
-    export PRESSURE_VESSEL_TEST_CONTAINERS=../SteamLinuxRuntime/depot
+    export PRESSURE_VESSEL_TEST_CONTAINERS=../UmuLinuxRuntime/depot
     ./tests/pressure-vessel/soldier-usr.py  # etc.
 
 Influential environment variables:
@@ -62,26 +62,26 @@ Influential environment variables:
 * BWRAP:
     A bubblewrap executable.
     Only set this if a setuid bwrap is required,
-    or if not running from a just-built version of steam-runtime-tools.
+    or if not running from a just-built version of umu-runtime-tools.
 * G_TEST_SRCDIR:
     The ./tests/pressure-vessel subdirectory of the source root,
     typically $(pwd)/tests/pressure-vessel,
     or the pressure-vessel subdirectory of the "as-installed" tests,
-    ${libexecdir}/installed-tests/steam-runtime-tools-0/pressure-vessel
+    ${libexecdir}/installed-tests/umu-runtime-tools-0/pressure-vessel
 * G_TEST_BUILDDIR:
     The ./tests/pressure-vessel subdirectory of the build root,
     typically $(pwd)/_build/tests/pressure-vessel,
     or the pressure-vessel subdirectory of the "as-installed" tests,
-    ${libexecdir}/installed-tests/steam-runtime-tools-0/pressure-vessel
+    ${libexecdir}/installed-tests/umu-runtime-tools-0/pressure-vessel
 * PRESSURE_VESSEL_LIBCAPSULE_TOOLS:
     Override the location of capsule-capture-libs etc.
 * PRESSURE_VESSEL_TEST_CONTAINERS:
     A complete relocatable pressure-vessel installation, including its
-    dependencies such as libsteam-runtime-tools
+    dependencies such as libumu-runtime-tools
 * SRT_TEST_UNINSTALLED:
     Set when running from the source/build trees
-* STEAM_RUNTIME_SYSTEM_INFO:
-    Path to a steam-runtime-system-info executable for the host system
+* UMU_RUNTIME_SYSTEM_INFO:
+    Path to a umu-runtime-system-info executable for the host system
 
 Please keep this script compatible with python3.4 so that it can be
 run on the oldest platforms where pressure-vessel works:
@@ -237,7 +237,7 @@ class BaseContainersTest(BaseTest):
 
             os.environ[var.name] = ':'.join(paths)
 
-        # We rely on steam-runtime-system-info finding the bundled helpers
+        # We rely on umu-runtime-system-info finding the bundled helpers
         # for both i386 and x86_64, and not just the x86_64 helpers from
         # the build tree
         os.environ.pop('SRT_HELPERS_PATH', None)
@@ -245,7 +245,7 @@ class BaseContainersTest(BaseTest):
         if 'SRT_TEST_UNINSTALLED' in os.environ:
             os.makedirs(os.path.join(cls.pv_dir, 'bin'))
             os.makedirs(
-                os.path.join(cls.pv_dir, 'libexec', 'steam-runtime-tools-0'),
+                os.path.join(cls.pv_dir, 'libexec', 'umu-runtime-tools-0'),
             )
 
             for exe in (
@@ -264,7 +264,7 @@ class BaseContainersTest(BaseTest):
                     os.path.join(
                         cls.pv_dir,
                         'libexec',
-                        'steam-runtime-tools-0',
+                        'umu-runtime-tools-0',
                         os.path.basename(exe),
                     ),
                 )
@@ -277,7 +277,7 @@ class BaseContainersTest(BaseTest):
                     os.path.join(
                         cls.pv_dir,
                         'libexec',
-                        'steam-runtime-tools-0',
+                        'umu-runtime-tools-0',
                         os.path.basename(exe),
                     ),
                 )
@@ -290,7 +290,7 @@ class BaseContainersTest(BaseTest):
                     cls.containers_dir,
                     'pressure-vessel',
                     'libexec',
-                    'steam-runtime-tools-0',
+                    'umu-runtime-tools-0',
                     exe,
                 )
 
@@ -309,7 +309,7 @@ class BaseContainersTest(BaseTest):
                         os.path.join(
                             cls.pv_dir,
                             'libexec',
-                            'steam-runtime-tools-0',
+                            'umu-runtime-tools-0',
                             exe,
                         ),
                     )
@@ -323,7 +323,7 @@ class BaseContainersTest(BaseTest):
                         os.path.join(
                             cls.pv_dir,
                             'libexec',
-                            'steam-runtime-tools-0',
+                            'umu-runtime-tools-0',
                             exe,
                         ),
                     )
@@ -372,14 +372,14 @@ class BaseContainersTest(BaseTest):
                     tool_path = os.path.join(
                         cls.pv_dir,
                         'libexec',
-                        'steam-runtime-tools-0',
+                        'umu-runtime-tools-0',
                         exe,
                     )
                     in_containers_dir = os.path.join(
                         cls.containers_dir,
                         'pressure-vessel',
                         'libexec',
-                        'steam-runtime-tools-0',
+                        'umu-runtime-tools-0',
                         exe,
                     )
 
@@ -409,14 +409,14 @@ class BaseContainersTest(BaseTest):
                 dest_path = os.path.join(
                     cls.pv_dir,
                     'libexec',
-                    'steam-runtime-tools-0',
+                    'umu-runtime-tools-0',
                     multiarch,
                 )
                 in_containers_dir = os.path.join(
                     cls.containers_dir,
                     'pressure-vessel',
                     'libexec',
-                    'steam-runtime-tools-0',
+                    'umu-runtime-tools-0',
                     multiarch,
                 )
 
@@ -437,7 +437,7 @@ class BaseContainersTest(BaseTest):
         bwrap = os.environ.get(
             'BWRAP',
             os.path.join(
-                cls.pv_dir, 'libexec', 'steam-runtime-tools-0', 'srt-bwrap',
+                cls.pv_dir, 'libexec', 'umu-runtime-tools-0', 'srt-bwrap',
             ),
         )
 
@@ -459,7 +459,7 @@ class BaseContainersTest(BaseTest):
 
         cls.pv_wrap = os.path.join(cls.pv_dir, 'bin', 'pressure-vessel-wrap')
 
-        host_srsi = os.getenv('STEAM_RUNTIME_SYSTEM_INFO')
+        host_srsi = os.getenv('UMU_RUNTIME_SYSTEM_INFO')
 
         if host_srsi is None:
             rt = os.path.join(cls.containers_dir, 'steam-runtime')
@@ -467,7 +467,7 @@ class BaseContainersTest(BaseTest):
             host_srsi = shutil.which(
                 os.path.join(
                     rt, cls.deb_arch,
-                    'usr', 'bin', 'steam-runtime-system-info',
+                    'usr', 'bin', 'umu-runtime-system-info',
                 )
             )
 
@@ -476,12 +476,12 @@ class BaseContainersTest(BaseTest):
 
             host_srsi = shutil.which(
                 os.path.join(
-                    pv, 'bin', 'steam-runtime-system-info',
+                    pv, 'bin', 'umu-runtime-system-info',
                 )
             )
 
         if host_srsi is None:
-            host_srsi = shutil.which('steam-runtime-system-info')
+            host_srsi = shutil.which('umu-runtime-system-info')
 
         cls.host_srsi = host_srsi
 
@@ -521,7 +521,7 @@ class BaseContainersTest(BaseTest):
                     universal_newlines=True,
                 )
 
-            os.environ['HOST_STEAM_RUNTIME_SYSTEM_INFO_JSON'] = os.path.join(
+            os.environ['HOST_UMU_RUNTIME_SYSTEM_INFO_JSON'] = os.path.join(
                 cls.artifacts, 'host-srsi.json',
             )
 
@@ -532,7 +532,7 @@ class BaseContainersTest(BaseTest):
                 cls.host_srsi_parsed = json.load(reader)
         else:
             logger.info("The host srsi is missing")
-            os.environ.pop('HOST_STEAM_RUNTIME_SYSTEM_INFO_JSON', None)
+            os.environ.pop('HOST_UMU_RUNTIME_SYSTEM_INFO_JSON', None)
             cls.host_srsi_parsed = {}
 
         try:
@@ -1029,7 +1029,7 @@ class BaseContainersTest(BaseTest):
         self.assertFile(
             os.path.join(
                 tree, 'usr', 'lib', 'pressure-vessel', 'from-host',
-                'libexec', 'steam-runtime-tools-0', 'pv-adverb',
+                'libexec', 'umu-runtime-tools-0', 'pv-adverb',
             )
         )
         self.assertDirectory(
@@ -1090,7 +1090,7 @@ class BaseContainersTest(BaseTest):
                     ):
                         # These are from glibc, which is depended on by
                         # Mesa, and is at least as new as scout's version
-                        # in every supported version of the Steam Runtime.
+                        # in every supported version of the Umu Runtime.
                         with self.subTest(soname=soname):
                             target = self.assertSymlink(
                                 os.path.join(overrides_libdir, soname)

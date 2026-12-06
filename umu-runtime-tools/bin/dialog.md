@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-dialog
+title: umu-runtime-dialog
 section: 1
 ...
 
@@ -10,20 +10,20 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-dialog - wrapper for various user interface helpers
+umu-runtime-dialog - wrapper for various user interface helpers
 
 # SYNOPSIS
 
-**steam-runtime-dialog**
+**umu-runtime-dialog**
 **--check-features=**_FEATURES_
 
-**steam-runtime-dialog**
+**umu-runtime-dialog**
 **--error**|**--warning**|**--info**
 **--text=**_TEXT_
 [**--title=**_TITLE_]
 [**--no-wrap**]
 
-**steam-runtime-dialog**
+**umu-runtime-dialog**
 **--progress**
 [**--pulsate**]
 [**--text=**_TEXT_]
@@ -34,10 +34,10 @@ steam-runtime-dialog - wrapper for various user interface helpers
 
 # DESCRIPTION
 
-**steam-runtime-dialog** presents a user interface dialog, similar to **zenity**(1).
+**umu-runtime-dialog** presents a user interface dialog, similar to **zenity**(1).
 It works by locating one of several user interface backends:
 
-* **steam-dialog-ui**, possibly implemented by **steam-runtime-dialog-ui**(1)
+* **steam-dialog-ui**, possibly implemented by **umu-runtime-dialog-ui**(1)
 * **zenity**(1)
 * **yad**(1)
 
@@ -47,15 +47,15 @@ It can be invoked from several execution environments:
 
 * the host operating system
 * a Flatpak or Snap sandbox
-* the `LD_LIBRARY_PATH`-based Steam Runtime 1 'scout' environment
-* the container-based Steam Linux Runtime environments
+* the `LD_LIBRARY_PATH`-based Umu Runtime 1 'scout' environment
+* the container-based Umu Linux Runtime environments
 * an execution environment similar to that of Steam itself,
-    for example via **steam-runtime-launch-client --alongside-steam**
+    for example via **umu-runtime-launch-client --alongside-steam**
     or as part of a non-Steam game
 
 and it will attempt to do the right thing in any of those environments.
 
-The intended implementation is for a copy of **steam-runtime-dialog**
+The intended implementation is for a copy of **umu-runtime-dialog**
 to be installed as part of Steam itself, under the name **steam-dialog**.
 
 # MODES
@@ -69,7 +69,7 @@ Exactly one mode argument must be provided.
 
 </dt><dd>
 
-If **steam-runtime-dialog** supports all of the feature flags in the
+If **umu-runtime-dialog** supports all of the feature flags in the
 space-separated string _FEATURES_, and a user interface backend
 supporting the same features is found, then exit with status 0.
 Otherwise, exit with a non-zero status.
@@ -156,7 +156,7 @@ This mode is part of the **progress** feature flag.
     It may contain newlines.
     It may be line-wrapped automatically.
     Unlike **zenity**(1), but like **yad**(1),
-    **steam-runtime-dialog** does not normally interpret
+    **umu-runtime-dialog** does not normally interpret
     Pango XML markup in this text.
 
 **--title=**_TITLE_
@@ -173,16 +173,16 @@ This mode is part of the **progress** feature flag.
 
 # USER INTERFACE
 
-If **steam-runtime-dialog** is run inside a Steam Linux Runtime
+If **umu-runtime-dialog** is run inside a Umu Linux Runtime
 container, it will attempt to run a program named **steam-dialog-ui**
 provided in the **PATH** by the container.
-These programs are assumed to target the Steam Linux Runtime execution
+These programs are assumed to target the Umu Linux Runtime execution
 environment.
-This step is skipped if it is not running inside Steam Linux Runtime.
+This step is skipped if it is not running inside Umu Linux Runtime.
 
 Next, it will attempt to run a program named **steam-dialog-ui**
 provided by the Steam client itself, or a program named **steam-dialog-ui**
-provided by the legacy `LD_LIBRARY_PATH` Steam Runtime 1 'scout' runtime.
+provided by the legacy `LD_LIBRARY_PATH` Umu Runtime 1 'scout' runtime.
 These programs are assumed to target the scout environment, and therefore
 will be run via **run.sh** so that they can load their dependencies.
 
@@ -200,19 +200,19 @@ As a last resort, it will attempt to fall back to **zenity**(1),
 
 `STEAM_RUNTIME_SCOUT`, `STEAM_RUNTIME`
 :   If set to an absolute path to the `LD_LIBRARY_PATH`-based
-    Steam Runtime 1.0 (scout), that version will be used in preference
+    Umu Runtime 1.0 (scout), that version will be used in preference
     to the typical `~/.steam/root/ubuntu12_32/steam-runtime`.
     `STEAM_RUNTIME_SCOUT` is preferred if both are set.
 
-`STEAM_RUNTIME_DIALOG_UI`
+`UMU_RUNTIME_DIALOG_UI`
 :   If set to a command, attempt to use it as a higher priority than
     **steam-dialog-ui**. It will be run as if it was a non-Steam program.
     Fallback to other commands will still be attempted if
-    `"$STEAM_RUNTIME_DIALOG_UI" --check-features="$FEATURES"` fails.
+    `"$UMU_RUNTIME_DIALOG_UI" --check-features="$FEATURES"` fails.
     `zenity` and `yad` are not suitable values for this, but a wrapper
     script around `zenity` or `yad` would be possible.
 
-`STEAM_RUNTIME_VERBOSE`
+`UMU_RUNTIME_VERBOSE`
 :   If non-empty, debug messages will be logged.
 
 `STEAM_ZENITY`
@@ -223,18 +223,18 @@ As a last resort, it will attempt to fall back to **zenity**(1),
 
 `SYSTEM_LD_LIBRARY_PATH`
 :   Used to reset `LD_LIBRARY_PATH` to the value that it had before
-    launching Steam, if **steam-runtime-dialog** is invoked from the
-    `LD_LIBRARY_PATH`-based Steam Runtime environment.
+    launching Steam, if **umu-runtime-dialog** is invoked from the
+    `LD_LIBRARY_PATH`-based Umu Runtime environment.
 
 `SYSTEM_LD_PRELOAD`
 :   Used to reset `LD_PRELOAD` to the value that it had before
-    launching Steam, if **steam-runtime-dialog** is invoked from the
-    `LD_LIBRARY_PATH`-based Steam Runtime environment.
+    launching Steam, if **umu-runtime-dialog** is invoked from the
+    `LD_LIBRARY_PATH`-based Umu Runtime environment.
 
 `SYSTEM_PATH`
 :   Used to reset `PATH` to the value that it had before
-    launching Steam, if **steam-runtime-dialog** is invoked from the
-    `LD_LIBRARY_PATH`-based Steam Runtime environment.
+    launching Steam, if **umu-runtime-dialog** is invoked from the
+    `LD_LIBRARY_PATH`-based Umu Runtime environment.
 
 `XDG_CURRENT_DESKTOP`
 :   If set to `gamescope`, then `zenity`, `yad` and `xterm` will not be used
@@ -253,7 +253,7 @@ Any other value
 
 An error message:
 
-    steam-runtime-dialog --error \
+    umu-runtime-dialog --error \
         --title="Light source required" \
         --text="It is dark here. You are likely to be eaten by a grue."
 
@@ -271,13 +271,13 @@ A progress bar:
         echo 80
         sleep 1
     ) \
-    | steam-runtime-dialog --progress \
+    | umu-runtime-dialog --progress \
         --auto-close --no-cancel \
         --title="Please wait" \
         --text="Reticulating splines..."
 
 # SEE ALSO
 
-**steam-runtime-dialog-ui**(1), **zenity**(1), **yad**(1)
+**umu-runtime-dialog-ui**(1), **zenity**(1), **yad**(1)
 
 <!-- vim:set sw=4 sts=4 et: -->

@@ -23,12 +23,12 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-/* Include these before steam-runtime-tools.h so that its backport of
+/* Include these before umu-runtime-tools.h so that its backport of
  * G_DEFINE_AUTOPTR_CLEANUP_FUNC will be visible to it */
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/json-glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/json-glib-backports-internal.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <errno.h>
 #include <string.h>
@@ -38,10 +38,10 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 
-#include "steam-runtime-tools/graphics-internal.h"
-#include "steam-runtime-tools/graphics-drivers-json-based-internal.h"
-#include "steam-runtime-tools/system-info.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/graphics-internal.h"
+#include "umu-runtime-tools/graphics-drivers-json-based-internal.h"
+#include "umu-runtime-tools/system-info.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "graphics-test-defines.h"
 #include "test-utils.h"
 #include "test-json-utils.h"
@@ -2993,7 +2993,7 @@ static const OpenXrLayerTest openxr_layer_tests[] =
     {
       {
         .json_path = "/etc/xdg/openxr/1/api_layers/explicit.d/minimal.json",
-        .name = "XR_APILAYER_STEAMRT_minimal",
+        .name = "XR_APILAYER_UMURT_minimal",
         .library_path = "libXrApiLayer_minimal.so",
         .api_version = "1.0",
         .implementation_version = "123",
@@ -3001,7 +3001,7 @@ static const OpenXrLayerTest openxr_layer_tests[] =
       },
       {
         .json_path = "/usr/share/openxr/1/api_layers/explicit.d/maximal.json",
-        .name = "XR_APILAYER_STEAMRT_maximal",
+        .name = "XR_APILAYER_UMURT_maximal",
         .library_path = "libXrApiLayer_maximal.so",
         .api_version = "1.0",
         .implementation_version = "123",
@@ -3026,7 +3026,7 @@ static const OpenXrLayerTest openxr_layer_tests[] =
       {
         .json_origin = "/etc/xdg/openxr/1/api_layers/implicit.d/minimal-symlink.json",
         .json_path = "/opt/openxr-layers/implicit/minimal.json",
-        .name = "XR_APILAYER_STEAMRT_minimal",
+        .name = "XR_APILAYER_UMURT_minimal",
         .library_path = "./libXrApiLayer_minimal.so",
         .resolved_library_path = "/opt/openxr-layers/implicit/./libXrApiLayer_minimal.so",
         .api_version = "1.0",
@@ -3036,7 +3036,7 @@ static const OpenXrLayerTest openxr_layer_tests[] =
       },
       {
         .json_path = "/usr/share/openxr/1/api_layers/implicit.d/maximal.json",
-        .name = "XR_APILAYER_STEAMRT_maximal",
+        .name = "XR_APILAYER_UMURT_maximal",
         .library_path = "libXrApiLayer_maximal.so",
         .api_version = "1.0",
         .implementation_version = "1.2.3",
@@ -3081,7 +3081,7 @@ static const OpenXrLayerTest openxr_layer_tests[] =
       {
         .json_origin = "/etc/xdg/openxr/1/api_layers/implicit.d/minimal-symlink.json",
         .json_path = "/opt/openxr-layers/implicit/minimal.json",
-        .name = "XR_APILAYER_STEAMRT_minimal",
+        .name = "XR_APILAYER_UMURT_minimal",
         .library_path = "./libXrApiLayer_minimal.so",
         .resolved_library_path = "/opt/openxr-layers/implicit/./libXrApiLayer_minimal.so",
         .api_version = "1.0",
@@ -3091,7 +3091,7 @@ static const OpenXrLayerTest openxr_layer_tests[] =
       },
       {
         .json_path = "/usr/share/openxr/1/api_layers/implicit.d/maximal.json",
-        .name = "XR_APILAYER_STEAMRT_maximal",
+        .name = "XR_APILAYER_UMURT_maximal",
         .library_path = "libXrApiLayer_maximal.so",
         .api_version = "1.0",
         .implementation_version = "1.2.3",
@@ -5509,7 +5509,7 @@ test_glx_container (Fixture *f,
 
   g_test_message ("Entering %s", G_STRFUNC);
 
-  sysroot = g_build_filename (f->sysroots, "steamrt", NULL);
+  sysroot = g_build_filename (f->sysroots, "umurt", NULL);
   envp = g_get_environ ();
   envp = g_environ_setenv (envp, "SRT_TEST_SYSROOT", sysroot, TRUE);
 

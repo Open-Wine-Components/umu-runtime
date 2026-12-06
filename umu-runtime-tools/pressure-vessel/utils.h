@@ -28,8 +28,8 @@
 
 #include <glib.h>
 
-#include "steam-runtime-tools/bwrap-internal.h"
-#include "steam-runtime-tools/missing-internal.h"
+#include "umu-runtime-tools/bwrap-internal.h"
+#include "umu-runtime-tools/missing-internal.h"
 
 const char * const *pv_get_reserved_paths (void);
 

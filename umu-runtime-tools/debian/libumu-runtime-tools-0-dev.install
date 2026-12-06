@@ -1,0 +1,3 @@
+usr/include/*
+usr/lib/*/libumu-runtime-tools-0.so
+usr/lib/*/pkgconfig/umu-runtime-tools-0.pc

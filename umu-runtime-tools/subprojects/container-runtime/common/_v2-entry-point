@@ -14,7 +14,7 @@ is_main=yes
 suite=
 verbose=
 log_to_file=
-log_dir=${STEAM_LINUX_RUNTIME_LOG_DIR-"${PRESSURE_VESSEL_VARIABLE_DIR-"${here}/var"}"}
+log_dir=${UMU_LINUX_RUNTIME_LOG_DIR-"${PRESSURE_VESSEL_VARIABLE_DIR-"${here}/var"}"}
 keep_logs=
 use_timestamp=
 
@@ -22,18 +22,18 @@ ld_preload="${LD_PRELOAD-}"
 unset LD_PRELOAD
 
 
-if [ "${STEAM_LINUX_RUNTIME_VERBOSE-}" = 1 ]; then
+if [ "${UMU_LINUX_RUNTIME_VERBOSE-}" = 1 ]; then
     verbose=yes
     # Propagate it to pressure-vessel too
     export PRESSURE_VESSEL_VERBOSE=1
 fi
 
-if [ "${STEAM_LINUX_RUNTIME_LOG-}" = 1 ]; then
+if [ "${UMU_LINUX_RUNTIME_LOG-}" = 1 ]; then
     log_to_file=yes
     use_timestamp=yes
 fi
 
-if [ "${SRT_LOG_ROTATION-}" = 0 ] || [ "${STEAM_LINUX_RUNTIME_KEEP_LOGS-}" = 1 ]; then
+if [ "${SRT_LOG_ROTATION-}" = 0 ] || [ "${UMU_LINUX_RUNTIME_KEEP_LOGS-}" = 1 ]; then
     keep_logs=yes
 fi
 
@@ -215,9 +215,9 @@ fi
 # begin-remove-after: steamrt/tasks#727
 #
 # At this point $LD_LIBRARY_PATH might
-# 1. be equal to $STEAM_RUNTIME_LIBRARY_PATH (e.g. a game without
+# 1. be equal to $UMU_RUNTIME_LIBRARY_PATH (e.g. a game without
 #    any special launch options).
-# 2. contain all the entries of $STEAM_RUNTIME_LIBRARY_PATH, plus eventually
+# 2. contain all the entries of $UMU_RUNTIME_LIBRARY_PATH, plus eventually
 #    any additional paths from the game launch options (e.g. a game launched
 #    with "LD_LIBRARY_PATH=/my_game_path:${LD_LIBRARY_PATH} %command%")
 # 3. contain just new entries from the game launch options (e.g. a game
@@ -231,7 +231,7 @@ fi
 # manually set $LD_LIBRARY_PATH paths from the game launch options.
 #
 # TODO: When Steam stops invoking compatibility tools in the
-# legacy Steam Runtime LDLP environment, we can drop this, and instead
+# legacy Umu Runtime LDLP environment, we can drop this, and instead
 # let a user-set LD_LIBRARY_PATH pass through as-is.
 case "${STEAM_RUNTIME-}" in
     (/*)
@@ -314,9 +314,9 @@ if [ -n "${STEAM_COMPAT_MACHINE_ARCHITECTURE-}" ] \
     # a native arm64 /bin/sh, which is more efficient than continuing to
     # operate under transparent emulation.
     # If not, the extra process wrapper has negligible performance impact.
-    if [ -x "${pv}/libexec/steam-runtime-tools-0/${STEAM_COMPAT_MACHINE_ARCHITECTURE}-exec" ]; then
+    if [ -x "${pv}/libexec/umu-runtime-tools-0/${STEAM_COMPAT_MACHINE_ARCHITECTURE}-exec" ]; then
         export PRESSURE_VESSEL_PREFIX="$pv"
-        exec "${pv}/libexec/steam-runtime-tools-0/${STEAM_COMPAT_MACHINE_ARCHITECTURE}-exec" -- "${here}/${run}" "$@"
+        exec "${pv}/libexec/umu-runtime-tools-0/${STEAM_COMPAT_MACHINE_ARCHITECTURE}-exec" -- "${here}/${run}" "$@"
     fi
 fi
 

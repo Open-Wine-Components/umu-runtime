@@ -28,7 +28,7 @@
 #include <glib.h>
 #include <glib-object.h>
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 typedef struct
 {
@@ -37,7 +37,7 @@ typedef struct
   gboolean create_amd64_folders;
   gboolean create_root_symlink;
   gboolean create_steam_symlink;
-  gboolean create_steamrt_files;
+  gboolean create_umurt_files;
   gboolean add_environments;
   gboolean has_debian_bug_916303;
   gboolean testing_beta_client;

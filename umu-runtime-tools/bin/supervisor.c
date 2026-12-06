@@ -14,13 +14,13 @@
 #include <gio/gio.h>
 #include "libglnx.h"
 
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/env-overlay-internal.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/file-lock-internal.h"
-#include "steam-runtime-tools/launcher-internal.h"
-#include "steam-runtime-tools/process-manager-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/env-overlay-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/file-lock-internal.h"
+#include "umu-runtime-tools/launcher-internal.h"
+#include "umu-runtime-tools/process-manager-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #define DEFAULT_TERMINATE_TIMEOUT 2.0
 
@@ -291,7 +291,7 @@ main (int argc,
   global_options = &process_manager_options;
   envp = g_get_environ ();
 
-  if (!_srt_cli_init ("steam-runtime-supervisor", G_LOG_DOMAIN,
+  if (!_srt_cli_init ("umu-runtime-supervisor", G_LOG_DOMAIN,
                       (SRT_LOG_FLAGS_DIVERT_STDOUT
                        | SRT_LOG_FLAGS_OPTIONALLY_JOURNAL),
                       &original_stdout, &original_stderr,

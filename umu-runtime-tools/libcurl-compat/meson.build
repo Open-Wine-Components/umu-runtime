@@ -5,13 +5,13 @@ libcurl_shims = []
 
 foreach suffix : ['', '-gnutls']
   # A mock implementation of libcurl that exists only to give
-  # libsteam-runtime-shim-libcurl.so.4 the desired dependency,
-  # DT_NEEDED: libsteam-runtime-system-libcurl.so.4.
+  # libumu-runtime-shim-libcurl.so.4 the desired dependency,
+  # DT_NEEDED: libumu-runtime-system-libcurl.so.4.
   # Not actually installed into the public library search path:
   # at runtime, we substitute a symlink to the system's real
   # libcurl[-gnutls].so.4, if any.
   mock_sys_lib = shared_library(
-    'steam-runtime-system-libcurl' + suffix,
+    'umu-runtime-system-libcurl' + suffix,
     'mock-curl.c',
     link_args : [
       '-Wl,--version-script,@0@/4@1@.versionscript'.format(
@@ -29,13 +29,13 @@ foreach suffix : ['', '-gnutls']
   )
 
   # A mock implementation of libcurl that exists only to give
-  # libsteam-runtime-shim-libcurl.so.4 the desired dependency,
-  # DT_NEEDED: libsteam-runtime-our-libcurl.so.4.
+  # libumu-runtime-shim-libcurl.so.4 the desired dependency,
+  # DT_NEEDED: libumu-runtime-our-libcurl.so.4.
   # Not actually installed into the public library search path:
-  # at runtime, we substitute a symlink to the Steam Runtime's real
+  # at runtime, we substitute a symlink to the Umu Runtime's real
   # libcurl[-gnutls].so.4.
   mock_our_lib = shared_library(
-    'steam-runtime-our-libcurl' + suffix,
+    'umu-runtime-our-libcurl' + suffix,
     'mock-curl.c',
     link_args : [
       '-Wl,--version-script,@0@/3@1@.versionscript'.format(
@@ -58,8 +58,8 @@ foreach suffix : ['', '-gnutls']
   #    the two copies of libcurl wouldn't generate DT_NEEDED headers
   #    (it doesn't really use either of them).
   #
-  # 2. -lsteam-runtime-system-libcurl needs to come before
-  #    -lsteam-runtime-our-libcurl, so that unversioned references to
+  # 2. -lumu-runtime-system-libcurl needs to come before
+  #    -lumu-runtime-our-libcurl, so that unversioned references to
   #    cURL symbols are resolved as pointing to the system libcurl;
   #    but Meson doesn't document any guarantees about link order,
   #    so we can't guarantee that a later version won't canonicalize
@@ -72,8 +72,8 @@ foreach suffix : ['', '-gnutls']
   # This is not how to do high-quality ABIs, but we're stuck with it
   # for historical and cross-distro compatibility reasons.
   libcurl_shims += custom_target(
-    'steam-runtime-shim-libcurl' + suffix,
-    output : 'libsteam-runtime-shim-libcurl@0@.so.4'.format(suffix),
+    'umu-runtime-shim-libcurl' + suffix,
+    output : 'libumu-runtime-shim-libcurl@0@.so.4'.format(suffix),
     input : [
       'empty.c',
       'both@0@.versionscript'.format(suffix),
@@ -84,12 +84,12 @@ foreach suffix : ['', '-gnutls']
       '-shared',
       '-o', '@OUTPUT@',
       '@INPUT0@',
-      '-Wl,-soname,libsteam-runtime-shim-libcurl@0@.so.4'.format(suffix),
+      '-Wl,-soname,libumu-runtime-shim-libcurl@0@.so.4'.format(suffix),
       '-Wl,--no-as-needed',
       '-Wl,--version-script,@INPUT1@',
       '-L@0@'.format(meson.current_build_dir()),
-      '-lsteam-runtime-system-libcurl' + suffix,
-      '-lsteam-runtime-our-libcurl' + suffix,
+      '-lumu-runtime-system-libcurl' + suffix,
+      '-lumu-runtime-our-libcurl' + suffix,
     ],
     depends : [
       mock_sys_lib,
@@ -101,10 +101,10 @@ foreach suffix : ['', '-gnutls']
 endforeach
 
 libcurl_shims += executable(
-  'steam-runtime-libcurl-compat-setup',
+  'umu-runtime-libcurl-compat-setup',
   'compat-setup.c',
   c_args : srt_c_args,
-  dependencies : [gio_unix, glib, libglnx_dep, libsteamrt_static_dep],
+  dependencies : [gio_unix, glib, libglnx_dep, libumurt_static_dep],
   install : true,
   # Use the adjacent GLib, ignoring LD_LIBRARY_PATH even if set
   build_rpath : bin_rpath,
@@ -117,13 +117,13 @@ install_data(
   'libc6.symbols',
   'libcurl4-gnutls.symbols',
   'libcurl4.symbols',
-  install_dir : 'lib/steamrt/libcurl-compat/expectations/i386-linux-gnu',
+  install_dir : 'lib/umurt/libcurl-compat/expectations/i386-linux-gnu',
 )
 install_data(
   'libc6.symbols',
   'libcurl4-gnutls.symbols',
   'libcurl4.symbols',
-  install_dir : 'lib/steamrt/libcurl-compat/expectations/x86_64-linux-gnu',
+  install_dir : 'lib/umurt/libcurl-compat/expectations/x86_64-linux-gnu',
 )
 
 if get_option('installed_tests')

@@ -13,7 +13,7 @@ To run manually:
     --suite soldier \
     --version latest \
     --ssh-host ... \
-    --ssh-path .../steamrt-SUITE/snapshots \
+    --ssh-path .../umurt-SUITE/snapshots \
     --pressure-vessel-archive .cache/pressure-vessel-bin.tar.gz \
     --minimize \
     --unpack-ld-library-path depots/ldlp \
@@ -24,7 +24,7 @@ mkdir depots/artifacts
 
 TEST_CONTAINER_RUNTIME_SUITE=soldier \
 TEST_CONTAINER_RUNTIME_LD_LIBRARY_PATH_RUNTIME=depots/ldlp/steam-runtime \
-TEST_CONTAINER_RUNTIME_STEAMRT_SOURCE=depots/ldlp/steamrt \
+TEST_CONTAINER_RUNTIME_UMURT_SOURCE=depots/ldlp/umurt \
 AUTOPKGTEST_ARTIFACTS=depots/artifacts \
 ./tests/depot/pressure-vessel.py
 """
@@ -104,11 +104,11 @@ class TestPressureVessel(unittest.TestCase):
             None,
         )       # type: typing.Optional[str]
 
-        # Path to an unpacked steamrt source package for the target
+        # Path to an unpacked umurt source package for the target
         # suite, or None. If it contains SUITE it will be replaced by
         # the suite name.
-        self.steamrt_source = os.getenv(
-            'TEST_CONTAINER_RUNTIME_STEAMRT_SOURCE',
+        self.umurt_source = os.getenv(
+            'TEST_CONTAINER_RUNTIME_UMURT_SOURCE',
             None,
         )       # type: typing.Optional[str]
 
@@ -275,7 +275,7 @@ class TestPressureVessel(unittest.TestCase):
             'i386-linux-gnu-capsule-capture-libs',
             'x86_64-linux-gnu-capsule-capture-libs',
             'pressure-vessel-wrap',
-            'steam-runtime-system-info',
+            'umu-runtime-system-info',
         ):
             with self.catch('--version', exe=exe):
                 exe_path = os.path.join('pressure-vessel', 'bin', exe)
@@ -288,7 +288,7 @@ class TestPressureVessel(unittest.TestCase):
                     and not os.path.exists(os.path.join(self.depot, exe_path))
                 ):
                     exe_path = os.path.join(
-                        'pressure-vessel', 'libexec', 'steam-runtime-tools-0',
+                        'pressure-vessel', 'libexec', 'umu-runtime-tools-0',
                         exe,
                     )
 
@@ -327,14 +327,14 @@ class TestPressureVessel(unittest.TestCase):
         with self.tee_file_and_stderr(
             os.path.join(self.artifacts, 's-r-s-i-outside.json'),
         ) as tee:
-            with self.catch('steam-runtime-system-info outside container'):
+            with self.catch('umu-runtime-system-info outside container'):
                 completed = self.run_subprocess(
                     [
                         'env',
                         'G_MESSAGES_DEBUG=all',
                         os.path.join(
                             'pressure-vessel', 'bin',
-                            'steam-runtime-system-info',
+                            'umu-runtime-system-info',
                         ),
                         '--verbose',
                     ],
@@ -345,7 +345,7 @@ class TestPressureVessel(unittest.TestCase):
 
                 if completed.stderr:
                     logger.info(
-                        'steam-runtime-system-info --verbose (stderr) ->\n%s',
+                        'umu-runtime-system-info --verbose (stderr) ->\n%s',
                         completed.stderr.decode('utf-8', 'backslashreplace'),
                     )
                 else:
@@ -454,7 +454,7 @@ class TestPressureVessel(unittest.TestCase):
                 completed = self.run_subprocess(
                     adverb + [
                         'env', 'G_MESSAGES_DEBUG=all',
-                        'steam-runtime-system-info', '--verbose'
+                        'umu-runtime-system-info', '--verbose'
                     ],
                     cwd=self.tmpdir.name,
                     stdout=tee.stdin,
@@ -527,7 +527,7 @@ class TestPressureVessel(unittest.TestCase):
             diagnostic=parsed.get('os-release'),
         ):
             self.assertIn('os-release', parsed)
-            self.assertEqual('steamrt', parsed['os-release']['id'])
+            self.assertEqual('umurt', parsed['os-release']['id'])
             self.assertNotIn(
                 parsed['os-release']['id'],
                 parsed['os-release'].get('id_like', [])
@@ -577,7 +577,7 @@ class TestPressureVessel(unittest.TestCase):
                     issues = details.get('issues', [])
 
                     if soname == 'libgbm.so.1':
-                        # We still test on Steam Runtime 2 and Debian 10,
+                        # We still test on Umu Runtime 2 and Debian 10,
                         # which have a sufficiently old Mesa version that
                         # they do not have all the symbols we expect to find
                         # in libgbm.so.1.
@@ -598,12 +598,12 @@ class TestPressureVessel(unittest.TestCase):
                     ) and 'libtinfo.so.6' in ''.join(messages):
                         # We have two related known issues for libncurses:
                         # see steamrt/tasks#341.
-                        # When running SteamRT 3 on a much newer host OS
+                        # When running UmuRT 3 on a much newer host OS
                         # such as Debian >= 12, we correctly choose the host
                         # libtinfo.so.6, but that doesn't have the short-lived
                         # internal symver NCURSES[6]_TINFO_6.2.current which
                         # is required by our ncurses family of libraries.
-                        # Conversely, when running SteamRT 4 or newer on
+                        # Conversely, when running UmuRT 4 or newer on
                         # Debian 11, the host libtinfo.so.6 has that symver,
                         # which means we err on the side of considering our
                         # libtinfo to be older, and then the host libtinfo
@@ -680,23 +680,23 @@ class TestPressureVessel(unittest.TestCase):
                 'TEST_CONTAINER_RUNTIME_LD_LIBRARY_PATH_RUNTIME not provided'
             )
 
-    def test_steamrt_platform(self) -> None:
-        steamrt_source = self.steamrt_source
+    def test_umurt_platform(self) -> None:
+        umurt_source = self.umurt_source
 
-        if steamrt_source is None:
+        if umurt_source is None:
             self.skipTest(
-                'TEST_CONTAINER_RUNTIME_STEAMRT_SOURCE not provided'
+                'TEST_CONTAINER_RUNTIME_UMURT_SOURCE not provided'
             )
             return
 
-        steamrt_source = steamrt_source.replace('SUITE', self.suite)
+        umurt_source = umurt_source.replace('SUITE', self.suite)
 
         if not os.path.exists(
-            os.path.join(steamrt_source, 'debian', 'tests', 'platform')
+            os.path.join(umurt_source, 'debian', 'tests', 'platform')
         ):
             self.skipTest(
                 'No script at '
-                '$TEST_CONTAINER_RUNTIME_STEAMRT_SOURCE/debian/tests/platform'
+                '$TEST_CONTAINER_RUNTIME_UMURT_SOURCE/debian/tests/platform'
             )
             return
 
@@ -705,10 +705,10 @@ class TestPressureVessel(unittest.TestCase):
         with self.tee_file_and_stderr(
             os.path.join(self.artifacts, 'platform.log'),
         ) as tee:
-            with self.catch('run steamrt platform test in container'):
+            with self.catch('run umurt platform test in container'):
                 self.run_subprocess(
                     adverb + ['debian/tests/platform'],
-                    cwd=steamrt_source,
+                    cwd=umurt_source,
                     stdout=tee.stdin,
                     stderr=subprocess.STDOUT,
                     check=True,

@@ -26,7 +26,7 @@
 # Usage:
 # meson test -C _build -v --wrap=$(pwd)/tests/valgrind.sh
 # or build with DEB_BUILD_OPTIONS=nostrip and use:
-# $(pwd)/tests/valgrind.sh /usr/libexec/installed-tests/steam-runtime-tools-0/test-architecture
+# $(pwd)/tests/valgrind.sh /usr/libexec/installed-tests/umu-runtime-tools-0/test-architecture
 #
 # Optionally run with these environment variables:
 # VALGRIND_FATAL: if non-empty, valgrind errors cause tests to fail

@@ -2,7 +2,7 @@
 # Copyright © 2022 Collabora Ltd.
 # SPDX-License-Identifier: MIT
 
-# Run tests in the LD_LIBRARY_PATH Steam Runtime environment.
+# Run tests in the LD_LIBRARY_PATH Umu Runtime environment.
 #
 # Usage:
 #
@@ -11,13 +11,13 @@
 # build-aux/many-builds.py build
 # build-aux/many-builds.py install
 # rsync -avzP --delete \
-#     _build/scout-DESTDIR/usr/libexec/installed-tests/steam-runtime-tools-0 \
-#     test-machine:tmp/steam-runtime-tools-tests/
+#     _build/scout-DESTDIR/usr/libexec/installed-tests/umu-runtime-tools-0 \
+#     test-machine:tmp/umu-runtime-tools-tests/
 #
 # On test machine:
 # ~/.steam/root/ubuntu12_32/steam-runtime/setup.sh
 # ~/.steam/root/ubuntu12_32/steam-runtime/run.sh -- \
-#     ~/tmp/steam-runtime-tools-tests/run-in-ldlp-runtime.sh
+#     ~/tmp/umu-runtime-tools-tests/run-in-ldlp-runtime.sh
 
 set -eu
 
@@ -38,7 +38,7 @@ usage () {
     echo "Usage:"
     echo ".../steam-runtime/run.sh -- $me [OPTIONS]"
     echo
-    echo "Run automated tests in a Steam Runtime environment."
+    echo "Run automated tests in a Umu Runtime environment."
     echo
     echo "Options"
     echo "--verbose         Be more verbose."
@@ -80,7 +80,7 @@ main () {
             ;;
 
         (*)
-            echo "1..0 # SKIP Must be run in a Steam Runtime environment"
+            echo "1..0 # SKIP Must be run in a Umu Runtime environment"
             return 0
             ;;
     esac

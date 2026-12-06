@@ -19,10 +19,10 @@
 
 #pragma once
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 #include "libglnx.h"
 
-#include "steam-runtime-tools/system-info.h"
+#include "umu-runtime-tools/system-info.h"
 #include "flatpak-bwrap-private.h"
 
 /*

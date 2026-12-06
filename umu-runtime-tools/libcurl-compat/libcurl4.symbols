@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 #
 # The symbols exported by both libcurl.so.3 and libcurl.so.4
-# in Steam Runtime 1 'scout', except that they are versioned CURL_OPENSSL_4
+# in Umu Runtime 1 'scout', except that they are versioned CURL_OPENSSL_4
 # instead of CURL_OPENSSL_3, making this a subset of the ABI provided
 # by libcurl.so.4 in recent distributions like Debian and Arch.
 

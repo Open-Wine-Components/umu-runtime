@@ -1,7 +1,7 @@
-Steam Linux Runtime 3.0 (sniper)
+Umu Linux Runtime 3.0 (sniper)
 ================================
 
-This container-based release of the Steam Runtime is used for native
+This container-based release of the Umu Runtime is used for native
 Linux games, and for Proton 8.0+.
 
 For general information please see
@@ -13,7 +13,7 @@ Release notes
 -------------
 
 Please see
-<https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes>
+<https://github.com/Open-Wine-Components/umu-runtime/-/wikis/Sniper-release-notes>
 
 Known issues
 ------------
@@ -33,13 +33,13 @@ Development and debugging
 The runtime's behaviour can be changed by running the Steam client with
 environment variables set.
 
-`STEAM_LINUX_RUNTIME_LOG=1` will enable logging. Log files appear in
-`SteamLinuxRuntime_sniper/var/slr-*.log`, with filenames containing the app ID.
+`UMU_LINUX_RUNTIME_LOG=1` will enable logging. Log files appear in
+`UmuLinuxRuntime_sniper/var/slr-*.log`, with filenames containing the app ID.
 `slr-latest.log` is a symbolic link to whichever one was created most
 recently.
 
-`STEAM_LINUX_RUNTIME_VERBOSE=1` produces more detailed log output,
-either to a log file (if `STEAM_LINUX_RUNTIME_LOG=1` is also used) or to
+`UMU_LINUX_RUNTIME_VERBOSE=1` produces more detailed log output,
+either to a log file (if `UMU_LINUX_RUNTIME_LOG=1` is also used) or to
 the same place as `steam` output (otherwise).
 
 `PRESSURE_VESSEL_SHELL=instead` runs an interactive shell in the
@@ -51,16 +51,16 @@ for details of assumptions made about the host operating system, and some
 advice on debugging the container runtime on new Linux distributions.
 
 Game developers who are interested in targeting this environment should
-check the SDK documentation <https://gitlab.steamos.cloud/steamrt/sniper/sdk>
+check the SDK documentation <https://github.com/Open-Wine-Components/umu-runtime/sdk>
 and general information for game developers
 <https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/slr-for-game-developers.md>.
 
 Licensing and copyright
 -----------------------
 
-The Steam Runtime contains many third-party software packages under
+The Umu Runtime contains many third-party software packages under
 various open-source licenses.
 
 For full source code, please see the version-numbered subdirectory of
-<https://repo.steampowered.com/steamrt3/images/>
+<https://open-wine-components.github.io/umu-runtime/umurt3/images/>
 corresponding to the version numbers listed in VERSIONS.txt.

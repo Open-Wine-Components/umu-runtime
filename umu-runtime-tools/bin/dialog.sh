@@ -4,14 +4,14 @@
 
 set -eu
 
-me=steam-runtime-dialog
+me=umu-runtime-dialog
 
 log () {
     echo "${me}[$$]: $*" >&2 || :
 }
 
 debug () {
-    if [ -n "${STEAM_RUNTIME_VERBOSE-}" ]; then
+    if [ -n "${UMU_RUNTIME_VERBOSE-}" ]; then
         log "$*"
     fi
 }
@@ -269,7 +269,7 @@ main () {
 
             (--verbose | -v)
                 verbose="${verbose:+"$verbose "}-v"
-                STEAM_RUNTIME_VERBOSE=1
+                UMU_RUNTIME_VERBOSE=1
                 shift
                 ;;
 
@@ -342,24 +342,24 @@ main () {
         ${NULL+}
 
     # For testing only.
-    if [ -n "${STEAM_RUNTIME_DIALOG__FORCE_XTERM-}" ]; then
+    if [ -n "${UMU_RUNTIME_DIALOG__FORCE_XTERM-}" ]; then
         debug "Falling back to xterm"
         xterm_fallback "$mode" "$title" "$text"
         return 0
     fi
 
-    if [ -n "${STEAM_RUNTIME_DIALOG_UI-}" ] \
-        && "$STEAM_RUNTIME_DIALOG_UI" --check-features="$features" \
+    if [ -n "${UMU_RUNTIME_DIALOG_UI-}" ] \
+        && "$UMU_RUNTIME_DIALOG_UI" --check-features="$features" \
     ; then
-        debug "Using \$STEAM_RUNTIME_DIALOG_UI: $STEAM_RUNTIME_DIALOG_UI"
+        debug "Using \$UMU_RUNTIME_DIALOG_UI: $UMU_RUNTIME_DIALOG_UI"
         # Intentionally word-splitting $verbose:
         # shellcheck disable=SC2086
-        exec_program "$mode" "$STEAM_RUNTIME_DIALOG_UI" "$@" $verbose
+        exec_program "$mode" "$UMU_RUNTIME_DIALOG_UI" "$@" $verbose
     fi
 
     # Container runtime may contain an implementation, targeting the
     # container runtime
-    if grep -F 'ID=steamrt' /usr/lib/os-release >/dev/null 2>/dev/null; then
+    if grep -F 'ID=umurt' /usr/lib/os-release >/dev/null 2>/dev/null; then
         debug "Container runtime detected"
         is_slr=true
         # We assume that if Steam ships its own UI, it limits itself to

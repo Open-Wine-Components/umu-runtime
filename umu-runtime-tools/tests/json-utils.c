@@ -23,15 +23,15 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <glib.h>
 #include <glib/gstdio.h>
 #include <glib-object.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/json-glib-backports-internal.h"
-#include "steam-runtime-tools/json-utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/json-glib-backports-internal.h"
+#include "umu-runtime-tools/json-utils-internal.h"
 #include "test-utils.h"
 
 typedef struct

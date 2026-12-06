@@ -24,12 +24,12 @@
  */
 
 #include <libglnx.h>
-#include <steam-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
 
-#include "steam-runtime-tools/utils-internal.h"
-#include "steam-runtime-tools/subprocess-internal.h"
-#include "steam-runtime-tools/system-info-internal.h"
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include "umu-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/subprocess-internal.h"
+#include "umu-runtime-tools/system-info-internal.h"
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <string.h>
 #include <unistd.h>
@@ -37,7 +37,7 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 
-#include "steam-runtime-tools/library-internal.h"
+#include "umu-runtime-tools/library-internal.h"
 #include "test-utils.h"
 
 typedef struct

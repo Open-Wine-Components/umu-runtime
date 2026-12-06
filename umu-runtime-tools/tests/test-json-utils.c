@@ -27,8 +27,8 @@
 
 #include <glib.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/json-glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/json-glib-backports-internal.h"
 
 /**
  * Returns a new string containing the input JSON but pretty-printed.

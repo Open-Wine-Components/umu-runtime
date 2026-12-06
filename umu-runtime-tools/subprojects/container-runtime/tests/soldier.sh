@@ -21,7 +21,7 @@ fi
 if [ -n "${IMAGES_DOWNLOAD_URL-}" ] && [ -n "${IMAGES_DOWNLOAD_CREDENTIAL-}" ]; then
     populate_depot_args=( \
         "${populate_depot_args[@]}" \
-        --images-uri "${IMAGES_DOWNLOAD_URL}"/steamrt-SUITE/snapshots \
+        --images-uri "${IMAGES_DOWNLOAD_URL}"/umurt-SUITE/snapshots \
     )
 elif [ -n "${IMAGES_SSH_HOST-}" ] && [ -n "${IMAGES_SSH_PATH-}" ]; then
     populate_depot_args=( \
@@ -127,10 +127,10 @@ done
 echo "ok 1 - soldier, running from unpacked directory"
 
 # We rely on this having been downloaded into .cache by the previous run
-ln .cache/com.valvesoftware.SteamRuntime.Platform-amd64,i386-soldier-runtime.tar.gz \
+ln .cache/com.owc.UmuRuntime.Platform-amd64,i386-soldier-runtime.tar.gz \
     depots/test-soldier-unpacked
 echo "$soldier_version" > \
-    depots/test-soldier-unpacked/com.valvesoftware.SteamRuntime.Platform-amd64,i386-soldier-buildid.txt
+    depots/test-soldier-unpacked/com.owc.UmuRuntime.Platform-amd64,i386-soldier-buildid.txt
 
 rm -fr depots/test-soldier-local
 mkdir -p depots/test-soldier-local

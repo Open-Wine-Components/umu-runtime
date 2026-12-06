@@ -29,7 +29,7 @@
  * the possible missing symbols of the requested library.
  *
  * For a usage example see `srt_check_library_presence` in
- * `steam-runtime-tools/library.c`.
+ * `umu-runtime-tools/library.c`.
  */
 
 #include <argz.h>
@@ -188,7 +188,7 @@ main (int argc,
              * inspired by `ostree --version` and `docker version` */
             printf (
                 "%s:\n"
-                " Package: steam-runtime-tools\n"
+                " Package: umu-runtime-tools\n"
                 " Version: %s\n",
                 argv[0], VERSION);
             return 0;

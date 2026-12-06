@@ -21,9 +21,9 @@
 
 #include "supported-architectures.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
-#include "steam-runtime-tools/architecture.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/architecture.h"
 #include "libglnx.h"
 
 void

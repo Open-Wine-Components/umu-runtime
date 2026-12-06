@@ -19,7 +19,7 @@ srt-logger - record logs
 [**--**]
 [*COMMAND* [*ARGUMENTS...*]]
 
-**source "${STEAM_RUNTIME_SCOUT}/usr/libexec/steam-runtime-tools-0/logger-0.bash"**
+**source "${STEAM_RUNTIME_SCOUT}/usr/libexec/umu-runtime-tools-0/logger-0.bash"**
 [*OPTIONS*]
 
 **source srt-logger-0.bash**
@@ -44,17 +44,17 @@ If running on an older kernel that does not support open file description
 locks, then the logger holds a shared **F_SETLK** lock instead, and log
 rotation is disabled.
 These locks are compatible with those used by **bwrap**(1), **flatpak**(1),
-**steam-runtime-supervisor**(1) and **pv-adverb**(1).
+**umu-runtime-supervisor**(1) and **pv-adverb**(1).
 It is unspecified whether they exclude the **flock**(2) locks used
 by util-linux **flock**(1) or not, so using those locks on lock
-files used by **steam-runtime-tools** should be avoided.
+files used by **umu-runtime-tools** should be avoided.
 
 The name of this tool intentionally does not include **steam** so that
 it will not be killed by commands like **pkill steam**, allowing any
 final log messages during shutdown to be recorded.
 
 The convenience shell script fragment
-**usr/libexec/steam-runtime-tools-0/logger-0.bash**,
+**usr/libexec/umu-runtime-tools-0/logger-0.bash**,
 available in the **PATH** as **srt-logger-0.bash** in some contexts,
 sets up a **srt-logger** instance to absorb log messages from a **bash**(1)
 script as a background subprocess, and sets appropriate environment variables
@@ -77,7 +77,7 @@ Run a new **srt-logger** process in the background (daemonized),
 instead of having it become a child of the *COMMAND* or the parent
 process.
 
-This can be useful when combined with **steam-runtime-supervisor**,
+This can be useful when combined with **umu-runtime-supervisor**,
 because it is better for the **srt-logger** not to be killed during
 process termination (if it was, then any buffered log output would
 be lost).
@@ -502,7 +502,7 @@ this has an effect similar to adding
 If output to the Journal is enabled, **srt-logger** also sets
 **SRT_LOGGER_USE_JOURNAL=1** for the *COMMAND*,
 and may set **SRT_LOG_TO_JOURNAL=0** in order to ensure that child
-processes that are part of the steam-runtime-tools suite do not write
+processes that are part of the umu-runtime-tools suite do not write
 directly to the Journal, which would cause them to bypass the
 **srt-logger**.
 
@@ -601,13 +601,13 @@ Any other value
 
 # NOTES
 
-If the **srt-logger** is to be combined with **steam-runtime-supervisor**(1)
+If the **srt-logger** is to be combined with **umu-runtime-supervisor**(1)
 or another subreaper that will wait for all of its descendant processes to
 exit, then the **srt-logger** should normally be run "outside" the control
 of the subreaper, using the **--background** option. This avoids situations
 that can cause a deadlock or a loss of log messages.
 
-This is particularly important when using **steam-runtime-supervisor**(1)
+This is particularly important when using **umu-runtime-supervisor**(1)
 with the **--terminate-timeout** option, or a similar subreaper that will
 terminate all of its child processes.
 
@@ -618,16 +618,16 @@ Run vulkaninfo and send its output to vulkaninfo.txt and the systemd Journal:
     ~/.steam/root/ubuntu12_32/steam-runtime/run.sh \
     srt-logger --use-journal -t vulkaninfo -- vulkaninfo
 
-The best way to combine **srt-logger** with **steam-runtime-supervisor**(1)
-is to run the **srt-logger** "outside" the **steam-runtime-supervisor**
+The best way to combine **srt-logger** with **umu-runtime-supervisor**(1)
+is to run the **srt-logger** "outside" the **umu-runtime-supervisor**
 and use **--background**:
 
     ~/.steam/root/ubuntu12_32/steam-runtime/run.sh \
     srt-logger --background --use-journal -t supervised-game -- \
-    steam-runtime-supervisor --subreaper --terminate-timeout=5 -- \
+    umu-runtime-supervisor --subreaper --terminate-timeout=5 -- \
     ./your-game
 
-In a **bash**(1) script that will run in the Steam Runtime 1 'scout'
+In a **bash**(1) script that will run in the Umu Runtime 1 'scout'
 `LD_LIBRARY_PATH` environment, or on the host system with no particular
 compatibility tools:
 
@@ -638,14 +638,14 @@ compatibility tools:
 
     runtime="${STEAM_RUNTIME-"${STEAM_RUNTIME_SCOUT-"$HOME/.steam/root/ubuntu12_32/steam-runtime"}"}"
 
-    if ! source "$runtime/usr/libexec/steam-runtime-tools-0/logger-0.bash" -t this-script
+    if ! source "$runtime/usr/libexec/umu-runtime-tools-0/logger-0.bash" -t this-script
     then
         echo "Unable to set up log files, continuing anyway" >&2
     fi
 
     # ... now everything written to stdout or stderr will be logged ...
 
-In a **bash**(1) script that will run in the Steam Linux Runtime 2.0 'soldier'
+In a **bash**(1) script that will run in the Umu Linux Runtime 2.0 'soldier'
 or 3.0 'sniper' environment, this can be simplified to:
 
     #!/bin/bash
@@ -653,7 +653,7 @@ or 3.0 'sniper' environment, this can be simplified to:
 
     # ... early setup ...
 
-    if ! source "/usr/libexec/steam-runtime-tools-0/logger-0.bash" -t this-script
+    if ! source "/usr/libexec/umu-runtime-tools-0/logger-0.bash" -t this-script
     then
         echo "Unable to set up log files, continuing anyway" >&2
     fi

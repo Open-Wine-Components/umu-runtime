@@ -14,7 +14,7 @@ tempdir="$(mktemp -d)"
 cd "$tempdir"
 
 cat > trivial.c <<'EOF'
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 int main (void)
 {
@@ -24,7 +24,7 @@ int main (void)
 }
 EOF
 
-gcc -o trivial trivial.c $(pkg-config --cflags --libs steam-runtime-tools-0)
+gcc -o trivial trivial.c $(pkg-config --cflags --libs umu-runtime-tools-0)
 test -x trivial
 ./trivial
 

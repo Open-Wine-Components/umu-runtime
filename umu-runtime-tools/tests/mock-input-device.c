@@ -30,10 +30,10 @@
 #include <glib-unix.h>
 #include <libglnx.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/input-device.h"
-#include "steam-runtime-tools/input-device-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/input-device.h"
+#include "umu-runtime-tools/input-device-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #define VENDOR_VALVE 0x28de
 #define PRODUCT_VALVE_STEAM_CONTROLLER 0x1142

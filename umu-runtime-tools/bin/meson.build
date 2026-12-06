@@ -87,7 +87,7 @@ sh_scripts = [
 foreach script : sh_scripts
   install_data(
     script + '.sh',
-    rename : ['steam-runtime-' + script],
+    rename : ['umu-runtime-' + script],
     install_dir : get_option('bindir'),
     install_mode : 'rwxr-xr-x',
   )
@@ -132,19 +132,19 @@ endforeach
 
 foreach bin_details : srt_bin_programs
   bin_name = bin_details['name']
-  name_prefix = bin_details.get('prefix', 'steam-runtime-')
+  name_prefix = bin_details.get('prefix', 'umu-runtime-')
   sources = bin_details.get('sources', [bin_name + '.c'])
 
   if bin_details.get('json-glib', false)
-    dependencies = [glib, gobject, gio_unix, json_glib, libglnx_dep, libsteamrt_static_dep]
+    dependencies = [glib, gobject, gio_unix, json_glib, libglnx_dep, libumurt_static_dep]
     # Usually use the adjacent json-glib, ignoring LD_LIBRARY_PATH even if set
     use_rpath = bin_details.get('rpath', true)
   elif bin_details.get('glib', true)
-    dependencies = [glib, gobject, gio_unix, libglnx_dep, libsteamrt_static_dep]
+    dependencies = [glib, gobject, gio_unix, libglnx_dep, libumurt_static_dep]
     # Usually use the adjacent GLib, ignoring LD_LIBRARY_PATH even if set
     use_rpath = bin_details.get('rpath', true)
   else
-    dependencies = [libsteamrt_libc_utils_dep]
+    dependencies = [libumurt_libc_utils_dep]
     # Usually don't use adjacent libraries if we only have glibc dependencies
     use_rpath = bin_details.get('rpath', false)
   endif
@@ -159,7 +159,7 @@ foreach bin_details : srt_bin_programs
 
   if bin_details.get('sdl2-ui', false)
     dependencies += [
-      libsteamrt_ui_dep,
+      libumurt_ui_dep,
       sdl2_dep,
       sdl2_ttf_dep,
       x11_dep,
@@ -241,7 +241,7 @@ if build_man_pages
 
   foreach bin_details : has_man_page
     bin_name = bin_details['name']
-    name_prefix = bin_details.get('prefix', 'steam-runtime-')
+    name_prefix = bin_details.get('prefix', 'umu-runtime-')
 
     custom_target(
       name_prefix + bin_name + '.1',

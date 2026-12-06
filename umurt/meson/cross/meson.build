@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 # Multiarch cross-compiling
-foreach architecture : steamrt_cross_architectures
+foreach architecture : umurt_cross_architectures
     prefix = architecture['DEB_HOST_GNU_TYPE'] + '-'
 
     foreach compiler : [

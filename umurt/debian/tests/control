@@ -1,31 +1,31 @@
 Tests: platform
 Depends:
- steamrt-container,
- steamrt-container-host-compat,
+ umurt-container,
+ umurt-container-host-compat,
 Restrictions: allow-stderr
 
 Tests: sdk
 Depends:
- steamrt-dev,
+ umurt-dev,
 Restrictions: allow-stderr
 
-Tests: steamrt-crossbuild-amd64
+Tests: umurt-crossbuild-amd64
 Architecture: amd64
 Depends:
- steamrt-crossbuild-amd64,
- steamrt-libdevel,
-Restrictions: allow-stderr, skippable, x-steamrt-cross-only
+ umurt-crossbuild-amd64,
+ umurt-libdevel,
+Restrictions: allow-stderr, skippable, x-umurt-cross-only
 
-Tests: steamrt-crossbuild-arm64
+Tests: umurt-crossbuild-arm64
 Architecture: arm64
 Depends:
- steamrt-crossbuild-arm64,
- steamrt-libdevel,
-Restrictions: allow-stderr, skippable, x-steamrt-cross-only
+ umurt-crossbuild-arm64,
+ umurt-libdevel,
+Restrictions: allow-stderr, skippable, x-umurt-cross-only
 
-Tests: steamrt-crossbuild-i386
+Tests: umurt-crossbuild-i386
 Architecture: i386
 Depends:
- steamrt-crossbuild-i386,
- steamrt-libdevel,
-Restrictions: allow-stderr, skippable, x-steamrt-cross-only
+ umurt-crossbuild-i386,
+ umurt-libdevel,
+Restrictions: allow-stderr, skippable, x-umurt-cross-only

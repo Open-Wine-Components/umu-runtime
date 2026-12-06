@@ -20,7 +20,7 @@ foreach suffix : ['', '-gnutls']
   # version, emulating a legacy program compiled against a very old
   # system libcurl
   test_depends += executable(
-    multiarch + '-steamrt-print-libcurl@0@-version'.format(suffix),
+    multiarch + '-umurt-print-libcurl@0@-version'.format(suffix),
     '../print-version.c',
     link_with : mock_libcurl,
     override_options : ['b_sanitize=none'],

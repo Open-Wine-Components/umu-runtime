@@ -5,10 +5,10 @@
 
 #include "libglnx.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 static gboolean opt_allow_journal = FALSE;
 static gboolean opt_divert_stdout = FALSE;

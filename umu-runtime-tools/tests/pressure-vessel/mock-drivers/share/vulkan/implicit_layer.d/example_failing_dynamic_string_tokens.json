@@ -1,7 +1,7 @@
 {
     "file_format_version" : "1.0.0",
     "layer" : {
-        "name": "VK_LAYER_STEAM_RUNTIME_TOOLS_failing_dynamic_string_tokens",
+        "name": "VK_LAYER_UMU_RUNTIME_TOOLS_failing_dynamic_string_tokens",
         "type": "GLOBAL",
         "library_path": "/usr/${LIB}/doesnotexist.so",
         "api_version": "1.0",

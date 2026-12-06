@@ -30,9 +30,9 @@
 
 #include "libglnx.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include <steam-runtime-tools/steam-runtime-tools.h>
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include <umu-runtime-tools/umu-runtime-tools.h>
+#include "umu-runtime-tools/utils-internal.h"
 
 static GLnxTmpDir fake_home_parent = { .initialized = FALSE };
 
@@ -294,19 +294,19 @@ tests_check_fd_leaks_leave (TestsOpenFdSet fds)
 }
 
 /**
- * If we are running in the LD_LIBRARY_PATH Steam Runtime or in a scout
- * Steam Runtime container, skip the test.
+ * If we are running in the LD_LIBRARY_PATH Umu Runtime or in a scout
+ * Umu Runtime container, skip the test.
  *
  * Returns: %TRUE if the test should be skipped
  */
 gboolean
-_srt_tests_skip_if_really_in_steam_runtime (void)
+_srt_tests_skip_if_really_in_umu_runtime (void)
 {
   const char *env = g_getenv ("STEAM_RUNTIME");
 
   if (env != NULL && env[0] == '/')
     {
-      g_test_skip ("already in Steam Runtime environment");
+      g_test_skip ("already in Umu Runtime environment");
       return TRUE;
     }
 

@@ -5,13 +5,13 @@
 
 #include <locale.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/launcher-internal.h"
-#include "steam-runtime-tools/logger-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include <umu-runtime-tools/umu-runtime-tools.h>
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/launcher-internal.h"
+#include "umu-runtime-tools/logger-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "logger-mkfifo.h"
 

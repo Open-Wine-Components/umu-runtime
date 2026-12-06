@@ -30,7 +30,7 @@
 
 #include <getopt.h>
 
-#include "steam-runtime-tools/libc-utils-internal.h"
+#include "umu-runtime-tools/libc-utils-internal.h"
 
 static const int WIDTH = 200;
 static const int HEIGHT = 200;
@@ -257,7 +257,7 @@ main (int argc, char **argv)
             /* Output version number as YAML for machine-readability,
              * inspired by `ostree --version` and `docker version` */
             printf ("%s:\n", argv[0]);
-            printf (" Package: steam-runtime-tools\n");
+            printf (" Package: umu-runtime-tools\n");
             printf (" Version: %s\n", VERSION);
             return EXIT_SUCCESS;
 

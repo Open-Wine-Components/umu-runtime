@@ -29,8 +29,8 @@
 
 #include "libglnx.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "mtree.h"
 #include "utils.h"

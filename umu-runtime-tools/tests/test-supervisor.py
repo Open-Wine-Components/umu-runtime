@@ -62,7 +62,7 @@ class TestSupervisor(BaseTest):
                 os.path.join(
                     self.top_builddir,
                     'bin',
-                    'steam-runtime-supervisor'
+                    'umu-runtime-supervisor'
                 ),
             ]
             self.needs_supervision = os.path.join(
@@ -1065,7 +1065,7 @@ class TestSupervisor(BaseTest):
             stderr=STDERR_FILENO,
         )
         stdout, _ = proc.communicate()
-        self.assertIn(b'\n Package: steam-runtime-tools\n', stdout)
+        self.assertIn(b'\n Package: umu-runtime-tools\n', stdout)
         self.assertIn(b'\n Version:', stdout)
         self.assertEqual(proc.returncode, 0)
 

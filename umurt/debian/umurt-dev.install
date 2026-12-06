@@ -1,0 +1,5 @@
+usr/lib/umurt/hooks/sdk.d
+usr/share/meson/cross/mold.txt
+usr/share/meson/native
+usr/share/umurt/cmake/clang*.cmake
+usr/share/umurt/cmake/gcc*.cmake

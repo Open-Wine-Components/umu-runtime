@@ -25,7 +25,7 @@
 #include "libglnx.h"
 
 #include "flatpak-bwrap-private.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
 typedef enum
 {

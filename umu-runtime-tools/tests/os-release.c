@@ -4,11 +4,11 @@
  */
 
 #include <libglnx.h>
-#include <steam-runtime-tools/glib-backports-internal.h>
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include "steam-runtime-tools/os-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/os-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "test-utils.h"
 
@@ -158,22 +158,22 @@ static const DataTest from_data[] =
     {
       "scout special-cases",
       (
-        "NAME='Steam Runtime'\n"
-        "ID=steamrt\n"
+        "NAME='Umu Runtime'\n"
+        "ID=umurt\n"
         "ID_LIKE=ubuntu\n"
         "VERSION_ID=1\n"
-        "PRETTY_NAME=\"Steam Runtime 1 'scout'\"\n"
+        "PRETTY_NAME=\"Umu Runtime 1 'scout'\"\n"
         "BUILD_ID=0.20231017.0\n"
         "VARIANT=Platform\n"
         "VARIANT_ID=platform\n"
       ),
       -1,
       .build_id = "0.20231017.0",
-      .id = "steamrt",
+      .id = "umurt",
       /* Special-cased in code */
       .id_like = { "ubuntu", "debian", NULL },
-      .name = "Steam Runtime",
-      .pretty_name = "Steam Runtime 1 'scout'",
+      .name = "Umu Runtime",
+      .pretty_name = "Umu Runtime 1 'scout'",
       .variant = "Platform",
       .variant_id = "platform",
       /* Special-cased in code */

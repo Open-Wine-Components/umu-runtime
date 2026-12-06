@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 install_data(
-    'steamrt-excludes',
+    'umurt-excludes',
     install_dir : get_option('sysconfdir') / 'dpkg/dpkg.cfg.d',
 )
 

@@ -34,11 +34,11 @@
 
 #include <glib.h>
 
-#include <steam-runtime-tools/architecture.h>
-#include <steam-runtime-tools/architecture-internal.h>
-#include <steam-runtime-tools/cli-internal.h>
-#include <steam-runtime-tools/glib-backports-internal.h>
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/architecture.h>
+#include <umu-runtime-tools/architecture-internal.h>
+#include <umu-runtime-tools/cli-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 
 /* nftw() doesn't have a user_data argument so we need to use a global
  * variable */
@@ -289,7 +289,7 @@ main (int argc,
 
   _srt_setenv_disable_gio_modules ();
 
-  if (!_srt_cli_init ("steam-runtime-identify-library-abi", G_LOG_DOMAIN,
+  if (!_srt_cli_init ("umu-runtime-identify-library-abi", G_LOG_DOMAIN,
                       SRT_LOG_FLAGS_DIVERT_STDOUT,
                       &original_stdout_fd, NULL, &error))
     {

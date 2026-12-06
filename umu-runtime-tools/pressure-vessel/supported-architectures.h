@@ -21,7 +21,7 @@
 
 #include <glib.h>
 
-#include "steam-runtime-tools/architecture.h"
-#include "steam-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/architecture.h"
+#include "umu-runtime-tools/architecture-internal.h"
 
 void pv_architecture_array_populate_from_environ (GArray *arch_quarks);

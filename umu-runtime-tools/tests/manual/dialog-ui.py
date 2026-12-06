@@ -37,7 +37,7 @@ class TestDialogUi(BaseTest):
             os.path.join(
                 self.top_builddir,
                 'bin',
-                'steam-runtime-dialog-ui',
+                'umu-runtime-dialog-ui',
             ),
         ]
 
@@ -125,7 +125,7 @@ class TestDialogUi(BaseTest):
         proc = subprocess.Popen(
             [
                 'env',
-                'STEAM_RUNTIME_DIALOG_FULLSCREEN=1',
+                'UMU_RUNTIME_DIALOG_FULLSCREEN=1',
             ] + self.dialog_ui + [
                 '--progress',
                 '--pulsate',

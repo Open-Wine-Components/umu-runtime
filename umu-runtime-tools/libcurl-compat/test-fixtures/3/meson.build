@@ -25,7 +25,7 @@ foreach suffix : ['', '-gnutls']
   # or curl_version@CURL_GNUTLS_3, emulating a game compiled
   # against the real libcurl on scout (or a host OS with compatible ABI)
   test_depends += executable(
-    multiarch + '-steamrt-print-libcurl3@0@-version'.format(suffix),
+    multiarch + '-umurt-print-libcurl3@0@-version'.format(suffix),
     '../print-version.c',
     link_with : mock_libcurl,
     override_options : ['b_sanitize=none'],

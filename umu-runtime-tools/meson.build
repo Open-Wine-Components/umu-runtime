@@ -22,7 +22,7 @@
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 project(
-  'steam-runtime-tools', 'c',
+  'umu-runtime-tools', 'c',
   version : '0.20261110.0',
   default_options: [
     'c_std=c99',
@@ -277,12 +277,12 @@ endif
 
 configure_file(
   input : 'config.h.in',
-  output : '_steam-runtime-tools-config.h',
+  output : '_umu-runtime-tools-config.h',
   configuration : conf_data,
 )
 
 add_project_arguments(
-  ['-include', '_steam-runtime-tools-config.h'],
+  ['-include', '_umu-runtime-tools-config.h'],
   language : 'c',
 )
 
@@ -356,7 +356,7 @@ pv_include_dirs = include_directories(
 # Relative path from get_option('prefix') to our private library directory
 pkglibdir = join_paths(
   get_option('libdir'),
-  'steam-runtime-tools-' + api_major,
+  'umu-runtime-tools-' + api_major,
 )
 
 # RPATH for executables installed in get_option('bindir').
@@ -368,7 +368,7 @@ bin_rpath = '${ORIGIN}/../' + pkglibdir
 # Relative path from get_option('prefix') to our private libexec directory
 pkglibexecdir = join_paths(
   get_option('libexecdir'),
-  'steam-runtime-tools-' + api_major,
+  'umu-runtime-tools-' + api_major,
 )
 
 # RPATH for executables installed in pkglibexecdir.
@@ -401,7 +401,7 @@ endif
 
 test_depends = []
 
-subdir('steam-runtime-tools')
+subdir('umu-runtime-tools')
 
 if multiarch != ''
   subdir('helpers')

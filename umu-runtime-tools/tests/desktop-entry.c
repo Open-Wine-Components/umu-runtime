@@ -23,7 +23,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <string.h>
 #include <unistd.h>
@@ -31,8 +31,8 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 
-#include "steam-runtime-tools/desktop-entry-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/desktop-entry-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "test-utils.h"
 #include "fake-home.h"
 
@@ -130,7 +130,7 @@ test_default_entry (Fixture *f,
   fake_home->create_amd64_folders = FALSE;
   fake_home->create_root_symlink = FALSE;
   fake_home->create_steam_symlink = FALSE;
-  fake_home->create_steamrt_files = FALSE;
+  fake_home->create_umurt_files = FALSE;
   fake_home->add_environments = FALSE;
   fake_home_create_structure (fake_home);
 

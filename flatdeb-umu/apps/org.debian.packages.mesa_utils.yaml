@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MIT
 id: org.debian.packages.mesa_utils
 branch: scout_beta
-runtime: com.valvesoftware.SteamRuntime.Platform
-sdk: com.valvesoftware.SteamRuntime.Sdk
+runtime: com.owc.UmuRuntime.Platform
+sdk: com.owc.UmuRuntime.Sdk
 command: glxgears
 writable-sdk: true
 finish-args:

@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
 #include "wrap-interactive.h"
 

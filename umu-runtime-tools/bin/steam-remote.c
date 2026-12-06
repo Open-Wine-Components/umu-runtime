@@ -33,8 +33,8 @@
 #include <glib.h>
 #include <glib-object.h>
 
-#include <steam-runtime-tools/cli-internal.h>
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/cli-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 
 int
 main (int argc,
@@ -43,7 +43,7 @@ main (int argc,
   static const char *default_argv[] = {"steam", "-foreground", NULL};
   g_autoptr(GError) error = NULL;
 
-  _srt_cli_init ("steam-runtime-steam-remote", G_LOG_DOMAIN,
+  _srt_cli_init ("umu-runtime-steam-remote", G_LOG_DOMAIN,
                  SRT_LOG_FLAGS_OPTIONALLY_JOURNAL,
                  NULL, NULL, NULL);
 

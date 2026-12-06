@@ -53,17 +53,17 @@ class TestHelpers(BaseTest):
             'srt-client-container',
             'srt-logger',
             'srt-run-outside-ldlp',
-            'steam-runtime-check-requirements',
-            'steam-runtime-dialog-ui',
-            'steam-runtime-identify-library-abi',
-            'steam-runtime-input-monitor',
-            'steam-runtime-launch-client',
-            'steam-runtime-launcher-service',
-            'steam-runtime-libcurl-compat-setup',
-            'steam-runtime-steam-remote',
-            'steam-runtime-supervisor',
-            'steam-runtime-system-info',
-            'steam-runtime-urlopen',
+            'umu-runtime-check-requirements',
+            'umu-runtime-dialog-ui',
+            'umu-runtime-identify-library-abi',
+            'umu-runtime-input-monitor',
+            'umu-runtime-launch-client',
+            'umu-runtime-launcher-service',
+            'umu-runtime-libcurl-compat-setup',
+            'umu-runtime-steam-remote',
+            'umu-runtime-supervisor',
+            'umu-runtime-system-info',
+            'umu-runtime-urlopen',
         ]
 
         multiarch = os.environ.get('SRT_TEST_MULTIARCH', '')
@@ -74,15 +74,15 @@ class TestHelpers(BaseTest):
                 stack.enter_context(self.subTest(tool))
 
                 if (
-                    tool == 'steam-runtime-launcher-service'
+                    tool == 'umu-runtime-launcher-service'
                     and multiarch
                 ):
                     exe = Path(
                         self.top_builddir,
                         'bin',
-                        multiarch + '-srt-' + tool[len('steam-runtime-'):],
+                        multiarch + '-srt-' + tool[len('umu-runtime-'):],
                     )
-                elif tool == 'steam-runtime-libcurl-compat-setup':
+                elif tool == 'umu-runtime-libcurl-compat-setup':
                     exe = Path(self.top_builddir, 'libcurl-compat', tool)
                 elif tool.startswith(('pv-', 'pressure-vessel-')):
                     exe = Path(self.top_builddir, 'pressure-vessel', tool)
@@ -93,8 +93,8 @@ class TestHelpers(BaseTest):
                     (
                         tool in (
                             'srt-client-container',
-                            'steam-runtime-dialog-ui',
-                            'steam-runtime-libcurl-compat-setup',
+                            'umu-runtime-dialog-ui',
+                            'umu-runtime-libcurl-compat-setup',
                         )
                         or tool.startswith(('pv-', 'pressure-vessel-'))
                     )
@@ -103,7 +103,7 @@ class TestHelpers(BaseTest):
                     # These are not always compiled
                     continue
 
-                if tool == 'steam-runtime-steam-remote':
+                if tool == 'umu-runtime-steam-remote':
                     # s-r-steam-remote doesn't have --help or --version
                     continue
 
@@ -117,14 +117,14 @@ class TestHelpers(BaseTest):
                     'srt-run-outside-ldlp',
                 ):
                     has_version = yaml_version = False
-                elif tool == 'steam-runtime-urlopen':
+                elif tool == 'umu-runtime-urlopen':
                     yaml_version = False
                 elif tool == 'pressure-vessel-wrap':
                     has_version_only = True
 
                 if tool in (
                     'pv-try-setlocale',
-                    'steam-runtime-dialog-ui',
+                    'umu-runtime-dialog-ui',
                 ):
                     # TODO: Ideally we'd be more consistent with formatting
                     help_mentions_help = False
@@ -155,7 +155,7 @@ class TestHelpers(BaseTest):
 
                     if yaml_version:
                         self.assertIn(
-                            b'\n Package: steam-runtime-tools\n',
+                            b'\n Package: umu-runtime-tools\n',
                             stdout,
                         )
                         self.assertIn(b'\n Version:', stdout)

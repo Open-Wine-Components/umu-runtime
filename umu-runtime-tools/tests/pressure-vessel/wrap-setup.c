@@ -30,11 +30,11 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/launcher-interface-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/launcher-interface-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "libglnx.h"
 
 #include "tests/test-utils.h"
@@ -1454,7 +1454,7 @@ test_options_false (Fixture *f,
   g_assert_true (ok);
   g_assert_cmpint (home_mode, ==, PV_HOME_MODE_PRIVATE);
   g_assert_cmpstr (steam_app_id, ==, "123");
-  g_assert_cmpstr (private_home, ==, "/home/me/.var/app/com.steampowered.App123");
+  g_assert_cmpstr (private_home, ==, "/home/me/.var/app/com.owc.umu.App123");
 
   g_assert_cmpint (f->context->original_argc,
                    ==, G_N_ELEMENTS (original_argv) - 1);
@@ -1465,7 +1465,7 @@ test_options_false (Fixture *f,
 
   g_assert_null (options->env_if_host);
   g_assert_null (options->filesystems);
-  g_assert_cmpstr (options->freedesktop_app_id, ==, "com.steampowered.App123");
+  g_assert_cmpstr (options->freedesktop_app_id, ==, "com.owc.umu.App123");
   g_assert_cmpstr (options->graphics_provider, ==, "");
   g_assert_cmpstr (options->home, ==, NULL);
   g_assert_cmpuint (options->pass_fds->len, ==, 0);
@@ -2652,7 +2652,7 @@ test_payload_command (Fixture *f,
 #ifdef _SRT_MULTIARCH
       g_assert_true (g_str_has_suffix (arg, "/" _SRT_MULTIARCH "-srt-launcher-service"));
 #else
-      g_assert_true (g_str_has_suffix (arg, "/steam-runtime-launcher-service"));
+      g_assert_true (g_str_has_suffix (arg, "/umu-runtime-launcher-service"));
 #endif
       offset++;
 
@@ -3411,7 +3411,7 @@ test_use_home_shared (Fixture *f,
 /*
  * Test that pv_wrap_use_host_os() makes nearly everything from the host OS
  * available. (This is what we do if run with no runtime, although
- * SteamLinuxRuntime_* never actually does this.)
+ * UmuLinuxRuntime_* never actually does this.)
  */
 static void
 test_use_host_os (Fixture *f,

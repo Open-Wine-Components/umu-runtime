@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/elf-utils-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include <umu-runtime-tools/umu-runtime-tools.h>
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/elf-utils-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include <gelf.h>
 #include <libelf.h>

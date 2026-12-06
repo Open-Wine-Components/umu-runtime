@@ -32,9 +32,9 @@
 #include <glib.h>
 #include <glib-object.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include <steam-runtime-tools/steam-runtime-tools.h>
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include <umu-runtime-tools/umu-runtime-tools.h>
+#include "umu-runtime-tools/utils-internal.h"
 
 #if !GLIB_CHECK_VERSION(2, 68, 0)
 static FILE *original_stdout = NULL;
@@ -58,7 +58,7 @@ static gboolean global_debug_log_to_stderr = FALSE;
  * Ensure that g_debug() and g_info() log to stderr.
  *
  * This is a simplified version of _srt_divert_stdout_to_stderr(),
- * which isn't available when linking dynamically to libsteam-runtime-tools.
+ * which isn't available when linking dynamically to libumu-runtime-tools.
  * It only works for "well-behaved" GLib logging.
  */
 void
@@ -158,7 +158,7 @@ _srt_tests_init (int *argc,
   if (env != NULL && env[0] == '/')
     {
       gchar *helpers = g_build_filename (env, "usr", "libexec",
-                                         "steam-runtime-tools-0", NULL);
+                                         "umu-runtime-tools-0", NULL);
 
       g_setenv ("SRT_HELPERS_PATH", helpers, TRUE);
       g_free (helpers);

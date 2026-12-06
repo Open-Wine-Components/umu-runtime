@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# launch-options.sh — undo Steam Runtime environment to run launch-options.py
+# launch-options.sh — undo Umu Runtime environment to run launch-options.py
 #
 # Copyright © 2017-2022 Collabora Ltd.
 #
@@ -29,7 +29,7 @@ set -e
 set -u
 
 log () {
-    echo "${me-steam-runtime-launch-options}[$$]: $*" >&2 || :
+    echo "${me-umu-runtime-launch-options}[$$]: $*" >&2 || :
 }
 
 # run_like_game [exec] COMMAND ARGS
@@ -49,23 +49,23 @@ run_like_game () {
     app_id="${STEAM_COMPAT_APP_ID-${SteamAppId-}}"
 
     if [ -n "$app_id" ]; then
-        if [ -x ~/.steam/root/steamrt64/reaper ]; then
-            set -- ~/.steam/root/steamrt64/reaper SteamLaunch AppId="$app_id" -- "$@"
+        if [ -x ~/.steam/root/umurt64/reaper ]; then
+            set -- ~/.steam/root/umurt64/reaper SteamLaunch AppId="$app_id" -- "$@"
         elif [ -x ~/.steam/root/ubuntu12_32/reaper ]; then
             set -- ~/.steam/root/ubuntu12_32/reaper SteamLaunch AppId="$app_id" -- "$@"
         else
-            log "warning: ~/.steam/root/{steamrt64,ubuntu12_32}/reaper not found"
+            log "warning: ~/.steam/root/{umurt64,ubuntu12_32}/reaper not found"
         fi
     else
         log "warning: Steam app ID not found in environment"
     fi
 
-    if [ -x ~/.steam/root/steamrt64/steam-launch-wrapper ]; then
-        set -- ~/.steam/root/steamrt64/steam-launch-wrapper -- "$@"
+    if [ -x ~/.steam/root/umurt64/steam-launch-wrapper ]; then
+        set -- ~/.steam/root/umurt64/steam-launch-wrapper -- "$@"
     elif [ -x ~/.steam/root/ubuntu12_32/steam-launch-wrapper ]; then
         set -- ~/.steam/root/ubuntu12_32/steam-launch-wrapper -- "$@"
     else
-        log "warning: ~/.steam/root/{steamrt64,ubuntu12_32}/steam-launch-wrapper not found"
+        log "warning: ~/.steam/root/{umurt64,ubuntu12_32}/steam-launch-wrapper not found"
     fi
 
     ${use_exec:+exec} "$@"
@@ -79,29 +79,29 @@ main () {
     default_path="/usr/local/sbin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
     # Intentionally not STEAM_RUNTIME_SCOUT: we want the LDLP runtime
     # that we were previously running in, if any
-    steam_runtime="${STEAM_RUNTIME-}"
+    umu_runtime="${STEAM_RUNTIME-}"
 
     # Undo any weird environment before we start running external
     # executables. We put it back before running the actual app/game.
 
     if [ -n "${LD_LIBRARY_PATH-}" ]; then
-        set -- "--steam-runtime-env=LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "$@"
+        set -- "--umu-runtime-env=LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "$@"
     fi
 
     if [ -n "${LD_AUDIT-}" ]; then
-        set -- "--steam-runtime-env=LD_AUDIT=$LD_AUDIT" "$@"
+        set -- "--umu-runtime-env=LD_AUDIT=$LD_AUDIT" "$@"
     fi
 
     if [ -n "${LD_PRELOAD-}" ]; then
-        set -- "--steam-runtime-env=LD_PRELOAD=$LD_PRELOAD" "$@"
+        set -- "--umu-runtime-env=LD_PRELOAD=$LD_PRELOAD" "$@"
     fi
 
     if [ -n "${PATH-}" ]; then
-        set -- "--steam-runtime-env=PATH=$PATH" "$@"
+        set -- "--umu-runtime-env=PATH=$PATH" "$@"
     fi
 
     if [ -n "${STEAM_RUNTIME-}" ]; then
-        set -- "--steam-runtime-env=STEAM_RUNTIME=$STEAM_RUNTIME" "$@"
+        set -- "--umu-runtime-env=STEAM_RUNTIME=$STEAM_RUNTIME" "$@"
     fi
 
     unset LD_AUDIT
@@ -111,30 +111,30 @@ main () {
     unset STEAM_RUNTIME
 
     if [ -n "${SYSTEM_LD_LIBRARY_PATH+set}" ]; then
-        set -- "--steam-runtime-env=SYSTEM_LD_LIBRARY_PATH=$SYSTEM_LD_LIBRARY_PATH" "$@"
+        set -- "--umu-runtime-env=SYSTEM_LD_LIBRARY_PATH=$SYSTEM_LD_LIBRARY_PATH" "$@"
         export LD_LIBRARY_PATH="$SYSTEM_LD_LIBRARY_PATH"
     fi
 
-    if [ -n "${STEAM_RUNTIME_LIBRARY_PATH+set}" ]; then
-        set -- "--steam-runtime-env=STEAM_RUNTIME_LIBRARY_PATH=$STEAM_RUNTIME_LIBRARY_PATH" "$@"
+    if [ -n "${UMU_RUNTIME_LIBRARY_PATH+set}" ]; then
+        set -- "--umu-runtime-env=UMU_RUNTIME_LIBRARY_PATH=$UMU_RUNTIME_LIBRARY_PATH" "$@"
     fi
 
     if [ -n "${SYSTEM_PATH+set}" ]; then
-        set -- "--steam-runtime-env=SYSTEM_PATH=$SYSTEM_PATH" "$@"
+        set -- "--umu-runtime-env=SYSTEM_PATH=$SYSTEM_PATH" "$@"
         export PATH="$SYSTEM_PATH"
     fi
 
     if [ -n "${PRESSURE_VESSEL_APP_LD_LIBRARY_PATH+set}" ]; then
-        set -- "--steam-runtime-env=PRESSURE_VESSEL_APP_LD_LIBRARY_PATH=$PRESSURE_VESSEL_APP_LD_LIBRARY_PATH" "$@"
+        set -- "--umu-runtime-env=PRESSURE_VESSEL_APP_LD_LIBRARY_PATH=$PRESSURE_VESSEL_APP_LD_LIBRARY_PATH" "$@"
     fi
 
-    if [ -x "$here/../libexec/steam-runtime-tools-0/launch-options.py" ]; then
-        script="$here/../libexec/steam-runtime-tools-0/launch-options.py"
+    if [ -x "$here/../libexec/umu-runtime-tools-0/launch-options.py" ]; then
+        script="$here/../libexec/umu-runtime-tools-0/launch-options.py"
     elif [ -x "$here/${me%.sh}.py" ]; then
         script="$here/${me%.sh}.py"
     else
         # This will fail, and we'll show an error message
-        script="$here/../libexec/steam-runtime-tools-0/launch-options.py"
+        script="$here/../libexec/umu-runtime-tools-0/launch-options.py"
     fi
 
     if ! result="$("$script" --check-gui-dependencies 2>&1)"; then
@@ -159,13 +159,13 @@ $result"
         result="$(printf '%s' "$result" | sed -e 's/&/\&amp;/' -e 's/</\&lt;/' -e 's/>/\&gt;/')"
         run="env"
 
-        case "$steam_runtime" in
+        case "$umu_runtime" in
             (/*)
                 if [ "$STEAM_ZENITY" = 'zenity' ]; then
-                    # Re-enter the Steam Runtime, because STEAM_ZENITY=zenity
-                    # currently means the one from the Steam Runtime's PATH,
+                    # Re-enter the Umu Runtime, because STEAM_ZENITY=zenity
+                    # currently means the one from the Umu Runtime's PATH,
                     # which might not work otherwise
-                    run="$steam_runtime/run.sh"
+                    run="$umu_runtime/run.sh"
                 fi
                 ;;
         esac

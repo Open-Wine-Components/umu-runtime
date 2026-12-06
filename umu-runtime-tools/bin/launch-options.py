@@ -54,19 +54,19 @@ from gi.repository import GLib      # noqa: E402
 from gi.repository import Gdk       # noqa: E402
 from gi.repository import Gtk       # noqa: E402
 
-logger = logging.getLogger('steam-runtime-launch-options')
+logger = logging.getLogger('umu-runtime-launch-options')
 
 assert sys.version_info >= (3, 4), 'Python 3.4+ is required for this script'
 
-# Linux runtime environments we can target with the Steam Runtime.
+# Linux runtime environments we can target with the Umu Runtime.
 # Traditionally, all native Linux games have run in a scout environment,
 # variously referred to as 'linux' or 'ubuntu12_32' by Steam.
 RUNTIMES = [
-    'scout',    # Steam Runtime 1 'scout', based on Ubuntu 12.04
-    'soldier',  # Steam Runtime 2 'soldier', based on Debian 10
-    'sniper',   # Steam Runtime 3 'sniper', based on Debian 11
-    'steamrt4',     # Steam Runtime 4, based on Debian 13
-    'steamrt5',     # Steam Runtime 5, provisionally based on Debian 14+
+    'scout',    # Umu Runtime 1 'scout', based on Ubuntu 12.04
+    'soldier',  # Umu Runtime 2 'soldier', based on Debian 10
+    'sniper',   # Umu Runtime 3 'sniper', based on Debian 11
+    'umurt4',     # Umu Runtime 4, based on Debian 13
+    'umurt5',     # Umu Runtime 5, provisionally based on Debian 14+
 ]
 MAJOR_VERSIONS = {
     'scout': '1',
@@ -79,8 +79,8 @@ MAJOR_VERSIONS = {
 # SteamOS, Debian, Arch, Fedora).
 COMPAT_TARGETS = RUNTIMES + [
     'sniper-arm64',
-    'steamrt4-arm64',
-    'steamrt5-arm64',
+    'umurt4-arm64',
+    'umurt5-arm64',
     'windows',
     'host',
 ]
@@ -191,13 +191,13 @@ class Proton(Component):
         elif '3810310' in content:
             self.runs_on = 'sniper-arm64'
         elif '4183110' in content:
-            self.runs_on = 'steamrt4'
+            self.runs_on = 'umurt4'
         elif '4185400' in content:
-            self.runs_on = 'steamrt4-arm64'
+            self.runs_on = 'umurt4-arm64'
         elif '4185420' in content:
-            self.runs_on = 'steamrt5'
+            self.runs_on = 'umurt5'
         elif '4185440' in content:
-            self.runs_on = 'steamrt5-arm64'
+            self.runs_on = 'umurt5-arm64'
         else:
             self.runs_on = 'scout'
 
@@ -237,7 +237,7 @@ class PressureVessel(Component):
 
         self.adverb = os.path.join(
             self.path,
-            'libexec', 'steam-runtime-tools-0', 'pv-adverb',
+            'libexec', 'umu-runtime-tools-0', 'pv-adverb',
         )
 
         if not os.path.exists(self.adverb):
@@ -273,8 +273,8 @@ def _get_ldlp_runtime_version(path):
         logger.debug('Failed to get LDLP runtime version', exc_info=True)
         version = ''
 
-    if version.startswith('steam-runtime_'):
-        version = 'scout ' + version[len('steam-runtime_'):]
+    if version.startswith('umu-runtime_'):
+        version = 'scout ' + version[len('umu-runtime_'):]
 
     return version
 
@@ -397,8 +397,8 @@ class ContainerRuntime(Runtime):
         else:
             provides = self.provides
 
-        if provides.startswith('steamrt'):
-            return int(provides[len('steamrt'):])
+        if provides.startswith('umurt'):
+            return int(provides[len('umurt'):])
 
         return {
             'scout': 1,
@@ -585,7 +585,7 @@ class Gui:
         # type: (...) -> None
 
         self.command_line_fd = None     # type: typing.Optional[int]
-        self.steam_runtime_env = {}     # type: typing.Dict[str, str]
+        self.umu_runtime_env = {}     # type: typing.Dict[str, str]
         self.failed = False
         self.home = GLib.get_home_dir()
         self.app = App(path='', argv=[], home=self.home)
@@ -897,7 +897,7 @@ class Gui:
         self.launcher_service_combo = Gtk.ComboBoxText.new()
         self.launcher_service_combo.append(None, "Don't override")
         self.launcher_service_combo.append(
-            'container-runtime', 'SteamLinuxRuntime_{soldier,sniper,...}',
+            'container-runtime', 'UmuLinuxRuntime_{soldier,sniper,...}',
         )
         self.launcher_service_combo.append(
             'proton', 'any Proton version',
@@ -1046,7 +1046,7 @@ class Gui:
             default='auto',
         )
         parser.add_argument(
-            '--steam-runtime-env',
+            '--umu-runtime-env',
             action='append',
             default=[],
         )
@@ -1059,12 +1059,12 @@ class Gui:
         if self.command_line_fd == STDOUT_FILENO:
             self.command_line_fd = original_stdout
 
-        for token in args.steam_runtime_env:
+        for token in args.umu_runtime_env:
             if '=' not in token:
-                parser.error('--steam-runtime-env requires VAR=VALUE argument')
+                parser.error('--umu-runtime-env requires VAR=VALUE argument')
 
             var, value = token.split('=', 1)
-            self.steam_runtime_env[var] = value
+            self.umu_runtime_env[var] = value
 
         command_argv = args.command
         assert len(command_argv) >= 1
@@ -1077,8 +1077,8 @@ class Gui:
         while (
             len(command_argv) > 2
             and command_argv[0].endswith((
-                'steamrt64/reaper',
-                'steamrt64/steam-launch-wrapper',
+                'umurt64/reaper',
+                'umurt64/steam-launch-wrapper',
                 'ubuntu12_32/reaper',
                 'ubuntu12_32/steam-launch-wrapper',
             ))
@@ -1108,7 +1108,7 @@ class Gui:
         if (
             len(command_argv) > 1
             and command_argv[0].endswith(
-                'LegacySteamRuntime/legacy-steam-runtime'
+                'LegacyUmuRuntime/legacy-umu-runtime'
             )
         ):
             if args.compatible_with == 'auto':
@@ -1130,8 +1130,8 @@ class Gui:
             )
 
         for target in RUNTIMES:
-            if target.startswith('steamrt'):
-                major_version = target[len('steamrt'):]
+            if target.startswith('umurt'):
+                major_version = target[len('umurt'):]
             else:
                 assert target in MAJOR_VERSIONS, target
                 major_version = MAJOR_VERSIONS[target]
@@ -1139,20 +1139,20 @@ class Gui:
             if (
                 len(command_argv) > 2
                 and command_argv[0].endswith((
-                    '/SteamLinuxRuntime_%s/run' % major_version,
-                    '/SteamLinuxRuntime_%s-arm64/run' % major_version,
-                    '/SteamLinuxRuntime_%s/run' % target,
-                    '/SteamLinuxRuntime_%s-arm64/run' % target,
-                    '/SteamLinuxRuntime_%s/run-in-%s' % (target, target),
-                    '/SteamLinuxRuntime_%s/run-in-%s' % (
+                    '/UmuLinuxRuntime_%s/run' % major_version,
+                    '/UmuLinuxRuntime_%s-arm64/run' % major_version,
+                    '/UmuLinuxRuntime_%s/run' % target,
+                    '/UmuLinuxRuntime_%s-arm64/run' % target,
+                    '/UmuLinuxRuntime_%s/run-in-%s' % (target, target),
+                    '/UmuLinuxRuntime_%s/run-in-%s' % (
                         major_version, target,
                     ),
-                    '/SteamLinuxRuntime_%s/_v2-entry-point' % major_version,
-                    '/SteamLinuxRuntime_%s-arm64/_v2-entry-point' % (
+                    '/UmuLinuxRuntime_%s/_v2-entry-point' % major_version,
+                    '/UmuLinuxRuntime_%s-arm64/_v2-entry-point' % (
                         major_version,
                     ),
-                    '/SteamLinuxRuntime_%s/_v2-entry-point' % target,
-                    '/SteamLinuxRuntime_%s-arm64/_v2-entry-point' % target,
+                    '/UmuLinuxRuntime_%s/_v2-entry-point' % target,
+                    '/UmuLinuxRuntime_%s-arm64/_v2-entry-point' % target,
                 ))
                 and '--' in command_argv[:-1]
             ):
@@ -1306,7 +1306,7 @@ class Gui:
                 os.path.join(source_of_runtimes, member)
             )
 
-            if member.startswith('SteamLinuxRuntime') and not in_runtime:
+            if member.startswith('UmuLinuxRuntime') and not in_runtime:
                 logger.debug(
                     'Discovered possible SLR: %s', path,
                 )
@@ -1315,7 +1315,7 @@ class Gui:
                     and os.path.exists(os.path.join(path, 'run'))
                     and path not in self.container_runtimes
                 ):
-                    # Note that SteamLinuxRuntime (1070560) also has a
+                    # Note that UmuLinuxRuntime (1070560) also has a
                     # _v2-entry-point, so we can't use that to detect
                     # complete container runtimes; but we should prefer
                     # to use it to run container runtimes, to be more like
@@ -1380,11 +1380,11 @@ class Gui:
 
                 continue
 
-            if member == 'LegacySteamRuntime' and not in_runtime:
+            if member == 'LegacyUmuRuntime' and not in_runtime:
                 logger.debug(
                     'Discovered possible legacy runtime: %s', path,
                 )
-                script = os.path.join(path, 'legacy-steam-runtime')
+                script = os.path.join(path, 'legacy-umu-runtime')
 
                 if (
                     os.path.isdir(path)
@@ -1621,7 +1621,7 @@ class Gui:
 
                 if ldlp_runtime is not None:
                     self.ldlp_runtimes[ldlp_runtime.path] = ldlp_runtime
-            elif 'STEAM_RUNTIME' in self.steam_runtime_env:
+            elif 'STEAM_RUNTIME' in self.umu_runtime_env:
                 self.ldlp_runtime_combo.append('inherit', 'Inherit')
 
             selected_pv = self.pressure_vessel_combo.get_active_id()
@@ -1650,7 +1650,7 @@ class Gui:
                     proton.description,
                 )
 
-            # Search for SteamLinuxRuntime, etc. in plausible Steam libraries
+            # Search for UmuLinuxRuntime, etc. in plausible Steam libraries
             search_path = []        # type: typing.List[typing.Optional[str]]
             seen = set()            # type: typing.Set[str]
 
@@ -1986,7 +1986,7 @@ class Gui:
             layered = self.layered_runtimes.get(layered_id)
 
         # Traditionally the LD_LIBRARY_PATH runtime was set up before
-        # running adverbs, but LegacySteamRuntime is done after.
+        # running adverbs, but LegacyUmuRuntime is done after.
         # If we inherited a STEAM_RUNTIME from Steam, or if we are
         # not going to use the LDLP runtime for anything else,
         # we treat a forced LDLP runtime as a replacement for inheriting
@@ -1995,7 +1995,7 @@ class Gui:
             ldlp is not None
             and not isinstance(ldlp, LegacyRuntime)
             and (
-                'STEAM_RUNTIME' in self.steam_runtime_env
+                'STEAM_RUNTIME' in self.umu_runtime_env
                 or not layered
             )
         ):
@@ -2003,7 +2003,7 @@ class Gui:
 
         components.extend(self.launch_adverbs)
 
-        # LegacySteamRuntime is set up *after* the adverbs.
+        # LegacyUmuRuntime is set up *after* the adverbs.
         if ldlp is not None and isinstance(ldlp, LegacyRuntime):
             components.append(ldlp)
 
@@ -2052,7 +2052,7 @@ class Gui:
             components.append(component)
 
         if inherit_ldlp_runtime:
-            environ.update(self.steam_runtime_env)
+            environ.update(self.umu_runtime_env)
 
         for component in components:
             assert component is not None
@@ -2154,7 +2154,7 @@ class Gui:
         if self.debug_check.get_active():
             environ['DEBUG_INVOCATION'] = '1'
             environ['G_MESSAGES_DEBUG'] = 'all'
-            environ['STEAM_LINUX_RUNTIME_VERBOSE'] = '1'
+            environ['UMU_LINUX_RUNTIME_VERBOSE'] = '1'
 
         shell = self.shell_combo.get_active_id()
         terminal = self.terminal_combo.get_active_id()
@@ -2179,7 +2179,7 @@ class Gui:
                     ])
 
             preamble = (
-                'prgname="steam-runtime-launch-options"\n'
+                'prgname="umu-runtime-launch-options"\n'
             )
             start_shell = (
                 'echo\n'

@@ -26,8 +26,8 @@
 #include "runtime.h"
 #include "utils.h"
 
-#include "steam-runtime-tools/resolve-in-sysroot-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/resolve-in-sysroot-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 /**
  * pv_bwrap_run_sync:
@@ -82,7 +82,7 @@ pv_bwrap_run_sync (FlatpakBwrap *bwrap,
  * If unable to do so, raise an error.
  *
  * The bwrap command is assumed to be directly executable without emulation
- * (in practice, it is either `srt-bwrap` or `steam-runtime-launch-client`).
+ * (in practice, it is either `srt-bwrap` or `umu-runtime-launch-client`).
  *
  * Returns: %FALSE
  */

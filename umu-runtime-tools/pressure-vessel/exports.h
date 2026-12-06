@@ -22,7 +22,7 @@
 #include "libglnx.h"
 
 #include "flatpak-exports-private.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
 void pv_export_symlink_targets (FlatpakExports *exports,
                                 const char *source,

@@ -30,20 +30,20 @@
 
 #include <libglnx.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
 #include <glib.h>
 #include <glib-object.h>
 #include <gio/gunixfdlist.h>
 
 #include <stdlib.h>
-#include <steam-runtime-tools/cli-internal.h>
-#include <steam-runtime-tools/container-internal.h>
-#include <steam-runtime-tools/runtime-internal.h>
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/cli-internal.h>
+#include <umu-runtime-tools/container-internal.h>
+#include <umu-runtime-tools/runtime-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 #include <sys/wait.h>
 
-#define THIS_PROGRAM "steam-runtime-urlopen"
+#define THIS_PROGRAM "umu-runtime-urlopen"
 
 typedef GUnixFDList AutoUnixFDList;
 G_DEFINE_AUTOPTR_CLEANUP_FUNC(AutoUnixFDList, g_object_unref)
@@ -178,7 +178,7 @@ is_ldlp_runtime (void)
  * prepare_xdg_open_if_available:
  * @out_exe: (out): Used to return a system xdg-open executable
  * @envpp: (inout): Environment in which to run `*out_exe`,
- *  which will be edited in-place to remove references to the Steam Runtime
+ *  which will be edited in-place to remove references to the Umu Runtime
  *  and the Steam overlay
  *
  * Returns: %TRUE if a suitable system copy of xdg-open was found
@@ -192,7 +192,7 @@ prepare_xdg_open_if_available (char **out_exe,
   const char *search_path = NULL;
 
   g_return_val_if_fail (envpp != NULL, FALSE);
-  *envpp = _srt_environ_escape_steam_runtime (*envpp,
+  *envpp = _srt_environ_escape_umu_runtime (*envpp,
                                               SRT_ESCAPE_RUNTIME_FLAGS_CLEAN_PATH);
   *envpp = g_environ_unsetenv (*envpp, "LD_PRELOAD");
   *envpp = g_environ_setenv (*envpp, _SRT_RECURSIVE_EXEC_GUARD_ENV, THIS_PROGRAM,

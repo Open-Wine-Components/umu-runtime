@@ -22,15 +22,15 @@
 #include <glib.h>
 #include <glib-object.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 #include "libglnx.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/graphics-provider-internal.h"
-#include "steam-runtime-tools/resolve-in-sysroot-internal.h"
-#include "steam-runtime-tools/subprocess-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/graphics-provider-internal.h"
+#include "umu-runtime-tools/resolve-in-sysroot-internal.h"
+#include "umu-runtime-tools/subprocess-internal.h"
 
 #include "runtime-flags.h"
 

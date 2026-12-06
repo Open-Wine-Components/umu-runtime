@@ -89,17 +89,17 @@ DIFFERENT_COPYRIGHT_FILES = [
 ]
 SCRIPTS = [
     'pressure-vessel-unruntime',
-    'steam-runtime-launch-options',
+    'umu-runtime-launch-options',
 ]
 EXECUTABLES = [
     'pressure-vessel-wrap',
     'pv-verify',
-    'steam-runtime-check-requirements',
-    'steam-runtime-launch-client',
-    'steam-runtime-launcher-interface-0',
-    'steam-runtime-steam-remote',
-    'steam-runtime-supervisor',
-    'steam-runtime-system-info',
+    'umu-runtime-check-requirements',
+    'umu-runtime-launch-client',
+    'umu-runtime-launcher-interface-0',
+    'umu-runtime-steam-remote',
+    'umu-runtime-supervisor',
+    'umu-runtime-system-info',
 ]
 LIBEXEC_EXECUTABLES = [
     'launch-options.py',
@@ -286,14 +286,14 @@ def main():
     parser.add_argument(
         '--destdir', default=os.getenv('DESTDIR'),
         help=(
-            'Assume steam-runtime-tools is installed in DESTDIR instead of '
+            'Assume umu-runtime-tools is installed in DESTDIR instead of '
             'in the root directory'
         ),
     )
     parser.add_argument(
         '--prefix', default=None,
         help=(
-            'Assume steam-runtime-tools is installed in PREFIX instead of '
+            'Assume umu-runtime-tools is installed in PREFIX instead of '
             'in /usr'
         ),
     )
@@ -331,19 +331,19 @@ def main():
     )
     parser.add_argument(
         '--set-version', dest='version', default=None,
-        help='Assume that steam-runtime-tools is version VERSION',
+        help='Assume that umu-runtime-tools is version VERSION',
     )
     parser.add_argument(
         '--archive-versions', action='store_true', default=True,
         help=(
-            'Embed the version of steam-runtime-tools in the tarballs '
+            'Embed the version of umu-runtime-tools in the tarballs '
             '[default]'
         ),
     )
     parser.add_argument(
         '--no-archive-versions', dest='archive_versions',
         action='store_false', default=True,
-        help='Do not embed the version of steam-runtime-tools in the tarballs',
+        help='Do not embed the version of umu-runtime-tools in the tarballs',
     )
     args = parser.parse_args()
 
@@ -440,8 +440,8 @@ def main():
         # which might be different
         primary_architecture = architectures[0].name
 
-        # bin/steam-runtime-launcher-service is a symlink
-        # to ../libexec/steam-runtime-tools/TUPLE-srt-launcher-service.
+        # bin/umu-runtime-launcher-service is a symlink
+        # to ../libexec/umu-runtime-tools/TUPLE-srt-launcher-service.
         # Historically we've avoided relying on Steampipe handling
         # symlinks gracefully, but in fact it can cope with symlinks now.
         for arch in architectures:
@@ -453,11 +453,11 @@ def main():
                     dest = os.path.join(
                         installation,
                         'bin',
-                        'steam-runtime-' + exe,
+                        'umu-runtime-' + exe,
                     )
                     # Relative path from dest to the real executable
                     rel = (
-                        '../libexec/steam-runtime-tools-0/'
+                        '../libexec/umu-runtime-tools-0/'
                         + arch.multiarch
                         + '-srt-'
                         + exe
@@ -473,15 +473,15 @@ def main():
         inst_pkglibexecdir = os.path.join(
             installation,
             'libexec',
-            'steam-runtime-tools-0',
+            'umu-runtime-tools-0',
         )
 
         path = os.path.join(
-            args.prefix, 'libexec', 'steam-runtime-tools-0',
+            args.prefix, 'libexec', 'umu-runtime-tools-0',
         )
 
         if not os.path.exists(path):
-            path = '/usr/libexec/steam-runtime-tools-0'
+            path = '/usr/libexec/umu-runtime-tools-0'
 
         for exe in LIBEXEC_EXECUTABLES:
             install_exe(
@@ -496,7 +496,7 @@ def main():
                 # Where to install the symlink
                 dest = os.path.join(installation, 'bin', exe)
                 # Relative path from dest to the real executable
-                rel = '../libexec/steam-runtime-tools-0/' + exe
+                rel = '../libexec/umu-runtime-tools-0/' + exe
                 symlink_force(rel, dest)
 
         for data in LIBEXEC_DATA:
@@ -511,19 +511,19 @@ def main():
                 # Where to install the symlink
                 dest = os.path.join(installation, 'bin', 'srt-' + data)
                 # Relative path from dest to the real shell snippet
-                rel = '../libexec/steam-runtime-tools-0/' + data
+                rel = '../libexec/umu-runtime-tools-0/' + data
                 symlink_force(rel, dest)
 
         for arch in architectures:
             path = os.path.join(
-                args.prefix, 'libexec', 'steam-runtime-tools-0',
+                args.prefix, 'libexec', 'umu-runtime-tools-0',
             )
 
             if not os.path.exists(path):
-                path = '/usr/libexec/steam-runtime-tools-0'
+                path = '/usr/libexec/umu-runtime-tools-0'
 
             if not os.path.exists(path):
-                package = 'libsteam-runtime-tools-0-helpers'
+                package = 'libumu-runtime-tools-0-helpers'
                 v_check_call([
                     'apt-get',
                     'download',
@@ -670,7 +670,7 @@ def main():
                     so,
                     os.path.join(
                         installation, 'lib', arch.multiarch,
-                        'steam-runtime-tools-0',
+                        'umu-runtime-tools-0',
                         os.path.basename(so)
                     )
                 )
@@ -683,7 +683,7 @@ def main():
         installed_binaries = set()      # type: typing.Set[str]
 
         get_source.add(
-            ('pressure-vessel-relocatable', 'steam-runtime-tools'),
+            ('pressure-vessel-relocatable', 'umu-runtime-tools'),
         )
 
         for package, source in sorted(get_source):
@@ -735,7 +735,7 @@ def main():
             else:
                 maybe_version = ''
 
-                if source == 'steam-runtime-tools':
+                if source == 'umu-runtime-tools':
                     copyright_file = os.path.join(
                         srcdir, 'debian', 'copyright',
                     )

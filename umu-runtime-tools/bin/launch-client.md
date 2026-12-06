@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-launch-client
+title: umu-runtime-launch-client
 section: 1
 ...
 
@@ -10,11 +10,11 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-launch-client - launch processes across a container boundary
+umu-runtime-launch-client - launch processes across a container boundary
 
 # SYNOPSIS
 
-**steam-runtime-launch-client**
+**umu-runtime-launch-client**
 [**--clear-env**]
 [**--directory** *DIR*]
 [**--env** _VAR_**=**_VALUE_]
@@ -32,49 +32,49 @@ steam-runtime-launch-client - launch processes across a container boundary
 [**--**]
 [*COMMAND* [*ARGUMENTS...*]]
 
-**steam-runtime-launch-client**
+**umu-runtime-launch-client**
 *OPTIONS*
 **-c** *SHELL_COMMAND*
 [**--**]
 [*$0* *ARGUMENTS...*]
 
-**steam-runtime-launch-client**
+**umu-runtime-launch-client**
 [**--verbose** [**--verbose**]]
 **--list**
 
 # DESCRIPTION
 
-**steam-runtime-launch-client** connects to a D-Bus service or an `AF_UNIX`
-socket established by **steam-runtime-launcher-service**(1),
+**umu-runtime-launch-client** connects to a D-Bus service or an `AF_UNIX`
+socket established by **umu-runtime-launcher-service**(1),
 and executes an arbitrary command as a subprocess of
-**steam-runtime-launcher-service**.
+**umu-runtime-launcher-service**.
 
 If no *COMMAND* is specified, and the **--terminate** option is not given,
 then the default is to run an interactive shell.
 This uses **$SHELL** if available in the container, falling back to
 **bash**(1) or **sh**(1) if necessary.
 
-If **steam-runtime-launcher-service** is seen as analogous to the
+If **umu-runtime-launcher-service** is seen as analogous to the
 **sshd**(8) server
 (but for communication between container environments rather than
 between machines),
-then **steam-runtime-launch-client** is the equivalent of the
+then **umu-runtime-launch-client** is the equivalent of the
 **ssh**(1) client.
 
-There are two major use-cases for **steam-runtime-launch-client**:
+There are two major use-cases for **umu-runtime-launch-client**:
 
-1. The Steam Linux Runtime container framework launches games in a per-game
+1. The Umu Linux Runtime container framework launches games in a per-game
     container.
     During development, it can be configured to run a
-    **steam-runtime-launcher-service** inside each of these containers.
-    If this is done, a **steam-runtime-launch-client** outside the
+    **umu-runtime-launcher-service** inside each of these containers.
+    If this is done, a **umu-runtime-launch-client** outside the
     container can be used to run debugging or diagnostic commands inside
     the container environment.
 
-2. Conversely, because the Steam Linux Runtime container is not designed
+2. Conversely, because the Umu Linux Runtime container is not designed
     to be a security boundary, a developer tool or an interactive debugging
     session inside the per-game container can use
-    **steam-runtime-launch-client** to reach outside the container and run
+    **umu-runtime-launch-client** to reach outside the container and run
     debugging or diagnostic commands outside the container environment.
 
 See **EXAMPLES**, below, for practical examples of each of these.
@@ -120,10 +120,10 @@ session bus is preferred.
 </dt><dd>
 
 Attempt to launch the *COMMAND* on behalf of a Steam app or game
-that is running inside a Steam Linux Runtime container, so that
+that is running inside a Umu Linux Runtime container, so that
 the *COMMAND* is run outside the container in approximately the
 same execution environment as the script that launches the Steam client.
-The Steam Runtime 1 'scout' library stack that is
+The Umu Runtime 1 'scout' library stack that is
 used to run major components of the Steam client will
 usually **not** be present in the **LD_LIBRARY_PATH** for commands
 run like this.
@@ -131,7 +131,7 @@ run like this.
 This is currently equivalent to
 **--bus-name=**_$SRT_LAUNCHER_SERVICE_ALONGSIDE_STEAM_
 (if that variable is set), followed by
-**--bus-name=com.steampowered.PressureVessel.LaunchAlongsideSteam**
+**--bus-name=com.owc.umu.PressureVessel.LaunchAlongsideSteam**
 (unconditionally) and
 **--bus-name=org.freedesktop.portal.Flatpak** (if running inside the
 Flatpak per-app container for the unofficial Steam Flatpak app).
@@ -160,7 +160,7 @@ dependencies relative to the special token **${ORIGIN}**, or use
 
 Official binary releases of the **pressure-vessel** tools are a good
 example of what is required to run successfully on an arbitrary host
-system: they are compiled in the Steam Runtime 1 'scout'
+system: they are compiled in the Umu Runtime 1 'scout'
 environment, all required dependencies except for glibc are bundled
 with the pressure-vessel tools and loaded from
 **${ORIGIN}/../lib/x86_64-linux-gnu** using a **DT_RPATH**, and the
@@ -178,7 +178,7 @@ session bus, the same as for **--bus-name**.
 
 Connect to the well-known D-Bus session bus and send commands to
 the given *NAME*, which is normally assumed to be owned by
-**steam-runtime-launcher-service**.
+**umu-runtime-launcher-service**.
 
 If used more than once, each *NAME* is tried in sequence and the
 first that is owned on the session bus will be used.
@@ -238,7 +238,7 @@ Attempt to launch the *COMMAND* inside a pressure-vessel container
 that is currently running Steam app ID *ID*.
 *ID* may be **0**, for containers that are not running a Steam app.
 This is currently equivalent to
-**--bus-name=com.steampowered.App**_ID_, and can be combined with
+**--bus-name=com.owc.umu.App**_ID_, and can be combined with
 other options that select a bus name, although this is unlikely to be
 practically useful.
 
@@ -272,7 +272,7 @@ variables set by **--env** and similar options, and environment
 variables such as `PWD` that are set programmatically (see
 [**ENVIRONMENT** section, below](#environment)).
 If this option is not used, instead it inherits environment variables
-from **steam-runtime-launcher-service**, with **--env** and
+from **umu-runtime-launcher-service**, with **--env** and
 similar options overriding or unsetting individual variables.
 
 </dd>
@@ -308,7 +308,7 @@ When using **--alongside-steam**, **--host**,
 **--bus-name=org.freedesktop.portal.Flatpak** or
 **--bus-name=org.freedesktop.Flatpak**,
 the default is to attempt to use the same working directory from
-which **steam-runtime-launch-client**(1) was run, similar to the
+which **umu-runtime-launch-client**(1) was run, similar to the
 effect of using **--directory="$(pwd)"** in a shell.
 This matches the behaviour of **flatpak-spawn**(1).
 
@@ -328,7 +328,7 @@ File descriptors 0, 1 and 2
 (standard input, standard output and standard error) are always
 forwarded.
 
-If *FD* is a terminal, **steam-runtime-launch-client** will allocate
+If *FD* is a terminal, **umu-runtime-launch-client** will allocate
 a pseudo-terminal (pty) and pass the terminal end of the pty to the
 *COMMAND*, forwarding input and output between *FD* and the ptmx
 end of the pty.
@@ -341,14 +341,14 @@ end of the pty.
 </dt><dd>
 
 Instead of running a *COMMAND*, list the services that
-**steam-runtime-launch-client** could connect to.
+**umu-runtime-launch-client** could connect to.
 Each line of output is an option that could be passed to
-**steam-runtime-launch-client** to select a service.
+**umu-runtime-launch-client** to select a service.
 This uses a heuristic to identify possible targets from their bus
 names, so it is possible that not all possible targets are listed.
 In the current implementation, it lists bus names starting with
-**com.steampowered.App**, plus
-**com.steampowered.PressureVessel.LaunchAlongsideSteam** and Flatpak
+**com.owc.umu.App**, plus
+**com.owc.umu.PressureVessel.LaunchAlongsideSteam** and Flatpak
 if available.
 
 As currently implemented, this feature requires a working D-Bus
@@ -376,7 +376,7 @@ When communicating with a different API, this option is ignored.
 
 </dt><dd>
 
-Terminate the **steam-runtime-launcher-service** server after the
+Terminate the **umu-runtime-launcher-service** server after the
 *COMMAND* finishes running.
 If no *COMMAND* is specified, terminate the server immediately.
 This option is not available when communicating with Flatpak.
@@ -472,7 +472,7 @@ Each record has the form:
 `prepend` and `append` edits against a variable that is still inherited
 (not otherwise set by `--env`, `--set-env-if-set`, or `set=`) are resolved
 against the launcher's own environment when talking to
-**steam-runtime-launcher-service**'s own D-Bus interface (the default).
+**umu-runtime-launcher-service**'s own D-Bus interface (the default).
 
 When instead talking to a Flatpak portal (`--bus-name` pointing at
 `org.freedesktop.Flatpak` or `org.freedesktop.Flatpak.Development`),
@@ -553,7 +553,7 @@ as the command.
 ## Variables set for the command
 
 Some variables will be set programmatically by
-**steam-runtime-launcher-service** when the *COMMAND* is launched:
+**umu-runtime-launcher-service** when the *COMMAND* is launched:
 
 <dl>
 <dt>
@@ -562,9 +562,9 @@ Some variables will be set programmatically by
 
 </dt><dd>
 
-If **steam-runtime-launcher-service**(1) was run as a wrapper around a
+If **umu-runtime-launcher-service**(1) was run as a wrapper around a
 command (for example as
-`steam-runtime-launcher-service --bus-name=... -- my-game`),
+`umu-runtime-launcher-service --bus-name=... -- my-game`),
 and the initial process of the wrapped command is still running,
 then this variable is set to its process ID (for example, the process
 ID of **my-game**). Otherwise, this variable is cleared.
@@ -578,7 +578,7 @@ will override this behaviour.
 
 </dt><dd>
 
-**steam-runtime-launcher-service**(1) sets this to the current working
+**umu-runtime-launcher-service**(1) sets this to the current working
 directory (as specified by **--directory**, or inherited from the
 launcher) for each command executed inside the container,
 overriding
@@ -587,9 +587,9 @@ overriding
 </dd>
 </dl>
 
-## Variables read by steam-runtime-launch-client
+## Variables read by umu-runtime-launch-client
 
-Some variables affect the behaviour of **steam-runtime-launch-client**:
+Some variables affect the behaviour of **umu-runtime-launch-client**:
 
 <dl>
 <dt>
@@ -639,7 +639,7 @@ no *COMMAND* is provided.
 </dt><dd>
 
 If set, it is assumed to be the well-known or unique bus name of a
-**steam-runtime-launcher-service**(1) outside the Steam Linux Runtime
+**umu-runtime-launcher-service**(1) outside the Umu Linux Runtime
 container, used when implementing **--alongside-steam**.
 
 </dd>
@@ -679,7 +679,7 @@ Used to contact the well-known D-Bus session bus.
 The standard output from *COMMAND* is printed on standard output.
 
 The standard error from *COMMAND* is printed on standard error.
-Diagnostic messages from **steam-runtime-launch-client** may also be printed
+Diagnostic messages from **umu-runtime-launch-client** may also be printed
 on standard error.
 
 # EXIT STATUS
@@ -703,7 +703,7 @@ or there was no *COMMAND* and **--terminate** succeeded.
 
 </dt><dd>
 
-Invalid arguments were given, or **steam-runtime-launch-client** failed
+Invalid arguments were given, or **umu-runtime-launch-client** failed
 to start.
 
 </dd>
@@ -736,7 +736,7 @@ The *COMMAND* was not found.
 The *COMMAND* was launched, but its exit status could not be
 determined. This happens if the wait-status was neither
 normal exit nor termination by a signal. It also happens if
-**steam-runtime-launch-client** was disconnected from the D-Bus
+**umu-runtime-launch-client** was disconnected from the D-Bus
 session bus or the **--socket** before the exit status could be
 determined.
 
@@ -767,13 +767,13 @@ The *COMMAND* was killed by signal *n*.
 
 ## Inserting debugging commands into a container
 
-A copy of **steam-runtime-launch-client** can be found in
+A copy of **umu-runtime-launch-client** can be found in
 `~/.steam/root/ubuntu12_32/steam-runtime/amd64/usr/bin/`,
-`.../steamapps/common/SteamLinuxRuntime_soldier/pressure-vessel/bin/`
+`.../steamapps/common/UmuLinuxRuntime_soldier/pressure-vessel/bin/`
 or
-`.../steamapps/common/SteamLinuxRuntime_sniper/pressure-vessel/bin/`.
+`.../steamapps/common/UmuLinuxRuntime_sniper/pressure-vessel/bin/`.
 
-For a Steam game that runs under the "Steam Linux Runtime 3.0 (sniper)"
+For a Steam game that runs under the "Umu Linux Runtime 3.0 (sniper)"
 (or newer) compatibility tool,
 such as Team Fortress 2 (app ID 440),
 if you set its Steam Launch Options to
@@ -783,25 +783,25 @@ if you set its Steam Launch Options to
 you can run debugging commands inside the container,
 in this example **wflinfo**(1):
 
-    $ steam-runtime-launch-client --list
-    --bus-name=com.steampowered.App440
-    --bus-name=com.steampowered.App440.Instance54321
+    $ umu-runtime-launch-client --list
+    --bus-name=com.owc.umu.App440
+    --bus-name=com.owc.umu.App440.Instance54321
 
-    $ steam-runtime-launch-client \
-        --bus-name=com.steampowered.App440 \
+    $ umu-runtime-launch-client \
+        --bus-name=com.owc.umu.App440 \
         -- \
         wflinfo --platform=glx --api=gl
 
 `wflinfo` and its arguments can be replaced by any command and arguments
 that will run successfully inside the container,
-for example `steam-runtime-system-info`, `xterm` or `bash -i`.
+for example `umu-runtime-system-info`, `xterm` or `bash -i`.
 
 The same mechanism can be used to attach an interactive debugger,
 with commands like:
 
-    $ steam-runtime-launch-client --list
-    --bus-name=com.steampowered.App440
-    --bus-name=com.steampowered.App440.Instance54321
+    $ umu-runtime-launch-client --list
+    --bus-name=com.owc.umu.App440
+    --bus-name=com.owc.umu.App440.Instance54321
 
     $ pgrep hl2_linux
     12345
@@ -809,13 +809,13 @@ with commands like:
     $ gdb ./hl2_linux
     (gdb) set sysroot /proc/12345/root
     (gdb) target remote | \
-        steam-runtime-launch-client \
-        --bus-name=com.steampowered.App440 \
+        umu-runtime-launch-client \
+        --bus-name=com.owc.umu.App440 \
         -- gdbserver --attach - 12345
     (gdb) thread apply all bt
     (gdb) detach
 
-For a Steam game that runs under the "Steam Linux Runtime 1.0 (scout)"
+For a Steam game that runs under the "Umu Linux Runtime 1.0 (scout)"
 compatibility tool, the procedure is similar, but you would usually set
 its Steam Launch Options to
 
@@ -832,12 +832,12 @@ Steam Launch Options to
 then you can run commands in its execution environment with commands
 like:
 
-    $ steam-runtime-launch-client --list
-    --bus-name=com.steampowered.App312990
-    --bus-name=com.steampowered.App312990.Instance123
+    $ umu-runtime-launch-client --list
+    --bus-name=com.owc.umu.App312990
+    --bus-name=com.owc.umu.App312990.Instance123
 
-    $ steam-runtime-launch-client \
-        --bus-name=com.steampowered.App312990 \
+    $ umu-runtime-launch-client \
+        --bus-name=com.owc.umu.App312990 \
         -- \
         wine winedbg notepad.exe
 
@@ -849,15 +849,15 @@ its Steam Launch Options to
 and then running debugging commands in its Proton environment with
 commands like:
 
-    $ steam-runtime-launch-client \
-        --bus-name=com.steampowered.App312990 \
+    $ umu-runtime-launch-client \
+        --bus-name=com.owc.umu.App312990 \
         -- \
         wine64 winedbg Expendabros.exe
 
 To exit the command server when finished, use a command like:
 
-    $ steam-runtime-launch-client \
-        --bus-name=com.steampowered.App312990 \
+    $ umu-runtime-launch-client \
+        --bus-name=com.owc.umu.App312990 \
         --terminate
 
 A similar procedure can be used for non-Proton games,
@@ -866,17 +866,17 @@ a similar way.
 
 ## Running debugging commands outside the per-game container
 
-While inside the Steam Linux Runtime container,
-there is a copy of **steam-runtime-launch-client** available in the **PATH**.
+While inside the Umu Linux Runtime container,
+there is a copy of **umu-runtime-launch-client** available in the **PATH**.
 
 This can be used to run diagnostic commands that are not available inside
 the container,
 such as **ping**(8):
 
-    $ steam-runtime-launch-client --alongside-steam --host -- \
+    $ umu-runtime-launch-client --alongside-steam --host -- \
         ping store.steampowered.com
 
-This works by contacting an instance of **steam-runtime-launcher-service**(1)
+This works by contacting an instance of **umu-runtime-launcher-service**(1)
 that is run by the Steam client (`--alongside-steam`),
 or if that is not available,
 by attempting to use a similar interface provided by Flatpak (`--host`).

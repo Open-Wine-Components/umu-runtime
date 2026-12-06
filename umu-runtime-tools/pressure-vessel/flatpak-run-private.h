@@ -34,7 +34,7 @@
 #include "flatpak-metadata-private.h"
 #include "flatpak-utils-private.h"
 #include "flatpak-exports-private.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
 #define FLATPAK_RUN_APP_DEPLOY_APP_ORIGINAL (-2)
 #define FLATPAK_RUN_APP_DEPLOY_APP_EMPTY (-3)

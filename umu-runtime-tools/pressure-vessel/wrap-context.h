@@ -6,10 +6,10 @@
 
 #pragma once
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
-#include "steam-runtime-tools/resolve-in-sysroot-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/resolve-in-sysroot-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "pressure-vessel/adverb-preload.h"
 #include "pressure-vessel/flatpak-exports-private.h"

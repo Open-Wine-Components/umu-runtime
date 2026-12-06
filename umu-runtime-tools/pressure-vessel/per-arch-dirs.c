@@ -22,9 +22,9 @@
 
 #include <glib/gstdio.h>
 
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/system-info.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/system-info.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 static gchar *
 get_libdl_lib_or_mock (GQuark arch_quark,

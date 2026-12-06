@@ -84,7 +84,7 @@ but makes it easier to compare log files.
 
 Run in a mode that enables experimental or developer-oriented features.
 Please see
-[Steam Linux Runtime - guide for game developers][developer mode]
+[Umu Linux Runtime - guide for game developers][developer mode]
 for more details of the precise meaning of this option.
 
 </dd>
@@ -146,7 +146,7 @@ as described in systemd's [Container Interface][] document.
 This is enabled by default when running the Steam Client.
 Note that as with Flatpak, paths within this hierarchy should always be
 resolved using **openat2**(2) with the `RESOLVE_IN_ROOT` flag,
-or an equivalent interface such as steam-runtime-tools'
+or an equivalent interface such as umu-runtime-tools'
 `_srt_resolve_in_sysroot()` or libglnx's `glnx_chaseat()`.
 
 The special token `home` is not currently accepted.
@@ -192,7 +192,7 @@ freedesktop.org app *ID* would use.
 </dt><dd>
 
 Garbage-collect old temporary runtimes in the `--runtime-base` that
-appear to be left over from older versions of the **SteamLinuxRuntime**
+appear to be left over from older versions of the **UmuLinuxRuntime**
 launcher scripts. `--no-gc-legacy-runtimes` disables this behaviour,
 and is the default.
 
@@ -232,7 +232,7 @@ If using a `--runtime`, use *DIR* or *MANIFEST* to provide graphics drivers.
 
 If the argument is a the absolute path to a regular file,
 parse it as a JSON manifest as described in
-**steam-runtime-graphics-provider.json**(5)
+**umu-runtime-graphics-provider.json**(5)
 and use graphics drivers according to the contents of that manifest.
 On architectures that are not supported by the graphics provider described
 by the manifest,
@@ -318,7 +318,7 @@ from the `LD_PRELOAD`. The default is `--keep-game-overlay`.
 
 Instead of specifying a command with its arguments to execute, all the
 elements after `--` will be used as arguments for
-`steam-runtime-launcher-service`. This option implies `--batch`.
+`umu-runtime-launcher-service`. This option implies `--batch`.
 
 </dd>
 <dt>
@@ -513,7 +513,7 @@ Avoid multi-threaded code paths, for debugging.
 </dt><dd>
 
 Assume that we are running Steam app ID *N*, specified as an integer.
-If using `--unshare-home`, use *~/.var/app/com.steampowered.AppN*
+If using `--unshare-home`, use *~/.var/app/com.owc.umu.AppN*
 as the home directory.
 
 </dd>
@@ -950,7 +950,7 @@ If set to 1, same as `SRT_LOG=timestamp`
 </dt><dd>
 
 pressure-vessel itself does not use this,
-but the Steam Linux Runtime container runtime framework uses it to
+but the Umu Linux Runtime container runtime framework uses it to
 locate a custom version of pressure-vessel.
 If used, it must be set to a relocatable build of pressure-vessel,
 so that `$PRESSURE_VESSEL_PREFIX/bin/pressure-vessel-unruntime` exists.
@@ -1097,8 +1097,8 @@ working directory (see **get_current_dir_name**(3)).
 </dt><dd>
 
 pressure-vessel itself does not use this,
-but in the Steam Linux Runtime container runtime framework,
-it sets an implementation of **steam-runtime-launcher-service**(1)
+but in the Umu Linux Runtime container runtime framework,
+it sets an implementation of **umu-runtime-launcher-service**(1)
 to use instead of selecting one automatically.
 
 </dd>
@@ -1109,10 +1109,10 @@ to use instead of selecting one automatically.
 </dt><dd>
 
 pressure-vessel itself does not use this,
-but in the Steam Linux Runtime container runtime framework,
+but in the Umu Linux Runtime container runtime framework,
 setting it to `0` prevents the service started by
 **STEAM_COMPAT_LAUNCHER_SERVICE** from exiting until it is specifically
-terminated by `steam-runtime-launch-client --terminate` or a signal.
+terminated by `umu-runtime-launch-client --terminate` or a signal.
 
 </dd>
 <dt>
@@ -1132,7 +1132,7 @@ affecting how output is recorded. See source code for details.
 </dt><dd>
 
 pressure-vessel itself does not use this,
-but in the Steam Linux Runtime container runtime framework,
+but in the Umu Linux Runtime container runtime framework,
 setting it to `0` prevents cleanup of old log files.
 
 </dd>
@@ -1200,7 +1200,7 @@ This variable is intended to be set by Steam during emulation.
 
 This emulator is assumed to be appropriate for the *COMMAND*.
 
-The referenced file must be in **steam-runtime-emulator.json**(5) format.
+The referenced file must be in **umu-runtime-emulator.json**(5) format.
 See [steam-runtime emulator.json(5)][].
 
 The emulator itself should not be included in the *COMMAND*.
@@ -1247,17 +1247,17 @@ This is made available read/write in the container.
 </dt><dd>
 
 pressure-vessel itself does not use this,
-but in the Steam Linux Runtime container runtime framework,
+but in the Umu Linux Runtime container runtime framework,
 setting it to **container-runtime** provides a D-Bus service
 which can be used to send debugging commands into the container
 environment.
-In Steam Linux Runtime 1.0,
+In Umu Linux Runtime 1.0,
 setting it to **scout-in-container** provides a similar D-Bus service
-where the execution environment is compatible with Steam Runtime 1 'scout'.
+where the execution environment is compatible with Umu Runtime 1 'scout'.
 In Proton, setting it to **proton** provides a similar D-Bus service
 with an execution environment that is preconfigured to run Proton's
 version of Wine.
-See **steam-runtime-launch-client**(1) for examples of how to use this.
+See **umu-runtime-launch-client**(1) for examples of how to use this.
 
 </dd>
 <dt>
@@ -1370,7 +1370,7 @@ a single path instead of being colon-delimited.
 </dt><dd>
 
 Colon-delimited list of paths to Steam compatibility tools in use,
-such as Proton and the Steam Linux Runtime.
+such as Proton and the Umu Linux Runtime.
 They are currently made available read/write in the container.
 
 </dd>
@@ -1390,14 +1390,14 @@ Steam Deck in developer mode.
 </dd>
 <dt>
 
-`STEAM_LINUX_RUNTIME_LOG` (boolean)
+`UMU_LINUX_RUNTIME_LOG` (boolean)
 
 </dt><dd>
 
 pressure-vessel itself does not use this,
-but in the Steam Linux Runtime container runtime framework,
+but in the Umu Linux Runtime container runtime framework,
 setting it to `1` redirects standard output and standard error to
-`$STEAM_LINUX_RUNTIME_LOG_DIR/slr-*.log` or
+`$UMU_LINUX_RUNTIME_LOG_DIR/slr-*.log` or
 `$PRESSURE_VESSEL_VARIABLE_DIR/slr-*.log`,
 while also enabling info-level logging similar to
 `PRESSURE_VESSEL_LOG_INFO=1`.
@@ -1405,23 +1405,23 @@ while also enabling info-level logging similar to
 </dd>
 <dt>
 
-`STEAM_LINUX_RUNTIME_KEEP_LOGS` (boolean)
+`UMU_LINUX_RUNTIME_KEEP_LOGS` (boolean)
 
 </dt><dd>
 
 pressure-vessel itself does not use this,
-but in the Steam Linux Runtime container runtime framework,
+but in the Umu Linux Runtime container runtime framework,
 setting it to `1` prevents cleanup of old log files.
 
 </dd>
 <dt>
 
-`STEAM_LINUX_RUNTIME_VERBOSE` (boolean)
+`UMU_LINUX_RUNTIME_VERBOSE` (boolean)
 
 </dt><dd>
 
 pressure-vessel itself does not use this,
-but in the Steam Linux Runtime container runtime framework,
+but in the Umu Linux Runtime container runtime framework,
 setting it to `1` enables debug-level messages similar to
 `PRESSURE_VESSEL_VERBOSE=1`.
 
@@ -1642,7 +1642,7 @@ Set to the current working directory inside the container.
 
 </dt><dd>
 
-Set to `/` if using the Steam Runtime 1 'scout' runtime.
+Set to `/` if using the Umu Runtime 1 'scout' runtime.
 
 </dd>
 <dt>
@@ -1795,13 +1795,13 @@ require communication or integration with Steam, without going via
 Steam to launch it. This will only work for simple games without DRM
 or significant Steam integration.
 
-    $ steam steam://install/1628350     # Steam Linux Runtime 3.0 'sniper'
+    $ steam steam://install/1628350     # Umu Linux Runtime 3.0 'sniper'
     $ steam steam://install/599390      # Battle for Wesnoth
     $ rm -fr ~/tmp/pressure-vessel-var
     $ mkdir -p ~/tmp/pressure-vessel-var
     $ cd ~/.steam/steam/steamapps/common/wesnoth
     $ /path/to/pressure-vessel/bin/pressure-vessel-wrap \
-        --runtime ~/.steam/steam/steamapps/common/SteamLinuxRuntime_sniper/sniper_platform_*/
+        --runtime ~/.steam/steam/steamapps/common/UmuLinuxRuntime_sniper/sniper_platform_*/
         --variable-dir ~/tmp/pressure-vessel-var \
         --shell=instead \
         -- \

@@ -6,10 +6,10 @@ set -eux
 
 builddir="${1:-_build/scout-layered}"
 
-rm -fr "$builddir/SteamLinuxRuntime"
+rm -fr "$builddir/UmuLinuxRuntime"
 rm -fr "$builddir/steam-container-runtime"
 rm -fr "$builddir/steam-container-runtime.tar.gz"
-install -d "$builddir/SteamLinuxRuntime"
+install -d "$builddir/UmuLinuxRuntime"
 
 case "${CI_COMMIT_TAG-}" in
     (v*)
@@ -33,14 +33,14 @@ export SOURCE_DATE_EPOCH
 
 echo "${depot_version#v}" > subprojects/container-runtime/.tarball-version
 ./subprojects/container-runtime/populate-depot.py \
-    --depot="$builddir/SteamLinuxRuntime" \
-    --depot-archive="$builddir/SteamLinuxRuntime.tar.xz" \
+    --depot="$builddir/UmuLinuxRuntime" \
+    --depot-archive="$builddir/UmuLinuxRuntime.tar.xz" \
     --depot-version="${depot_version#v}" \
     --layered \
     --steam-app-id=1070560 \
     --steam-depot-id=1070561 \
     scout
-tar -tvf "$builddir/SteamLinuxRuntime.tar.xz"
-head -n-0 "$builddir/SteamLinuxRuntime/VERSIONS.txt"
+tar -tvf "$builddir/UmuLinuxRuntime.tar.xz"
+head -n-0 "$builddir/UmuLinuxRuntime/VERSIONS.txt"
 
 # vim:set sw=4 sts=4 et:

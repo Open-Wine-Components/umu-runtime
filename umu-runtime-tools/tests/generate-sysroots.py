@@ -47,7 +47,7 @@ if args.install:
 else:
     full_path = args.path
 
-# Safety check to prevent accidental execution in the steam-runtime-tools root
+# Safety check to prevent accidental execution in the umu-runtime-tools root
 # directory
 if os.path.exists(os.path.join(full_path, '.git')):
     raise RuntimeError(
@@ -73,10 +73,10 @@ for abi in supported_abis:
         debian10/usr/lib/{0}/dri
         debian10/usr/lib/{0}/gbm
         debian10/usr/lib/{0}/vdpau
-        fake-steam-runtime/usr/lib/steamrt/expectations/{0}
-        steamrt/overrides/lib/{0}
-        steamrt3c/overrides/lib/{0}
-        steamrt-overrides-issues/usr/lib/pressure-vessel/overrides/lib/{0}
+        fake-umu-runtime/usr/lib/umurt/expectations/{0}
+        umurt/overrides/lib/{0}
+        umurt3c/overrides/lib/{0}
+        umurt-overrides-issues/usr/lib/pressure-vessel/overrides/lib/{0}
         ''').format(abi)
 
 
@@ -177,21 +177,21 @@ no-os-release/usr/lib/dri
 no-os-release/usr/lib/gbm
 no-os-release/usr/lib/vdpau
 podman-example/run/host
-steamrt/etc
-steamrt/overrides/bin
-steamrt/usr/lib
-steamrt/run/pressure-vessel
-steamrt3c/etc
-steamrt3c/overrides/bin
-steamrt3c/usr/lib
-steamrt3c/proc/1
-steamrt3c/run/pressure-vessel
-steamrt-overrides-issues/etc
-steamrt-overrides-issues/usr/lib/pressure-vessel/overrides/bin
-steamrt-overrides-issues/usr/lib
-steamrt-unofficial/etc
-steamrt-unofficial/usr/lib
-steamrt-unofficial/proc/1
+umurt/etc
+umurt/overrides/bin
+umurt/usr/lib
+umurt/run/pressure-vessel
+umurt3c/etc
+umurt3c/overrides/bin
+umurt3c/usr/lib
+umurt3c/proc/1
+umurt3c/run/pressure-vessel
+umurt-overrides-issues/etc
+umurt-overrides-issues/usr/lib/pressure-vessel/overrides/bin
+umurt-overrides-issues/usr/lib
+umurt-unofficial/etc
+umurt-unofficial/usr/lib
+umurt-unofficial/proc/1
 ubuntu16/usr/lib/dri
 ubuntu16/usr/lib/gbm
 ubuntu16/usr/lib/x86_64-mock-ubuntu/dri
@@ -328,15 +328,15 @@ no-os-release/usr/lib/libva.so.1
 no-os-release/usr/lib/libvdpau.so.1
 no-os-release/usr/lib/libvdpau_r9000.so
 no-os-release/usr/lib/vdpau/libvdpau_nouveau.so.1
-steamrt/overrides/bin/.keep
-steamrt/overrides/lib/x86_64-linux-gnu/libGLX_custom.so.0
-steamrt/overrides/lib/x86_64-linux-gnu/libGLX_mesa.so.0
-steamrt/overrides/lib/i386-linux-gnu/libGLX_nvidia.so.0
-steamrt/run/pressure-vessel/.exists
-steamrt3c/overrides/bin/.keep
-steamrt3c/run/pressure-vessel/.exists
-steamrt-overrides-issues/usr/lib/pressure-vessel/overrides/bin/.keep
-steamrt-overrides-issues/usr/lib/pressure-vessel/overrides/lib/i386-linux-gnu/.keep
+umurt/overrides/bin/.keep
+umurt/overrides/lib/x86_64-linux-gnu/libGLX_custom.so.0
+umurt/overrides/lib/x86_64-linux-gnu/libGLX_mesa.so.0
+umurt/overrides/lib/i386-linux-gnu/libGLX_nvidia.so.0
+umurt/run/pressure-vessel/.exists
+umurt3c/overrides/bin/.keep
+umurt3c/run/pressure-vessel/.exists
+umurt-overrides-issues/usr/lib/pressure-vessel/overrides/bin/.keep
+umurt-overrides-issues/usr/lib/pressure-vessel/overrides/lib/i386-linux-gnu/.keep
 ubuntu16/lib64/ld-linux-x86-64.so.2
 ubuntu16/usr/lib/dri/radeonsi_dri.so
 ubuntu16/usr/lib/gbm/dri_gbm.so
@@ -379,18 +379,18 @@ for name, target in {
         'libvdpau_r300.so',
     'fedora/usr/lib64/vdpau/libvdpau_radeonsi.so.1':
         'libvdpau_radeonsi.so',
-    'steamrt/etc/os-release':
+    'umurt/etc/os-release':
         '../usr/lib/os-release',
-    'steamrt3c/etc/os-release':
+    'umurt3c/etc/os-release':
         '../usr/lib/os-release',
-    'steamrt/overrides/lib/x86_64-linux-gnu/libgcc_s.so.1':
+    'umurt/overrides/lib/x86_64-linux-gnu/libgcc_s.so.1':
         '/run/host/usr/lib/libgcc_s.so.1',
-    'steamrt-overrides-issues/etc/os-release':
+    'umurt-overrides-issues/etc/os-release':
         '../usr/lib/os-release',
-    ('steamrt-overrides-issues/usr/lib/pressure-vessel/'
+    ('umurt-overrides-issues/usr/lib/pressure-vessel/'
      + 'overrides/lib/x86_64-linux-gnu/libgcc_s.so.1'):
         '/run/host/usr/lib/libgcc_s.so.1',
-    'steamrt-unofficial/etc/os-release':
+    'umurt-unofficial/etc/os-release':
         '../usr/lib/os-release',
     'ubuntu16/usr/lib/x86_64-mock-ubuntu/vdpau/libvdpau_r600.so.1':
         'libvdpau_r600.so.1.0.0',
@@ -626,7 +626,7 @@ with open(
 {
   "file_format_version": "1.0.0",
   "api_layer": {
-    "name": "XR_APILAYER_STEAMRT_minimal",
+    "name": "XR_APILAYER_UMURT_minimal",
     "library_path": "./libXrApiLayer_minimal.so",
     "api_version": "1.0",
     "implementation_version": "0",
@@ -646,7 +646,7 @@ with open(
 {
   "file_format_version": "1.0.0",
   "api_layer": {
-    "name": "XR_APILAYER_STEAMRT_maximal",
+    "name": "XR_APILAYER_UMURT_maximal",
     "library_path": "libXrApiLayer_maximal.so",
     "api_version": "1.0",
     "implementation_version": "1.2.3",
@@ -671,7 +671,7 @@ with open(
 {
   "file_format_version": "1.0.0",
   "api_layer": {
-    "name": "XR_APILAYER_STEAMRT_minimal",
+    "name": "XR_APILAYER_UMURT_minimal",
     "library_path": "libXrApiLayer_minimal.so",
     "api_version": "1.0",
     "implementation_version": "123",
@@ -686,7 +686,7 @@ with open(
 {
   "file_format_version": "1.0.0",
   "api_layer": {
-    "name": "XR_APILAYER_STEAMRT_maximal",
+    "name": "XR_APILAYER_UMURT_maximal",
     "library_path": "libXrApiLayer_maximal.so",
     "api_version": "1.0",
     "implementation_version": "123",
@@ -1252,7 +1252,7 @@ with open(
 }''')
 
 for abi in supported_abis:
-    symbols = ('fake-steam-runtime/usr/lib/steamrt/expectations/{}/'
+    symbols = ('fake-umu-runtime/usr/lib/umurt/expectations/{}/'
                'libglib2.0-0.symbols').format(abi)
     with open(symbols, 'w') as writer:
         writer.write(textwrap.dedent('''\
@@ -1269,7 +1269,7 @@ for abi in supported_abis:
              g_allocator_new@Base 2.12.0
             '''))
 
-    symbols = ('fake-steam-runtime/usr/lib/steamrt/expectations/{}/'
+    symbols = ('fake-umu-runtime/usr/lib/umurt/expectations/{}/'
                'zlib1g.symbols').format(abi)
     with open(symbols, 'w') as writer:
         writer.write(textwrap.dedent('''\
@@ -1280,7 +1280,7 @@ for abi in supported_abis:
             '''))
 
 with open(
-    'fake-steam-runtime/usr/lib/steamrt/steam-runtime-abi.json', 'w'
+    'fake-umu-runtime/usr/lib/umurt/umu-runtime-abi.json', 'w'
 ) as writer:
     writer.write('''\
 {
@@ -1433,7 +1433,7 @@ with open('fedora/sys/class/dmi/id/product_name', 'w') as writer:
 
 with open('invalid-os-release/usr/lib/os-release', 'w') as writer:
     writer.write('''\
-ID=steamrt
+ID=umurt
 PRETTY_NAME="The first name"
 VERSION_CODENAME
 VERSION_ID="foo
@@ -1441,36 +1441,36 @@ PRETTY_NAME="The second name"
 NAME="This file does not end with a newline"''')
 
 for name in (
-    'steamrt/usr/lib/os-release',
-    'steamrt-overrides-issues/usr/lib/os-release',
+    'umurt/usr/lib/os-release',
+    'umurt-overrides-issues/usr/lib/os-release',
 ):
     with open(name, 'w') as writer:
         writer.write('''\
-NAME="Steam Runtime"
+NAME="Umu Runtime"
 VERSION="1 (scout)"
-ID=steamrt
+ID=umurt
 ID_LIKE=ubuntu
-PRETTY_NAME="Steam Runtime 1 (scout)"
+PRETTY_NAME="Umu Runtime 1 (scout)"
 VERSION_ID="1"
 BUILD_ID="0.20190924.0"
 VARIANT=Platform
-VARIANT_ID="com.valvesoftware.steamruntime.platform-amd64_i386-scout"
+VARIANT_ID="com.owc.umuruntime.platform-amd64_i386-scout"
 ''')
 
-with open('steamrt-unofficial/usr/lib/os-release', 'w') as writer:
+with open('umurt-unofficial/usr/lib/os-release', 'w') as writer:
     writer.write('''\
-NAME="Steam Runtime"
+NAME="Umu Runtime"
 VERSION="1 (scout)"
-ID=steamrt
+ID=umurt
 ID_LIKE=ubuntu
-PRETTY_NAME="Steam Runtime 1 (scout)"
+PRETTY_NAME="Umu Runtime 1 (scout)"
 VERSION_ID="1"
 BUILD_ID="unofficial-0.20190924.0"
 VARIANT=Platform
-VARIANT_ID="com.valvesoftware.steamruntime.platform-amd64_i386-scout"
+VARIANT_ID="com.owc.umuruntime.platform-amd64_i386-scout"
 ''')
 
-with open('steamrt-unofficial/proc/1/cgroup', 'w') as writer:
+with open('umurt-unofficial/proc/1/cgroup', 'w') as writer:
     writer.write('''\
 11:perf_event:/docker/9999999999999999999999999999999999999999999999999999999999999999
 10:freezer:/docker/9999999999999999999999999999999999999999999999999999999999999999
@@ -1487,23 +1487,23 @@ with open('steamrt-unofficial/proc/1/cgroup', 'w') as writer:
 ''')    # noqa
 
 for name in (
-    'steamrt3c/usr/lib/os-release',
+    'umurt3c/usr/lib/os-release',
 ):
     with open(name, 'w') as writer:
         writer.write('''\
-PRETTY_NAME="Steam Runtime 3c (steamrt3c)"
-NAME="Steam Runtime"
+PRETTY_NAME="Umu Runtime 3c (umurt3c)"
+NAME="Umu Runtime"
 VERSION_ID="3c"
-VERSION="3c (steamrt3c)"
-VERSION_CODENAME=steamrt3c
-ID=steamrt
+VERSION="3c (umurt3c)"
+VERSION_CODENAME=umurt3c
+ID=umurt
 ID_LIKE=debian
 HOME_URL="https://store.steampowered.com/"
 SUPPORT_URL="https://help.steampowered.com/"
 BUG_REPORT_URL="https://github.com/ValveSoftware/steam-runtime/issues"
 BUILD_ID="3c.0.20260123.456789"
 VARIANT=Platform
-VARIANT_ID="com.valvesoftware.steamruntime.platform-amd64_i386-steamrt3c"
+VARIANT_ID="com.owc.umuruntime.platform-amd64_i386-umurt3c"
 ''')
 
 with open('ubuntu16/sys/class/dmi/id/sys_vendor', 'w') as writer:

@@ -1,6 +1,6 @@
 # NAME
 
-build-aux/many-builds.py - build steam-runtime-tools and pressure-vessel
+build-aux/many-builds.py - build umu-runtime-tools and pressure-vessel
 
 # SYNOPSIS
 
@@ -21,7 +21,7 @@ build-aux/many-builds.py - build steam-runtime-tools and pressure-vessel
 # DESCRIPTION
 
 `build-aux/many-builds.py` partially automates developer setup and
-testing for steam-runtime-tools and pressure-vessel.
+testing for umu-runtime-tools and pressure-vessel.
 
 # REQUIREMENTS
 
@@ -78,7 +78,7 @@ also install:
 * lib32gcc-$(gcc -dumpversion)-dev
 
 If **podman**(1) is available in the `PATH`,
-the default is to use Podman containers and the Steam Runtime SDK
+the default is to use Podman containers and the Umu Runtime SDK
 for all builds.
 This mode can also be explicitly requested with **--podman**,
 and is expected to be the most convenient for users of **podman**(1),
@@ -88,7 +88,7 @@ If `podman` is not in the `PATH`,
 the default is to use bubblewrap containers.
 This mode can be explicitly requested with **--bwrap**.
 
-It is also possible to use Docker containers for the Steam Runtime SDK
+It is also possible to use Docker containers for the Umu Runtime SDK
 via the **--docker** option,
 although this is not recommended,
 because it normally requires root-equivalent privileges.
@@ -150,7 +150,7 @@ so you do not strictly need `gcc-i686-linux-gnu`.
 # OPTIONS
 
 **--srcdir** *PATH*
-:   Relative or absolute path to the `steam-runtime-tools` source
+:   Relative or absolute path to the `umu-runtime-tools` source
     directory. The default is the current working directory.
 
 **--builddir-parent** *PATH*
@@ -160,7 +160,7 @@ so you do not strictly need `gcc-i686-linux-gnu`.
     `_build/containers`.
 
     Instead of using this option, it is usually more convenient to make
-    a symbolic link such as `_build -> ../builds/steam-runtime-tools`
+    a symbolic link such as `_build -> ../builds/umu-runtime-tools`
     if a separate build location is desired, and then use the default.
 
 **--cross**
@@ -196,14 +196,14 @@ so you do not strictly need `gcc-i686-linux-gnu`.
 ## deps
 
 The **deps** step downloads
-the necessary Steam Linux Runtime container runtime images to be able
+the necessary Umu Linux Runtime container runtime images to be able
 to test **pressure-vessel-wrap**, and the necessary SDK image to be
-able to compile for Steam Runtime 1 'scout'.
+able to compile for Umu Runtime 1 'scout'.
 
 In the **--podman** or **--docker** mode,
 only the SDK sysroot tarballs that will be used for testing are downloaded,
 and the SDKs used for compilation are in the form of official
-Steam Runtime OCI images for Podman or Docker.
+Umu Runtime OCI images for Podman or Docker.
 In the **--bwrap** mode,
 the necessary sysroot tarballs for compilation are also downloaded.
 
@@ -223,7 +223,7 @@ can be compiled in the usual way with commands like
 ## install
 
 The **install** step builds a complete relocatable version of the
-Steam Runtime 1 'scout' builds of pressure-vessel. This can be
+Umu Runtime 1 'scout' builds of pressure-vessel. This can be
 found in `_build/scout-relocatable`, and is also copied into
 `_build/containers/pressure-vessel` for testing.
 

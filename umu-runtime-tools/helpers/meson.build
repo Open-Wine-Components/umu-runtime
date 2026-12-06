@@ -43,7 +43,7 @@ srt_helpers += executable(
   multiarch + '-check-locale',
   'check-locale.c',
   include_directories : project_include_dirs,
-  dependencies : [glib, gio_unix, libglnx_dep, libsteamrt_static_dep, json_glib],
+  dependencies : [glib, gio_unix, libglnx_dep, libumurt_static_dep, json_glib],
   install : true,
   install_dir : pkglibexecdir,
   # Use json-glib and GLib from the adjacent libdir, ignoring LD_LIBRARY_PATH
@@ -54,7 +54,7 @@ srt_helpers += executable(
 srt_helpers += executable(
   multiarch + '-inspect-library',
   sources : ['inspect-library.c', 'inspect-library-utils.c'],
-  dependencies : [libdl, libsteamrt_libc_utils_dep],
+  dependencies : [libdl, libumurt_libc_utils_dep],
   include_directories : project_include_dirs,
   install : true,
   install_dir : pkglibexecdir,
@@ -65,7 +65,7 @@ srt_helpers += executable(
 srt_helpers += executable(
   multiarch + '-inspect-library-libelf',
   sources : ['inspect-library-libelf.c', 'inspect-library-utils.c'],
-  dependencies : [libdl, libelf, libsteamrt_libc_utils_dep],
+  dependencies : [libdl, libelf, libumurt_libc_utils_dep],
   include_directories : project_include_dirs,
   install : true,
   install_dir : pkglibexecdir,
@@ -77,7 +77,7 @@ srt_helpers += executable(
 srt_helpers += executable(
   multiarch + '-check-va-api',
   'check-va-api.c',
-  dependencies : [libva, libva_x11, xlib, libsteamrt_libc_utils_dep],
+  dependencies : [libva, libva_x11, xlib, libumurt_libc_utils_dep],
   include_directories : project_include_dirs,
   install : true,
   install_dir : pkglibexecdir,
@@ -99,11 +99,11 @@ srt_helpers += executable(
 srt_helpers += executable(
   multiarch + '-check-vulkan',
   'check-vulkan.c',
-  dependencies : [glib, gio_unix, libglnx_dep, libsteamrt_static_dep, json_glib, vulkan, xcb],
+  dependencies : [glib, gio_unix, libglnx_dep, libumurt_static_dep, json_glib, vulkan, xcb],
   include_directories : project_include_dirs,
   install : true,
   install_dir : pkglibexecdir,
-  # Use the adjacent libsteam-runtime-tools and json-glib, ignoring
+  # Use the adjacent libumu-runtime-tools and json-glib, ignoring
   # LD_LIBRARY_PATH even if set
   build_rpath : pkglibexec_rpath,
   install_rpath : pkglibexec_rpath,
@@ -125,7 +125,7 @@ foreach shader : ['frag', 'vert']
     install_dir : join_paths(
       get_option('prefix'),
       get_option('libexecdir'),
-      'steam-runtime-tools-' + api_major,
+      'umu-runtime-tools-' + api_major,
       'shaders',
     )
   )
@@ -134,12 +134,12 @@ endforeach
 srt_helpers += executable(
   multiarch + '-check-gl',
   'check-gl.c',
-  dependencies : [xlib, gl, libsteamrt_libc_utils_dep],
+  dependencies : [xlib, gl, libumurt_libc_utils_dep],
   include_directories : project_include_dirs,
   install : true,
   install_dir : join_paths(
     get_option('libexecdir'),
-    'steam-runtime-tools-' + api_major,
+    'umu-runtime-tools-' + api_major,
   )
 )
 
@@ -161,10 +161,10 @@ srt_helpers += executable(
   multiarch + '-check-xdg-portal',
   'check-xdg-portal.c',
   include_directories : project_include_dirs,
-  dependencies : [glib, gio_unix, libglnx_dep, libsteamrt_static_dep, json_glib],
+  dependencies : [glib, gio_unix, libglnx_dep, libumurt_static_dep, json_glib],
   install : true,
   install_dir : pkglibexecdir,
-  # Use the adjacent libsteam-runtime-tools and json-glib, ignoring
+  # Use the adjacent libumu-runtime-tools and json-glib, ignoring
   # LD_LIBRARY_PATH even if set
   build_rpath : pkglibexec_rpath,
   install_rpath : pkglibexec_rpath,

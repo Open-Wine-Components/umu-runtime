@@ -3,14 +3,14 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include "steam-runtime-tools/graphics-provider-internal.h"
+#include "umu-runtime-tools/graphics-provider-internal.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
-#include "steam-runtime-tools/architecture.h"
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/graphics-provider-private.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/architecture.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/graphics-provider-private.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "test-utils.h"
 
 #include <stdint.h>

@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-identify-library-abi
+title: umu-runtime-identify-library-abi
 section: 1
 ...
 
@@ -10,11 +10,11 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-identify-library-abi - Identify the ABI of the libraries stored in a specific directory or from the ldconfig output list
+umu-runtime-identify-library-abi - Identify the ABI of the libraries stored in a specific directory or from the ldconfig output list
 
 # SYNOPSIS
 
-**steam-runtime-identify-library-abi**
+**umu-runtime-identify-library-abi**
 
 # DESCRIPTION
 
@@ -43,7 +43,7 @@ steam-runtime-identify-library-abi - Identify the ABI of the libraries stored in
 
 # OUTPUT
 
-**steam-runtime-identify-library-abi** standard output is machine parsable, with
+**umu-runtime-identify-library-abi** standard output is machine parsable, with
 pairs of *library\_path*=*library\_ABI* separated by a null character,
 with the option
 **--print0**, or by newlines.
@@ -55,10 +55,10 @@ possible ABIs.
 
 # BUGS
 
-**steam-runtime-identify-library-abi --directory** currently assumes that
+**umu-runtime-identify-library-abi --directory** currently assumes that
 it only needs to act on symbolic links, not regular files. This is
 sufficient for the use-case it was designed for (examining the contents of
-the `LD_LIBRARY_PATH` Steam Runtime) but unsuitable for more general uses.
+the `LD_LIBRARY_PATH` Umu Runtime) but unsuitable for more general uses.
 
 # EXIT STATUS
 

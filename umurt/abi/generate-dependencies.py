@@ -14,7 +14,7 @@ try:
 except ImportError:
     pass
 
-from steamrt_abi import AbiData
+from umurt_abi import AbiData
 
 
 def main() -> None:
@@ -48,9 +48,9 @@ def main() -> None:
     for deb in abi.data['extra_debs']['libs']:
         debs.add(deb)
 
-    with open('debian/steamrt-libs.substvars', 'a') as writer:
+    with open('debian/umurt-libs.substvars', 'a') as writer:
         writer.write(
-            'steamrt:Libs={}\n'.format(
+            'umurt:Libs={}\n'.format(
                 ', '.join(sorted(debs)),
             )
         )

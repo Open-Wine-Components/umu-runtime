@@ -10,10 +10,10 @@
 #include <glib-unix.h>
 #include <gio/gio.h>
 
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/launcher-internal.h"
-#include "steam-runtime-tools/runtime-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/launcher-internal.h"
+#include "umu-runtime-tools/runtime-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "libglnx.h"
 
@@ -80,16 +80,16 @@ run (int argc,
                        "Command to run should not be a path: %s",
                        exe_name);
   else if (g_str_has_prefix (exe_name, "srt-")
-           || g_str_has_prefix (exe_name, "steam-runtime-"))
+           || g_str_has_prefix (exe_name, "umu-runtime-"))
     return glnx_throw (error,
-                       "Can't run Steam Runtime command '%s' outside runtime",
+                       "Can't run Umu Runtime command '%s' outside runtime",
                        exe_name);
 
   if (!_srt_check_recursive_exec_guard (exe_name, error))
     return FALSE;
 
   env = g_get_environ ();
-  env = _srt_environ_escape_steam_runtime (env,
+  env = _srt_environ_escape_umu_runtime (env,
                                            SRT_ESCAPE_RUNTIME_FLAGS_CLEAN_PATH);
   env = g_environ_unsetenv (env, "LD_PRELOAD");
   env = g_environ_setenv (env, _SRT_RECURSIVE_EXEC_GUARD_ENV, THIS_PROGRAM,

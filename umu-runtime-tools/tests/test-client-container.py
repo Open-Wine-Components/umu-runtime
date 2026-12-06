@@ -26,7 +26,7 @@ LAUNCH_EX_CANNOT_INVOKE = 126
 LAUNCH_EX_NOT_FOUND = 127
 
 LAUNCHER_NAME_ALONGSIDE_STEAM = (
-    "com.steampowered.PressureVessel.LaunchAlongsideSteam"
+    "com.owc.umu.PressureVessel.LaunchAlongsideSteam"
 )
 LAUNCHER_ALONGSIDE_STEAM_PREFIX = LAUNCHER_NAME_ALONGSIDE_STEAM + "."
 
@@ -64,7 +64,7 @@ class TestClientContainer(BaseTest):
                 self.launcher_service_exe = Path(
                     self.top_builddir,
                     'bin',
-                    'steam-runtime-launcher-service',
+                    'umu-runtime-launcher-service',
                 )
 
             self.launch = self.command_prefix + [
@@ -72,7 +72,7 @@ class TestClientContainer(BaseTest):
                     Path(
                         self.top_builddir,
                         'bin',
-                        'steam-runtime-launch-client',
+                        'umu-runtime-launch-client',
                     ),
                 ),
             ]
@@ -341,7 +341,7 @@ class TestClientContainer(BaseTest):
             stderr=STDERR_FILENO,
         )
         stdout, _ = proc.communicate()
-        self.assertIn(b'\n Package: steam-runtime-tools\n', stdout)
+        self.assertIn(b'\n Package: umu-runtime-tools\n', stdout)
         self.assertIn(b'\n Version:', stdout)
         self.assertEqual(proc.returncode, 0)
 

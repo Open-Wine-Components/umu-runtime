@@ -5,7 +5,7 @@
 
 import sys
 
-from steamrt_abi import AbiData
+from umurt_abi import AbiData
 
 
 def main() -> None:

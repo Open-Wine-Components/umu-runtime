@@ -2,7 +2,7 @@ The libraries in this directory work around ABI changes in packaged
 versions of libcurl.
 
 The libcurl in Debian/Ubuntu diverged from upstream between about 2005
-and 2018, which unfortunately includes the time at which Steam Runtime
+and 2018, which unfortunately includes the time at which Umu Runtime
 1 'scout' started. Modern versions of libcurl have versioned symbols
 attached to a verdef `CURL_OPENSSL_4`, but Debian introduced versioned
 symbols before upstream did, and used `CURL_OPENSSL_3`. Unfortunately,
@@ -12,7 +12,7 @@ versions of Debian have switched to `libcurl.so.4` being the upstream ABI
 with verdef `CURL_OPENSSL_4`, which is the same as on other distributions
 such as Arch.
 
-The scout branch of the Steam Runtime needs to be compatible with both,
+The scout branch of the Umu Runtime needs to be compatible with both,
 so that we can run scout games (which expect that loading `libcurl.so.4`
 will give them the `CURL_OPENSSL_3` ABI), but we can also run tools from
 the host system like `valgrind` (which expect that loading `libcurl.so.4`
@@ -33,7 +33,7 @@ distributions and third-party games both usually preferring `libcurl.so.4`
 GNUTLS).
 
 The approach taken by the compatibility libraries in this directory is
-that the Steam Runtime's `setup.sh` is expected to run the `compat-setup`
+that the Umu Runtime's `setup.sh` is expected to run the `compat-setup`
 tool during container setup. For each of the two known variants of libcurl
 (OpenSSL and GNUTLS), and for each x86 word size (`i386` and `x86_64`):
 
@@ -45,12 +45,12 @@ tool during container setup. For each of the two known variants of libcurl
     compatible with it.
   * Or, if the OS libcurl is compatible with the upstream ABI (true in
     practice for Arch and modern Debian OpenSSL, for example), then we
-    use our shim library `libsteam-runtime-shim-libcurl*.so.4` as the
+    use our shim library `libumu-runtime-shim-libcurl*.so.4` as the
     implementation of both `libcurl*.so.4` and `libcurl*.so.3`, early in
     the `LD_LIBRARY_PATH`. This is the more complicated part:
-      * The `libsteam-runtime-shim library has been linked to think that
-        it depends on both `libsteam-runtime-system-libcurl*.so.4` and
-        `libsteam-runtime-our-libcurl*.so.4`, *in that order*, using
+      * The `libumu-runtime-shim library has been linked to think that
+        it depends on both `libumu-runtime-system-libcurl*.so.4` and
+        `libumu-runtime-our-libcurl*.so.4`, *in that order*, using
         the ELF `DT_NEEDED` headers.
         We can't make it depend on `libcurl*.so.4` and/or `libcurl*.so.3`,
         both because those names are ambiguous (we cannot know whether

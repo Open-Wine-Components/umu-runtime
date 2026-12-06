@@ -25,7 +25,7 @@
 
 #include <libglnx.h>
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <linux/input.h>
 
@@ -33,10 +33,10 @@
 #include <glib/gstdio.h>
 #include <glib-object.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/json-glib-backports-internal.h"
-#include "steam-runtime-tools/json-report-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/json-glib-backports-internal.h"
+#include "umu-runtime-tools/json-report-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "mock-input-device.h"
 #include "test-utils.h"
 

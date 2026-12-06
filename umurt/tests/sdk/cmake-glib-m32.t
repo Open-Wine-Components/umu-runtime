@@ -72,7 +72,7 @@ for cc in \
     rm -fr "$tmpdir/b"
     n=$((n + 1))
 
-    toolchain="/usr/share/steamrt/cmake/${cc}-m32.cmake"
+    toolchain="/usr/share/umurt/cmake/${cc}-m32.cmake"
 
     # Check that CFLAGS, CXXFLAGS from the environment don't remove -m32
     if \

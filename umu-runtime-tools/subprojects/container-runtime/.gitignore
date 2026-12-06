@@ -9,7 +9,7 @@
 /pressure-vessel-*-bin.tar.gz
 /pressure-vessel-bin+src.tar.gz
 /pressure-vessel-bin.tar.gz
-/sources/scout/steamrt/
-/sources/soldier/steamrt/
+/sources/scout/umurt/
+/sources/soldier/umurt/
 /test-logs/
 __pycache__/

@@ -22,7 +22,7 @@ for shell_script in \
         debian/tests/cross-sdk \
         debian/tests/platform \
         debian/tests/sdk \
-        debian/tests/steamrt-crossbuild-* \
+        debian/tests/umurt-crossbuild-* \
         hooks/platform-minimize.d/* \
         hooks/platform-pre-apt.d/* \
         hooks/runtime.d/* \

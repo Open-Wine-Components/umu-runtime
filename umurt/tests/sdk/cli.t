@@ -17,7 +17,7 @@ test_num=0
 # we install, so we cannot rely on them existing in arbitrary minimal
 # chroots.
 case "${VARIANT_ID-}" in
-    (com.valvesoftware.steamruntime.sdk-*)
+    (com.owc.umuruntime.sdk-*)
         for c in \
             cpp \
             dos2unix \

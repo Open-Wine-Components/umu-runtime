@@ -25,7 +25,7 @@
 
 #include <libglnx.h>
 
-#include <steam-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
 
 #include <errno.h>
 #include <stdio.h>

@@ -24,7 +24,7 @@
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 """
-Build the steam-container-runtime (aka SteamLinuxRuntime) depot, either
+Build the steam-container-runtime (aka UmuLinuxRuntime) depot, either
 from just-built files or by downloading a previous build.
 
 The oldest distribution we are currently testing with the CI is Ubuntu
@@ -74,7 +74,7 @@ logger = logging.getLogger('populate-depot')
 
 
 DEFAULT_IMAGES_URI = (
-    'https://repo.steampowered.com/steamrtMAJOR/images'
+    'https://open-wine-components.github.io/umu-runtime/umurtMAJOR/images'
 )
 
 SUITES = {
@@ -200,8 +200,8 @@ class Runtime:
         self.pinned_version: Optional[str] = None
         self.sha256: Dict[str, str] = {}
 
-        if self.suite.startswith('steamrt'):
-            major = self.suite[len('steamrt'):]
+        if self.suite.startswith('umurt'):
+            major = self.suite[len('umurt'):]
         else:
             major = str(SUITES[suite])
 
@@ -209,7 +209,7 @@ class Runtime:
 
         os.makedirs(self.cache, exist_ok=True)
 
-        self.prefix = 'com.valvesoftware.SteamRuntime'
+        self.prefix = 'com.owc.UmuRuntime'
         self.platform = self.prefix + '.Platform'
         self.sdk = self.prefix + '.Sdk'
         self.tarball = '{}-{}-{}-runtime.tar.gz'.format(
@@ -418,7 +418,7 @@ class Runtime:
                 pinned = v
             else:
                 try:
-                    # First try e.g. steamrt4/images/latest-public-beta.txt
+                    # First try e.g. umurt4/images/latest-public-beta.txt
                     pinned = self.__pin_version_internal(
                         suffix='.txt',
                         opener=opener,
@@ -428,7 +428,7 @@ class Runtime:
                     subprocess.CalledProcessError,
                 ):
                     # Fall back to e.g.
-                    # steamrt4/images/latest-public-beta/VERSION.txt
+                    # umurt4/images/latest-public-beta/VERSION.txt
                     logger.warning(
                         "Couldn't pin version number the new way, "
                         "falling back...",
@@ -1122,12 +1122,12 @@ class Main:
                 os.symlink(src, dst)
 
             pv_bin_executables = [
-                'steam-runtime-check-requirements',
-                'steam-runtime-launch-client',
-                'steam-runtime-launch-options',
-                'steam-runtime-steam-remote',
-                'steam-runtime-supervisor',
-                'steam-runtime-system-info',
+                'umu-runtime-check-requirements',
+                'umu-runtime-launch-client',
+                'umu-runtime-launch-options',
+                'umu-runtime-steam-remote',
+                'umu-runtime-supervisor',
+                'umu-runtime-system-info',
             ]
             for exe in pv_bin_executables:
                 src = os.path.join('..', 'pressure-vessel', 'bin', exe)
@@ -1143,13 +1143,13 @@ class Main:
             pv_libexec_executables = {
                 'srt-logger': 'srt-logger',
                 'srt-logger-0.bash': 'logger-0.bash',
-                'steam-runtime-launcher-service':
+                'umu-runtime-launcher-service':
                     "{}-srt-launcher-service".format(tuples[0]),
             }
 
             for bin_name, libexec_name in pv_libexec_executables.items():
                 src = os.path.join('..', 'pressure-vessel', 'libexec',
-                                   'steam-runtime-tools-0', libexec_name)
+                                   'umu-runtime-tools-0', libexec_name)
                 dst = os.path.join(self.depot, bin_dir, bin_name)
                 symlink_force(src, dst)
 
@@ -1163,7 +1163,7 @@ class Main:
                     default_suite='scout',
                 )
             logger.info(
-                'Downloading LD_LIBRARY_PATH Steam Runtime from scout into %r',
+                'Downloading LD_LIBRARY_PATH Umu Runtime from scout into %r',
                 str(self.unpack_ld_library_path))
             self.download_scout_tarball(scout)
 
@@ -1226,12 +1226,12 @@ class Main:
                     # becomes the oldest runtime that could support non-x86,
                     # namely sniper.
                     filter_exclusive_priority = '0'
-                elif runtime.suite.startswith('steamrt'):
-                    # steamrt4, steamrt5, ... get priority 4, 5, ...
-                    # If we get to steamrt9 with this limitation still
+                elif runtime.suite.startswith('umurt'):
+                    # umurt4, umurt5, ... get priority 4, 5, ...
+                    # If we get to umurt9 with this limitation still
                     # present, we'll have to bump the priority of SLR 1.0
                     # or teach the Steam Client a different mechanism.
-                    major_version = runtime.suite[len('steamrt'):]
+                    major_version = runtime.suite[len('umurt'):]
                     assert int(major_version) >= 4, major_version
                     assert int(major_version) <= 9, major_version
                     filter_exclusive_priority = major_version
@@ -1330,7 +1330,7 @@ class Main:
 
         component_version = ComponentVersion('scripts')
         component_version.version = version or 'unknown'
-        component_version.comment = 'from steam-runtime-tools'
+        component_version.comment = 'from umu-runtime-tools'
         editable_versions.append(component_version)
 
         with open(dest / 'VERSIONS.txt', 'w') as writer:
@@ -1450,9 +1450,9 @@ class Main:
             return True
 
         if (
-            suite.startswith('steamrt')
+            suite.startswith('umurt')
             and suite.endswith('c')
-            and suite[len('steamrt'):-1].isdigit()
+            and suite[len('umurt'):-1].isdigit()
         ):
             return True
 
@@ -1478,7 +1478,7 @@ class Main:
 
         if not self.is_for_steam_client:
             for client_file in pv_dir.glob(
-                'libexec/steam-runtime-tools-*/srt-client-*',
+                'libexec/umu-runtime-tools-*/srt-client-*',
             ):
                 logger.info(
                     'Excluding %r from pressure-vessel',
@@ -1516,7 +1516,7 @@ class Main:
 
     def download_scout_tarball(self, runtime: Runtime) -> None:
         """
-        Download a pre-prepared LD_LIBRARY_PATH Steam Runtime from a
+        Download a pre-prepared LD_LIBRARY_PATH Umu Runtime from a
         previous scout build.
         """
         dest = self.unpack_ld_library_path
@@ -1539,7 +1539,7 @@ class Main:
 
     def use_local_scout_tarball(self, archive: str) -> str:
         """
-        Unpack a pre-prepared LD_LIBRARY_PATH Steam Runtime from a
+        Unpack a pre-prepared LD_LIBRARY_PATH Umu Runtime from a
         local archive.
         Return its version number in 1.0.yyyymmdd.x format.
         """
@@ -2098,7 +2098,7 @@ class Main:
 
         if not self.layered:
             with open(
-                HERE / 'SteamLinuxRuntime_whatever.sh.in'
+                HERE / 'UmuLinuxRuntime_whatever.sh.in'
             ) as reader, open(
                 artifact_prefix + '.sh', 'w'
             ) as writer:
@@ -2398,7 +2398,7 @@ def main() -> None:
     parser.add_argument(
         '--scripts-version', default='',
         help=(
-            'Set a version number for the scripts from steam-runtime-tools'
+            'Set a version number for the scripts from umu-runtime-tools'
         )
     )
 

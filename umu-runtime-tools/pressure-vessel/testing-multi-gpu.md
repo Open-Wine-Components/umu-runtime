@@ -49,7 +49,7 @@ like this:
     Set it as the default, if you want.
 
 * At this point you can use Steam's UI to move installed games, Proton
-    and/or Steam Linux Runtime installations to the new Steam library.
+    and/or Umu Linux Runtime installations to the new Steam library.
 
 * Completely exit from the host version of Steam.
 
@@ -86,12 +86,12 @@ a native Linux port that can be used to compare native Linux with Proton.
 Install the game.
 
 If it's a native Linux game, right-click on the game in your Steam
-library, open its Properties and select the "Steam Linux Runtime 1.0 (scout)"
+library, open its Properties and select the "Umu Linux Runtime 1.0 (scout)"
 compatibility tool. Wait for it to install.
 
 Change the compatibility tool again, and select "Proton 5.13-6" (or if
 a newer version is available, use that). Wait for it to install.
-"Steam Linux Runtime 2.0 (soldier)" will also be installed as a side-effect.
+"Umu Linux Runtime 2.0 (soldier)" will also be installed as a side-effect.
 
 Testing the host system
 -----------------------
@@ -109,10 +109,10 @@ Testing Steam on the host system (no workaround)
 ------------------------------------------------
 
 Run Steam (on the host system) with the environment variables
-`STEAM_LINUX_RUNTIME_LOG=1` and `STEAM_LINUX_RUNTIME_VERBOSE=1`:
+`UMU_LINUX_RUNTIME_LOG=1` and `UMU_LINUX_RUNTIME_VERBOSE=1`:
 
 ```
-STEAM_LINUX_RUNTIME_LOG=1 STEAM_LINUX_RUNTIME_VERBOSE=1 steam
+UMU_LINUX_RUNTIME_LOG=1 UMU_LINUX_RUNTIME_VERBOSE=1 steam
 ```
 
 Open the Help -> System Information window and wait a while for the
@@ -120,8 +120,8 @@ full report to appear. Copy the report and paste it into a text file
 `sysinfo-host.txt`.
 
 In your Steam library, you should find log files with symbolic links
-`steamapps/common/SteamLinuxRuntime/var/slr-latest.log` and
-`steamapps/common/SteamLinuxRuntime_soldier/var/slr-latest.log` pointing
+`steamapps/common/UmuLinuxRuntime/var/slr-latest.log` and
+`steamapps/common/UmuLinuxRuntime_soldier/var/slr-latest.log` pointing
 to the latest log file for each runtime. The real names of the files they
 point to should start with `slr-non-steam-game-`. Copy those log files as
 `slr-scout-host-srsi.txt` and `slr-soldier-host-srsi.txt`.
@@ -135,10 +135,10 @@ For each game you want to test:
 
 * For native Linux games only:
     in its Properties, set the compatibility tool to
-    "Steam Linux Runtime 1.0 (scout)".
+    "Umu Linux Runtime 1.0 (scout)".
     Try running the game, and note whether it runs on the GPU that you
     expected. Copy the log file from
-    `steamapps/common/SteamLinuxRuntime_soldier/var/slr-latest.log`
+    `steamapps/common/UmuLinuxRuntime_soldier/var/slr-latest.log`
     (the real filename will start with `slr-app319630-` or similar).
 
 * In its Properties, set the compatibility tool to Proton 5.0 or older
@@ -148,7 +148,7 @@ For each game you want to test:
 * In its Properties, set the compatibility tool to "Proton 5.13-6"
     (or whatever is the current version). Try running the game, and note
     whether it runs on the GPU that you expected. Copy the log file from
-    `steamapps/common/SteamLinuxRuntime_soldier/var/slr-latest.log`
+    `steamapps/common/UmuLinuxRuntime_soldier/var/slr-latest.log`
     (the real filename will start with `slr-app319630-` or similar).
 
 Testing Steam on the host system (forcing GPU)
@@ -163,8 +163,8 @@ and `__GLX_VENDOR_LIBRARY_NAME=nvidia`:
 __NV_PRIME_RENDER_OFFLOAD=1 \
 __VK_LAYER_NV_optimus=NVIDIA_only \
 __GLX_VENDOR_LIBRARY_NAME=nvidia \
-STEAM_LINUX_RUNTIME_LOG=1 \
-STEAM_LINUX_RUNTIME_VERBOSE=1 \
+UMU_LINUX_RUNTIME_LOG=1 \
+UMU_LINUX_RUNTIME_VERBOSE=1 \
 steam
 ```
 
@@ -173,8 +173,8 @@ Steam with `DRI_PRIME=1` instead:
 
 ```
 DRI_PRIME=1 \
-STEAM_LINUX_RUNTIME_LOG=1 \
-STEAM_LINUX_RUNTIME_VERBOSE=1 \
+UMU_LINUX_RUNTIME_LOG=1 \
+UMU_LINUX_RUNTIME_VERBOSE=1 \
 steam
 ```
 
@@ -190,10 +190,10 @@ flatpak run org.freedesktop.Platform.VulkanInfo > ~/tmp/vulkaninfo-flatpak.txt
 ```
 
 Run the Steam Flatpak app with the environment variables
-`STEAM_LINUX_RUNTIME_LOG=1` and `STEAM_LINUX_RUNTIME_VERBOSE=1`:
+`UMU_LINUX_RUNTIME_LOG=1` and `UMU_LINUX_RUNTIME_VERBOSE=1`:
 
 ```
-STEAM_LINUX_RUNTIME_LOG=1 STEAM_LINUX_RUNTIME_VERBOSE=1 \
+UMU_LINUX_RUNTIME_LOG=1 UMU_LINUX_RUNTIME_VERBOSE=1 \
 flatpak run com.valvesoftware.Steam
 ```
 
@@ -209,8 +209,8 @@ full report to appear. Copy the report and paste it into a text file
 
 If you are using the branch of Flatpak that has new features needed by
 pressure-vessel, copy
-`steamapps/common/SteamLinuxRuntime/var/slr-latest.log` and
-`steamapps/common/SteamLinuxRuntime_soldier/var/slr-latest.log` as
+`steamapps/common/UmuLinuxRuntime/var/slr-latest.log` and
+`steamapps/common/UmuLinuxRuntime_soldier/var/slr-latest.log` as
 `slr-scout-flatpak-srsi.txt` and `slr-soldier-flatpak-srsi.txt`.
 
 For each game you want to test:
@@ -226,13 +226,13 @@ For each game you want to test:
 
 * For native Linux games only:
     if you are using the branch of Flatpak that has the new features needed
-    by pressure-vessel, also try "Steam Linux Runtime 1.0 (scout)".
+    by pressure-vessel, also try "Umu Linux Runtime 1.0 (scout)".
     Copy
-    `steamapps/common/SteamLinuxRuntime_soldier/var/slr-latest.log`.
+    `steamapps/common/UmuLinuxRuntime_soldier/var/slr-latest.log`.
 
 * If you are using the branch of Flatpak that has the new features needed
     by pressure-vessel, also try the official Proton 5.13 build. Copy
-    `steamapps/common/SteamLinuxRuntime_soldier/var/slr-latest.log`.
+    `steamapps/common/UmuLinuxRuntime_soldier/var/slr-latest.log`.
 
 Testing in Flatpak (forcing GPU and working around missing implicit layers)
 ---------------------------------------------------------------------------
@@ -258,16 +258,16 @@ and `__GLX_VENDOR_LIBRARY_NAME=nvidia`:
 __NV_PRIME_RENDER_OFFLOAD=1 \
 __VK_LAYER_NV_optimus=NVIDIA_only \
 __GLX_VENDOR_LIBRARY_NAME=nvidia \
-STEAM_LINUX_RUNTIME_LOG=1 \
-STEAM_LINUX_RUNTIME_VERBOSE=1 \
+UMU_LINUX_RUNTIME_LOG=1 \
+UMU_LINUX_RUNTIME_VERBOSE=1 \
 flatpak run org.freedesktop.Platform.VulkanInfo \
 > ~/tmp/vulkaninfo-flatpak-workarounds.txt
 
 __NV_PRIME_RENDER_OFFLOAD=1 \
 __VK_LAYER_NV_optimus=NVIDIA_only \
 __GLX_VENDOR_LIBRARY_NAME=nvidia \
-STEAM_LINUX_RUNTIME_LOG=1 \
-STEAM_LINUX_RUNTIME_VERBOSE=1 \
+UMU_LINUX_RUNTIME_LOG=1 \
+UMU_LINUX_RUNTIME_VERBOSE=1 \
 flatpak run com.valvesoftware.Steam
 ```
 
@@ -276,14 +276,14 @@ Steam with `DRI_PRIME=1` instead:
 
 ```
 DRI_PRIME=1 \
-STEAM_LINUX_RUNTIME_LOG=1 \
-STEAM_LINUX_RUNTIME_VERBOSE=1 \
+UMU_LINUX_RUNTIME_LOG=1 \
+UMU_LINUX_RUNTIME_VERBOSE=1 \
 flatpak run org.freedesktop.Platform.VulkanInfo \
 > ~/tmp/vulkaninfo-flatpak-workarounds.txt
 
 DRI_PRIME=1 \
-STEAM_LINUX_RUNTIME_LOG=1 \
-STEAM_LINUX_RUNTIME_VERBOSE=1 \
+UMU_LINUX_RUNTIME_LOG=1 \
+UMU_LINUX_RUNTIME_VERBOSE=1 \
 flatpak run com.valvesoftware.Steam
 ```
 

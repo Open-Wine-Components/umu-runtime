@@ -63,7 +63,7 @@ pv_adverb_set_up_dynamic_sdl (FlatpakBwrap *wrapped_command,
       const char *target;
 
       /* We assume a Debian multiarch layout here: in practice this
-       * is true for all Steam Runtime branches. */
+       * is true for all Umu Runtime branches. */
       from_runtime = g_build_filename (prefix, "lib", multiarch_tuple, library, NULL);
       override = g_build_filename (overrides, "lib", multiarch_tuple, library, NULL);
 

@@ -35,12 +35,12 @@ endif
 override_dh_install:
 	dh_install
 ifneq ($(filter amd64 i386,$(DEB_HOST_ARCH)),)
-	dh_install -psteamrt-dev 'usr/share/meson/cross/gcc*.txt'
+	dh_install -pumurt-dev 'usr/share/meson/cross/gcc*.txt'
 endif
 
 override_dh_installdirs:
 	set -e; for p in \
-		steamrt-container-host-compat \
+		umurt-container-host-compat \
 	; do \
 		$(SUBST) < debian/$$p.dirs.in > debian/$$p.dirs; \
 	done
@@ -48,7 +48,7 @@ override_dh_installdirs:
 
 override_dh_link:
 	set -e; for p in \
-		steamrt-container-host-compat \
+		umurt-container-host-compat \
 	; do \
 		$(SUBST) < debian/$$p.links.in > debian/$$p.links; \
 	done
@@ -57,11 +57,11 @@ override_dh_link:
 override_dh_gencontrol:
 	python3 abi/generate-dependencies.py \
 		$(DEB_HOST_MULTIARCH) \
-		obj-$(DEB_HOST_GNU_TYPE)/abi/steam-runtime-abi.json
+		obj-$(DEB_HOST_GNU_TYPE)/abi/umu-runtime-abi.json
 	dh_gencontrol \
 		-- \
-		-Vsteamrt:gcc-major=$(gcc_major) \
-		-Vsteamrt:gcc-major-plus-one=$(gcc_major_plus_one) \
-		-Vsteamrt:clang-major=$(clang_major) \
-		-Vsteamrt:clang-major-plus-one=$(clang_major_plus_one) \
+		-Vumurt:gcc-major=$(gcc_major) \
+		-Vumurt:gcc-major-plus-one=$(gcc_major_plus_one) \
+		-Vumurt:clang-major=$(clang_major) \
+		-Vumurt:clang-major-plus-one=$(clang_major_plus_one) \
 		${NULL}

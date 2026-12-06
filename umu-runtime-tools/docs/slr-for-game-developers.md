@@ -1,4 +1,4 @@
-# Steam Linux Runtime - guide for game developers
+# Umu Linux Runtime - guide for game developers
 
 <!-- This document:
 Copyright 2021-2025 Collabora Ltd.
@@ -11,7 +11,7 @@ SPDX-License-Identifier: MIT
 
 This document is primarily intended for game developers intending to
 release their games on Steam.
-It might also be interesting to new Steam Linux Runtime developers,
+It might also be interesting to new Umu Linux Runtime developers,
 and to Steam-on-Linux enthusiasts with an interest in tweaking settings.
 
 Please note that most of the configurations described in this document
@@ -23,7 +23,7 @@ playing released games on Linux.
 
 ## Introduction
 
-The *Steam Linux Runtime* is a collection of container environments
+The *Umu Linux Runtime* is a collection of container environments
 which can be used to run Steam games on Linux in a relatively predictable
 container environment, instead of running directly on an unknown Linux
 distribution which might be old, new or unusually set up.
@@ -32,12 +32,12 @@ It is implemented as a collection of Steam
 [compatibility tools][], but can also be used outside Steam for
 development and debugging.
 
-The Steam Linux Runtime consists of a series of scripts that wrap a
+The Umu Linux Runtime consists of a series of scripts that wrap a
 container-launching tool written in C, *pressure-vessel*.
 pressure-vessel normally creates containers using an included copy of the
 third-party [bubblewrap][] container-runner.
 
-If Steam or the Steam Linux Runtime is run inside a Flatpak sandbox,
+If Steam or the Umu Linux Runtime is run inside a Flatpak sandbox,
 then pressure-vessel cannot create new containers directly.
 Instead, it communicates with the Flatpak service on the host system,
 and asks the Flatpak service to launch new containers on its behalf.
@@ -55,9 +55,9 @@ matching the host system. Lower-level libraries such as `libc`, `libdrm`
 and `libX11` are taken from either the host system or the container runtime,
 whichever one appears to be newer.
 
-The Steam Linux Runtime can be used to run three categories of games:
+The Umu Linux Runtime can be used to run three categories of games:
 
-  * Native Linux games on newer runtimes such as steamrt4 and sniper
+  * Native Linux games on newer runtimes such as umurt4 and sniper
   * Native Linux games on scout
   * Windows games, using Proton
 
@@ -66,9 +66,9 @@ for the widest possible cross-distribution compatibility.
 There is no option for running directly on the host system with no
 compatibility tool.
 
-### <a name="steamrt4"></a>Native Linux games targeting Steam Runtime 4 'steamrt4'
+### <a name="umurt4"></a>Native Linux games targeting Umu Runtime 4 'umurt4'
 
-[Steam Runtime version 4][steamrt4]
+[Umu Runtime version 4][umurt4]
 is the recommended runtime for native Linux games on Steam,
 and is based on Debian 13 (2025).
 
@@ -78,30 +78,30 @@ Selected libraries that are particularly important for games, such as
 SDL and Vulkan-Loader, have been upgraded to newer versions backported
 from newer branches of Debian.
 
-Games that target steamrt4 should be compiled in the [steamrt4 SDK][].
+Games that target umurt4 should be compiled in the [umurt4 SDK][].
 
 For backwards compatibility,
 the default runtime environment when configuring a game in the Steamworks
 partner web interface is
-[Steam Linux Runtime 1.0 (scout)](#scout).
-To opt-in to using steamrt4,
+[Umu Linux Runtime 1.0 (scout)](#scout).
+To opt-in to using umurt4,
 your app must first set up a Launch Option that supports Linux.
 Once that is set up, you can use the Installation → Linux Runtime
-menu item to select the `Steam Linux Runtime 4.0` runtime.
+menu item to select the `Umu Linux Runtime 4.0` runtime.
 This can be done during initial setup for an unreleased game,
 or as part of an update from a version that targeted scout or sniper
-to a newer version that targets steamrt4.
+to a newer version that targets umurt4.
 
-Games that use steamrt4 include
+Games that use umurt4 include
 [Maelstrom][].
 
-### <a name="sniper"></a>Native Linux games targeting Steam Runtime 3 'sniper'
+### <a name="sniper"></a>Native Linux games targeting Umu Runtime 3 'sniper'
 
-[Steam Runtime version 3, codenamed sniper][sniper],
+[Umu Runtime version 3, codenamed sniper][sniper],
 was the first container runtime available to developers of native Linux
 games on Steam.
 It is based on Debian 11 (2021).
-Consider using [steamrt4](#steamrt4) instead,
+Consider using [umurt4](#umurt4) instead,
 especially for newly-released titles.
 
 Games that target sniper should be compiled in the [sniper SDK][].
@@ -109,11 +109,11 @@ Games that target sniper should be compiled in the [sniper SDK][].
 For backwards compatibility,
 the default runtime environment when configuring a game in the Steamworks
 partner web interface is
-[Steam Linux Runtime 1.0 (scout)](#scout).
+[Umu Linux Runtime 1.0 (scout)](#scout).
 To opt-in to using sniper,
 your app must first set up a Launch Option that supports Linux.
 Once that is set up, you can use the Installation → Linux Runtime
-menu item to select the `Steam Linux Runtime 3.0 (sniper)` runtime.
+menu item to select the `Umu Linux Runtime 3.0 (sniper)` runtime.
 This can be done during initial setup for an unreleased game,
 or as part of an update from a version that targeted scout to a
 newer version that targets sniper.
@@ -127,36 +127,36 @@ Battle for Wesnoth,
 Endless Sky and
 Retroarch.
 
-#### <a name="soldier"></a>Native Linux games targeting Steam Runtime 2 'soldier'
+#### <a name="soldier"></a>Native Linux games targeting Umu Runtime 2 'soldier'
 
 Native Linux games that require soldier cannot be released on Steam.
 Modern native Linux games should be compiled for
-[Steam Runtime 4 `steamrt4`](#steamrt4) or
-[Steam Runtime 3 `sniper`](#sniper).
+[Umu Runtime 4 `umurt4`](#umurt4) or
+[Umu Runtime 3 `sniper`](#sniper).
 All older native Linux games should be compiled for
-[Steam Runtime 1 `scout`](#scout).
+[Umu Runtime 1 `scout`](#scout).
 
 However, for development, debugging and experiments, if it is useful
-to run a game under `soldier`, replacing `steamrt4` with `soldier`
-and `SteamLinuxRuntime_4` with `SteamLinuxRuntime_soldier` in
-instructions that refer to `steamrt4` should usually work.
+to run a game under `soldier`, replacing `umurt4` with `soldier`
+and `UmuLinuxRuntime_4` with `UmuLinuxRuntime_soldier` in
+instructions that refer to `umurt4` should usually work.
 
-### <a name="scout"></a>Native Linux games targeting Steam Runtime 1 'scout'
+### <a name="scout"></a>Native Linux games targeting Umu Runtime 1 'scout'
 
 All pre-2022 native Linux games on Steam are meant to be built to target
-Steam Runtime version 1, codenamed scout, which is based on
+Umu Runtime version 1, codenamed scout, which is based on
 Ubuntu 12.04 (2012).
 For new or actively-maintained games,
-consider using [Steam Runtime 4 `steamrt4`](#steamrt4) or
-[Steam Runtime 3 `sniper`](#sniper) instead.
+consider using [Umu Runtime 4 `umurt4`](#umurt4) or
+[Umu Runtime 3 `sniper`](#sniper) instead.
 For historical reasons,
 there are two different scout-compatible compatibility tools.
 
 Since [November 2024][Steam client 2024-11-05],
 games targeting scout are
-run under *Steam Linux Runtime 1.0 (scout)* by default.
+run under *Umu Linux Runtime 1.0 (scout)* by default.
 This tool runs games in a hybrid environment where the majority of
-libraries are taken from a Steam Runtime 2 'soldier' container,
+libraries are taken from a Umu Runtime 2 'soldier' container,
 which is based on Debian 10 (2019).
 Older libraries that are necessary for ABI compatibility with scout, such
 as `libssl.so.1.0.0`, are also available via the
@@ -168,7 +168,7 @@ even when the host operating system changes.
 Games that use this runtime can be tested for Steam Deck compatibility.
 It is referred to internally as [scout-on-soldier][scout-on-soldier].
 
-The [Legacy Steam Runtime][] is a non-default runtime environment for scout
+The [Legacy Umu Runtime][] is a non-default runtime environment for scout
 games.
 This means that Steam will use libraries from the host operating system
 (which vary widely between Linux distributions,
@@ -181,12 +181,12 @@ Steam Client.
 Because this environment is not long-term-stable,
 games that rely on this runtime cannot pass Steam Deck compatibility testing.
 
-The user can select the *Steam Linux Runtime 1.0 (scout)* or
-*Legacy Steam Runtime* compatibility tool in the game's properties,
+The user can select the *Umu Linux Runtime 1.0 (scout)* or
+*Legacy Umu Runtime* compatibility tool in the game's properties,
 overriding the default set by the game developer.
 
 Games targeting either of these environments should be built in the
-Steam Runtime 1 'scout' Docker container provided by the [scout SDK][].
+Umu Runtime 1 'scout' Docker container provided by the [scout SDK][].
 
 ### Windows games, using Proton
 
@@ -194,15 +194,15 @@ Recent versions of Proton require recent Linux shared library stacks.
 To ensure that these are available,
 even when running on an older operating system,
 Steam automatically runs Proton 11 or later
-inside a *Steam Linux Runtime 4.0* container.
+inside a *Umu Linux Runtime 4.0* container.
 
 Similarly,
 Proton versions 8 to 10 use a
-*Steam Linux Runtime 3.0 (sniper)* container,
+*Umu Linux Runtime 3.0 (sniper)* container,
 and Proton versions 5.13 to 7.0 use a
-*Steam Linux Runtime 2.0 (soldier)* container.
+*Umu Linux Runtime 2.0 (soldier)* container.
 
-Very old versions of Proton used the equivalent of the *Legacy Steam Runtime*.
+Very old versions of Proton used the equivalent of the *Legacy Umu Runtime*.
 
 ## Suggested Steam configuration
 
@@ -217,45 +217,45 @@ It is sometimes useful to try beta versions of the various compatibility
 tools.
 This is the same as [switching a game to a beta branch][], except that
 instead of accessing the properties of the game, you would access the
-properties of a compatibility tool such as *Steam Linux Runtime 4.0*
+properties of a compatibility tool such as *Umu Linux Runtime 4.0*
 or *Proton 11*.
 
-## Launching Steam games in a Steam Linux Runtime container
+## Launching Steam games in a Umu Linux Runtime container
 
-To run Windows games using Proton in a Steam Linux Runtime container:
+To run Windows games using Proton in a Umu Linux Runtime container:
 
   * Edit the Properties of the game in the Steam client
   * Select `Force the use of a specific Steam Play compatibility tool`
   * Select Proton 5.13 or later
 
-Newer Linux games automatically run in a Steam Linux Runtime container
+Newer Linux games automatically run in a Umu Linux Runtime container
 of the appropriate major version,
 but this can be forced by following these steps:
 
   * Edit the Properties of the game in the Steam client
   * Select `Force the use of a specific Steam Play compatibility tool`
-  * Select the appropriate `Steam Linux Runtime` major version
+  * Select the appropriate `Umu Linux Runtime` major version
 
-Running older Linux games in a *Steam Linux Runtime 1.0 (scout)* container
+Running older Linux games in a *Umu Linux Runtime 1.0 (scout)* container
 is the default,
 but it can be forced by following these steps:
 
   * Edit the Properties of the game in the Steam client
   * Select `Force the use of a specific Steam Play compatibility tool`
-  * Select `Steam Linux Runtime 1.0 (scout)`
+  * Select `Umu Linux Runtime 1.0 (scout)`
 
-This will automatically download *Steam Linux Runtime 2.0 (soldier)*,
-*Steam Linux Runtime 3.0 (sniper)* or
-*Steam Linux Runtime 4.0*,
-together with Proton and/or *Steam Linux Runtime 1.0 (scout)* if used,
+This will automatically download *Umu Linux Runtime 2.0 (soldier)*,
+*Umu Linux Runtime 3.0 (sniper)* or
+*Umu Linux Runtime 4.0*,
+together with Proton and/or *Umu Linux Runtime 1.0 (scout)* if used,
 into your default Steam library.
 
-## <a name="s-r-launch-options"></a>Using steam-runtime-launch-options
+## <a name="s-r-launch-options"></a>Using umu-runtime-launch-options
 
-[steam-runtime-launch-options]: #s-r-launch-options
+[umu-runtime-launch-options]: #s-r-launch-options
 
-The Steam Runtime provides a developer tool called
-`steam-runtime-launch-options` which can adjust how Steam games are
+The Umu Runtime provides a developer tool called
+`umu-runtime-launch-options` which can adjust how Steam games are
 launched.
 To use this tool, ensure that Python 3, GTK 3, GObject-Introspection
 and PyGI are installed
@@ -264,7 +264,7 @@ or `sudo pacman -Syu python-gobject gtk3` on Arch Linux),
 then set a Steam game's [launch options][set launch options] to:
 
 ```
-steam-runtime-launch-options -- %command%
+umu-runtime-launch-options -- %command%
 ```
 
 The special token `%command%` should be typed literally: it changes Steam's
@@ -289,7 +289,7 @@ This tool looks for possible runtimes and pressure-vessel versions in
 several likely locations including your Steam library directory,
 the current working directory, and `~/tmp`.
 
-## Launching non-Steam games in a Steam Linux Runtime container
+## Launching non-Steam games in a Umu Linux Runtime container
 
 First, install a Steam game and configure it to use the required
 compatibility tool, as above.
@@ -298,12 +298,12 @@ an easy way to test that the compatibility tool is working correctly.
 
 For a more scriptable version of this, run one of these commands:
 
-  * Steam Linux Runtime 4.0 for x86: `steam steam://install/4183110`
-  * Steam Linux Runtime 4.0 for arm64: `steam steam://install/4185400`
-  * Steam Linux Runtime 3.0 (sniper): `steam steam://install/1628350`
-  * Steam Linux Runtime 2.0 (soldier): `steam steam://install/1391110`
-  * Steam Linux Runtime 1.0 (scout): `steam steam://install/1070560`
-  * Legacy Steam Runtime: `steam steam://install/4690330`
+  * Umu Linux Runtime 4.0 for x86: `steam steam://install/4183110`
+  * Umu Linux Runtime 4.0 for arm64: `steam steam://install/4185400`
+  * Umu Linux Runtime 3.0 (sniper): `steam steam://install/1628350`
+  * Umu Linux Runtime 2.0 (soldier): `steam steam://install/1391110`
+  * Umu Linux Runtime 1.0 (scout): `steam steam://install/1070560`
+  * Legacy Umu Runtime: `steam steam://install/4690330`
   * Proton Experimental: `steam steam://install/1493710`
   * Proton 11.0: `steam steam://install/4628710`
   * Proton 10.0: `steam steam://install/3658110`
@@ -313,17 +313,17 @@ For a more scriptable version of this, run one of these commands:
   * Proton 6.3: `steam steam://install/1580130`
   * Proton 5.13: `steam steam://install/1420170`
 
-### <a name="commands"></a>Running commands in steamrt4, sniper, soldier, etc.
+### <a name="commands"></a>Running commands in umurt4, sniper, soldier, etc.
 
-The simplest scenario for using the Steam Linux Runtime framework is to
-run commands in a newer runtime such as steamrt4.
+The simplest scenario for using the Umu Linux Runtime framework is to
+run commands in a newer runtime such as umurt4.
 This mimics what Steam would do for a game that has been
-[configured to run in steamrt4](#steamrt4).
+[configured to run in umurt4](#umurt4).
 
 To do this, run a command like:
 
 ```
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     -- \
     xterm
 ```
@@ -332,7 +332,7 @@ or more realistically for a game,
 
 ```
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \
     -- \
     ./my-game.sh \
@@ -345,13 +345,13 @@ Anything before `--` will be parsed as a pressure-vessel option.
 Anything after `--` will be ignored by pressure-vessel, but will be
 passed to the game unaltered.
 
-The [steam-runtime-launch-options][] tool can be used from outside Steam
+The [umu-runtime-launch-options][] tool can be used from outside Steam
 by prefixing it to the command, like this:
 
 ```
 $ ~/.steam/root/ubuntu12_32/steam-runtime/amd64/usr/bin/steam-runtime-launch-options \
     -- \
-    /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+    /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \
     -- \
     ./my-game.sh \
@@ -366,7 +366,7 @@ use the `--terminal=tty` option:
 
 ```
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     --terminal=tty \
     -- \
     bash
@@ -377,32 +377,32 @@ equivalent to using the `--terminal=tty` option.
 
 For sniper or soldier,
 the procedure is the same,
-but replace `SteamLinuxRuntime_4` with `SteamLinuxRuntime_sniper`
+but replace `UmuLinuxRuntime_4` with `UmuLinuxRuntime_sniper`
 and so on.
 
-### <a name="commands-in-scout-on-soldier"></a>Running commands in the Steam Linux Runtime 1.0 (scout) environment
+### <a name="commands-in-scout-on-soldier"></a>Running commands in the Umu Linux Runtime 1.0 (scout) environment
 
-Running a game that was compiled for Steam Runtime 1 'scout' in the
+Running a game that was compiled for Umu Runtime 1 'scout' in the
 scout-on-soldier container is similar to a pure soldier container, but an
-extra step is needed: the *Steam Linux Runtime 1.0 (scout)* compatibility tool
+extra step is needed: the *Umu Linux Runtime 1.0 (scout)* compatibility tool
 needs to make older libraries like `libssl.so.1.0.0` available
 to the game.
-You will also need to ensure that the *Steam Linux Runtime 1.0 (scout)*
+You will also need to ensure that the *Umu Linux Runtime 1.0 (scout)*
 compatibility
 tool is visible in the container environment: Steam normally does this
 automatically, but outside Steam it can be necessary to do this yourself.
 This means the commands required are not the same as for soldier,
-sniper or steamrt4.
+sniper or umurt4.
 
 To enter this environment, use commands like this:
 
 ```
 $ export STEAM_COMPAT_MOUNTS=/path/to/steamlibrary
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_soldier/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_soldier/run \
     $pressure_vessel_options \
     -- \
-    /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime/scout-on-soldier-entry-point-v2 \
+    /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime/scout-on-soldier-entry-point-v2 \
     -- \
     ./my-game.sh \
     $game_options
@@ -414,7 +414,7 @@ below, for more information on `STEAM_COMPAT_MOUNTS`.
 Similar to the `run` script, the `scout-on-soldier-entry-point-v2` script
 uses `--` as a divider between its own options and the game to be run.
 
-### Running a game under Proton in the Steam Linux Runtime environment
+### Running a game under Proton in the Umu Linux Runtime environment
 
 To run a Windows game under Proton 5.13 or later, again, an
 extra step is needed to add Proton to the command-line.
@@ -431,7 +431,7 @@ $ export STEAM_COMPAT_DATA_PATH="/path/to/steamlibrary/compatdata/$gameid"
 $ export STEAM_COMPAT_INSTALL_PATH=$(pwd)
 $ export STEAM_COMPAT_LIBRARY_PATHS=/path/to/steamlibrary/steamapps:/path/to/other/steamapps
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \
     -- \
     /path/to/steamlibrary/steamapps/common/"Proton - Experimental"/proton \
@@ -442,10 +442,10 @@ $ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
 
 For Proton 8, 9 or 10,
 the procedure is the same,
-but replace `SteamLinuxRuntime_4` with `SteamLinuxRuntime_sniper`.
+but replace `UmuLinuxRuntime_4` with `UmuLinuxRuntime_sniper`.
 
 For Proton 7.0 or older,
-use `SteamLinuxRuntime_soldier` instead.
+use `UmuLinuxRuntime_soldier` instead.
 
 ## Logging
 
@@ -469,21 +469,21 @@ multiple sources.
 `srt-logger` will try to avoid writing the same message to the Journal
 multiple times via different routes.
 
-Setting the environment variable `STEAM_LINUX_RUNTIME_LOG=1` makes
-the Steam Linux Runtime infrastructure write more verbose output to a
+Setting the environment variable `UMU_LINUX_RUNTIME_LOG=1` makes
+the Umu Linux Runtime infrastructure write more verbose output to a
 log file, matching the pattern
-`steamapps/common/SteamLinuxRuntime_*/var/slr-*.log`.
+`steamapps/common/UmuLinuxRuntime_*/var/slr-*.log`.
 The log file's name will include the Steam app ID, if available.
 The game's standard output and standard error are also redirected to
 this log file.
-A symbolic link `steamapps/common/SteamLinuxRuntime_*/var/slr-latest.log`
+A symbolic link `steamapps/common/UmuLinuxRuntime_*/var/slr-latest.log`
 is also created, pointing to the most recently-created log.
 
-The environment variable `STEAM_LINUX_RUNTIME_VERBOSE=1` can be exported
-to make the Steam Linux Runtime even more verbose, which is useful when
+The environment variable `UMU_LINUX_RUNTIME_VERBOSE=1` can be exported
+to make the Umu Linux Runtime even more verbose, which is useful when
 debugging an issue.
 This variable does not change the logging destination: if
-`STEAM_LINUX_RUNTIME_LOG` is set to `1`, the Steam Linux Runtime will
+`UMU_LINUX_RUNTIME_LOG` is set to `1`, the Umu Linux Runtime will
 write messages to its log file, or if not, it will write messages to
 the standard error stream that it inherits from Steam.
 
@@ -491,7 +491,7 @@ For Proton games, the environment variable `PROTON_LOG=1` makes Proton
 write more verbose output to a log file, usually `~/steam-<appid>.log`.
 The game's standard output and standard error will also appear in this
 log file.
-If both this and `STEAM_LINUX_RUNTIME_LOG` are used, this takes precedence:
+If both this and `UMU_LINUX_RUNTIME_LOG` are used, this takes precedence:
 the container runtime's own output will still appear in the container
 runtime's log file, but Proton's output will not, and neither will the
 game's output.
@@ -520,11 +520,11 @@ instead the scope cgroup will have a name like `app-steam-app0-12345.scope`.
 
 ## <a name="shell"></a>Running in an interactive shell
 
-By default, the Steam Linux Runtime will just launch the game, but this
+By default, the Umu Linux Runtime will just launch the game, but this
 is not always convenient.
 
 You can get an interactive shell inside the container instead of running
-your game, by using [steam-runtime-launch-options][] and
+your game, by using [umu-runtime-launch-options][] and
 setting the *Interactive shell* option to *Instead of running the command*,
 or by exporting the environment variable `PRESSURE_VESSEL_SHELL=instead`,
 or by using the equivalent command-line option `--shell=instead`.
@@ -542,7 +542,7 @@ of the container's `/etc/debian_chroot` file appear in the default shell
 prompt to help you to recognise the container shell, for example:
 
 ```
-(steamrt soldier 0.20211013.0)user@host:~$
+(umurt soldier 0.20211013.0)user@host:~$
 ```
 
 Code similar to [Debian's /etc/bash.bashrc][] can be used to provide
@@ -552,17 +552,17 @@ When running games through Steam, you can either export
 `PRESSURE_VESSEL_SHELL=instead` for the whole Steam process, or
 [change an individual game's launch options][set launch options] to
 `PRESSURE_VESSEL_SHELL=instead %command%`.
-As with [steam-runtime-launch-options][],
+As with [umu-runtime-launch-options][],
 The special token `%command%` should be typed literally.
 
 <details><summary>The equivalent for non-Steam games</summary>
 
-When launching the Steam Linux Runtime separately, you can either set
+When launching the Umu Linux Runtime separately, you can either set
 the same environment variable, or use the command-line option like this:
 
 ```
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     --shell=instead \
     -- \
     ./my-game.sh \
@@ -587,21 +587,21 @@ Recent versions of the various container runtimes include a feature that
 can be used to run arbitrary debugging commands inside the container.
 This feature requires a working D-Bus session bus.
 
-If using [steam-runtime-launch-options][], this can be activated by
-setting the *Command injection* option to *SteamLinuxRuntime_...*,
+If using [umu-runtime-launch-options][], this can be activated by
+setting the *Command injection* option to *UmuLinuxRuntime_...*,
 *any Proton version* or _any layered scout-on-* runtime_.
 
 Or, to activate this programmatically, set the `STEAM_COMPAT_LAUNCHER_SERVICE`
 environment variable to the `compatmanager_layer_name` listed in the
 `toolmanifest.vdf` of the compatibility tool used to run a game:
 
-* `container-runtime` for "Steam Linux Runtime 2.0 (soldier)",
-    "Steam Linux Runtime 3.0 (sniper)"
-    or "Steam Linux Runtime 4.0"
+* `container-runtime` for "Umu Linux Runtime 2.0 (soldier)",
+    "Umu Linux Runtime 3.0 (sniper)"
+    or "Umu Linux Runtime 4.0"
 
 * `proton` for any version of Proton that supports it (7.0 or later)
 
-* `scout-in-container` for "Steam Linux Runtime 1.0 (scout)"
+* `scout-in-container` for "Umu Linux Runtime 1.0 (scout)"
 
 When running games through Steam, you can either export something like
 `STEAM_COMPAT_LAUNCHER_SERVICE=container-runtime` for the whole Steam
@@ -611,16 +611,16 @@ The special token `%command%` should be typed literally.
 
 <details><summary>The equivalent for non-Steam games</summary>
 
-The `SteamLinuxRuntime_4/run`,
-`SteamLinuxRuntime_sniper/run` and
-`SteamLinuxRuntime_soldier/run` scripts also accept this environment
+The `UmuLinuxRuntime_4/run`,
+`UmuLinuxRuntime_sniper/run` and
+`UmuLinuxRuntime_soldier/run` scripts also accept this environment
 variable, so it can be used in commands like these:
 
 ```
 $ export STEAM_COMPAT_MOUNTS=/path/to/steamlibrary
 $ export STEAM_COMPAT_LAUNCHER_SERVICE=container-runtime
 $ cd /builds/native-linux-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \
     -- \
     ./my-game.sh \
@@ -633,10 +633,10 @@ or for scout-on-soldier
 $ export STEAM_COMPAT_MOUNTS=/path/to/steamlibrary
 $ export STEAM_COMPAT_LAUNCHER_SERVICE=scout-in-container
 $ cd /builds/native-linux-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_soldier/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_soldier/run \
     $pressure_vessel_options \
     -- \
-    /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime/scout-on-soldier-entry-point-v2 \
+    /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime/scout-on-soldier-entry-point-v2 \
     -- \
     ./my-game.sh \
     $game_options
@@ -652,7 +652,7 @@ $ export STEAM_COMPAT_CLIENT_INSTALL_PATH=$(readlink -f "$HOME/.steam/root")
 $ export STEAM_COMPAT_DATA_PATH="/path/to/steamlibrary/compatdata/$gameid"
 $ export STEAM_COMPAT_INSTALL_PATH=$(pwd)
 $ export STEAM_COMPAT_LIBRARY_PATHS=/path/to/steamlibrary/steamapps:/path/to/other/steamapps
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_soldier/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_soldier/run \
     $pressure_vessel_options \
     -- \
     /path/to/steamlibrary/steamapps/common/"Proton - Experimental"/proton \
@@ -667,23 +667,23 @@ After configuring this, while a game is running, you can list game sessions
 where this has taken effect like this:
 
 ```
-$ .../SteamLinuxRuntime_4/pressure-vessel/bin/steam-runtime-launch-client --list
---bus-name=com.steampowered.App123
---bus-name=com.steampowered.App123.Instance31679
+$ .../UmuLinuxRuntime_4/pressure-vessel/bin/umu-runtime-launch-client --list
+--bus-name=com.owc.umu.App123
+--bus-name=com.owc.umu.App123.Instance31679
 ```
 
 and then connect to one of them with a command like:
 
 ```
-$ .../SteamLinuxRuntime_4/pressure-vessel/bin/steam-runtime-launch-client \
-    --bus-name=com.steampowered.App123 \
+$ .../UmuLinuxRuntime_4/pressure-vessel/bin/umu-runtime-launch-client \
+    --bus-name=com.owc.umu.App123 \
     -- \
     bash
 ```
 
 Commands that are run like this will run inside the container, but their
 standard input, standard output and standard error are connected to
-the `steam-runtime-launch-client` command, similar to `ssh` or `docker exec`.
+the `umu-runtime-launch-client` command, similar to `ssh` or `docker exec`.
 For example, `bash` can be used to get an interactive shell inside the
 container, or an interactive tool like `gdb` or `python3` or a
 non-interactive tool like `ls` can be placed directly after the `--`
@@ -691,7 +691,7 @@ separator.
 
 ### <a name="crash-on-startup"></a>Debugging a game that is crashing on startup
 
-Normally, the debug interface used by `steam-runtime-launch-client`
+Normally, the debug interface used by `umu-runtime-launch-client`
 exits when the game does.
 However, this is not useful if the game exits or crashes on startup
 and the opportunity to debug it is lost.
@@ -701,13 +701,13 @@ To debug a game that is in this situation, in addition to
 `SRT_LAUNCHER_SERVICE_STOP_ON_EXIT=0`.
 With this variable set, the command-launching service will *not* exit when
 the game does, allowing debugging commands to be sent to it by using
-`steam-runtime-launch-client`.
+`umu-runtime-launch-client`.
 For example, it is possible to re-run the crashed game under [gdbserver][]
 with a command like:
 
 ```
-$ .../SteamLinuxRuntime_4/pressure-vessel/bin/steam-runtime-launch-client \
-    --bus-name=com.steampowered.App123 \
+$ .../UmuLinuxRuntime_4/pressure-vessel/bin/umu-runtime-launch-client \
+    --bus-name=com.owc.umu.App123 \
     -- \
     gdbserver 127.0.0.1:12345 ./my-game-executable
 ```
@@ -718,8 +718,8 @@ To exit the "game" when you have finished debugging, instruct the
 command server to terminate:
 
 ```
-$ .../SteamLinuxRuntime_4/pressure-vessel/bin/steam-runtime-launch-client \
-    --bus-name=com.steampowered.App123 \
+$ .../UmuLinuxRuntime_4/pressure-vessel/bin/umu-runtime-launch-client \
+    --bus-name=com.owc.umu.App123 \
     --terminate
 ```
 
@@ -739,7 +739,7 @@ The easiest way to do this is to
 and use the shell as a source of runtime libraries:
 
   * Set the game's Launch Options to `PRESSURE_VESSEL_SHELL=instead %command%`,
-    or use `steam-runtime-launch-options` with
+    or use `umu-runtime-launch-options` with
     *Interactive shell* → *Instead of running the command*
 
   * Launch the game,
@@ -757,7 +757,7 @@ and use the shell as a source of runtime libraries:
   * In a separate shell on the host,
     [set environment variable `DEBUGINFOD_URLS`](#debuginfod),
     for example
-    `export DEBUGINFOD_URLS="https://debuginfod.steamos.cloud https://debuginfod.archlinux.org"`
+    `export DEBUGINFOD_URLS="https://debuginfod.invalid https://debuginfod.archlinux.org"`
     on an Arch system
 
   * Still in that same shell,
@@ -814,14 +814,14 @@ are available in `/overrides` inside that filesystem, while selected
 files from the host are visible in `/run/host`.
 
 You can also access a temporary copy of the container runtime in a
-subdirectory of `steamapps/common/SteamLinuxRuntime_*/var/`
+subdirectory of `steamapps/common/UmuLinuxRuntime_*/var/`
 with a name similar to
-`steamapps/common/SteamLinuxRuntime_*/var/tmp-1234567`.
+`steamapps/common/UmuLinuxRuntime_*/var/tmp-1234567`.
 These temporary copies use hard-links to avoid consuming additional
 disk space and I/O bandwidth.
 To avoid these temporary copies building up forever, they will be
 deleted the next time you run a game in a container, unless you create a
-file `steamapps/common/SteamLinuxRuntime_*/var/tmp-1234567/keep`
+file `steamapps/common/UmuLinuxRuntime_*/var/tmp-1234567/keep`
 to flag that particular root directory to be kept for future reference.
 
 ## Access to filesystems
@@ -833,7 +833,7 @@ the container, including:
   * the Steam installation directory, if found
   * the current working directory
 
-When running the Steam Linux Runtime via Steam, it also uses the environment
+When running the Umu Linux Runtime via Steam, it also uses the environment
 variables set by the [compatibility tool interface][] to find additional
 files and directories that should be shared with the container.
 
@@ -842,7 +842,7 @@ for full details.
 
 ### Private home directory
 
-The Steam Linux Runtime has an experimental feature that gives each game
+The Umu Linux Runtime has an experimental feature that gives each game
 a private (virtualized) home directory.
 In this mode, the user's real home directory is *not* shared with the game.
 Instead, a directory on the host system is used as a "fake" home directory
@@ -868,7 +868,7 @@ might use a command like this:
 ```
 $ export STEAM_COMPAT_MOUNTS=/builds:/resources
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     -- \
     ./my-game.sh \
     +set extra_texture_path /resources/my-game/textures
@@ -881,11 +881,11 @@ $ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
 For some development and debugging use-cases,
 it can be desirable to run commands that are not part of the container.
 
-The `steam-runtime-launch-client` utility can be used to run commands
+The `umu-runtime-launch-client` utility can be used to run commands
 that are not available inside the container,
 such as `ping`, like this:
 
-    $ steam-runtime-launch-client --alongside-steam --host -- \
+    $ umu-runtime-launch-client --alongside-steam --host -- \
         ping store.steampowered.com
 
 This can be used
@@ -922,7 +922,7 @@ the meaning of some filesystem paths is different:
 `cat /etc/os-release` will show you the [os-release(5)][] file inside the
 container,
 but
-`steam-runtime-launch-client --alongside-steam --host -- cat /etc/os-release`
+`umu-runtime-launch-client --alongside-steam --host -- cat /etc/os-release`
 will show you the equivalent file outside the container.
 Similarly,
 process parameters such as environment variables,
@@ -944,11 +944,11 @@ Various options can be placed before the `--` separator,
 for example to select which environment variables from inside the
 container are sent to the command.
 See the
-[steam-runtime-launch-client documentation][steam-runtime-launch-client]
+[umu-runtime-launch-client documentation][umu-runtime-launch-client]
 for full details of the options that are available.
 
 This mechanism works by contacting an instance of
-`steam-runtime-launcher-service` that is run automatically by the Steam
+`umu-runtime-launcher-service` that is run automatically by the Steam
 client (`--alongside-steam`),
 or if that is not available,
 by attempting to use a similar interface provided by Flatpak (`--host`).
@@ -971,7 +971,7 @@ like this:
 
 ```
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     --devel \
     -- \
     ./my-game.sh
@@ -999,7 +999,7 @@ This option is likely to have more effects in future pressure-vessel releases.
 
 ## Running in a SDK environment
 
-By default, the various *Steam Linux Runtime* tools use a variant of the
+By default, the various *Umu Linux Runtime* tools use a variant of the
 container runtime that is identified as the *Platform*.
 This is the same naming convention used in Flatpak.
 The Platform runtime contains shared libraries needed by the games
@@ -1013,11 +1013,11 @@ Docker images.
 
 To use the SDK, first identify the version of the Platform that you are
 using.
-This information can be found in `SteamLinuxRuntime_4/VERSIONS.txt`,
+This information can be found in `UmuLinuxRuntime_4/VERSIONS.txt`,
 in the row starting with `depot`:
 
 ```
-$ grep '^depot' .../SteamLinuxRuntime_4/VERSIONS.txt
+$ grep '^depot' .../UmuLinuxRuntime_4/VERSIONS.txt
 depot	4.0.20260507.232683			# Overall version number
 ```
 
@@ -1033,18 +1033,18 @@ $ podman pull "$sdk"
 $ podman run --detach --name=temp-sdk --replace --rm "$sdk" tini sleep infinity
 ```
 
-In the `SteamLinuxRuntime_4` directory in your
+In the `UmuLinuxRuntime_4` directory in your
 Steam library,
 Steam library,
-create a directory `SteamLinuxRuntime_4/sdk/files`
+create a directory `UmuLinuxRuntime_4/sdk/files`
 and export the SDK contents into it,
 so that you have files like
-`steamapps/common/SteamLinuxRuntime_4/sdk/files/usr/lib/os-release`,
+`steamapps/common/UmuLinuxRuntime_4/sdk/files/usr/lib/os-release`,
 and create an empty file
-`steamapps/common/SteamLinuxRuntime_4/sdk/metadata`:
+`steamapps/common/UmuLinuxRuntime_4/sdk/metadata`:
 
 ```
-$ cd .../SteamLinuxRuntime_4
+$ cd .../UmuLinuxRuntime_4
 $ rm -fr sdk/files
 $ mkdir -p sdk/files
 $ podman export temp-sdk | tar -C sdk/files -xf-
@@ -1061,17 +1061,17 @@ $ podman stop temp-sdk
 ```
 
 You can now use this runtime by selecting it from the *Container runtime*
-drop-down list in [steam-runtime-launch-options][].
+drop-down list in [umu-runtime-launch-options][].
 
 <details><summary>The equivalent for non-Steam games</summary>
 
 For non-Steam games, this can be selected by
-passing the option `--runtime=sdk` to the `SteamLinuxRuntime_4/run`
+passing the option `--runtime=sdk` to the `UmuLinuxRuntime_4/run`
 script, for example:
 
 ```
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \
     --runtime=sdk \
     -- \
@@ -1085,15 +1085,15 @@ You will find that tools like `gdb` and `strace` are available in the SDK
 environment.
 
 For [sniper][] the procedure is the same,
-but replace `steamrt4` with `sniper`,
-and replace `SteamLinuxRuntime_4` with `SteamLinuxRuntime_sniper` throughout.
+but replace `umurt4` with `sniper`,
+and replace `UmuLinuxRuntime_4` with `UmuLinuxRuntime_sniper` throughout.
 
 [soldier][] works in the same way,
 but with `soldier`.
 
 <details><summary>Doing the same without using Podman or Docker</summary>
 
-Building a game for the Steam Runtime usually involves using
+Building a game for the Umu Runtime usually involves using
 Podman or Docker,
 either directly or via Toolbox or Distrobox.
 If you are using one of those tools already,
@@ -1104,28 +1104,28 @@ However,
 the same thing can be achieved without using Podman or Docker:
 instead of using `podman export`,
 you can download the large archive named
-`com.valvesoftware.SteamRuntime.Sdk-amd64,i386-steamrt4-sysroot.tar.gz`
+`com.owc.UmuRuntime.Sdk-amd64,i386-umurt4-sysroot.tar.gz`
 from the appropriate version-numbered subdirectory of
-<https://repo.steampowered.com/steamrt4/images/>
+<https://open-wine-components.github.io/umu-runtime/umurt4/images/>
 and unpack that into `sdk/files`.
 
 Or for sniper or soldier,
 you can download a similar archive from a subdirectory of
-<https://repo.steampowered.com/steamrt3/images/> or
-<https://repo.steampowered.com/steamrt2/images/>.
+<https://open-wine-components.github.io/umu-runtime/umurt3/images/> or
+<https://open-wine-components.github.io/umu-runtime/umurt2/images/>.
 
 </details>
 
 ## Running in a modified Platform or SDK environment
 
 The default `Platform` environment provided by
-*Steam Linux Runtime 2.0 (soldier)*,
-*Steam Linux Runtime 3.0 (sniper)*
-and *Steam Linux Runtime 4.0*
+*Umu Linux Runtime 2.0 (soldier)*,
+*Umu Linux Runtime 3.0 (sniper)*
+and *Umu Linux Runtime 4.0*
 in the
 `soldier_platform_*`,
 `sniper_platform_*`
-and `steamrt4_platform_*`
+and `umurt4_platform_*`
 directories is in a format that has been optimized
 for distribution through the Steampipe CDN, and cannot easily be modified:
 most files' names, permissions and checksums are checked against a manifest
@@ -1176,7 +1176,7 @@ similar steps can be used for sniper or soldier.
 [Upgrading pressure-vessel]: #upgrading-pressure-vessel
 
 The recommended version of `pressure-vessel` is the one that is included
-in the *Steam Linux Runtime 4.0* depot, and other versions are
+in the *Umu Linux Runtime 4.0* depot, and other versions are
 not necessarily compatible with the container runtime and scripts in
 the depot.
 However, it can sometimes be useful for developers and testers to upgrade
@@ -1185,28 +1185,28 @@ make use of new features or try out new bug-fixes.
 
 To do this, you can download an archive named `pressure-vessel-bin.tar.gz`
 or `pressure-vessel-bin+src.tar.gz`, unpack it, and use it to replace the
-`steamapps/common/SteamLinuxRuntime_4/pressure-vessel/` directory.
+`steamapps/common/UmuLinuxRuntime_4/pressure-vessel/` directory.
 
-Alternatively, [steam-runtime-launch-options][] will look for copies of
+Alternatively, [umu-runtime-launch-options][] will look for copies of
 pressure-vessel in several likely locations, including `./pressure-vessel`
 and `~/tmp/pressure-vessel`, and offer them as choices.
 
 Official releases of pressure-vessel are available from
-<https://repo.steampowered.com/pressure-vessel/snapshots/>.
+<https://open-wine-components.github.io/umu-runtime/pressure-vessel/snapshots/>.
 If you are comfortable with using untested pre-release software, it is
 also possible to download unofficial builds of pressure-vessel from our
 continuous-integration system; the steps to do this are deliberately not
 documented here.
 
 To return to the recommended version of `pressure-vessel`, simply delete
-the `steamapps/common/SteamLinuxRuntime_4/pressure-vessel/`
+the `steamapps/common/UmuLinuxRuntime_4/pressure-vessel/`
 directory and use Steam's [Verify integrity][] feature to re-download it.
 
 For [sniper][] the procedure is the same,
-but replace `SteamLinuxRuntime_4` with `SteamLinuxRuntime_sniper` throughout.
+but replace `UmuLinuxRuntime_4` with `UmuLinuxRuntime_sniper` throughout.
 
 [soldier][] works in the same way,
-but in `SteamLinuxRuntime_soldier`.
+but in `UmuLinuxRuntime_soldier`.
 
 ## Attaching a debugger by using gdbserver
 
@@ -1235,7 +1235,7 @@ $ gdbserver 127.0.0.1:12345 ./my-game-executable $game_options
 
 ```
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \
     -- \
     gdbserver 127.0.0.1:12345 ./my-game-executable \
@@ -1316,7 +1316,7 @@ by using a command prefix like `gdbserver 0.0.0.0:12345`.
 
 ```
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \
     -- \
     gdbserver 0.0.0.0:12345 ./my-game-executable \
@@ -1352,7 +1352,7 @@ On the gaming device, listen on 127.0.0.1, the same as for local debugging.
 
 ```
 $ cd /builds/my-game
-$ /path/to/steamlibrary/steamapps/common/SteamLinuxRuntime_4/run \
+$ /path/to/steamlibrary/steamapps/common/UmuLinuxRuntime_4/run \
     $pressure_vessel_options \
     -- \
     gdbserver 127.0.0.1:12345 ./my-game-executable \
@@ -1378,7 +1378,7 @@ $ gdb -x gdb-config
 
 `gdb` can provide better backtraces for crashes and breakpoints if it
 is given access to some sources of detached debug symbols.
-Because the Steam Linux Runtime container combines libraries from the
+Because the Umu Linux Runtime container combines libraries from the
 container runtime with graphics drivers from the host system, a backtrace
 might involve libraries from both of those locations, therefore detached
 debug symbols for both of those might be required.
@@ -1391,7 +1391,7 @@ to a space-separated list of servers.
 For example:
 
 ```
-$ export DEBUGINFOD_URLS="https://debuginfod.steamos.cloud https://debuginfod.elfutils.org"
+$ export DEBUGINFOD_URLS="https://debuginfod.invalid https://debuginfod.elfutils.org"
 ```
 
 ### For the host system
@@ -1402,18 +1402,18 @@ Servers for many major distributions are listed on the
 [debuginfod website][debuginfod].
 
 For Valve's SteamOS,
-use `https://debuginfod.steamos.cloud`.
+use `https://debuginfod.invalid`.
 
 ### For the container runtime
 
-All public versions of the Steam Runtime have detached debug symbols
-on `https://debuginfod.steamos.cloud`,
+All public versions of the Umu Runtime have detached debug symbols
+on `https://debuginfod.invalid`,
 the same server that is used for SteamOS.
 
 ### Custom environments
 
 For a modified or custom build of your host operating system or the
-Steam Linux Runtime,
+Umu Linux Runtime,
 usually the easiest way is to run your own `debuginfod`.
 
 For example,
@@ -1442,13 +1442,13 @@ $ export DEBUGINFOD_URLS="http://localhost:8002"
 For example,
 
 ```
-$ export DEBUGINFOD_URLS="https://debuginfod.steamos.cloud https://debuginfod.elfutils.org"
+$ export DEBUGINFOD_URLS="https://debuginfod.invalid https://debuginfod.elfutils.org"
 $ debuginfod -v -U -Z.pkg.tar.zst dir-with-packages/
 ```
 
 will result in a `debuginfod` that serves local content from
 `dir-with-packages/`,
-plus anything that is offered by `debuginfod.steamos.cloud`
+plus anything that is offered by `debuginfod.invalid`
 or `debuginfod.elfutils.org`.
 
 ## Making a game container-friendly
@@ -1516,34 +1516,34 @@ which are suitable.
 *Linux-native only*
 
 For best results, compile Linux-native games in the official
-Steam Runtime SDK Docker container using [Docker][], [Podman][]
+Umu Runtime SDK Docker container using [Docker][], [Podman][]
 or [Toolbx][].
 The SDK documentation has more information about this.
 
 Linux-native games released on Steam can be compiled for either
-[Steam Runtime 1 'scout'][scout SDK],
-[Steam Runtime 3 'sniper'][sniper SDK]
-or [Steam Runtime 4 'steamrt4'][steamrt4 SDK].
+[Umu Runtime 1 'scout'][scout SDK],
+[Umu Runtime 3 'sniper'][sniper SDK]
+or [Umu Runtime 4 'umurt4'][umurt4 SDK].
 For new Linux-native games,
-the recommended runtime environment is currently Steam Runtime 3, `sniper`,
-but we expect to change this recommendation to Steam Runtime 4, `steamrt4`
+the recommended runtime environment is currently Umu Runtime 3, `sniper`,
+but we expect to change this recommendation to Umu Runtime 4, `umurt4`
 in future.
 
-Steam Runtime 2 'soldier' also has [a similar SDK][soldier SDK],
+Umu Runtime 2 'soldier' also has [a similar SDK][soldier SDK],
 but releasing games compiled for soldier on Steam is not supported.
 
 ### Detecting the container environment
 
 *Linux-native only*
 
-When running in the Steam Linux Runtime environment and using Steam Runtime
-libraries, the file `/etc/os-release` will contain a line `ID=steamrt`,
-`ID="steamrt"` or `ID='steamrt'`.
+When running in the Umu Linux Runtime environment and using Umu Runtime
+libraries, the file `/etc/os-release` will contain a line `ID=umurt`,
+`ID="umurt"` or `ID='umurt'`.
 Please see [os-release(5)][] for more details of the format and contents
 of this file.
 
 When running under the `pressure-vessel` container manager used by the
-Steam Linux Runtime, the file `/run/host/container-manager` will contain
+Umu Linux Runtime, the file `/run/host/container-manager` will contain
 `pressure-vessel` followed by a newline.
 The same file can be used to detect Flatpak,
 which is identified as `flatpak` followed by a newline.
@@ -1563,7 +1563,7 @@ This ensures that your game will automatically detect new hotplugged
 controllers, even across a container boundary.
 
 If lower-level access is required, please note that `libudev` does not
-provide hotplug support in the Steam Linux Runtime container, and cannot
+provide hotplug support in the Umu Linux Runtime container, and cannot
 guarantee to provide device enumeration either.  This is because the
 protocol between `libudev` and `udevd` was not designed for use with
 containers and is considered private to a particular version of udev.
@@ -1583,22 +1583,22 @@ the `ENUMERATION_FALLBACK` code paths, for sample code.
 *Linux-native only*
 
 Try to avoid bundling libraries with your game if they are also available
-in the Steam Runtime.
+in the Umu Runtime.
 This can cause compatibility problems.
-In particular, the Steam Runtime contains an up-to-date release of SDL 2,
+In particular, the Umu Runtime contains an up-to-date release of SDL 2,
 so it should not be necessary to build your own version of SDL.
 
 If you load a library dynamically, make sure to use its versioned SONAME,
 such as `libvulkan.so.1` or `libgtk-3.so.0`, as the name to search for.
 Avoid using the development symlink such as `libvulkan.so` or `libgtk-3.so`,
-which will not be available in the Steam Linux Runtime container,
+which will not be available in the Umu Linux Runtime container,
 and does not guarantee ABI compatibility even if it works.
 Also avoid using the fully-versioned name such as `libvulkan.so.1.2.189`
 or `libgtk-3.so.0.2404.26`,
 because that name will no longer work if the library is upgraded to a
 newer compatible version.
 
-Use the versions of libraries that are included in the Steam Runtime,
+Use the versions of libraries that are included in the Umu Runtime,
 if possible.
 
 If you need to include a library in your game, consider using static
@@ -1611,7 +1611,7 @@ might avoid compatibility issues.
 *Linux-native only*
 
 Avoid overwriting the `LD_LIBRARY_PATH` environment variable: that will
-break some of the Steam Runtime's compatibility mechanisms.
+break some of the Umu Runtime's compatibility mechanisms.
 If your game needs to use local (bundled, vendored) [shared libraries][],
 it's better to append or prepend your library directory, depending on
 whether your library directory should be treated as higher or lower
@@ -1639,16 +1639,16 @@ The legacy [`LD_LIBRARY_PATH`-based scout runtime][ldlp-runtime]
 cannot guarantee the presence of anything beyond basic shell utilities
 either.
 
-Titles that are configured to run in Steam Linux Runtime 4.0 (steamrt4)
+Titles that are configured to run in Umu Linux Runtime 4.0 (umurt4)
 can include Python scripts,
 starting with `#!/usr/bin/env python3` or `#!/usr/bin/python3`,
 as an alternative to shell scripts.
-steamrt4 includes Python 3.13 and most of the standard library
+umurt4 includes Python 3.13 and most of the standard library
 (except for a few larger modules like `tk`),
 but does not include external modules like `pip`.
 
 Similarly,
-Steam Linux Runtime 3.0 (sniper) includes Python 3.9 and most of its
+Umu Linux Runtime 3.0 (sniper) includes Python 3.9 and most of its
 standard library.
 
 <!-- References: -->
@@ -1657,7 +1657,7 @@ standard library.
 [Debian Policy]: https://www.debian.org/doc/debian-policy/ch-files.html#scripts
 [Debian's /etc/bash.bashrc]: https://sources.debian.org/src/bash/5.1-2/debian/etc.bash.bashrc/
 [Docker]: https://www.docker.com/
-[Legacy Steam Runtime]: legacy-steam-runtime.md
+[Legacy Umu Runtime]: legacy-umu-runtime.md
 [Linux joystick implementation in SDL]: https://github.com/libsdl-org/SDL/blob/main/src/joystick/linux/SDL_sysjoystick.c
 [Maelstrom]: https://store.steampowered.com/app/4239950/Maelstrom/
 [Paths shared between host system and container runtime]: shared-paths.md
@@ -1688,8 +1688,8 @@ standard library.
 [sniper]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/sniper/README.md
 [soldier SDK]: https://gitlab.steamos.cloud/steamrt/soldier/sdk/-/blob/steamrt/soldier/README.md
 [soldier]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/soldier/README.md
-[steamrt4 SDK]: https://gitlab.steamos.cloud/steamrt/steamrt4/sdk/-/blob/steamrt/steamrt4/README.md
-[steamrt4]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt4/README.md
-[steam-runtime-launch-client]: https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/bin/launch-client.md?ref_type=heads
+[umurt4 SDK]: https://gitlab.steamos.cloud/steamrt/steamrt4/sdk/-/blob/steamrt/steamrt4/README.md
+[umurt4]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt4/README.md
+[umu-runtime-launch-client]: https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/bin/launch-client.md?ref_type=heads
 [switching a game to a beta branch]: https://help.steampowered.com/en/faqs/view/5A86-0DF4-C59E-8C4A
 [systemd-cgls]: https://www.freedesktop.org/software/systemd/man/latest/systemd-cgls.html

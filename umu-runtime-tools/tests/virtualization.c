@@ -24,16 +24,16 @@
  */
 
 #include <libglnx.h>
-#include <steam-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #if defined(__x86_64__) || defined(__i386__)
 #include <cpuid.h>
 #endif
 
-#include "steam-runtime-tools/cpu-feature-internal.h"
-#include "steam-runtime-tools/virtualization-internal.h"
+#include "umu-runtime-tools/cpu-feature-internal.h"
+#include "umu-runtime-tools/virtualization-internal.h"
 #include "test-utils.h"
 
 static const char *argv0;

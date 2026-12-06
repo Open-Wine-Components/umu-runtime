@@ -10,7 +10,7 @@ Build options:
     *Required.*
     The apt tarball produced by the `base` stage,
     for example
-    `base-steamrt4-amd64,arm64,i386.flatdeb-build-apt.tar.gz`.
+    `base-umurt4-amd64,arm64,i386.flatdeb-build-apt.tar.gz`.
     It must be placed in the `cross-sdk/` directory.
     Must contain apt lists for all of the architectures supported by
     the *BASE_IMAGE*,
@@ -33,7 +33,7 @@ Build options:
     *Optional.*
     A machine-readable variant name which will be edited into /etc/os-release,
     for example
-    `registry.gitlab.steamos.cloud_steamrt_steamrt4_sdk_arm64-on-amd64`.
+    `registry.gitlab.steamos.cloud_umurt_umurt4_sdk_arm64-on-amd64`.
 
 Examples
 --------
@@ -43,10 +43,10 @@ build machine:
 
 ```sh
 cp \
-    ~/.cache/flatdeb/base-steamrt4-amd64,arm64,i386.flatdeb-build-apt.tar.gz \
+    ~/.cache/flatdeb/base-umurt4-amd64,arm64,i386.flatdeb-build-apt.tar.gz \
     cross-sdk/flatdeb-build-apt.tar.gz
 VARIANT="arm64-on-amd64 cross-SDK"
-VARIANT_ID="localhost_steamrt_steamrt4_sdk_arm64-on-amd64"
+VARIANT_ID="localhost_umurt_umurt4_sdk_arm64-on-amd64"
 podman build \
     --build-arg=APT_TARBALL=flatdeb-build-apt.tar.gz \
     --build-arg=BASE_IMAGE=registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk \
@@ -59,7 +59,7 @@ podman build \
     --label=os_release.variant_id="$VARIANT_ID" \
     --platform=linux/amd64 \
     --pull=always \
-    --tag=localhost/steamrt/steamrt4/sdk/arm64-on-amd64 \
+    --tag=localhost/umurt/umurt4/sdk/arm64-on-amd64 \
     cross-sdk
 ```
 
@@ -67,7 +67,7 @@ In theory you could also build x86 software on an arm64 build machine:
 
 ```sh
 cp \
-    ~/.cache/flatdeb/base-steamrt4-amd64,arm64,i386.flatdeb-build-apt.tar.gz \
+    ~/.cache/flatdeb/base-umurt4-amd64,arm64,i386.flatdeb-build-apt.tar.gz \
     cross-sdk/flatdeb-build-apt.tar.gz
 podman build \
     --build-arg=APT_TARBALL=flatdeb-build-apt.tar.gz \
@@ -77,6 +77,6 @@ podman build \
     --format=docker \
     --platform=linux/arm64 \
     --pull=always \
-    --tag=localhost/steamrt/steamrt4/sdk/amd64-i386-on-arm64 \
+    --tag=localhost/umurt/umurt4/sdk/amd64-i386-on-arm64 \
     cross-sdk
 ```

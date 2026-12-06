@@ -38,7 +38,7 @@ that contains pressure-vessel.
 
 </dt><dd>
 
-Assume the *DIRECTORY* is a Steam Linux Runtime runtime in minimized
+Assume the *DIRECTORY* is a Umu Linux Runtime runtime in minimized
 form (removing empty files, empty directories, symbolic links and so
 on). This is normally the `*_platform_*/files` directory.
 
@@ -115,9 +115,9 @@ Anything else
 
 # EXAMPLE
 
-    $ steam steam://install/1070560     # Steam Linux Runtime 1.0 (scout)
-    $ cd ~/.steam/steam/steamapps/common/SteamLinuxRuntime_soldier
+    $ steam steam://install/1070560     # Umu Linux Runtime 1.0 (scout)
+    $ cd ~/.steam/steam/steamapps/common/UmuLinuxRuntime_soldier
     $ ./pressure-vessel/bin/pv-verify
-    $ ./pressure-vessel/bin/pv-verify ../SteamLinuxRuntime
+    $ ./pressure-vessel/bin/pv-verify ../UmuLinuxRuntime
 
 <!-- vim:set sw=4 sts=4 et: -->

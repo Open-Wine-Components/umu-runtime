@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 
-#include "steam-runtime-tools/elf-utils-internal.h"
+#include "umu-runtime-tools/elf-utils-internal.h"
 
 static gboolean
 inspect (const char *path,

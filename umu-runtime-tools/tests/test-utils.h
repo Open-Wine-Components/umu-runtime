@@ -52,7 +52,7 @@ void tests_check_fd_leaks_leave (TestsOpenFdSet fds);
 gchar *_srt_global_setup_sysroots (const char *argv0);
 gboolean _srt_global_teardown_sysroots (void);
 
-gboolean _srt_tests_skip_if_really_in_steam_runtime (void);
+gboolean _srt_tests_skip_if_really_in_umu_runtime (void);
 
 void _srt_show_diff (const char *expected,
                      const char *actual);

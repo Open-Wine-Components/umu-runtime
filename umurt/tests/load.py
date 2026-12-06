@@ -9,14 +9,14 @@ import sys
 
 def main() -> None:
     sys.path[:0] = [os.path.join(os.path.dirname(__file__), os.pardir, 'abi')]
-    from steamrt_abi import AbiData
+    from umurt_abi import AbiData
 
     if 'G_TEST_BUILDDIR' in os.environ:
         filename = os.path.join(
             os.environ['G_TEST_BUILDDIR'],
             os.pardir,
             'abi',
-            'steam-runtime-abi.json',
+            'umu-runtime-abi.json',
         )
     else:
         filename = ''

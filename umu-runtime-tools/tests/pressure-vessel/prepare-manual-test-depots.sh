@@ -8,7 +8,7 @@
 
 set -eux
 
-suite="${1:-steamrt4}"
+suite="${1:-umurt4}"
 builddir="${2:-_build}"
 PRESSURE_VESSEL="${3:-_build/pressure-vessel-bin.tar.gz}"
 
@@ -18,25 +18,25 @@ mkdir -p "$builddir/depot"
 mkdir -p "$builddir/depot-template/common"
 
 case "$suite" in
-    (steamrt*c)
-        dest="steam-runtime-steamrt-amd64"
+    (umurt*c)
+        dest="umu-runtime-umurt-amd64"
         ;;
-    (steamrt*)
-        dest="SteamLinuxRuntime_${suite#steamrt}"
+    (umurt*)
+        dest="UmuLinuxRuntime_${suite#umurt}"
         ;;
     (*)
-        dest="SteamLinuxRuntime_$suite"
+        dest="UmuLinuxRuntime_$suite"
         ;;
 esac
 
 set --
 
 case "$suite" in
-    (soldier | sniper | steamrt4)
+    (soldier | sniper | umurt4)
         set -- "$@" --toolmanifest
         ;;
 
-    (steamrt*c)
+    (umurt*c)
         set -- "$@" --add-bin-directory
         ;;
 esac

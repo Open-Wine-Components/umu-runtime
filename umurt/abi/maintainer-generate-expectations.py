@@ -20,15 +20,15 @@ try:
 except ImportError:
     pass
 
-import steamrt_abi
+import umurt_abi
 
 
 logger = logging.getLogger('generate-expectations')
 
 
 def gensymbols(
-    lib,            # type: steamrt_abi.Library
-    architecture,   # type: steamrt_abi.Architecture
+    lib,            # type: umurt_abi.Library
+    architecture,   # type: umurt_abi.Architecture
     package,        # type: str
     writer,         # type: IO[str]
 ) -> bool:
@@ -96,10 +96,10 @@ def gensymbols(
 
 
 def main() -> None:
-    abi = steamrt_abi.AbiData(
+    abi = umurt_abi.AbiData(
         os.path.join(
             os.path.dirname(__file__),
-            'steam-runtime-abi.yaml',
+            'umu-runtime-abi.yaml',
         )
     )
     failed = False

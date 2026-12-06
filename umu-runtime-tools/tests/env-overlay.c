@@ -6,9 +6,9 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 
-#include "steam-runtime-tools/env-overlay-internal.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/env-overlay-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "libglnx.h"
 
 #include "tests/test-utils.h"
@@ -275,7 +275,7 @@ test_prepend_append_immediate (Fixture *f,
 
   /* NULL prefix can't happen */
   _srt_env_overlay_set (f->container_env, "VAR", "current");
-  g_test_expect_message ("steam-runtime-tools", G_LOG_LEVEL_CRITICAL,
+  g_test_expect_message ("umu-runtime-tools", G_LOG_LEVEL_CRITICAL,
                          "_srt_env_overlay_prepend: assertion 'prefix != NULL' failed");
   _srt_env_overlay_prepend (f->container_env, "VAR", NULL, ':');
   g_assert_cmpstr (_srt_env_overlay_get (f->container_env, "VAR"),
@@ -347,10 +347,10 @@ test_prepend_append_deferred (Fixture *f,
 
   /* Deferred edits with a different delimiter happen with the first
    * specified delimiter. */
-  g_test_expect_message ("steam-runtime-tools", G_LOG_LEVEL_WARNING,
+  g_test_expect_message ("umu-runtime-tools", G_LOG_LEVEL_WARNING,
                          "NOT_IN_ENV is already being edited with ':', delimiter ' ' is going to be discarded.");
   _srt_env_overlay_prepend (f->container_env, "NOT_IN_ENV", "c", ' ');
-  g_test_expect_message ("steam-runtime-tools", G_LOG_LEVEL_WARNING,
+  g_test_expect_message ("umu-runtime-tools", G_LOG_LEVEL_WARNING,
                          "NOT_IN_ENV is already being edited with ':', delimiter ' ' is going to be discarded.");
   _srt_env_overlay_append (f->container_env, "NOT_IN_ENV", "z", ' ');
 

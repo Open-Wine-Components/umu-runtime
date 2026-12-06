@@ -3,9 +3,9 @@
 # (See debian/copyright)
 
 abi_json = custom_target(
-    'steam-runtime-abi.json',
-    output : 'steam-runtime-abi.json',
-    input : 'steam-runtime-abi.yaml',
+    'umu-runtime-abi.json',
+    output : 'umu-runtime-abi.json',
+    input : 'umu-runtime-abi.yaml',
     command : [
         python,
         files('yaml-to-json.py'),
@@ -14,7 +14,7 @@ abi_json = custom_target(
     ],
     depend_files : [files('yaml-to-json.py')],
     install : true,
-    install_dir : 'lib/steamrt',
+    install_dir : 'lib/umurt',
 )
 
 custom_target(
@@ -29,12 +29,12 @@ custom_target(
     ],
     depend_files : [files('generate-libcapsule-knowledge.py')],
     install : true,
-    install_dir : 'lib/steamrt',
+    install_dir : 'lib/umurt',
 )
 
 install_subdir(
     'expectations',
-    install_dir : 'lib/steamrt',
+    install_dir : 'lib/umurt',
 )
 
 # vim:set sw=4 sts=4 et:

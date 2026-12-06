@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-input-monitor
+title: umu-runtime-input-monitor
 section: 1
 ...
 
@@ -10,15 +10,15 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-input-monitor - list input devices
+umu-runtime-input-monitor - list input devices
 
 # SYNOPSIS
 
-**steam-runtime-input-monitor** [*OPTIONS*]
+**umu-runtime-input-monitor** [*OPTIONS*]
 
 # DESCRIPTION
 
-**steam-runtime-input-monitor** lists input devices.
+**umu-runtime-input-monitor** lists input devices.
 
 # OPTIONS
 
@@ -62,7 +62,7 @@ steam-runtime-input-monitor - list input devices
 
 # OUTPUT
 
-**steam-runtime-input-monitor** prints one or more *events* on
+**umu-runtime-input-monitor** prints one or more *events* on
 standard output, in JSON format. The precise format is determined
 by the **--one-line** and **--seq** options.
 
@@ -91,7 +91,7 @@ unknown keys to allow for future expansion.
 </dt><dd>
 
 The initial device enumeration has finished. If the **--once** option
-was used, **steam-runtime-input-monitor** will exit. If not, it will
+was used, **umu-runtime-input-monitor** will exit. If not, it will
 contine to monitor device hotplug events.
 
 The value is **true**.

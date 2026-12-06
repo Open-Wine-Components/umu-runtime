@@ -9,8 +9,8 @@ SPDX-License-Identifier: MIT
 
 There is currently no issue tracker for libcapsule itself.
 
-For issues encountered when using libcapsule as part of the Steam Runtime,
-steam-runtime-tools or pressure-vessel, please report bugs to
+For issues encountered when using libcapsule as part of the Umu Runtime,
+umu-runtime-tools or pressure-vessel, please report bugs to
 <https://github.com/ValveSoftware/steam-runtime/issues>.
 Before reporting an issue, please take a look at the
 [bug reporting information](https://github.com/ValveSoftware/steam-runtime/blob/HEAD/doc/reporting-steamlinuxruntime-bugs.md)

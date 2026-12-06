@@ -24,10 +24,10 @@
 #include <glib/gstdio.h>
 #include <gio/gio.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 #include "libglnx.h"
 
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "exports.h"
 #include "flatpak-utils-base-private.h"

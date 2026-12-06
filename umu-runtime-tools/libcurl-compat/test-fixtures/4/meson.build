@@ -25,7 +25,7 @@ foreach suffix : ['', '-gnutls']
   # or curl_version@CURL_GNUTLS_4, emulating a tool like valgrind
   # compiled against system libcurl, e.g. on Arch Linux
   test_depends += executable(
-    multiarch + '-steamrt-print-libcurl4@0@-version'.format(suffix),
+    multiarch + '-umurt-print-libcurl4@0@-version'.format(suffix),
     '../print-version.c',
     link_with : mock_libcurl,
     override_options : ['b_sanitize=none'],

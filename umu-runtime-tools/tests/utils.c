@@ -23,7 +23,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <dlfcn.h>
 #include <netinet/in.h>
@@ -37,13 +37,13 @@
 #include <glib/gstdio.h>
 #include <glib-object.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/elf-utils-internal.h"
-#include "steam-runtime-tools/input-device-internal.h"
-#include "steam-runtime-tools/logger-internal.h"
-#include "steam-runtime-tools/runtime-internal.h"
-#include "steam-runtime-tools/steam-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/elf-utils-internal.h"
+#include "umu-runtime-tools/input-device-internal.h"
+#include "umu-runtime-tools/logger-internal.h"
+#include "umu-runtime-tools/runtime-internal.h"
+#include "umu-runtime-tools/steam-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "test-utils.h"
 
 typedef void *AutoLibraryHandle;
@@ -643,13 +643,13 @@ typedef struct
   const char * const before[10];
   /* Assumed to be sorted in strcmp order */
   const char * const expected[10];
-} EscapeSteamRuntimeTest;
+} EscapeUmuRuntimeTest;
 
 static void
-test_escape_steam_runtime (Fixture *f,
+test_escape_umu_runtime (Fixture *f,
                            gconstpointer context)
 {
-  static const EscapeSteamRuntimeTest tests[] =
+  static const EscapeUmuRuntimeTest tests[] =
   {
       {
         .name = "with system variables, using host zenity",
@@ -715,19 +715,19 @@ test_escape_steam_runtime (Fixture *f,
         },
       },
       {
-        .name = "Steam Runtime path doesn't fully match PATH entries",
+        .name = "Umu Runtime path doesn't fully match PATH entries",
         .before = {
           "STEAM_RUNTIME=/steam-runtime",
-          "PATH=/usr/local/bin:/steam-runtime-1/amd64/bin:/usr/bin:/bin",
+          "PATH=/usr/local/bin:/umu-runtime-1/amd64/bin:/usr/bin:/bin",
           NULL
         },
         .expected = {
-          "PATH=/usr/local/bin:/steam-runtime-1/amd64/bin:/usr/bin:/bin",
+          "PATH=/usr/local/bin:/umu-runtime-1/amd64/bin:/usr/bin:/bin",
           NULL
         },
       },
       {
-        .name = "not using Steam Runtime",
+        .name = "not using Umu Runtime",
         .before = {
           "LD_LIBRARY_PATH=/whatever/lib/...:/opt/lib",
           "PATH=/usr/local/bin:/whatever/amd64/bin:/usr/bin:/bin",
@@ -740,7 +740,7 @@ test_escape_steam_runtime (Fixture *f,
         },
       },
       {
-        .name = "SYSTEM_PATH references Steam Runtime",
+        .name = "SYSTEM_PATH references Umu Runtime",
         .before = {
           "SYSTEM_PATH=/steam-runtime/bin:/usr/local/bin:/usr/bin:/bin",
           "STEAM_RUNTIME=/steam-runtime",
@@ -753,7 +753,7 @@ test_escape_steam_runtime (Fixture *f,
         },
       },
       {
-        .name = "SYSTEM_PATH references Steam Runtime but should be removed",
+        .name = "SYSTEM_PATH references Umu Runtime but should be removed",
         .flags = SRT_ESCAPE_RUNTIME_FLAGS_CLEAN_PATH,
         .before = {
           "SYSTEM_PATH=/steam-runtime/bin:/usr/local/bin:/usr/bin:/bin",
@@ -774,7 +774,7 @@ test_escape_steam_runtime (Fixture *f,
       g_auto(GStrv) env = _srt_strdupv (tests[i].before);
       gsize j;
 
-      env = _srt_environ_escape_steam_runtime (env, tests[i].flags);
+      env = _srt_environ_escape_umu_runtime (env, tests[i].flags);
 
       g_test_message ("%s", tests[i].name);
       g_test_message ("Expected:");
@@ -2082,8 +2082,8 @@ main (int argc,
               setup, test_dir_iter, teardown);
   g_test_add ("/utils/elf_get_pt_interp", Fixture, NULL,
               setup, test_elf_get_pt_interp, teardown);
-  g_test_add ("/utils/escape_steam_runtime", Fixture, NULL,
-              setup, test_escape_steam_runtime, teardown);
+  g_test_add ("/utils/escape_umu_runtime", Fixture, NULL,
+              setup, test_escape_umu_runtime, teardown);
   g_test_add ("/utils/environ_get_boolean", Fixture, NULL,
               setup, test_environ_get_boolean, teardown);
   g_test_add ("/utils/environ_to_env0", Fixture, NULL,

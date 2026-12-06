@@ -94,7 +94,7 @@ test_utils = static_library(
     gio_unix,
     json_glib,
     libglnx_dep,
-    libsteamrt_generated_headers_dep,
+    libumurt_generated_headers_dep,
   ],
   include_directories : project_include_dirs,
   install: false,
@@ -106,18 +106,18 @@ test_utils_dep = declare_dependency(
     gio_unix,
     json_glib,
     libglnx_dep,
-    libsteamrt_dep,
+    libumurt_dep,
   ],
   link_with : test_utils,
 )
-test_utils_static_libsteamrt_dep = declare_dependency(
+test_utils_static_libumurt_dep = declare_dependency(
   dependencies : [
     glib,
     gobject,
     gio_unix,
     json_glib,
     libglnx_dep,
-    libsteamrt_static_dep,
+    libumurt_static_dep,
   ],
   link_with : test_utils,
 )
@@ -160,7 +160,7 @@ test_depends += executable(
     gio_unix,
     libglnx_dep,
     json_glib,
-    libsteamrt_static_dep,
+    libumurt_static_dep,
   ],
   include_directories : project_include_dirs,
   install : get_option('installed_tests'),
@@ -170,7 +170,7 @@ test_depends += executable(
 test_depends += executable(
   'helper',
   'helper.c',
-  dependencies : [glib, libglnx_dep, libsteamrt_static_dep],
+  dependencies : [glib, libglnx_dep, libumurt_static_dep],
   include_directories : project_include_dirs,
   install : get_option('installed_tests'),
   install_dir : tests_dir,
@@ -179,7 +179,7 @@ test_depends += executable(
 test_depends += executable(
   'logging-helper',
   'logging-helper.c',
-  dependencies : [glib, libglnx_dep, libsteamrt_static_dep],
+  dependencies : [glib, libglnx_dep, libumurt_static_dep],
   include_directories : project_include_dirs,
   install : get_option('installed_tests'),
   install_dir : tests_dir,
@@ -198,8 +198,8 @@ foreach helper : [
       gio_unix,
       json_glib,
       libglnx_dep,
-      libsteamrt_static_dep,
-      test_utils_static_libsteamrt_dep,
+      libumurt_static_dep,
+      test_utils_static_libumurt_dep,
     ],
     include_directories : project_include_dirs,
     install : get_option('installed_tests'),
@@ -216,7 +216,7 @@ test_depends += executable(
     '-DMOCK_CHECK_LOCALE_HAVE_C_UTF8',
     '-DMOCK_CHECK_LOCALE_HAVE_EN_US',
   ],
-  dependencies : [glib, gio_unix, libglnx_dep, libsteamrt_static_dep, json_glib],
+  dependencies : [glib, gio_unix, libglnx_dep, libumurt_static_dep, json_glib],
   include_directories : project_include_dirs,
   install: true,
   install_dir : tests_dir
@@ -232,7 +232,7 @@ test_depends += executable(
     '-DMOCK_CHECK_LOCALE_HAVE_EN_US',
     '-DMOCK_CHECK_LOCALE_LEGACY',
   ],
-  dependencies : [glib, gio_unix, libglnx_dep, libsteamrt_static_dep, json_glib],
+  dependencies : [glib, gio_unix, libglnx_dep, libumurt_static_dep, json_glib],
   include_directories : project_include_dirs,
   install: true,
   install_dir : tests_dir
@@ -244,7 +244,7 @@ test_depends += executable(
   'mock-unamerican-check-locale',
   join_paths('..', 'helpers', 'check-locale.c'),
   c_args : ['-DMOCK_CHECK_LOCALE', '-DMOCK_CHECK_LOCALE_HAVE_C_UTF8'],
-  dependencies : [glib, gio_unix, libglnx_dep, libsteamrt_static_dep, json_glib],
+  dependencies : [glib, gio_unix, libglnx_dep, libumurt_static_dep, json_glib],
   include_directories : project_include_dirs,
   install: true,
   install_dir : tests_dir
@@ -421,11 +421,11 @@ foreach test_info : tests
   test_name = test_info['name']
 
   if test_info.get('libc', false)
-    deps = [libsteamrt_libc_utils_dep, libsteamrt_dep, test_utils_dep]
+    deps = [libumurt_libc_utils_dep, libumurt_dep, test_utils_dep]
   elif test_info.get('static', false)
-    deps = [libsteamrt_static_dep, test_utils_static_libsteamrt_dep]
+    deps = [libumurt_static_dep, test_utils_static_libumurt_dep]
   else
-    deps = [libsteamrt_dep, test_utils_dep]
+    deps = [libumurt_dep, test_utils_dep]
   endif
 
   if test_info.get('slow', false)

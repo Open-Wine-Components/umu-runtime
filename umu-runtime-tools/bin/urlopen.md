@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-urlopen
+title: umu-runtime-urlopen
 section: 1
 ...
 
@@ -10,17 +10,17 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-urlopen - Alternative xdg-open executable
+umu-runtime-urlopen - Alternative xdg-open executable
 
 # SYNOPSIS
 
-**steam-runtime-urlopen** [*OPTIONS*]... {*file* | *URL*}
+**umu-runtime-urlopen** [*OPTIONS*]... {*file* | *URL*}
 
 # DESCRIPTION
 
-**steam-runtime-urlopen** is an alternative xdg-open executable that provides
+**umu-runtime-urlopen** is an alternative xdg-open executable that provides
 better handling for Steam URLs. This tool is expected to be executed from
-inside a Steam Runtime container.
+inside a Umu Runtime container.
 
 # OPTIONS
 

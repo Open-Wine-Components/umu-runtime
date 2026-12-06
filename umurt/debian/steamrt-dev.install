@@ -1,5 +1,0 @@
-usr/lib/steamrt/hooks/sdk.d
-usr/share/meson/cross/mold.txt
-usr/share/meson/native
-usr/share/steamrt/cmake/clang*.cmake
-usr/share/steamrt/cmake/gcc*.cmake

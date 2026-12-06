@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/subprocess-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/subprocess-internal.h"
 
 int
 main (int argc,

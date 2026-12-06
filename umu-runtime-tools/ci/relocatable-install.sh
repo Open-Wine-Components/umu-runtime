@@ -83,19 +83,19 @@ oldIFS="$IFS"
 IFS=,
 for arch in $secondary_archs; do
     set -- \
-        debian/tmp/artifacts/build/libsteam-runtime-tools-0-0-dbgsym_*_"$arch".*deb \
-        debian/tmp/artifacts/build/libsteam-runtime-tools-0-0_*_"$arch".deb \
-        debian/tmp/artifacts/build/libsteam-runtime-tools-0-dev_*_"$arch".deb \
-        debian/tmp/artifacts/build/libsteam-runtime-tools-0-helpers-dbgsym_*_"$arch".*deb \
-        debian/tmp/artifacts/build/libsteam-runtime-tools-0-helpers_*_"$arch".deb \
-        debian/tmp/artifacts/build/libsteam-runtime-tools-0-relocatable-libs_*_"$arch".deb \
+        debian/tmp/artifacts/build/libumu-runtime-tools-0-0-dbgsym_*_"$arch".*deb \
+        debian/tmp/artifacts/build/libumu-runtime-tools-0-0_*_"$arch".deb \
+        debian/tmp/artifacts/build/libumu-runtime-tools-0-dev_*_"$arch".deb \
+        debian/tmp/artifacts/build/libumu-runtime-tools-0-helpers-dbgsym_*_"$arch".*deb \
+        debian/tmp/artifacts/build/libumu-runtime-tools-0-helpers_*_"$arch".deb \
+        debian/tmp/artifacts/build/libumu-runtime-tools-0-relocatable-libs_*_"$arch".deb \
         debian/tmp/artifacts/build/pressure-vessel-libs-"$arch"_*_"$arch".deb \
         "$@"
 
     case "$suite" in
         (scout)
             set -- \
-                debian/tmp/artifacts/build/libsteam-runtime-shim-libcurl4_*_"$arch".deb \
+                debian/tmp/artifacts/build/libumu-runtime-shim-libcurl4_*_"$arch".deb \
                 "$@"
             ;;
     esac
@@ -161,6 +161,6 @@ for tarball in \
 done
 
 # Required during testing
-pkgtestdir=/usr/libexec/installed-tests/steam-runtime-tools-0
+pkgtestdir=/usr/libexec/installed-tests/umu-runtime-tools-0
 install -d "$dir/installed-tests/"
 cp -a "$pkgtestdir" "$dir/installed-tests/"

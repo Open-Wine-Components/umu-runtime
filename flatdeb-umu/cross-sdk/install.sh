@@ -20,15 +20,15 @@ my_apt_get () {
         "$@"
 }
 
-packages=(steamrt-dev)
+packages=(umurt-dev)
 
-for a in $(dpkg-query -W -f '${Architecture}\n' steamrt-libdevel); do
-    packages+=("steamrt-libdevel:$a")
+for a in $(dpkg-query -W -f '${Architecture}\n' umurt-libdevel); do
+    packages+=("umurt-libdevel:$a")
 done
 
 for a in "$@"; do \
     dpkg --add-architecture "$a"
-    packages+=("steamrt-crossbuild-$a" "steamrt-libdevel:$a")
+    packages+=("umurt-crossbuild-$a" "umurt-libdevel:$a")
 done
 
 my_apt_get install "${packages[@]}"

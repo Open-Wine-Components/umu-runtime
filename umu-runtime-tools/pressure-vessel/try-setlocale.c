@@ -31,7 +31,7 @@
 #include <string.h>
 
 /* Please do not add non-glibc dependencies here: this tool is designed
- * to work outside the Steam Runtime environment. */
+ * to work outside the Umu Runtime environment. */
 
 enum
 {

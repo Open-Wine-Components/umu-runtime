@@ -22,15 +22,15 @@
 # TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-id_prefix: com.valvesoftware.SteamRuntime
+id_prefix: com.owc.UmuRuntime
 toolbx: true
 
 add_packages_multiarch:
-  - steamrt-container-host-compat
-  - steamrt-libs
+  - umurt-container-host-compat
+  - umurt-libs
 
 add_packages:
-  - steamrt-container
+  - umurt-container
 
 post_script: |
   set -eux
@@ -45,14 +45,14 @@ post_script: |
   test -d /usr/lib/locale
   test -d /usr/share/i18n
   test -d /usr/share/libdrm
-  if dpkg-query -W steamrt-container-host-compat:amd64; then
+  if dpkg-query -W umurt-container-host-compat:amd64; then
     test -d /usr/lib64
     test -d /usr/lib64/gconv
     test -d /usr/lib64/locale
     test -d /usr/lib/x86_64-linux-gnu/gconv
     # Arch Linux uses a non-standard ELF interpreter for some binaries in
     # the glibc package. We can't create this from
-    # steamrt-container-host-compat, because that breaks dpkg-shlibdeps.
+    # umurt-container-host-compat, because that breaks dpkg-shlibdeps.
     ln -fns /lib64/ld-linux-x86-64.so.2 /usr/lib/ld-linux-x86-64.so.2
     if ! [ -e /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 ] \
       && ! [ -L /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 ] \
@@ -63,7 +63,7 @@ post_script: |
     fi
     test -e /usr/x86_64-pc-linux-gnu/lib/ld-linux-x86-64.so.2
   fi
-  if dpkg-query -W steamrt-container-host-compat:i386; then
+  if dpkg-query -W umurt-container-host-compat:i386; then
     test -d /usr/lib32
     test -d /usr/lib32/gconv
     test -d /usr/lib32/locale
@@ -88,18 +88,18 @@ post_script: |
 platform:
   pre_apt_script: |
     set -eux
-    rm -f /etc/apt/preferences.d/*steamrt-no-runtime-overlay.pref
+    rm -f /etc/apt/preferences.d/*umurt-no-runtime-overlay.pref
     apt-get -y full-upgrade
 
 sdk:
   add_packages_multiarch:
-    - steamrt-libdebug:
+    - umurt-libdebug:
         debug_symbols: true
-    - steamrt-libdevel
+    - umurt-libdevel
 
   add_packages:
-    - steamrt-dev
-    - steamrt-libdebug-non-multiarch:
+    - umurt-dev
+    - umurt-libdebug-non-multiarch:
         debug_symbols: true
 
   post_script: |

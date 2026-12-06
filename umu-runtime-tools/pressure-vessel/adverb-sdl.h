@@ -9,7 +9,7 @@
 
 #include <glib.h>
 
-#include "steam-runtime-tools/steam-internal.h"
+#include "umu-runtime-tools/steam-internal.h"
 
 #include "flatpak-bwrap-private.h"
 #include "per-arch-dirs.h"

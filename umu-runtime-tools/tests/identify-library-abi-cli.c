@@ -23,9 +23,9 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
-#include <steam-runtime-tools/glib-backports-internal.h>
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 
 #include <glib.h>
 
@@ -166,7 +166,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--ldconfig",
         NULL,
       },
@@ -175,7 +175,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--ldconfig",
         "--print0",
         NULL,
@@ -185,7 +185,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--directory",
         empty_temp_dir,
         NULL,
@@ -195,7 +195,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--this-option-is-unsupported",
         NULL,
       },
@@ -205,7 +205,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "this-argument-is-unsupported",
         NULL,
       },
@@ -215,7 +215,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--ldconfig",
         "--directory",
         empty_temp_dir,
@@ -227,7 +227,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--ldconfig",
         "--ldconfig-paths",
         empty_temp_dir,
@@ -239,7 +239,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--ldconfig-paths",
         "--directory",
         empty_temp_dir,
@@ -251,7 +251,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         NULL,
       },
       .exit_status = EX_USAGE,
@@ -260,7 +260,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--ldconfig",
         "--one-line",
       },
@@ -270,7 +270,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--ldconfig-paths",
         "--one-line",
         "--print0",
@@ -281,7 +281,7 @@ test_arguments_validation (Fixture *f,
     {
       .argv =
       {
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--directory",
         "/this_directory_does_not_exist",
         NULL,
@@ -296,7 +296,7 @@ test_arguments_validation (Fixture *f,
 }
 
 /*
- * Test `steam-runtime-identify-library-abi --help` and `--version`.
+ * Test `umu-runtime-identify-library-abi --help` and `--version`.
  */
 static void
 test_help_and_version (Fixture *f,
@@ -309,7 +309,7 @@ test_help_and_version (Fixture *f,
       {
         "env",
         "LC_ALL=C",
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--version",
         NULL,
       },
@@ -322,7 +322,7 @@ test_help_and_version (Fixture *f,
       {
         "env",
         "LC_ALL=C",
-        "steam-runtime-identify-library-abi",
+        "umu-runtime-identify-library-abi",
         "--help",
         NULL,
       },
@@ -347,7 +347,7 @@ test_library_identification (Fixture *f,
   gsize i;
   const gchar *argv[] =
   {
-    "steam-runtime-identify-library-abi",
+    "umu-runtime-identify-library-abi",
     "--ldconfig",
     NULL,
     NULL,

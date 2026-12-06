@@ -1,4 +1,4 @@
-Subprojects built as part of steam-runtime-tools
+Subprojects built as part of umu-runtime-tools
 ================================================
 
 <!-- This document:
@@ -63,9 +63,9 @@ container-runtime
 
 Upstream: this project
 
-Scripts in this directory combine pressure-vessel and a Steam Runtime
-sysroot to form the `SteamLinuxRuntime`, `SteamLinuxRuntime_soldier` and
-`SteamLinuxRuntime_sniper` Steampipe depots.
+Scripts in this directory combine pressure-vessel and a Umu Runtime
+sysroot to form the `UmuLinuxRuntime`, `UmuLinuxRuntime_soldier` and
+`UmuLinuxRuntime_sniper` Steampipe depots.
 
 This is arranged like a subproject for historical reasons, but has no
 independent existence, and should gradually be integrated into the parent
@@ -85,7 +85,7 @@ but that will require future glibc enhancements.
 
 We build our own copy of the capsule-capture-libs tool to make it
 easier to test capsule-capture-libs improvements without spending time on
-libcapsule release management (steam-runtime-tools is its only significant
+libcapsule release management (umu-runtime-tools is its only significant
 user right now), and so that we can build it with a suitable `DT_RPATH`
 to be included in relocatable builds of pressure-vessel.
 
@@ -97,7 +97,7 @@ libglnx
 
 Upstream: <https://gitlab.gnome.org/GNOME/libglnx/>
 
-libglnx is used throughout steam-runtime-tools for Linux- or gcc-specific
+libglnx is used throughout umu-runtime-tools for Linux- or gcc-specific
 utility code, and for backports of useful functions from newer GLib releases.
 
 This is a "copylib", similar to gnulib, which only supports being
@@ -111,7 +111,7 @@ xisxwayland
 
 Upstream: <https://gitlab.freedesktop.org/xorg/app/xisxwayland/>
 
-steam-runtime-system-info uses code from xisxwayland to detect whether
+umu-runtime-system-info uses code from xisxwayland to detect whether
 the X11 display is actually Xwayland.
 
 We build our own copy to give it a wrapper with stable machine-readable

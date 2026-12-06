@@ -6,11 +6,11 @@
 
 #include "pressure-vessel/wrap-context.h"
 
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/launcher-interface-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/launcher-interface-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "pressure-vessel/bwrap.h"
 #include "pressure-vessel/exports.h"
@@ -313,7 +313,7 @@ pv_wrap_context_get_emulator_in_container (PvWrapContext *self)
 }
 
 /*
- * Returns: (transfer none): The `libexec/steam-runtime-tools-0` directory
+ * Returns: (transfer none): The `libexec/umu-runtime-tools-0` directory
  *  from the relocatable pressure-vessel build in use, at the path that will
  *  be seen inside the resulting container.
  */
@@ -967,7 +967,7 @@ pv_wrap_options_parse_argv (PvWrapOptions *self,
       "ID" },
     { "steam-app-id", '\0',
       G_OPTION_FLAG_NONE, G_OPTION_ARG_STRING, &self->steam_app_id,
-      "Make --unshare-home use ~/.var/app/com.steampowered.AppN "
+      "Make --unshare-home use ~/.var/app/com.owc.umu.AppN "
       "as home directory. [Default: $STEAM_COMPAT_APP_ID or $SteamAppId]",
       "N" },
     { "gc-legacy-runtimes", '\0',
@@ -1015,7 +1015,7 @@ pv_wrap_options_parse_argv (PvWrapOptions *self,
       G_OPTION_FLAG_NONE, G_OPTION_ARG_NONE, &self->launcher,
       "Instead of specifying a command with its arguments to execute, all the "
       "elements after '--' will be used as arguments for "
-      "'steam-runtime-launcher-service'. All the environment variables that are "
+      "'umu-runtime-launcher-service'. All the environment variables that are "
       "edited by pressure-vessel, or that are known to be wrong in the new "
       "container, or that needs to inherit the value from the host system, "
       "will be locked. This option implies --batch.", NULL },
@@ -1479,7 +1479,7 @@ pv_wrap_context_choose_home_mode (PvWrapContext *self,
   else if (steam_app_id != NULL)
     {
       home_mode = PV_HOME_MODE_PRIVATE;
-      self->options.freedesktop_app_id = g_strdup_printf ("com.steampowered.App%s",
+      self->options.freedesktop_app_id = g_strdup_printf ("com.owc.umu.App%s",
                                                           steam_app_id);
       private_home = g_build_filename (g_quark_to_string (self->current_home),
                                        ".var", "app",
@@ -1858,7 +1858,7 @@ pv_wrap_context_maybe_wrap_in_launcher (PvWrapContext *self,
   flatpak_bwrap_append_argsv (payload_command, (char **) options, (int) n_options);
   flatpak_bwrap_add_arg (payload_command, "--");
 
-  /* If we run steam-runtime-launcher-interface-0 with the same @layer,
+  /* If we run umu-runtime-launcher-interface-0 with the same @layer,
    * or if we run this same function again further down the exec chain,
    * don't set up the launcher-service for a second time */
   _srt_env_overlay_set (container_env,
@@ -1879,7 +1879,7 @@ pv_wrap_context_maybe_wrap_in_launcher (PvWrapContext *self,
  * command for the container, and edit @container_env appropriately.
  *
  * If `self->options.launcher` is set, then the arguments that are appended
- * are an invocation of `steam-runtime-launcher-service` with arbitrary
+ * are an invocation of `umu-runtime-launcher-service` with arbitrary
  * arguments.
  *
  * Otherwise, the arguments that are appended are the COMMAND that was
@@ -1939,10 +1939,10 @@ pv_wrap_context_append_payload_command (PvWrapContext *self,
                                            NULL);
 #else
       launcher_service = g_build_filename (tools_dir,
-                                           "steam-runtime-launcher-service",
+                                           "umu-runtime-launcher-service",
                                            NULL);
 #endif
-      g_debug ("Adding steam-runtime-launcher-service '%s'...", launcher_service);
+      g_debug ("Adding umu-runtime-launcher-service '%s'...", launcher_service);
       flatpak_bwrap_add_arg (launcher_argv, launcher_service);
 
       if (_srt_cli_is_debugging ())

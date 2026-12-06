@@ -29,9 +29,9 @@
  * meet every requirement.
  */
 
-#include <steam-runtime-tools/glib-backports-internal.h>
+#include <umu-runtime-tools/glib-backports-internal.h>
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <errno.h>
 #include <getopt.h>
@@ -44,14 +44,14 @@
 #include <glib.h>
 #include <glib-object.h>
 
-#include <steam-runtime-tools/bwrap-internal.h>
-#include <steam-runtime-tools/cli-internal.h>
-#include <steam-runtime-tools/container-internal.h>
-#include <steam-runtime-tools/cpu-feature-internal.h>
-#include <steam-runtime-tools/resolve-in-sysroot-internal.h>
-#include <steam-runtime-tools/runtime-internal.h>
-#include <steam-runtime-tools/steam-internal.h>
-#include <steam-runtime-tools/utils-internal.h>
+#include <umu-runtime-tools/bwrap-internal.h>
+#include <umu-runtime-tools/cli-internal.h>
+#include <umu-runtime-tools/container-internal.h>
+#include <umu-runtime-tools/cpu-feature-internal.h>
+#include <umu-runtime-tools/resolve-in-sysroot-internal.h>
+#include <umu-runtime-tools/runtime-internal.h>
+#include <umu-runtime-tools/steam-internal.h>
+#include <umu-runtime-tools/utils-internal.h>
 
 #define X86_FEATURES_REQUIRED (SRT_X86_FEATURE_X86_64 \
                                | SRT_X86_FEATURE_CMPXCHG16B \
@@ -69,7 +69,7 @@ static const char has_elevated_privileges[] =
 ;
 
 static const char simulated_failure[] =
-"steam-runtime-check-requirements has been asked to fail for\n"
+"umu-runtime-check-requirements has been asked to fail for\n"
 "testing purposes.\n"
 "\n"
 "If you didn't do this intentionally, set the environment variable\n"
@@ -185,7 +185,7 @@ main (int argc,
   subproc_environ = g_get_environ ();
   _srt_setenv_disable_gio_modules ();
 
-  if (!_srt_cli_init ("steam-runtime-check-requirements", G_LOG_DOMAIN,
+  if (!_srt_cli_init ("umu-runtime-check-requirements", G_LOG_DOMAIN,
                       (SRT_LOG_FLAGS_DIVERT_STDOUT
                        | SRT_LOG_FLAGS_OPTIONALLY_JOURNAL),
                       &original_stdout_fd, NULL, &error))
@@ -261,7 +261,7 @@ main (int argc,
   /* Emulate the environment that will be used for the container runtime
    * framework, by not loading any LD_PRELOAD modules.
    * This corresponds to what pressure-vessel-unruntime does. */
-  subproc_environ = _srt_environ_escape_steam_runtime (subproc_environ,
+  subproc_environ = _srt_environ_escape_umu_runtime (subproc_environ,
                                                        SRT_ESCAPE_RUNTIME_FLAGS_NONE);
   subproc_environ = g_environ_unsetenv (subproc_environ, "LD_AUDIT");
   subproc_environ = g_environ_unsetenv (subproc_environ, "LD_PRELOAD");

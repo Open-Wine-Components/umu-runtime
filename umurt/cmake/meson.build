@@ -4,7 +4,7 @@
 install_data(
     'clang.cmake',
     'gcc.cmake',
-    install_dir : get_option('datadir') / 'steamrt' / 'cmake',
+    install_dir : get_option('datadir') / 'umurt' / 'cmake',
 )
 
 foreach compiler : [
@@ -18,13 +18,13 @@ foreach compiler : [
             configuration: { 'VERSION': version },
             input: '@0@-@1@@2@.in'.format(prefix, 'VERSION', suffix),
             output: '@0@-@1@@2@.cmake'.format(prefix, version, suffix),
-            install_dir : get_option('datadir') / 'steamrt' / 'cmake',
+            install_dir : get_option('datadir') / 'umurt' / 'cmake',
         )
     endforeach
 endforeach
 
 # Multiarch cross-compiling
-foreach architecture : steamrt_cross_architectures
+foreach architecture : umurt_cross_architectures
     prefix = architecture['DEB_HOST_GNU_TYPE'] + '-'
 
     foreach compiler : [
@@ -50,7 +50,7 @@ foreach architecture : steamrt_cross_architectures
                 },
                 input: '@0@.cmake.in'.format(name),
                 output: '@0@@1@@2@.cmake'.format(prefix, name, suffix),
-                install_dir : get_option('datadir') / 'steamrt' / 'cmake',
+                install_dir : get_option('datadir') / 'umurt' / 'cmake',
             )
         endforeach
     endforeach
@@ -60,7 +60,7 @@ endforeach
 if host_machine.cpu_family() in ['x86_64', 'x86']
     install_data(
         'gcc-m32.cmake',
-        install_dir : get_option('datadir') / 'steamrt' / 'cmake',
+        install_dir : get_option('datadir') / 'umurt' / 'cmake',
     )
 
     foreach compiler : [
@@ -73,7 +73,7 @@ if host_machine.cpu_family() in ['x86_64', 'x86']
                 configuration: { 'VERSION': version },
                 input: '@0@-@1@@2@.in'.format(prefix, 'VERSION', suffix),
                 output: '@0@-@1@@2@.cmake'.format(prefix, version, suffix),
-                install_dir : get_option('datadir') / 'steamrt' / 'cmake',
+                install_dir : get_option('datadir') / 'umurt' / 'cmake',
             )
         endforeach
     endforeach

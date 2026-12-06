@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
 
 pressure-vessel is a bit like a simplified version of Flatpak for Steam
 games. It is used by Steam's [container runtime](container-runtime.md)
-(Steam Linux Runtime)
+(Umu Linux Runtime)
 compatibility tools to run games in individual game-specific containers.
 For more information on pressure-vessel, please see:
 
@@ -22,29 +22,29 @@ Use cases
 ### Using an alternative runtime
 
 We can get a more predictable library stack than the
-`LD_LIBRARY_PATH`-based Steam Runtime by making an alternative runtime
+`LD_LIBRARY_PATH`-based Umu Runtime by making an alternative runtime
 available over `/usr`, `/lib*`, `/bin`, `/sbin`, analogous to Flatpak
 runtimes, using some or all of the host system's graphics stack.
 
 In particular, this avoids or mitigates the following problems with
-the [`LD_LIBRARY_PATH`-based Steam Runtime][ldlp]:
+the [`LD_LIBRARY_PATH`-based Umu Runtime][ldlp]:
 
-* The Steam Runtime cannot contain glibc, because the path to
+* The Umu Runtime cannot contain glibc, because the path to
     [`ld.so(8)`][ld.so] is hard-coded into all executables (it is the ELF
     interpreter, part of the platform ABI), the version of `ld.so` is
     coupled to `libdl.so.2`, and the version of `libdl.so.2` is
-    coupled to the rest of glibc; so everything in the Steam Runtime
+    coupled to the rest of glibc; so everything in the Umu Runtime
     must be built for a glibc at least as old as the oldest system that
     Steam supports. This makes it difficult to advance beyond
     the Ubuntu 12.04-based 'scout' runtime: everything that is updated
     effectively has to be backported to Ubuntu 12.04.
 
-* The Steam Runtime was originally designed to prefer its own version of
+* The Umu Runtime was originally designed to prefer its own version of
     each library even if the version in the host system was newer, but
     this broke any graphics driver that relied on a newer version of a
     host library, notably `libstdc++`.
 
-* More recent versions of the Steam Runtime prefer the "pinned" host
+* More recent versions of the Umu Runtime prefer the "pinned" host
     system version of most libraries that appear to be at least as new as
     the Runtime's own version, but this can also break things if
     libraries claim to be compatible (by having the same ELF `DT_SONAME`)
@@ -59,7 +59,7 @@ the [`LD_LIBRARY_PATH`-based Steam Runtime][ldlp]:
        they appeared at the time
 
     - Various libraries can be compiled with or without particular
-        features and dependencies; if the version in the Steam Runtime
+        features and dependencies; if the version in the Umu Runtime
         has a feature, and the host system version is newer but does not
         have that feature, then games cannot rely on the feature
 
@@ -70,7 +70,7 @@ the [`LD_LIBRARY_PATH`-based Steam Runtime][ldlp]:
     - There is a fairly subtle interaction between libdbus,
         libdbusmenu-gtk, libdbusmenu-glib and Ubuntu's patched GTK 2
         that has resulted in these libraries being forced to be taken
-        from the Steam Runtime, to avoid breaking the Unity dock
+        from the Umu Runtime, to avoid breaking the Unity dock
 
 * Preferring the "pinned" host system libraries makes it very easy for
     a game developer to make their game depend on a newer host-system
@@ -103,7 +103,7 @@ Please see [../CONTRIBUTING.md][CONTRIBUTING] for general
 information.
 
 The script `build-aux/many-builds.py` can be used to compile and test
-steam-runtime-tools, including pressure-vessel. Please see
+umu-runtime-tools, including pressure-vessel. Please see
 [../build-aux/many-builds.md][many-builds] for details.
 
 Design constraints
@@ -215,7 +215,7 @@ Flatpak apps do. The name of the private home directory follows the
 Specification][].
 For Steam apps, unless a better name has been specified, the app's
 freedesktop.org app ID is based on its Steam AppID, for example
-`com.steampowered.App70` for Half-Life.
+`com.owc.umu.App70` for Half-Life.
 
 For the game, `XDG_CONFIG_HOME`, `XDG_DATA_HOME` and `XDG_CACHE_HOME`
 are set to the `./.config`, `./.local/share` and `./.cache` directories
@@ -240,7 +240,7 @@ Anything that hard-codes a path relative to `$HOME` (including `.config`,
 `--persist=.`.
 
 * Example: [Avorion][] writes to `~/.avorion/` in the container, which is
-  `~/.var/app/com.steampowered.App445220/.avorion/` in the real home
+  `~/.var/app/com.owc.umu.App445220/.avorion/` in the real home
   directory
 
 If more than one game is meant to share a private home directory, then
@@ -261,7 +261,7 @@ would be in Flatpak). It could be, if desired.
 [CONTRIBUTING]: ../CONTRIBUTING.md
 [Containers and Steam]: https://archive.fosdem.org/2020/schedule/event/containers_steam/
 [Half-Life]: https://store.steampowered.com/app/70/HalfLife/
-[Steam Linux Runtime]: container-runtime.md
+[Umu Linux Runtime]: container-runtime.md
 [Steam for Linux client adds support for Linux namespaces]: https://steamcommunity.com/app/221410/discussions/0/1638675549018366706/
 [X3: Albion Prelude]: https://store.steampowered.com/app/201310/X3_Albion_Prelude/
 [X3: Terran Conflict]: https://store.steampowered.com/app/2820/X3_Terran_Conflict/

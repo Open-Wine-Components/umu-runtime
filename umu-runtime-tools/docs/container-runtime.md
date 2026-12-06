@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 -->
 
 The Steam container runtime framework, often referred to as
-*Steam Linux Runtime*, is a collection of container environments
+*Umu Linux Runtime*, is a collection of container environments
 which can be used to run Steam games on Linux in a relatively predictable
 container environment, even when running on an arbitrary Linux
 distribution which might be old, new or unusually set up.
@@ -28,20 +28,20 @@ implemented and are in active use.
 
 The core of all of these compatibility tools is
 [pressure-vessel][],
-which combines application-level libraries from the Steam Runtime
+which combines application-level libraries from the Umu Runtime
 with graphics drivers from the host operating system, resulting in a
-system that is as compatible as possible with the Steam Runtime
+system that is as compatible as possible with the Umu Runtime
 while still having all the necessary graphics drivers to work with recent
 GPU hardware.
 
 The Steam Play compatibility tools automatically run pressure-vessel
 when necessary.
 
-## <a name="steamrt4"></a>Steam Linux Runtime 4.0 (steamrt4)
+## <a name="umurt4"></a>Umu Linux Runtime 4.0 (umurt4)
 
-[steamrt4]: #steamrt4
+[umurt4]: #umurt4
 
-Steam Linux Runtime 4.0, `steamrt4`,
+Umu Linux Runtime 4.0, `umurt4`,
 is a new runtime environment for native Linux games on Steam.
 It can be used by any game that benefits from a newer library stack
 or SDK environment.
@@ -55,60 +55,60 @@ from newer branches of Debian.
 
 For backwards compatibility,
 the default runtime environment for existing native Linux games is
-[Steam Linux Runtime 1.0 (scout)][scout-on-soldier].
-To opt-in to using steamrt4,
+[Umu Linux Runtime 1.0 (scout)][scout-on-soldier].
+To opt-in to using umurt4,
 app and game developers should compile their titles in the
-[steamrt4 SDK][]
+[umurt4 SDK][]
 and reconfigure the title's metadata to ask Steam to run it with
-*Steam Linux Runtime 4.0*.
+*Umu Linux Runtime 4.0*.
 For more information please see
-[Steam Linux Runtime - guide for game developers][SLR for game developers].
+[Umu Linux Runtime - guide for game developers][SLR for game developers].
 
-Games that use steamrt4 include
+Games that use umurt4 include
 [Maelstrom][].
 
-steamrt4 is also used as a runtime environment for Proton version 11 and up,
+umurt4 is also used as a runtime environment for Proton version 11 and up,
 which are compiled against this newer library stack.
 
-The *Steam Linux Runtime 4.0* compatibility tool, app ID 4183110,
+The *Umu Linux Runtime 4.0* compatibility tool, app ID 4183110,
 will automatically be downloaded to your Steam library as
-`steamapps/common/SteamLinuxRuntime_4` if a game or a version of
+`steamapps/common/UmuLinuxRuntime_4` if a game or a version of
 Proton requires it.
 It can also be installed by running this command:
 
     steam steam://install/4183110
 
 For games that run natively on arm64 (aarch64), the
-*Steam Linux Runtime 4.0 - Arm64* compatibility tool is used instead,
+*Umu Linux Runtime 4.0 - Arm64* compatibility tool is used instead,
 and can be installed with `steam steam://install/4185400`.
-This version installs into `steamapps/common/SteamLinuxRuntime_4-arm64`.
+This version installs into `steamapps/common/UmuLinuxRuntime_4-arm64`.
 
-Documentation in the `steamrt` "metapackage" provides
-[more information about steamrt4][steamrt4 README].
+Documentation in the `umurt` "metapackage" provides
+[more information about umurt4][umurt4 README].
 
-## <a name="sniper"></a>Steam Linux Runtime 3.0 (sniper)
+## <a name="sniper"></a>Umu Linux Runtime 3.0 (sniper)
 
 [sniper]: #sniper
 
-Steam Linux Runtime 3.0, `sniper`,
+Umu Linux Runtime 3.0, `sniper`,
 is a recommended runtime environment for new native Linux games on Steam
-(early adopters should consider using [steamrt4][] instead).
+(early adopters should consider using [umurt4][] instead).
 It can be used by any game that benefits from a newer library stack
 or SDK environment.
 
-It is structurally similar to [steamrt4][],
+It is structurally similar to [umurt4][],
 but based on Debian 11 (released in 2021).
 
 For backwards compatibility,
 the default runtime environment for existing native Linux games is
-[Steam Linux Runtime 1.0 (scout)][scout-on-soldier].
+[Umu Linux Runtime 1.0 (scout)][scout-on-soldier].
 To opt-in to using sniper,
 app and game developers should compile their titles in the
 [sniper SDK][]
 and reconfigure the title's metadata to ask Steam to run it with
-*Steam Linux Runtime 3.0 (soldier)*.
+*Umu Linux Runtime 3.0 (soldier)*.
 For more information please see
-[Steam Linux Runtime - guide for game developers][SLR for game developers].
+[Umu Linux Runtime - guide for game developers][SLR for game developers].
 
 Games that use sniper include Valve's
 Counter-Strike 2,
@@ -121,43 +121,43 @@ Retroarch.
 
 sniper is also used as a runtime environment for Proton versions 8, 9 and 10.
 
-The *Steam Linux Runtime 3.0 - sniper* compatibility tool, app ID 1628350,
+The *Umu Linux Runtime 3.0 - sniper* compatibility tool, app ID 1628350,
 will automatically be downloaded to your Steam library as
-`steamapps/common/SteamLinuxRuntime_sniper` if a game or a version of
+`steamapps/common/UmuLinuxRuntime_sniper` if a game or a version of
 Proton requires it.
 It can also be installed by running this command:
 
     steam steam://install/1628350
 
-Documentation in the `steamrt` "metapackage" provides
+Documentation in the `umurt` "metapackage" provides
 [more information about sniper][sniper README].
 
-## <a name="soldier"></a>Steam Linux Runtime 2.0 (soldier)
+## <a name="soldier"></a>Umu Linux Runtime 2.0 (soldier)
 
 [soldier]: #soldier
 
-Steam Runtime 2, `soldier`,
+Umu Runtime 2, `soldier`,
 is a runtime environment based on Debian 10 (released in 2019).
 
 This runtime environment is not directly available for use by game developers,
 but it forms part of the implementation of the
-[*Steam Linux Runtime 1.0 (scout)*][scout-on-soldier]
+[*Umu Linux Runtime 1.0 (scout)*][scout-on-soldier]
 compatibility tool.
 Proton versions 5.13 to 7.0 (inclusive) also use this runtime environment.
 
-The *Steam Linux Runtime 2.0 (soldier)* compatibility tool, app ID 1391110,
+The *Umu Linux Runtime 2.0 (soldier)* compatibility tool, app ID 1391110,
 is automatically downloaded to your Steam library as
-`steamapps/common/SteamLinuxRuntime_soldier` when you select a version
-of Proton that requires it, or the *Steam Linux Runtime 1.0 (scout)*
+`steamapps/common/UmuLinuxRuntime_soldier` when you select a version
+of Proton that requires it, or the *Umu Linux Runtime 1.0 (scout)*
 compatibility tool which requires it (see below).
 It can also be installed by running this command:
 
     steam steam://install/1391110
 
-Documentation in the `steamrt` "metapackage" provides
+Documentation in the `umurt` "metapackage" provides
 [more information about soldier][soldier README].
 
-## <a name="scout-on-soldier"></a>Steam Linux Runtime 1.0 (scout)
+## <a name="scout-on-soldier"></a>Umu Linux Runtime 1.0 (scout)
 
 [scout-on-soldier]: #scout-on-soldier
 
@@ -182,11 +182,11 @@ but Ubuntu 24.04 no longer provides that library because it has upgraded
 to the newer `libtiff.so.6`,
 which does not have full ABI compatibility with `libtiff.so.5`.
 
-The *Steam Linux Runtime 1.0 (scout)* compatibility tool, app ID 1070560,
+The *Umu Linux Runtime 1.0 (scout)* compatibility tool, app ID 1070560,
 uses the same container technology as the runtimes above
 to mitigate this problem.
 It will automatically be downloaded to your Steam library as
-`steamapps/common/SteamLinuxRuntime` if it is selected to run a particular
+`steamapps/common/UmuLinuxRuntime` if it is selected to run a particular
 game, or if a game requires it.
 It can also be installed by running this command:
 
@@ -202,44 +202,44 @@ unless the game developer has configured the game to use a different
 runtime environment.
 
 Users can also specifically opt-in to running specific games in the
-Steam Linux Runtime 1.0 (scout) container via *Properties* → *Compatibility*.
+Umu Linux Runtime 1.0 (scout) container via *Properties* → *Compatibility*.
 
 [Steam client 2024-11-05]: https://store.steampowered.com/news/collection/steam/?emclan=103582791457287600&emgid=4472730495692571024
 
-## Special-purpose Steam Runtime branches
+## Special-purpose Umu Runtime branches
 
-### <a name="steamrt3c"></a>Steam client runtime 3 (steamrt3c)
+### <a name="umurt3c"></a>Steam client runtime 3 (umurt3c)
 
-[steamrt3c]: #steamrt3c
+[umurt3c]: #umurt3c
 
-Steam client runtime 3 (`steamrt3c`) is a miniaturized version of [sniper][],
+Steam client runtime 3 (`umurt3c`) is a miniaturized version of [sniper][],
 used internally by components of the Steam client.
-It is installed in `~/.steam/root/steamrt64/pv-runtime/steam-runtime-steamrt`.
+It is installed in `~/.steam/root/umurt64/pv-runtime/umu-runtime-umurt`.
 Older versions of the Steam client used sniper for this purpose.
 
-Documentation in the `steamrt` "metapackage" provides
-[more information about steamrt3c][steamrt3c README].
+Documentation in the `umurt` "metapackage" provides
+[more information about umurt3c][umurt3c README].
 
-Game developers should use [sniper][] or [steamrt4][] instead.
+Game developers should use [sniper][] or [umurt4][] instead.
 
-## Possible future Steam Runtime branches
+## Possible future Umu Runtime branches
 
-[steamrt5]: #steamrt5
+[umurt5]: #umurt5
 
-Steam Runtime 5 is a prototype runtime currently based on Debian testing.
-It is structurally similar to `sniper` and `steamrt4`,
+Umu Runtime 5 is a prototype runtime currently based on Debian testing.
+It is structurally similar to `sniper` and `umurt4`,
 but with a newer base distribution.
 
-## Discontinued Steam Runtime branches
+## Discontinued Umu Runtime branches
 
 <a name="medic"></a>
-medic was a codename for an earlier attempt at Steam Runtime 4,
+medic was a codename for an earlier attempt at Umu Runtime 4,
 based on Debian 12 (released in mid 2023).
-It was superseded by the Debian-13-based [steamrt4][],
+It was superseded by the Debian-13-based [umurt4][],
 and we do not plan to release a Debian-12-based runtime.
 
 <a name="spy"></a>
-spy was an earlier attempt at Steam Runtime 2,
+spy was an earlier attempt at Umu Runtime 2,
 based on Ubuntu 18.04.
 It was superseded by the Debian-10-based [soldier][] runtime.
 
@@ -273,8 +273,8 @@ runtime's libraries sidesteps both these problems.
 
 ## Reporting issues
 
-Bugs and issues in the Steam Runtime should be reported to the
-[steam-runtime project on Github][Steam Runtime issues].
+Bugs and issues in the Umu Runtime should be reported to the
+[steam-runtime project on Github][Umu Runtime issues].
 
 ## Acknowledgements
 
@@ -301,7 +301,7 @@ contributed to the Linux kernel.
 [Maelstrom]: https://store.steampowered.com/app/4239950/Maelstrom/
 [Retroarch]: https://www.retroarch.com/
 [SLR for game developers]: slr-for-game-developers.md
-[Steam Runtime issues]: https://github.com/ValveSoftware/steam-runtime/issues
+[Umu Runtime issues]: https://github.com/ValveSoftware/steam-runtime/issues
 [Ubuntu]: https://ubuntu.com/
 [bubblewrap]: https://github.com/containers/bubblewrap
 [ldlp]: ld-library-path-runtime.md
@@ -310,6 +310,6 @@ contributed to the Linux kernel.
 [sniper README]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/sniper/README.md
 [sniper SDK]: https://gitlab.steamos.cloud/steamrt/sniper/sdk/-/blob/steamrt/sniper/README.md
 [soldier README]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/soldier/README.md
-[steamrt3c README]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt3c/README.md
-[steamrt4 README]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt4/README.md
-[steamrt4 SDK]: https://gitlab.steamos.cloud/steamrt/steamrt4/sdk/-/blob/steamrt/steamrt4/README.md
+[umurt3c README]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt3c/README.md
+[umurt4 README]: https://gitlab.steamos.cloud/steamrt/steamrt/-/blob/steamrt/steamrt4/README.md
+[umurt4 SDK]: https://gitlab.steamos.cloud/steamrt/steamrt4/sdk/-/blob/steamrt/steamrt4/README.md

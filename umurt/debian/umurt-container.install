@@ -1,0 +1,3 @@
+usr/lib/umurt/hooks/platform-minimize.d
+usr/lib/umurt/hooks/platform-pre-apt.d
+usr/lib/umurt/hooks/runtime.d

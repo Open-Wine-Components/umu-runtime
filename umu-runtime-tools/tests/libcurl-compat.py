@@ -81,7 +81,7 @@ class TestLibcurlCompat(BaseTest):
             )
             self.compat_setup = os.path.join(
                 self.top_builddir, 'libcurl-compat',
-                'steam-runtime-libcurl-compat-setup',
+                'umu-runtime-libcurl-compat-setup',
             )
         elif 'STEAM_RUNTIME' in os.environ:
             if platform.machine() != 'x86_64':
@@ -92,7 +92,7 @@ class TestLibcurlCompat(BaseTest):
             )
             self.test_fixtures_srcdir = self.test_fixtures_builddir
             self.libcurl_compat_srcdir = self.test_fixtures_builddir
-            self.compat_setup = 'steam-runtime-libcurl-compat-setup'
+            self.compat_setup = 'umu-runtime-libcurl-compat-setup'
             self.architectures = KNOWN_ARCHITECTURES
 
             if 'SYSTEM_LD_LIBRARY_PATH' in os.environ:
@@ -100,7 +100,7 @@ class TestLibcurlCompat(BaseTest):
                     os.environ['SYSTEM_LD_LIBRARY_PATH']
                 )
         else:
-            self.skipTest('Not running in the Steam Runtime')
+            self.skipTest('Not running in the Umu Runtime')
 
         libc = ctypes.CDLL('libc.so.6')
         libc.gnu_get_libc_version.restype = ctypes.c_char_p
@@ -127,14 +127,14 @@ class TestLibcurlCompat(BaseTest):
             os.makedirs(
                 os.path.join(
                     self.tmpdir.name, 'steam-runtime',
-                    'usr', 'lib', 'steamrt', 'expectations', multiarch_tuple,
+                    'usr', 'lib', 'umurt', 'expectations', multiarch_tuple,
                 ),
                 exist_ok=True,
             )
             os.makedirs(
                 os.path.join(
                     self.tmpdir.name, 'steam-runtime',
-                    'usr', 'lib', 'steamrt', 'libcurl-compat', 'expectations',
+                    'usr', 'lib', 'umurt', 'libcurl-compat', 'expectations',
                     multiarch_tuple,
                 ),
                 exist_ok=True,
@@ -152,7 +152,7 @@ class TestLibcurlCompat(BaseTest):
             )
             dest = os.path.join(
                 self.tmpdir.name, 'steam-runtime',
-                'usr', 'lib', 'steamrt', 'libcurl-compat', 'expectations',
+                'usr', 'lib', 'umurt', 'libcurl-compat', 'expectations',
                 multiarch_tuple, 'libc6.symbols',
             )
             shutil.copy2(src, dest)
@@ -166,13 +166,13 @@ class TestLibcurlCompat(BaseTest):
 
                     src = os.path.join(
                         self.test_fixtures_builddir, version,
-                        '{}-steamrt-print-libcurl{}{}-version'.format(
+                        '{}-umurt-print-libcurl{}{}-version'.format(
                             multiarch_tuple, version_or_empty, suffix,
                         ),
                     )
                     dest = os.path.join(
                         self.tmpdir.name,
-                        '{}-steamrt-print-libcurl{}{}-version'.format(
+                        '{}-umurt-print-libcurl{}{}-version'.format(
                             multiarch_tuple, version_or_empty, suffix,
                         ),
                     )
@@ -220,12 +220,12 @@ class TestLibcurlCompat(BaseTest):
                 shutil.copy2(
                     os.path.join(
                         real_lib_dir,
-                        'libsteam-runtime-shim-libcurl{}.so.4'.format(suffix),
+                        'libumu-runtime-shim-libcurl{}.so.4'.format(suffix),
                     ),
                     os.path.join(
                         self.tmpdir.name, 'steam-runtime',
                         'usr', 'lib', multiarch_tuple,
-                        'libsteam-runtime-shim-libcurl{}.so.4'.format(suffix),
+                        'libumu-runtime-shim-libcurl{}.so.4'.format(suffix),
                     )
                 )
 
@@ -268,7 +268,7 @@ class TestLibcurlCompat(BaseTest):
 
                     # The "official" SONAME is libcurl(,-gnutls).so.4,
                     # but it's also symlinked as libcurl(,-gnutls).so.3
-                    # and libsteam-runtime-our-libcurl(,-gnutls).so.4
+                    # and libumu-runtime-our-libcurl(,-gnutls).so.4
                     shutil.copy2(src, dest)
                     os.symlink(
                         'libcurl{}.so.4'.format(suffix),
@@ -283,7 +283,7 @@ class TestLibcurlCompat(BaseTest):
                         os.path.join(
                             self.tmpdir.name, 'steam-runtime',
                             'usr', 'lib', multiarch_tuple,
-                            'libsteam-runtime-our-libcurl{}.so.4'.format(
+                            'libumu-runtime-our-libcurl{}.so.4'.format(
                                 suffix,
                             ),
                         )
@@ -295,7 +295,7 @@ class TestLibcurlCompat(BaseTest):
                 )
                 dest = os.path.join(
                     self.tmpdir.name, 'steam-runtime',
-                    'usr', 'lib', 'steamrt', 'expectations',
+                    'usr', 'lib', 'umurt', 'expectations',
                     multiarch_tuple,
                     'libcurl3{}.symbols'.format(suffix),
                 )
@@ -307,7 +307,7 @@ class TestLibcurlCompat(BaseTest):
                 )
                 dest = os.path.join(
                     self.tmpdir.name, 'steam-runtime',
-                    'usr', 'lib', 'steamrt', 'libcurl-compat', 'expectations',
+                    'usr', 'lib', 'umurt', 'libcurl-compat', 'expectations',
                     multiarch_tuple, 'libcurl4{}.symbols'.format(suffix),
                 )
                 shutil.copy2(src, dest)
@@ -380,10 +380,10 @@ class TestLibcurlCompat(BaseTest):
         runtime_optional: bool = False,
     ) -> None:
         '''
-        Run steam-runtime-libcurl-compat-setup to set up pinned libraries.
+        Run umu-runtime-libcurl-compat-setup to set up pinned libraries.
         In real life this would be run by setup.sh, normally from outside
         the LD_LIBRARY_PATH runtime, but here we use SYSTEM_LD_LIBRARY_PATH
-        to ensure that the Steam Runtime's LD_LIBRARY_PATH gets overridden.
+        to ensure that the Umu Runtime's LD_LIBRARY_PATH gets overridden.
         '''
         argv = [self.compat_setup]
 
@@ -452,7 +452,7 @@ class TestLibcurlCompat(BaseTest):
                 'env', 'LD_LIBRARY_PATH={}'.format(':'.join(paths)),
                 os.path.join(
                     self.tmpdir.name,
-                    '{}-steamrt-print-libcurl{}{}-version'.format(
+                    '{}-umurt-print-libcurl{}{}-version'.format(
                         arch.multiarch_tuple,
                         version,
                         suffix,
@@ -474,7 +474,7 @@ class TestLibcurlCompat(BaseTest):
         This implicitly asserts that the libcurl user succeeds.
         '''
         if not self.original_ld_library_path:
-            self.skipTest('This test must be run in the Steam Runtime')
+            self.skipTest('This test must be run in the Umu Runtime')
 
         return run_subprocess(
             [
@@ -483,7 +483,7 @@ class TestLibcurlCompat(BaseTest):
                 ),
                 os.path.join(
                     self.tmpdir.name,
-                    '{}-steamrt-print-libcurl{}{}-version'.format(
+                    '{}-umurt-print-libcurl{}{}-version'.format(
                         arch.multiarch_tuple,
                         version,
                         suffix,
@@ -556,7 +556,7 @@ class TestLibcurlCompat(BaseTest):
                         os.readlink(path),
                         (
                             '../usr/lib/{}/'
-                            'libsteam-runtime-shim-libcurl{}.so.4'
+                            'libumu-runtime-shim-libcurl{}.so.4'
                         ).format(
                             arch.multiarch_tuple,
                             suffix,
@@ -577,7 +577,7 @@ class TestLibcurlCompat(BaseTest):
                         os.path.join(
                             self.tmpdir.name, 'steam-runtime',
                             '{}_{}'.format(subdir_prefix, arch.word_size),
-                            'libsteam-runtime-system-libcurl{}.so.4'.format(
+                            'libumu-runtime-system-libcurl{}.so.4'.format(
                                 suffix,
                             ),
                         ),
@@ -632,7 +632,7 @@ class TestLibcurlCompat(BaseTest):
             for suffix in self.suffixes:
                 helper = os.path.join(
                     self.tmpdir.name,
-                    '{}-steamrt-print-libcurl{}-version'.format(
+                    '{}-umurt-print-libcurl{}-version'.format(
                         multiarch_tuple, suffix,
                     ),
                 )
@@ -689,7 +689,7 @@ class TestLibcurlCompat(BaseTest):
             for suffix in self.suffixes:
                 helper = os.path.join(
                     self.tmpdir.name,
-                    '{}-steamrt-print-libcurl{}-version'.format(
+                    '{}-umurt-print-libcurl{}-version'.format(
                         multiarch_tuple, suffix,
                     ),
                 )
@@ -707,7 +707,7 @@ class TestLibcurlCompat(BaseTest):
                 else:
                     print('# {} not found'.format(helper), file=sys.stderr)
 
-        # Don't assert that we can run steamrt-print-libcurl4-version:
+        # Don't assert that we can run umurt-print-libcurl4-version:
         # we expect that to fail in this case, because we do not have
         # anything with the CURL_OPENSSL_4 ABI in our runtime
 
@@ -737,7 +737,7 @@ class TestLibcurlCompat(BaseTest):
                 # because it claims to be compatible with both ABIs
                 helper = os.path.join(
                     self.tmpdir.name,
-                    '{}-steamrt-print-libcurl{}-version'.format(
+                    '{}-umurt-print-libcurl{}-version'.format(
                         multiarch_tuple, suffix,
                     ),
                 )
@@ -820,16 +820,16 @@ class TestLibcurlCompat(BaseTest):
     def test_real_system_libcurl(self) -> None:
         if 'SRT_TEST_UNINSTALLED' in os.environ:
             self.skipTest(
-                'This test must be run in the Steam Runtime, not uninstalled'
+                'This test must be run in the Umu Runtime, not uninstalled'
             )
 
         if 'STEAM_RUNTIME' not in os.environ:
             self.skipTest(
-                'This test must be run in the Steam Runtime'
+                'This test must be run in the Umu Runtime'
             )
 
         if not self.original_ld_library_path:
-            self.skipTest('This test must be run in the Steam Runtime')
+            self.skipTest('This test must be run in the Umu Runtime')
 
         for arch in self.architectures.values():
             for suffix in self.suffixes:
@@ -837,7 +837,7 @@ class TestLibcurlCompat(BaseTest):
                     [
                         os.path.join(
                             self.tmpdir.name,
-                            '{}-steamrt-print-libcurl4{}-version'.format(
+                            '{}-umurt-print-libcurl4{}-version'.format(
                                 arch.multiarch_tuple,
                                 suffix,
                             ),
@@ -859,7 +859,7 @@ class TestLibcurlCompat(BaseTest):
                     )
                     os_version = completed.stdout
 
-                    if 'STEAM_RUNTIME_USE_LIBCURL_SHIM' in os.environ:
+                    if 'UMU_RUNTIME_USE_LIBCURL_SHIM' in os.environ:
                         completed = self.run_print_version_in_real_runtime(
                             arch=arch, suffix=suffix, version='4',
                         )
@@ -874,7 +874,7 @@ class TestLibcurlCompat(BaseTest):
                         print(
                             ('# Assuming we are intentionally not using '
                              'the libcurl shim? Set '
-                             'STEAM_RUNTIME_USE_LIBCURL_SHIM if we are'),
+                             'UMU_RUNTIME_USE_LIBCURL_SHIM if we are'),
                             file=sys.stderr,
                         )
                 else:

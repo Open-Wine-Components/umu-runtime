@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include "steam-runtime-tools/libc-utils-internal.h"
+#include "umu-runtime-tools/libc-utils-internal.h"
 
-#include "steam-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
 #include "test-utils.h"
 
 typedef struct

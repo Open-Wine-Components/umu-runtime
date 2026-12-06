@@ -24,7 +24,7 @@
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 """
-Convenience script to build and test steam-runtime-tools and pressure-vessel
+Convenience script to build and test umu-runtime-tools and pressure-vessel
 using multiple platforms.
 
 Build directory layout:
@@ -38,9 +38,9 @@ _build/
     scout-i386/                 Build for scout, i386
     soldier-amd64/              Build for soldier, x86_64, with pressure-vessel
     sniper-amd64/               Build for sniper, x86_64, with pressure-vessel
-    steamrt3c-amd64/            Build for steamrt3c, x86_64, with PV
-    steamrt3c-arm64/            Build for steamrt3c, arm64, with PV
-    steamrt3c-i386/             Build for steamrt3c, i386
+    umurt3c-amd64/            Build for umurt3c, x86_64, with PV
+    umurt3c-arm64/            Build for umurt3c, arm64, with PV
+    umurt3c-i386/             Build for umurt3c, i386
 
     # Non-Meson-managed
     cache/                      Download cache for populate-depot.py
@@ -51,11 +51,11 @@ _build/
         soldier/files/          soldier /usr for builds
         soldier_sysroot/        soldier sysroot for builds
     host-artifacts/             Additional test logs
-    pv-steamrt3c-*/             Staging dir. for relocatable steamrt3c builds
+    pv-umurt3c-*/             Staging dir. for relocatable umurt3c builds
     scout-DESTDIR/              Staging directory for scout builds
     scout-layered/              Staging directory for scout-on-soldier
     scout-relocatable/          Staging directory for relocatable scout builds
-    steamrt3c-DESTDIR-*/        Staging directory for steamrt3c builds
+    umurt3c-DESTDIR-*/        Staging directory for umurt3c builds
 
     # Special-purpose meson/ninja build directories
     # (not built by default)
@@ -93,7 +93,7 @@ ARCH_TO_GNU_TYPE = ARCH_TO_TUPLE.copy()
 # ... except on i386 (and 32-bit ARM, but we don't support that)
 ARCH_TO_GNU_TYPE['i386'] = 'i686-linux-gnu'
 SYSROOT_TAR = (
-    'com.valvesoftware.SteamRuntime.Sdk-amd64,i386-{}-sysroot.tar.gz'
+    'com.owc.UmuRuntime.Sdk-amd64,i386-{}-sysroot.tar.gz'
 )
 
 
@@ -208,15 +208,15 @@ class Environment:
 
         self.suites: Dict[str, SuiteDetails] = {}
 
-        for suite in ('scout', 'soldier', 'sniper', 'steamrt3c'):
+        for suite in ('scout', 'soldier', 'sniper', 'umurt3c'):
             cross_oci: Dict[str, str] = {}
             registry = 'registry.gitlab.steamos.cloud'
 
-            if suite == 'steamrt3c':
+            if suite == 'umurt3c':
                 archs = ['amd64', 'arm64', 'i386']
                 cross_oci = dict(
                     arm64=(
-                        f'{registry}/steamrt/{suite}/sdk/arm64-on-amd64:beta'
+                        f'{registry}/umurt/{suite}/sdk/arm64-on-amd64:beta'
                     ),
                 )
             elif suite == 'scout':
@@ -226,14 +226,14 @@ class Environment:
 
             self.suites[suite] = SuiteDetails(
                 suite,
-                oci=f'{registry}/steamrt/{suite}/sdk:beta',
+                oci=f'{registry}/umurt/{suite}/sdk:beta',
                 archs=archs,
                 cross_oci=cross_oci,
                 tests_need_platform=(suite in ('scout', 'soldier')),
                 tests_need_sysroot=(suite in ('scout', 'soldier')),
             )
 
-        for suite in ('steamrt4', 'steamrt5'):
+        for suite in ('umurt4', 'umurt5'):
             # Known about, but not built
             self.suites[suite] = SuiteDetails(suite)
 
@@ -272,7 +272,7 @@ class Environment:
                 ):
                     continue
 
-                if suite in ('scout', 'steamrt3c'):
+                if suite in ('scout', 'umurt3c'):
                     version = 'latest-steam-client-public-beta'
                 else:
                     version = 'latest-container-runtime-public-beta'
@@ -678,7 +678,7 @@ class Environment:
 
     def install(self, args: List[str]) -> None:
         if self.oci_run_argv:
-            suite = 'steamrt3c'
+            suite = 'umurt3c'
 
             for comma_archs in ('amd64,i386', 'arm64', 'arm64,amd64,i386'):
                 archs = comma_archs.split(',')
@@ -746,7 +746,7 @@ class Environment:
                 ]
 
                 if not can_run:
-                    # The steamrt3c SDK doesn't currently contain qemu-user,
+                    # The umurt3c SDK doesn't currently contain qemu-user,
                     # which we need to be able to run
                     # aarch64-linux-gnu-capsule-capture-libs and collect
                     # arm64 dependencies, and installing it could take a while.
@@ -832,21 +832,21 @@ class Environment:
         print('To upload to a test machine:')
         print(
             'rsync -avzP --delete {}/ '
-            'machine:tmp/steam-runtime-tools-tests/'.format(
+            'machine:tmp/umu-runtime-tools-tests/'.format(
                 self.builddir_parent
                 / 'scout-DESTDIR/usr/libexec/installed-tests'
-                / 'steam-runtime-tools-0'
+                / 'umu-runtime-tools-0'
             )
         )
         print(
             'rsync -avzP --delete {}/ '
             'machine:.../steamapps/common/'
-            'SteamLinuxRuntime_soldier/pressure-vessel/'.format(pv)
+            'UmuLinuxRuntime_soldier/pressure-vessel/'.format(pv)
         )
         print(
             'rsync -avzP --delete '
-            '{}/scout-layered/SteamLinuxRuntime/ '
-            'machine:.../steamapps/common/SteamLinuxRuntime/'.format(
+            '{}/scout-layered/UmuLinuxRuntime/ '
+            'machine:.../steamapps/common/UmuLinuxRuntime/'.format(
                 self.builddir_parent,
             )
         )

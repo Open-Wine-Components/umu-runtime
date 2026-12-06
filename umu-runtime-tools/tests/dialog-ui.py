@@ -51,7 +51,7 @@ class TestDialogUi(BaseTest):
                 os.path.join(
                     self.top_builddir,
                     'bin',
-                    'steam-runtime-dialog-ui',
+                    'umu-runtime-dialog-ui',
                 ),
             ]
         else:

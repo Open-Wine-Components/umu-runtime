@@ -149,7 +149,7 @@ for pkg in \
     speex \
     speexdsp \
     sqlite3 \
-    steam-runtime-tools-0 \
+    umu-runtime-tools-0 \
     tbb \
     uuid \
     wayland-client \

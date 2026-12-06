@@ -89,7 +89,7 @@ class TestLogger(BaseTest):
                 os.path.join(
                     self.top_builddir,
                     'bin',
-                    'steam-runtime-supervisor'
+                    'umu-runtime-supervisor'
                 ),
             ]
         else:

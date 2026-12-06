@@ -29,8 +29,8 @@
 #include <glib.h>
 #include <json-glib/json-glib.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #ifdef MOCK_CHECK_LOCALE
 typedef enum
@@ -212,7 +212,7 @@ main (int argc,
        * inspired by `ostree --version` and `docker version` */
       g_print (
           "%s:\n"
-          " Package: steam-runtime-tools\n"
+          " Package: umu-runtime-tools\n"
           " Version: %s\n",
           argv[0], VERSION);
       ret = 0;

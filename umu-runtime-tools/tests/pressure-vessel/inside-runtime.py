@@ -22,7 +22,7 @@ from testutils import (
 )
 
 """
-Test script intended to be run inside a SteamRT container
+Test script intended to be run inside a UmuRT container
 to assert that everything is as it should be.
 """
 
@@ -166,12 +166,12 @@ class TestInsideRuntime(BaseTest):
 
             if self.runtime_is_scout:
                 self.assertEqual(data.get('VERSION_ID'), '1')
-                self.assertEqual(data.get('ID'), 'steamrt')
+                self.assertEqual(data.get('ID'), 'umurt')
                 self.assertEqual(data.get('ID_LIKE'), 'ubuntu')
 
             elif self.runtime_is_soldier:
                 self.assertEqual(data.get('VERSION_ID'), '2')
-                self.assertEqual(data.get('ID'), 'steamrt')
+                self.assertEqual(data.get('ID'), 'umurt')
                 self.assertEqual(data.get('ID_LIKE'), 'debian')
 
             self.assertIsNotNone(data.get('BUILD_ID'))
@@ -459,9 +459,9 @@ class TestInsideRuntime(BaseTest):
     def test_srsi(self) -> None:
         overrides = Path('/overrides').resolve()
 
-        if 'HOST_STEAM_RUNTIME_SYSTEM_INFO_JSON' in os.environ:
+        if 'HOST_UMU_RUNTIME_SYSTEM_INFO_JSON' in os.environ:
             with open(
-                os.environ['HOST_STEAM_RUNTIME_SYSTEM_INFO_JSON'],
+                os.environ['HOST_UMU_RUNTIME_SYSTEM_INFO_JSON'],
                 'r',
             ) as reader:
                 host_parsed = json.load(reader)
@@ -469,7 +469,7 @@ class TestInsideRuntime(BaseTest):
             host_parsed = {}
 
         with (self.artifacts / 'srsi.json').open('w') as writer:
-            logger.info('steam-runtime-system-info --verbose...')
+            logger.info('umu-runtime-system-info --verbose...')
             completed = subprocess.run(
                 # We specifically want the container's version, not
                 # any other version that might have crept into PATH.
@@ -583,7 +583,7 @@ class TestInsideRuntime(BaseTest):
             diagnostic=parsed.get('os-release'),
         ):
             self.assertIn('os-release', parsed)
-            self.assertEqual('steamrt', parsed['os-release']['id'])
+            self.assertEqual('umurt', parsed['os-release']['id'])
             self.assertNotIn(
                 parsed['os-release']['id'],
                 parsed['os-release'].get('id_like', [])
@@ -774,7 +774,7 @@ class TestInsideRuntime(BaseTest):
                 ):
                     # These are from glibc, which is depended on by Mesa, and
                     # is at least as new as scout's version in every supported
-                    # version of the Steam Runtime.
+                    # version of the Umu Runtime.
                     self.assertEqual(
                         arch_info['library-details'][soname]['path'],
                         '{}/lib/{}/{}'.format(overrides, multiarch, soname),

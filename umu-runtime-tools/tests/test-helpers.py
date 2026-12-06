@@ -113,7 +113,7 @@ class TestHelpers(BaseTest):
             stderr=STDERR_FILENO,
         )
         stdout, _ = proc.communicate()
-        self.assertIn(b'\n Package: steam-runtime-tools\n', stdout)
+        self.assertIn(b'\n Package: umu-runtime-tools\n', stdout)
         self.assertIn(b'\n Version:', stdout)
         self.assertEqual(proc.returncode, 0)
 

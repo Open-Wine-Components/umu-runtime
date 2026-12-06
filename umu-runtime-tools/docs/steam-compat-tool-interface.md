@@ -57,7 +57,7 @@ Each compatibility tool can have these fields:
     so it sets this field to `linux`.
 
 For the compatibility tools provided by Steam itself, such as
-Steam Linux Runtime and Proton, the equivalent of this information is
+Umu Linux Runtime and Proton, the equivalent of this information is
 downloaded out-of-band and stored in `~/.steam/root/appcache/appinfo.vdf`,
 so the depot downloaded into the Steam library will not contain this file.
 Details of these built-in compatibility tools
@@ -106,9 +106,9 @@ is a [VDF][] text file with one top-level entry, `manifest`.
     * `container-runtime`:
 
         Any self-contained Steam container runtime environment such as
-        "[Steam Linux Runtime 2.0 (soldier)][soldier]" (app ID 1391110),
-        "[Steam Linux Runtime 3.0 (sniper)][sniper]" (app ID 1628350) or
-        "[Steam Linux Runtime 4.0][steamrt4]" (app ID 4183110),
+        "[Umu Linux Runtime 2.0 (soldier)][soldier]" (app ID 1391110),
+        "[Umu Linux Runtime 3.0 (sniper)][sniper]" (app ID 1628350) or
+        "[Umu Linux Runtime 4.0][umurt4]" (app ID 4183110),
         or their arm64 equivalents.
 
     * `proton`:
@@ -118,10 +118,10 @@ is a [VDF][] text file with one top-level entry, `manifest`.
     * `scout-in-container`:
 
         The container runtime environment that sets up the
-        Steam Runtime 1 'scout'
+        Umu Runtime 1 'scout'
         [`LD_LIBRARY_PATH` runtime][ldlp]
         as a layer over a `container-runtime`
-        (see [Steam Linux Runtime 1.0 (scout)][scout-on-soldier])
+        (see [Umu Linux Runtime 1.0 (scout)][scout-on-soldier])
 
 * `filter_exclusive_priority`:
 
@@ -132,13 +132,13 @@ is a [VDF][] text file with one top-level entry, `manifest`.
     running games, only the one that has the highest priority in the group
     is offered.
     Larger positive numbers are interpreted as higher-priority.
-    This allows Steam to offer only "Steam Linux Runtime 1.0 (scout)"
-    and "Legacy Steam Runtime" as valid choices
+    This allows Steam to offer only "Umu Linux Runtime 1.0 (scout)"
+    and "Legacy Umu Runtime" as valid choices
     for historical native Linux games (which require/assume the scout ABI),
     while keeping later SLR branches available internally.
     Games' metadata can override this field to select a different
     compatibility tool as higher-priority: for example, when configuring
-    a game that requires "Steam Linux Runtime 3.0 (sniper)", the priority
+    a game that requires "Umu Linux Runtime 3.0 (sniper)", the priority
     for SLR 3.0 is raised higher than SLR 1.0 so that it will take
     precedence, resulting in SLR 3.0 being offered in the Steam UI and
     SLR 1.0 being hidden.
@@ -149,21 +149,21 @@ is a [VDF][] text file with one top-level entry, `manifest`.
     compatibility tool, specified by its numeric Steam app ID.
 
     For example,
-    Proton 5.13 needs to be wrapped by "Steam Linux Runtime 2.0 (soldier)",
+    Proton 5.13 needs to be wrapped by "Umu Linux Runtime 2.0 (soldier)",
     so it sets this field to `1391110`.
 
     Some very old compatibility tools,
     such as Proton 5.0 or older,
     expect to be run in an environment compatible with the
-    Steam Runtime 1 'scout' [`LD_LIBRARY_PATH` runtime][ldlp].
+    Umu Runtime 1 'scout' [`LD_LIBRARY_PATH` runtime][ldlp].
     These compatibility tools can set this field to `4690330`,
-    the app-ID of the [Legacy Steam Runtime][].
+    the app-ID of the [Legacy Umu Runtime][].
 
 * `unlisted`:
 
     If `1`, this compatibility tool will not be shown to users as an option for
     running games. For example, until Steam is able to distinguish between
-    Steam Runtime 1 'scout' and Steam Runtime 2 'soldier' as distinct
+    Umu Runtime 1 'scout' and Umu Runtime 2 'soldier' as distinct
     platforms, it is not useful to run ordinary Steam games under 'soldier',
     due to it being incompatible with 'scout'.
 
@@ -178,9 +178,9 @@ is a [VDF][] text file with one top-level entry, `manifest`.
     instead of proceeding directly to `SIGKILL`, to give it a chance
     to do graceful cleanup.
 
-## The legacy `LD_LIBRARY_PATH` Steam Runtime
+## The legacy `LD_LIBRARY_PATH` Umu Runtime
 
-Games can be configured to run under the `Legacy Steam Runtime`
+Games can be configured to run under the `Legacy Umu Runtime`
 compatibility tool,
 app-ID 4690330.
 This tool provides the [scout `LD_LIBRARY_PATH` runtime][ldlp].
@@ -190,7 +190,7 @@ games with no special configuration would be run under the `LD_LIBRARY_PATH`
 runtime without going through any particular compatibility tool layers,
 but this is no longer done:
 older native Linux games are now run under
-[Steam Linux Runtime 1.0 (scout)][scout-on-soldier] by default.
+[Umu Linux Runtime 1.0 (scout)][scout-on-soldier] by default.
 
 ## Command-line
 
@@ -222,7 +222,7 @@ look something like this:
 (In reality it would all be one line, rather than having escaped newlines
 as shown here.)
 
-In the 64-bit/steamrt3c branch of the Steam Client
+In the 64-bit/umurt3c branch of the Steam Client
 (default for the Steam Client public beta since October 2026),
 the launch command-line is run in an environment that resembles
 the host system,
@@ -238,7 +238,7 @@ the host operating system environment
 
 If a compatibility tool requires the
 [scout `LD_LIBRARY_PATH` runtime][ldlp] environment,
-it should now declare a dependency on the [Legacy Steam Runtime][],
+it should now declare a dependency on the [Legacy Umu Runtime][],
 app-ID `4690330`.
 
 For Steam games in the 32-bit/scout branch of the Steam Client,
@@ -250,7 +250,7 @@ environment to get back to something more closely resembling the host
 operating system environment: one convenient way to do this is to run a
 command wrapped with
 `"$STEAM_RUNTIME/scripts/switch-runtime.sh" --runtime="" --`.
-See the `undo_steamrt` function in that script for more details of what
+See the `undo_umurt` function in that script for more details of what
 that means in practice.
 
 ## Launch options
@@ -285,23 +285,23 @@ Please note that not all invocations of compatibility tools take the
 user-specified launch options into account: they are used when running
 the actual game, but they are not used for install scripts.
 
-In the experimental 64-bit/steamrt3c branch of the Steam Client,
+In the experimental 64-bit/umurt3c branch of the Steam Client,
 or when launching a non-Steam game shortcut,
 the launch options are run in an environment that resembles
 the host system.
-A directory containing basic Steam Runtime executables is prepended
+A directory containing basic Umu Runtime executables is prepended
 to the `PATH`:
 in particular,
 this ensures that it is valid to set the Launch Options to
-[`steam-runtime-launch-options -- %command%`][steam-runtime-launch-options].
+[`umu-runtime-launch-options -- %command%`][umu-runtime-launch-options].
 
 For Steam games in the 32-bit/scout branch of the Steam Client,
 because the launch options are part of the command-line,
 for historical reasons they are run in the
 [scout `LD_LIBRARY_PATH` runtime][ldlp] environment.
 Again,
-this means that they can find Steam Runtime executables such as
-[**steam-runtime-launch-options**(1)][steam-runtime-launch-options]
+this means that they can find Umu Runtime executables such as
+[**umu-runtime-launch-options**(1)][umu-runtime-launch-options]
 via `PATH` search.
 
 ## Environment
@@ -310,7 +310,7 @@ Some environment variables are set by Steam, including:
 
 * `LD_LIBRARY_PATH`:
 
-    Used to load Steam Runtime libraries.
+    Used to load Umu Runtime libraries.
 
     In the legacy [scout `LD_LIBRARY_PATH` runtime][ldlp], this variable
     is particularly important.
@@ -321,16 +321,16 @@ Some environment variables are set by Steam, including:
 
 * `PATH`:
 
-    In the experimental 64-bit/steamrt3c branch of the Steam Client,
-    a directory containing basic Steam Runtime executables is
+    In the experimental 64-bit/umurt3c branch of the Steam Client,
+    a directory containing basic Umu Runtime executables is
     prepended to the `PATH`.
     These executables may be assumed to be present:
 
     * [**srt-logger**(1)][srt-logger]
-    * [**steam-runtime-launch-client**(1)][steam-runtime-launch-client]
-    * [**steam-runtime-launch-options**(1)][steam-runtime-launch-options]
-    * [**steam-runtime-steam-remote**(1)][steam-runtime-steam-remote]
-    * [**steam-runtime-supervisor**(1)][steam-runtime-supervisor]
+    * [**umu-runtime-launch-client**(1)][umu-runtime-launch-client]
+    * [**umu-runtime-launch-options**(1)][umu-runtime-launch-options]
+    * [**umu-runtime-steam-remote**(1)][umu-runtime-steam-remote]
+    * [**umu-runtime-supervisor**(1)][umu-runtime-supervisor]
 
     Other executables may be added in future Steam releases.
 
@@ -369,7 +369,7 @@ Some environment variables are set by Steam, including:
 
     Absolute or relative path (an absolute path is recommended)
     to a file in the format described by
-    [**steam-runtime-emulator.json**(5)][steam-runtime-emulator.json(5)].
+    [**umu-runtime-emulator.json**(5)][umu-runtime-emulator.json(5)].
     This should be set by Steam when using CPU emulation
     (for example running x86\_64 or i386 games on aarch64)
     in conjunction with a [container runtime][],
@@ -390,7 +390,7 @@ Some environment variables are set by Steam, including:
 
     * `runtime-sdl2`: Use the [`$SDL_DYNAMIC_API` mechanism][SDL_DYNAMIC_API]
         to load the version of SDL 2 included in
-        Steam Linux Runtime 2 (soldier) or later,
+        Umu Linux Runtime 2 (soldier) or later,
         in preference to a bundled or statically linked SDL 2 that might be
         included in the game itself.
         For example, this can be used to ensure that older Source-engine
@@ -411,7 +411,7 @@ Some environment variables are set by Steam, including:
         for backward compatibility with older games that might rely on this
         behaviour (which was originally a bug in `run.sh`).
         This is currently only supported by scout-compatible environments,
-        and not by Steam Runtime 2 'soldier' or later.
+        and not by Umu Runtime 2 'soldier' or later.
 
     * `search-cwd-first`: Same as **search-cwd**,
         but the `${STEAM_COMPAT_INSTALL_PATH}` is prepended to the
@@ -423,7 +423,7 @@ Some environment variables are set by Steam, including:
 * `STEAM_COMPAT_GRAPHICS_PROVIDER`:
 
     Absolute path to a file in the format described by
-    [**steam-runtime-graphics-provider.json**(5)][steam-runtime-graphics-provider.json(5)].
+    [**umu-runtime-graphics-provider.json**(5)][umu-runtime-graphics-provider.json(5)].
 
     The graphics stack provider described in this file will be used
     for each architecture listed in its `architectures` field.
@@ -474,7 +474,7 @@ Some environment variables are set by Steam, including:
     passed to Steam itself.
 
     For compatibility tools that provide a Linux environment, such as
-    "[Steam Linux Runtime 2.0 (soldier)][soldier]", the debugging commands
+    "[Umu Linux Runtime 2.0 (soldier)][soldier]", the debugging commands
     should receive an execution environment that is equivalent to the
     execution environment of the game itself.
     For compatibility tools that provide a non-Linux environment,
@@ -547,7 +547,7 @@ Some environment variables are set by Steam, including:
     even if sdl2-compat is the default.
     This will only work if the container runtime actually contains a copy of
     "classic" SDL2,
-    and only with newer Steam Linux Runtime releases.
+    and only with newer Umu Linux Runtime releases.
     (For example, a game's Launch Options can be set to
     `STEAM_COMPAT_RUNTIME_SDL2=classic %command%`)
 
@@ -593,10 +593,10 @@ the environment variables are set as described for the "outermost" tool,
 which can change them if required before it invokes the "innermost" tool
 (although most should not be changed).
 
-For example, when using Proton with "Steam Linux Runtime 2.0 (soldier)", the
-"outer" compatibility tool "Steam Linux Runtime 2.0 (soldier)"
+For example, when using Proton with "Umu Linux Runtime 2.0 (soldier)", the
+"outer" compatibility tool "Umu Linux Runtime 2.0 (soldier)"
 was historically run with
-`LD_LIBRARY_PATH` set by the Steam Runtime to point to mixed host and
+`LD_LIBRARY_PATH` set by the Umu Runtime to point to mixed host and
 scout libraries. After setting up the container, it runs the "inner"
 compatibility tool (Proton) with an entirely new `LD_LIBRARY_PATH`
 pointing to mixed host and soldier libraries.
@@ -800,14 +800,14 @@ but with a large arbitrary integer replacing the Steam app ID.
 `STEAM_COMPAT_INSTALL_PATH` is not set.
 
 `LD_LIBRARY_PATH` is usually set to the empty string to "escape" from
-the Steam Runtime library stack for non-Steam games, although games
+the Umu Runtime library stack for non-Steam games, although games
 configured in Steam via development tools can be flagged to use the
-Steam Runtime library stack (this is done for games that are intended to
+Umu Runtime library stack (this is done for games that are intended to
 be released onto Steam as native Linux games).
 
 The current working directory defaults to the directory containing the
 main executable, but can be reconfigured through the shortcut's properties.
-Steam Linux Runtime (pressure-vessel) containers will not work as expected
+Umu Linux Runtime (pressure-vessel) containers will not work as expected
 unless this is set to the game's top-level directory.
 
 [Launch options](#launch-options) behave the same as for Steam games.
@@ -815,12 +815,12 @@ unless this is set to the game's top-level directory.
 <!-- References: -->
 
 [FEX]: https://github.com/FEX-Emu/FEX
-[Legacy Steam Runtime]: legacy-steam-runtime.md
+[Legacy Umu Runtime]: legacy-umu-runtime.md
 [PR_SET_CHILD_SUBREAPER]: https://manpages.debian.org/unstable/manpages-dev/PR_SET_CHILD_SUBREAPER.2const.en.html
 [SDL_DYNAMIC_API]: https://github.com/libsdl-org/SDL/blob/SDL2/docs/README-dynapi.md
 [SDL3_DYNAMIC_API]: https://github.com/libsdl-org/SDL/blob/main/docs/README-dynapi.md
 [Steamworks launch options]: https://partner.steamgames.com/doc/sdk/uploading
-[VDF]: https://developer.valvesoftware.com/wiki/KeyValues
+[VDF]: https://developer.github.com/Open-Wine-Components/wiki/KeyValues
 [app891390-info]: https://steamdb.info/app/891390/info/
 [container runtime]: container-runtime.md
 [install folder]: https://partner.steamgames.com/doc/store/application/depots
@@ -828,15 +828,15 @@ unless this is set to the game's top-level directory.
 [install scripts]: https://partner.steamgames.com/doc/sdk/installscripts
 [ldlp]: ld-library-path-runtime.md
 [multiarch tuples]: https://wiki.debian.org/Multiarch/Tuples
-[scout-on-soldier]: container-runtime.md#steam-linux-runtime-scout-on-soldier
+[scout-on-soldier]: container-runtime.md#umu-linux-runtime-scout-on-soldier
 [sdl2-compat]: https://github.com/libsdl-org/sdl2-compat/
 [sniper]: container-runtime.md#sniper
 [soldier]: container-runtime.md#soldier
 [srt-logger]: ../bin/logger.md
-[steamrt4]: container-runtime.md#steamrt4
-[steam-runtime-emulator.json(5)]: steam-runtime-emulator.json.5.md
-[steam-runtime-graphics-provider.json(5)]: steam-runtime-graphics-provider.json.5.md
-[steam-runtime-launch-client]: ../bin/launch-client.md
-[steam-runtime-launch-options]: ../bin/launch-options.md
-[steam-runtime-steam-remote]: ../bin/steam-remote.md
-[steam-runtime-supervisor]: ../bin/supervisor.md
+[umurt4]: container-runtime.md#umurt4
+[umu-runtime-emulator.json(5)]: umu-runtime-emulator.json.5.md
+[umu-runtime-graphics-provider.json(5)]: umu-runtime-graphics-provider.json.5.md
+[umu-runtime-launch-client]: ../bin/launch-client.md
+[umu-runtime-launch-options]: ../bin/launch-options.md
+[umu-runtime-steam-remote]: ../bin/steam-remote.md
+[umu-runtime-supervisor]: ../bin/supervisor.md

@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-launcher-service
+title: umu-runtime-launcher-service
 section: 1
 ...
 
@@ -10,11 +10,11 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-launcher-service - server to launch processes in a container
+umu-runtime-launcher-service - server to launch processes in a container
 
 # SYNOPSIS
 
-**steam-runtime-launcher-service**
+**umu-runtime-launcher-service**
 [**--alongside-steam**]
 [**--exec-fallback**]
 [**--exit-on-readable** *FD*]
@@ -29,15 +29,15 @@ steam-runtime-launcher-service - server to launch processes in a container
 
 # DESCRIPTION
 
-**steam-runtime-launcher-service** listens on an `AF_UNIX` socket or the
+**umu-runtime-launcher-service** listens on an `AF_UNIX` socket or the
 D-Bus session bus, and executes arbitrary commands as subprocesses.
 
 If a *COMMAND* is specified, it is run as an additional subprocess.
 It inherits standard input, standard output and standard error
-from **steam-runtime-launcher-service** itself.
+from **umu-runtime-launcher-service** itself.
 
 If the *COMMAND* exits, then the launcher will also exit (as though the
-*COMMAND* had been started via **steam-runtime-launch-client --terminate**),
+*COMMAND* had been started via **umu-runtime-launch-client --terminate**),
 unless prevented by **--no-stop-on-exit** or
 **SRT_LAUNCHER_SERVICE_STOP_ON_EXIT=0**.
 
@@ -57,7 +57,7 @@ ASCII control characters.
 An absolute path indicates a filesystem-based socket, which is
 associated with the filesystem and can be shared between filesystem
 namespaces by bind-mounting.
-The path must not exist before **steam-runtime-launcher-service** is run.
+The path must not exist before **umu-runtime-launcher-service** is run.
 `@` indicates an an abstract socket, which is associated with a
 network namespace, is shared between all containers that are in
 the same network namespace, and cannot be shared across network
@@ -95,7 +95,7 @@ and listen for commands there.
 This option may be used more than once.
 If it is, each of the names will be requested in the order given.
 If at least one name cannot be acquired or is subsequently lost,
-**steam-runtime-launcher-service** will behave according to the
+**umu-runtime-launcher-service** will behave according to the
 **--[no-]stop-on-exit** options.
 
 </dd>
@@ -106,15 +106,15 @@ If at least one name cannot be acquired or is subsequently lost,
 </dt><dd>
 
 Instead of this launcher service providing a way for processes outside
-the Steam Linux Runtime container to launch debugging commands inside
+the Umu Linux Runtime container to launch debugging commands inside
 the container, advertise it as a way for processes *inside* the container
 to launch commands *outside* the container, adjacent to the Steam client
 (but possibly inside a larger Flatpak or Snap container, if one was used
 to run the Steam client).
 This is mutually exclusive with **--inside-app**,
-and should not be used inside a Steam Linux Runtime container
+and should not be used inside a Umu Linux Runtime container
 (which would make it misleading).
-If this option is used, Steam Runtime environment variables will be
+If this option is used, Umu Runtime environment variables will be
 removed from the environment of child processes, to give them an
 execution environment that most closely resembles the one from which
 Steam was launched.
@@ -130,7 +130,7 @@ This option implies **--replace**, **--session** and
 
 If unable to set up the **--socket**, **--socket-directory**,
 **--bus-name** or **--session**, fall back to executing the
-*COMMAND* directly (replacing the **steam-runtime-launcher-service**
+*COMMAND* directly (replacing the **umu-runtime-launcher-service**
 process, similar to **env**(1)).
 This option is only allowed if a *COMMAND* is specified.
 It is useful if running the *COMMAND* is more important than the ability
@@ -168,7 +168,7 @@ If a *COMMAND* is specified, there is no default.
 </dt><dd>
 
 Advertise this launcher service as a way for processes outside a
-Steam Linux Runtime per-app (per-game) container to launch commands
+Umu Linux Runtime per-app (per-game) container to launch commands
 inside the container.
 This is mutually exclusive with **--alongside-steam**,
 and implies **--session**.
@@ -181,8 +181,8 @@ and implies **--session**.
 </dt><dd>
 
 When used with **--bus-name**, take over the bus name from
-another **steam-runtime-launcher-service** process if any.
-The other **steam-runtime-launcher-service** will either exit
+another **umu-runtime-launcher-service** process if any.
+The other **umu-runtime-launcher-service** will either exit
 or continue to run, depending on whether the **--[no-]stop-on-name-loss**
 options were used.
 This option is ignored if **--bus-name** is not used.
@@ -197,14 +197,14 @@ This option is ignored if **--bus-name** is not used.
 Equivalent to **--bus-name** *NAME*, but *NAME* is chosen automatically.
 By default, or with **--inside-app**, if a Steam app ID (game ID) can
 be discovered from the environment, then the *NAME* is
-**com.steampowered.App** followed by the app ID;
-otherwise, **com.steampowered.App0** is used.
+**com.owc.umu.App** followed by the app ID;
+otherwise, **com.owc.umu.App0** is used.
 If **--alongside-steam** is specified, then
-**com.steampowered.PressureVessel.LaunchAlongsideSteam** is used
+**com.owc.umu.PressureVessel.LaunchAlongsideSteam** is used
 instead.
 
 Additionally, a second name with an instance-specific suffix like
-**com.steampowered.AppX.InstanceY** is generated, to allow multiple
+**com.owc.umu.AppX.InstanceY** is generated, to allow multiple
 instances of the same app with **--no-stop-on-name-loss**.
 
 If both **--session** and **--bus-name** are used, then **--session**
@@ -227,10 +227,10 @@ This is the default.
 With **--no-stop-on-exit** and a *COMMAND*, do not do this:
 the server will still be contactable via D-Bus using its unique bus name
 until it is terminated, for example with **SIGTERM** or
-**steam-runtime-launch-client --bus-name=:1.xx --terminate**.
+**umu-runtime-launch-client --bus-name=:1.xx --terminate**.
 Note that if the wrapped *COMMAND* is a Steam game, then Steam will
 still consider the game to be running until the
-**steam-runtime-launcher-service** is terminated.
+**umu-runtime-launcher-service** is terminated.
 
 </dd>
 <dt>
@@ -287,8 +287,8 @@ Be more verbose. If used twice, debug messages are shown.
 ## Variables set for the command
 
 Some variables will be set programmatically in the subprocesses started
-by **steam-runtime-launcher-service** when a command is sent to it by
-**steam-runtime-launch-client**:
+by **umu-runtime-launcher-service** when a command is sent to it by
+**umu-runtime-launch-client**:
 
 <dl>
 <dt>
@@ -297,9 +297,9 @@ by **steam-runtime-launcher-service** when a command is sent to it by
 
 </dt><dd>
 
-If **steam-runtime-launcher-service** was run as a wrapper around a
+If **umu-runtime-launcher-service** was run as a wrapper around a
 *COMMAND* (for example as
-**steam-runtime-launcher-service --bus-name=... -- my-game**),
+**umu-runtime-launcher-service --bus-name=... -- my-game**),
 and the initial process of the wrapped *COMMAND* is still running,
 then this variable is set to its process ID (for example, the process
 ID of **my-game**). Otherwise, this variable is cleared.
@@ -317,10 +317,10 @@ inside the container.
 </dd>
 </dl>
 
-Additionally, **steam-runtime-launch-client** has several options that
+Additionally, **umu-runtime-launch-client** has several options that
 manipulate environment variables on a per-command basis.
 
-## Variables read by steam-runtime-launcher-service
+## Variables read by umu-runtime-launcher-service
 
 <dl>
 <dt>
@@ -396,7 +396,7 @@ if `STEAM_COMPAT_APP_ID` is not also set.
 
 # OUTPUT
 
-**steam-runtime-launcher-service** prints zero or more lines of
+**umu-runtime-launcher-service** prints zero or more lines of
 structured text on the file descriptor specified by **--info-fd**,
 and then closes the **--info-fd**.
 
@@ -417,7 +417,7 @@ The text printed to the **--info-fd** includes one or more of these:
 </dt><dd>
 
 The launcher is listening on *PATH*, and can be contacted by
-**steam-runtime-launch-client --socket** _PATH_
+**umu-runtime-launch-client --socket** _PATH_
 or by connecting a peer-to-peer D-Bus client to a D-Bus address
 corresponding to _PATH_.
 
@@ -429,7 +429,7 @@ corresponding to _PATH_.
 </dt><dd>
 
 The launcher is listening on *ADDRESS*, and can be contacted by
-**steam-runtime-launch-client --dbus-address** _ADDRESS_,
+**umu-runtime-launch-client --dbus-address** _ADDRESS_,
 or by connecting another peer-to-peer D-Bus client
 (such as **dbus-send --peer=ADDRESS**) to _ADDRESS_.
 
@@ -442,7 +442,7 @@ or by connecting another peer-to-peer D-Bus client
 
 The launcher is listening on the well-known D-Bus session bus,
 and can be contacted by
-**steam-runtime-launch-client --bus-name** *NAME*,
+**umu-runtime-launch-client --bus-name** *NAME*,
 or by connecting an ordinary D-Bus client
 (such as **dbus-send --session**) to the session bus and sending
 method calls to _NAME_.
@@ -478,19 +478,19 @@ Other nonzero values
 
 Listen on the session bus, and run two commands, and exit:
 
-    name="com.steampowered.PressureVessel.App${SteamAppId}"
+    name="com.owc.umu.PressureVessel.App${SteamAppId}"
     pressure-vessel-wrap \
         ... \
         -- \
-        steam-runtime-launcher-service --bus-name "$name" &
+        umu-runtime-launcher-service --bus-name "$name" &
     launcher_pid="$!"
     gdbus wait --session --bus-name "$name"
 
-    steam-runtime-launch-client \
+    umu-runtime-launch-client \
         --bus-name "$name" \
         -- \
         ls -al
-    steam-runtime-launch-client \
+    umu-runtime-launch-client \
         --bus-name "$name" \
         -- \
         id

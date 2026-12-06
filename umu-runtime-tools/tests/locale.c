@@ -23,7 +23,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
 #include <string.h>
 #include <unistd.h>
@@ -31,7 +31,7 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 
-#include "steam-runtime-tools/locale-internal.h"
+#include "umu-runtime-tools/locale-internal.h"
 #include "test-utils.h"
 
 #define MOCK_DEFAULT_RESULTING_NAME \

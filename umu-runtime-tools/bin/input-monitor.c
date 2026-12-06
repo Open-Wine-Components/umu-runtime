@@ -25,14 +25,14 @@
 
 #include <libglnx.h>
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/input-device-internal.h"
-#include "steam-runtime-tools/json-glib-backports-internal.h"
-#include "steam-runtime-tools/json-utils-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/input-device-internal.h"
+#include "umu-runtime-tools/json-glib-backports-internal.h"
+#include "umu-runtime-tools/json-utils-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include <stdio.h>
 
@@ -908,7 +908,7 @@ run (int argc,
 
   _srt_setenv_disable_gio_modules ();
 
-  if (!_srt_cli_init ("steam-runtime-input-monitor", G_LOG_DOMAIN,
+  if (!_srt_cli_init ("umu-runtime-input-monitor", G_LOG_DOMAIN,
                       SRT_LOG_FLAGS_DIVERT_STDOUT,
                       &original_stdout_fd, NULL, error))
     return FALSE;

@@ -82,13 +82,13 @@ EXES = [
     'pressure-vessel-wrap',
     'pv-verify',
     'srt-logger',
-    'steam-runtime-check-requirements',
-    'steam-runtime-launch-client',
-    'steam-runtime-launcher-service',
-    'steam-runtime-launcher-interface-0',
-    'steam-runtime-steam-remote',
-    'steam-runtime-supervisor',
-    'steam-runtime-system-info',
+    'umu-runtime-check-requirements',
+    'umu-runtime-launch-client',
+    'umu-runtime-launcher-service',
+    'umu-runtime-launcher-interface-0',
+    'umu-runtime-steam-remote',
+    'umu-runtime-supervisor',
+    'umu-runtime-system-info',
 ]
 PKGLIBEXEC = [
     'pv-adverb',
@@ -107,7 +107,7 @@ HELPERS = [
 ]
 SCRIPTS = [
     'pressure-vessel-unruntime',
-    'steam-runtime-launch-options',
+    'umu-runtime-launch-options',
 ]
 # https://wiki.debian.org/ArchitectureSpecificsMemo
 LD_SO = {
@@ -245,10 +245,10 @@ def main():
         else:
             test.not_ok('{} not executable'.format(path))
 
-        if exe != 'steam-runtime-steam-remote':
+        if exe != 'umu-runtime-steam-remote':
             status = subprocess.call([path, '--help'], stdout=2)
 
-            if exe == 'steam-runtime-launcher-interface-0':
+            if exe == 'umu-runtime-launcher-interface-0':
                 expected = 125
             else:
                 expected = 0
@@ -264,7 +264,7 @@ def main():
         path = os.path.join(
             relocatable_install,
             'libexec',
-            'steam-runtime-tools-0',
+            'umu-runtime-tools-0',
             exe,
         )
 
@@ -300,7 +300,7 @@ def main():
             path = os.path.join(
                 relocatable_install,
                 'libexec',
-                'steam-runtime-tools-0',
+                'umu-runtime-tools-0',
                 exe,
             )
 
@@ -328,7 +328,7 @@ def main():
         else:
             test.not_ok('{} not executable'.format(path))
 
-        if exe == 'steam-runtime-launch-options':
+        if exe == 'umu-runtime-launch-options':
             test.skip("s-r-l-o doesn't implement --help")
         elif not isexec('/bin/bash'):
             test.skip('bash not found')
@@ -343,7 +343,7 @@ def main():
     logger_script_in_libexec = Path(
         relocatable_install,
         'libexec',
-        'steam-runtime-tools-0',
+        'umu-runtime-tools-0',
         'logger-0.bash',
     )
 

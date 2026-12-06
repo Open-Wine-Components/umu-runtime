@@ -106,7 +106,7 @@ class TestLogger(BaseTest):
     def test_runs_using_symlink(self) -> None:
         self.test_runs_command_outside_runtime(using_symlink=True)
 
-    def test_avoids_searching_steam_runtime(self) -> None:
+    def test_avoids_searching_umu_runtime(self) -> None:
         BIN_NAME = 'test-bin'
         RT_BIN_MESSAGE = 'inside rt'
         REAL_BIN_MESSAGE = 'inside real'
@@ -161,7 +161,7 @@ class TestLogger(BaseTest):
         self.assertEqual(result.returncode, LAUNCH_EX_FAILED)
 
     def test_bad_names(self) -> None:
-        for name in 'srt-test', 'steam-runtime-test':
+        for name in 'srt-test', 'umu-runtime-test':
             with tempfile.TemporaryDirectory() as dir:
                 script_path = Path(dir, name)
                 script_path.write_text('#!/bin/sh')

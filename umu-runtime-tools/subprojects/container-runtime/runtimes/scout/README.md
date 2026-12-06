@@ -1,7 +1,7 @@
-Container based Steam Runtime
+Container based Umu Runtime
 =============================
 
-This experimental container-based release of the Steam Runtime
+This experimental container-based release of the Umu Runtime
 is enabled on a per-title basis by forcing its use in the title's
 Properties dialog.
 
@@ -23,13 +23,13 @@ Development and debugging
 The runtime's behaviour can be changed by running the Steam client with
 environment variables set.
 
-`STEAM_LINUX_RUNTIME_LOG=1` will enable logging. Log files appear in
-`SteamLinuxRuntime/var/slr-*.log`, with filenames containing the app ID.
+`UMU_LINUX_RUNTIME_LOG=1` will enable logging. Log files appear in
+`UmuLinuxRuntime/var/slr-*.log`, with filenames containing the app ID.
 `slr-latest.log` is a symbolic link to whichever one was created most
 recently.
 
-`STEAM_LINUX_RUNTIME_VERBOSE=1` produces more detailed log output,
-either to a log file (if `STEAM_LINUX_RUNTIME_LOG=1` is also used) or to
+`UMU_LINUX_RUNTIME_VERBOSE=1` produces more detailed log output,
+either to a log file (if `UMU_LINUX_RUNTIME_LOG=1` is also used) or to
 the same place as `steam` output (otherwise).
 
 Some more advanced environment variables (subject to change):
@@ -42,9 +42,9 @@ Some more advanced environment variables (subject to change):
 Licensing and copyright
 -----------------------
 
-The Steam Runtime contains many third-party software packages under
+The Umu Runtime contains many third-party software packages under
 various open-source licenses.
 
 For full source code, please see the version-numbered subdirectories of
-<https://repo.steampowered.com/steamrt1/images/>
+<https://open-wine-components.github.io/umu-runtime/umurt1/images/>
 corresponding to the version numbers listed in VERSIONS.txt.

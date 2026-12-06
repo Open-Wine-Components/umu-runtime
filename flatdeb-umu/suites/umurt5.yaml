@@ -1,0 +1,76 @@
+---
+# Copyright 2017-2025 Collabora Ltd.
+# SPDX-License-Identifier: MIT
+additional_base_packages:
+  - umurt-archive-keyring
+  - umurt-customizations
+apt_components:
+  - main
+  - contrib
+  - non-free
+can_merge_usr: true
+has_automatic_dbgsym: true
+debootstrap_script: testing
+strip_source_version_suffix: '\+bsrt[345][.~].*'
+# Use the .gpg version to allow bootstrapping on host OSs before Debian 13
+# From Debian 14 onwards use 'xxxxxxxx-debian-archive-forky-stable.gpg'
+bootstrap_keyring: /usr/share/keyrings/debian-archive-keyring.gpg
+signed_by:
+  - /usr/share/keyrings/debian-archive-keyring.pgp
+sources:
+  - label: debian
+    apt_uri: 'http://deb.debian.org/debian'
+    apt_suite: 'forky'
+  - label: debian-debug
+    apt_uri: 'http://deb.debian.org/debian-debug'
+    apt_suite: 'forky-debug'
+    deb-src: false
+
+  - label: debian-updates
+    apt_uri: 'http://deb.debian.org/debian'
+    apt_suite: 'forky-updates'
+  # There is no -updates-debug, so -proposed-updates-debug is the closest
+  # thing we can have
+  - label: debian-pu-debug
+    apt_uri: 'http://deb.debian.org/debian-debug'
+    apt_suite: 'forky-proposed-updates-debug'
+    deb-src: false
+
+  # We keep these available in testing-based suites for possible hotfixes,
+  # but they're disabled by default by apt pinning
+  - label: debian-unstable
+    apt_uri: 'http://deb.debian.org/debian'
+    apt_suite: 'unstable'
+  - label: debian-unstable-debug
+    apt_uri: 'http://deb.debian.org/debian-debug'
+    apt_suite: 'unstable-debug'
+    deb-src: false
+
+  - label: debian-security
+    apt_uri: 'http://deb.debian.org/debian-security'
+    apt_suite: 'forky-security'
+  - label: debian-security-debug
+    apt_uri: 'http://deb.debian.org/debian-security-debug'
+    apt_suite: 'forky-security-debug'
+    deb-src: false
+
+  - label: umurt
+    build_apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt5/apt'
+    apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt5/apt'
+    keyrings:
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-umu-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/umurt-archive-keyring.gpg
+  - label: umurt-runtime-overlay
+    build_apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt5/apt'
+    apt_uri: 'https://open-wine-components.github.io/umu-runtime/umurt5/apt'
+    apt_suite: umurt5-runtime-overlay
+    keyrings:
+      - 'd0bbf5ae-valve-archive-builder.gpg'
+      - '8abddd96-valve-archive-steamos-release-key.gpg'
+      - 'c948c57e-umu-runtime-2025.gpg'
+    final_keyrings:
+      - /usr/share/keyrings/umurt-archive-keyring.gpg
+...

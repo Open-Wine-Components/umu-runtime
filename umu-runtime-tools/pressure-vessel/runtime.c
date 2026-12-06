@@ -23,25 +23,25 @@
 
 #include <gio/gio.h>
 
-/* Include these before steam-runtime-tools.h so that their backport of
+/* Include these before umu-runtime-tools.h so that their backport of
  * G_DEFINE_AUTOPTR_CLEANUP_FUNC will be visible to it */
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/json-glib-backports-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/json-glib-backports-internal.h"
 #include "libglnx.h"
 
-#include <steam-runtime-tools/steam-runtime-tools.h>
+#include <umu-runtime-tools/umu-runtime-tools.h>
 
-#include "steam-runtime-tools/architecture-internal.h"
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/elf-utils-internal.h"
-#include "steam-runtime-tools/file-lock-internal.h"
-#include "steam-runtime-tools/graphics-internal.h"
-#include "steam-runtime-tools/graphics-drivers-json-based-internal.h"
-#include "steam-runtime-tools/libdl-internal.h"
-#include "steam-runtime-tools/profiling-internal.h"
-#include "steam-runtime-tools/resolve-in-sysroot-internal.h"
-#include "steam-runtime-tools/system-info-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/architecture-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/elf-utils-internal.h"
+#include "umu-runtime-tools/file-lock-internal.h"
+#include "umu-runtime-tools/graphics-internal.h"
+#include "umu-runtime-tools/graphics-drivers-json-based-internal.h"
+#include "umu-runtime-tools/libdl-internal.h"
+#include "umu-runtime-tools/profiling-internal.h"
+#include "umu-runtime-tools/resolve-in-sysroot-internal.h"
+#include "umu-runtime-tools/system-info-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 
 #include "bwrap.h"
 #include "enumtypes.h"
@@ -60,7 +60,7 @@
  * Location of helper executables from a relocatable copy of
  * pressure-vessel, relative to the $PRESSURE_VESSEL_PREFIX
  */
-#define PKGLIBEXECDIR "libexec/steam-runtime-tools-" _SRT_API_MAJOR
+#define PKGLIBEXECDIR "libexec/umu-runtime-tools-" _SRT_API_MAJOR
 
 /*
  * Location of pv-adverb specifically, relative to the $PRESSURE_VESSEL_PREFIX
@@ -148,7 +148,7 @@ struct _PvRuntime
   unsigned any_libc_from_provider : 1;
   unsigned all_libc_from_provider : 1;
   unsigned runtime_is_just_usr : 1;
-  unsigned is_steamrt : 1;
+  unsigned is_umurt : 1;
   unsigned is_scout : 1;
   unsigned is_flatpak_env : 1;
   unsigned any_vdpau_drivers : 1;
@@ -638,7 +638,7 @@ typedef struct
 {
   /* g_quark_to_string (tuple_quark) */
   const char *tuple;
-  /* Architecture knowledge from libsteam-runtime-tools, if any */
+  /* Architecture knowledge from libumu-runtime-tools, if any */
   const SrtKnownArchitecture *known_arch;
   /* Graphics stack provider to use */
   PvGraphicsProvider *provider;
@@ -1689,7 +1689,7 @@ pv_runtime_initable_init (GInitable *initable,
   if (g_file_test (self->runtime_usr, G_FILE_TEST_IS_DIR))
     {
       self->runtime_is_just_usr = FALSE;
-      self->libcapsule_knowledge = g_build_filename ("usr", "lib", "steamrt",
+      self->libcapsule_knowledge = g_build_filename ("usr", "lib", "umurt",
                                                      "libcapsule-knowledge.keyfile",
                                                      NULL);
     }
@@ -1699,7 +1699,7 @@ pv_runtime_initable_init (GInitable *initable,
       self->runtime_is_just_usr = TRUE;
       g_free (self->runtime_usr);
       self->runtime_usr = g_strdup (self->runtime_files);
-      self->libcapsule_knowledge = g_build_filename ("lib", "steamrt",
+      self->libcapsule_knowledge = g_build_filename ("lib", "umurt",
                                                      "libcapsule-knowledge.keyfile",
                                                      NULL);
     }
@@ -1733,8 +1733,8 @@ pv_runtime_initable_init (GInitable *initable,
       g_clear_error (&local_error);
     }
 
-  self->runtime_abi_json = g_build_filename (self->runtime_usr, "lib", "steamrt",
-                                             "steam-runtime-abi.json", NULL);
+  self->runtime_abi_json = g_build_filename (self->runtime_usr, "lib", "umurt",
+                                             "umu-runtime-abi.json", NULL);
 
   if (!g_file_test (self->runtime_abi_json, G_FILE_TEST_EXISTS))
     g_clear_pointer (&self->runtime_abi_json, g_free);
@@ -1766,9 +1766,9 @@ pv_runtime_initable_init (GInitable *initable,
             }
         }
 
-      if (g_strcmp0 (id, "steamrt") == 0)
+      if (g_strcmp0 (id, "umurt") == 0)
         {
-          self->is_steamrt = TRUE;
+          self->is_umurt = TRUE;
 
           if (g_strcmp0 (version_id, "1") == 0)
             self->is_scout = TRUE;
@@ -3278,7 +3278,7 @@ pv_runtime_import_ca_certs (PvRuntime *self,
      * (one file per trusted root cert with names based on a truncated
      * hash), mainly only used by OpenSSL. This is the hash for
      * "ISRG Root X1", the root CA behind Let's Encrypt, which happens
-     * to be the CA used to sign repo.steampowered.com at the time
+     * to be the CA used to sign open-wine-components.github.io/umu-runtime at the time
      * of writing... */
     "4042bcee.0",
     /* ... and this is the hash for "DigiCert High Assurance EV Root CA"
@@ -3501,7 +3501,7 @@ bind_runtime_base (PvRuntime *self,
 
   /* In the case where we have a mutable sysroot, we mount the overrides
    * as part of /usr. Make /overrides a symbolic link, to be nice to
-   * older steam-runtime-tools versions. */
+   * older umu-runtime-tools versions. */
 
   if (self->mutable_sysroot != NULL)
     {
@@ -8600,7 +8600,7 @@ pv_runtime_use_provider_graphics_stack (PvRuntime *self,
                                      "VK_DRIVER_FILES",
                                      vulkan_path);
   /* VK_ICD_FILENAMES is deprecated, VK_DRIVER_FILES takes precedence.
-   * Until all branches of the Steam Runtime have a Vulkan-Loader
+   * Until all branches of the Umu Runtime have a Vulkan-Loader
    * that supports VK_DRIVER_FILES, we need to set both:
    * old Vulkan-Loader versions will use the old variable, while new
    * versions will use the new one. */
@@ -8943,9 +8943,9 @@ pv_runtime_bind (PvRuntime *self,
     {
       const gchar *sdl_videodriver;
 
-      /* Some games detect that they have been run outside the Steam Runtime
+      /* Some games detect that they have been run outside the Umu Runtime
        * and try to re-run themselves via Steam. Trick them into thinking
-       * they are in the LD_LIBRARY_PATH Steam Runtime.
+       * they are in the LD_LIBRARY_PATH Umu Runtime.
        *
        * We do not do this for games developed against soldier, because
        * backwards compatibility is not a concern for game developers who

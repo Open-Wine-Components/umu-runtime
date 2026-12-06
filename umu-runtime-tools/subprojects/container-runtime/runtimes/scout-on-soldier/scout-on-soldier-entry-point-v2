@@ -2,7 +2,7 @@
 # Copyright 2021 Collabora Ltd.
 # SPDX-License-Identifier: MIT
 
-# This script runs inside a SteamLinuxRuntime_soldier container, so we can
+# This script runs inside a UmuLinuxRuntime_soldier container, so we can
 # safely assume that /bin/bash exists and is under our control.
 
 set -eu
@@ -30,7 +30,7 @@ usage () {
     echo "Usage:"
     echo "$me [OPTIONS] [--] COMMAND [ARGS...]"
     echo
-    echo "Run a command in the scout Steam Runtime."
+    echo "Run a command in the scout Umu Runtime."
     echo
     echo "Required arguments:"
     echo "COMMAND [ARGS...] Run this."
@@ -50,7 +50,7 @@ main () {
     local theirs_should_be
     local verbose=
 
-    if [ "${STEAM_LINUX_RUNTIME_VERBOSE-}" = 1 ]; then
+    if [ "${UMU_LINUX_RUNTIME_VERBOSE-}" = 1 ]; then
         verbose=yes
     fi
 
@@ -107,9 +107,9 @@ main () {
 
     mkdir -p "${here}/var"
 
-    if [ "${STEAM_LINUX_RUNTIME_LOG-}" = 1 ]; then
-        echo "See SteamLinuxRuntime_soldier/var/ for newer" \
-            "SteamLinuxRuntime log files." \
+    if [ "${UMU_LINUX_RUNTIME_LOG-}" = 1 ]; then
+        echo "See UmuLinuxRuntime_soldier/var/ for newer" \
+            "UmuLinuxRuntime log files." \
             > "${here}/var/.slr-latest.log.$$"
         mv -f "${here}/var/.slr-latest.log.$$" "${here}/var/slr-latest.log"
     fi
@@ -205,7 +205,7 @@ main () {
     # so we don't need to run setup.sh, and can do something more
     # abbreviated.
 
-    # libcurl in the Steam Runtime is internally identified
+    # libcurl in the Umu Runtime is internally identified
     # as libcurl.so.4, but with a symlink at libcurl.so.3
     # as a result of some unfortunate ABI weirdness back in
     # 2007. It also has Debian-specific symbol versioning as a
@@ -218,16 +218,16 @@ main () {
     # libcurl.
     #
     # Debian/Ubuntu subsequently (in 2018) switched to a SONAME
-    # and versioning that match upstream, but the Steam Runtime
+    # and versioning that match upstream, but the Umu Runtime
     # is based on a version that is older than that, so anything
-    # built against the Steam Runtime will expect the old SONAME
-    # and versioned symbols; make sure we use the Steam Runtime
+    # built against the Umu Runtime will expect the old SONAME
+    # and versioned symbols; make sure we use the Umu Runtime
     # version.
     ln -fns "$src/usr/lib/x86_64-linux-gnu/libcurl.so.4" \
         "$runtime/pinned_libs_64/libcurl.so.4"
     ln -fns "$src/usr/lib/i386-linux-gnu/libcurl.so.4" \
         "$runtime/pinned_libs_32/libcurl.so.4"
-    # The version of libcurl.so.4 in the Steam Runtime is actually
+    # The version of libcurl.so.4 in the Umu Runtime is actually
     # binary-compatible with the older libcurl.so.3 in Debian/Ubuntu,
     # so pin it under both names.
     ln -fns "$src/usr/lib/x86_64-linux-gnu/libcurl.so.4" \
@@ -246,7 +246,7 @@ main () {
     # with 64-bit games.
 
     set -- \
-        steam-runtime-launcher-interface-0 \
+        umu-runtime-launcher-interface-0 \
         scout-in-container:scout-on-soldier \
         "$@"
 

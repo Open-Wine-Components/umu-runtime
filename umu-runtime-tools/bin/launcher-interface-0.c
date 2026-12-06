@@ -1,5 +1,5 @@
 /*
- * steam-runtime-launcher-interface-0 — convenience interface for compat tools
+ * umu-runtime-launcher-interface-0 — convenience interface for compat tools
  *
  * Copyright © 2022 Collabora Ltd.
  * SPDX-License-Identifier: MIT
@@ -19,11 +19,11 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "steam-runtime-tools/libc-utils-internal.h"
+#include "umu-runtime-tools/libc-utils-internal.h"
 
-#include "steam-runtime-tools/launcher-interface-internal.h"
+#include "umu-runtime-tools/launcher-interface-internal.h"
 
-#define NAME "steam-runtime-launcher-interface-0"
+#define NAME "umu-runtime-launcher-interface-0"
 
 #if 0
 #define trace(...) do { \
@@ -125,7 +125,7 @@ find_launcher_service (void)
       autofree char *path = NULL;
 
       if (asprintf (&path,
-                    "%s/libexec/steam-runtime-tools-0/%s-srt-launcher-service",
+                    "%s/libexec/umu-runtime-tools-0/%s-srt-launcher-service",
                     search_dirs[i],
                     _SRT_MULTIARCH) < 0)
         {
@@ -144,7 +144,7 @@ find_launcher_service (void)
       autofree char *path = NULL;
 
       if (asprintf (&path,
-                    "%s/bin/steam-runtime-launcher-service",
+                    "%s/bin/umu-runtime-launcher-service",
                     search_dirs[i]) < 0)
         {
           log_oom ();
@@ -175,7 +175,7 @@ find_launcher_service (void)
           autofree char *path = NULL;
 
           if (asprintf (&path,
-                        "%s/steam-runtime-launcher-service",
+                        "%s/umu-runtime-launcher-service",
                         next) < 0)
             {
               log_oom ();
@@ -226,7 +226,7 @@ find_launcher_service (void)
 #endif
 
           if (asprintf (&path,
-                        "%s/pressure-vessel/bin/steam-runtime-launcher-service",
+                        "%s/pressure-vessel/bin/umu-runtime-launcher-service",
                         next) < 0)
             {
               log_oom ();
@@ -241,7 +241,7 @@ find_launcher_service (void)
   argz_len = 0;
   free (steal_pointer (&argz));
 
-  fprintf (stderr, "%s: Cannot find steam-runtime-launcher-service\n", NAME);
+  fprintf (stderr, "%s: Cannot find umu-runtime-launcher-service\n", NAME);
   return NULL;
 }
 

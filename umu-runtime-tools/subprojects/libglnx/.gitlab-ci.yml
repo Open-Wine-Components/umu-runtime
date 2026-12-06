@@ -71,7 +71,7 @@ build:fedora-rawhide:
   image: registry.fedoraproject.org/fedora:rawhide
 
 # Linux 3.2 headers, glibc 2.15, Python 3.5 backport, GLib 2.58 backport
-build:steam-runtime1:
+build:umu-runtime1:
   extends: .build
   image: registry.gitlab.steamos.cloud/steamrt/scout/sdk:latest
   before_script: *deps_debian

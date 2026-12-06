@@ -1,5 +1,5 @@
 /*
- * steam-runtime-launcher-service — accept IPC requests to create child processes
+ * umu-runtime-launcher-service — accept IPC requests to create child processes
  *
  * Copyright © 2018 Red Hat, Inc.
  * Copyright © 2020 Collabora Ltd.
@@ -40,14 +40,14 @@
 #include <gio/gio.h>
 #include <gio/gunixfdlist.h>
 
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/env-overlay-internal.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/launcher-internal.h"
-#include "steam-runtime-tools/portal-listener-internal.h"
-#include "steam-runtime-tools/runtime-internal.h"
-#include "steam-runtime-tools/subprocess-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/env-overlay-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/launcher-internal.h"
+#include "umu-runtime-tools/portal-listener-internal.h"
+#include "umu-runtime-tools/runtime-internal.h"
+#include "umu-runtime-tools/subprocess-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "libglnx.h"
 
 /*
@@ -922,22 +922,22 @@ argument_needs_quoting (const char *arg)
 }
 
 /*
- * Path to steam-runtime-launch-client, relative to a
- * SteamLinuxRuntime_{soldier,sniper,...} depot
+ * Path to umu-runtime-launch-client, relative to a
+ * UmuLinuxRuntime_{soldier,sniper,...} depot
  */
 #define LAUNCH_CLIENT_FROM_SLR \
-  "pressure-vessel/bin/steam-runtime-launch-client"
+  "pressure-vessel/bin/umu-runtime-launch-client"
 
 /*
- * Path to the steam-runtime-launch-client in the LD_LIBRARY_PATH scout
+ * Path to the umu-runtime-launch-client in the LD_LIBRARY_PATH scout
  * runtime, relative to the home directory
  */
 #define LAUNCH_CLIENT_FROM_HOME \
-  ".steam/root/ubuntu12_32/steam-runtime/amd64/bin/steam-runtime-launch-client"
+  ".steam/root/ubuntu12_32/steam-runtime/amd64/bin/umu-runtime-launch-client"
 
 /*
  * Return a command that can be pasted into a shell to run the
- * steam-runtime-launch-client.
+ * umu-runtime-launch-client.
  */
 static gchar *
 find_launch_client_shell_quoted (void)
@@ -989,7 +989,7 @@ find_launch_client_shell_quoted (void)
         }
     }
 
-  /* There's a copy in the LD_LIBRARY_PATH Steam Runtime (or there will be
+  /* There's a copy in the LD_LIBRARY_PATH Umu Runtime (or there will be
    * when it gets updated) */
   do
     {
@@ -1011,11 +1011,11 @@ find_launch_client_shell_quoted (void)
    * will run the client.
    *
    * Similarly, we don't look in the directory containing argv[0], even
-   * though there is almost certainly a steam-runtime-launch-client there,
+   * though there is almost certainly a umu-runtime-launch-client there,
    * again because that path is not necessarily valid on the host system. */
 
   /* Hope it's in PATH, or if not, that the user can find it somewhere */
-  return g_strdup ("steam-runtime-launch-client");
+  return g_strdup ("umu-runtime-launch-client");
 }
 
 static gboolean
@@ -1595,7 +1595,7 @@ static GOptionEntry options[] =
     "FD" },
   { "hint", '\0',
     G_OPTION_FLAG_NONE, G_OPTION_ARG_NONE, &opt_hint,
-    "Show an example steam-runtime-launch-client command on stderr.",
+    "Show an example umu-runtime-launch-client command on stderr.",
     NULL, },
   { "info-fd", '\0',
     G_OPTION_FLAG_NONE, G_OPTION_ARG_INT, &opt_info_fd,
@@ -1685,7 +1685,7 @@ main (int argc,
   setlocale (LC_ALL, "");
 
   /* Set up the initial base logging */
-  if (!_srt_cli_init ("steam-runtime-launcher-service", G_LOG_DOMAIN,
+  if (!_srt_cli_init ("umu-runtime-launcher-service", G_LOG_DOMAIN,
                       SRT_LOG_FLAGS_NONE,
                       NULL, NULL, error))
     {
@@ -1827,7 +1827,7 @@ main (int argc,
                                                         (GDestroyNotify) pid_data_free);
 
   if (server->purpose == PURPOSE_ALONGSIDE_STEAM)
-    server->child_environ = _srt_environ_escape_steam_runtime (server->child_environ,
+    server->child_environ = _srt_environ_escape_umu_runtime (server->child_environ,
                                                                SRT_ESCAPE_RUNTIME_FLAGS_NONE);
 
   /* Choose a bus name automatically for --session */

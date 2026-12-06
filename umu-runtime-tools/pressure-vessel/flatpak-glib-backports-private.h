@@ -163,7 +163,7 @@ void g_ptr_array_extend (GPtrArray        *array_to_extend,
                          gpointer          user_data);
 #endif
 
-#if 0   /* steam-runtime-tools has its own copy of this */
+#if 0   /* umu-runtime-tools has its own copy of this */
 #if !GLIB_CHECK_VERSION (2, 68, 0)
 guint g_string_replace (GString     *string,
                         const gchar *find,

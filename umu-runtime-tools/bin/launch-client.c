@@ -1,5 +1,5 @@
 /*
- * steam-runtime-launch-client — send IPC requests to create child processes
+ * umu-runtime-launch-client — send IPC requests to create child processes
  *
  * Copyright © 2018 Red Hat, Inc.
  * Copyright © 2020-2021 Collabora Ltd.
@@ -39,12 +39,12 @@
 #include <gio/gio.h>
 #include <gio/gunixfdlist.h>
 
-#include "steam-runtime-tools/cli-internal.h"
-#include "steam-runtime-tools/env-overlay-internal.h"
-#include "steam-runtime-tools/glib-backports-internal.h"
-#include "steam-runtime-tools/launcher-internal.h"
-#include "steam-runtime-tools/pty-bridge-internal.h"
-#include "steam-runtime-tools/utils-internal.h"
+#include "umu-runtime-tools/cli-internal.h"
+#include "umu-runtime-tools/env-overlay-internal.h"
+#include "umu-runtime-tools/glib-backports-internal.h"
+#include "umu-runtime-tools/launcher-internal.h"
+#include "umu-runtime-tools/pty-bridge-internal.h"
+#include "umu-runtime-tools/utils-internal.h"
 #include "libglnx.h"
 
 #include "flatpak-portal.h"
@@ -706,7 +706,7 @@ choose_implementation (GPtrArray *possible_names,
         {
           tried_srls = TRUE;
 
-          /* steam-runtime-launcher-service is stateful, so we want to bind
+          /* umu-runtime-launcher-service is stateful, so we want to bind
            * to a specific unique bus name (specific instance) and expect signals
            * from there.
            *
@@ -731,7 +731,7 @@ choose_implementation (GPtrArray *possible_names,
             {
               g_variant_get (reply, "(s)", service_bus_name_p);
               launcher_api.service_bus_name = *service_bus_name_p;
-              g_info ("Connected to steam-runtime-launcher-service: %s (%s)",
+              g_info ("Connected to umu-runtime-launcher-service: %s (%s)",
                       name, launcher_api.service_bus_name);
               return &launcher_api;
             }
@@ -742,7 +742,7 @@ choose_implementation (GPtrArray *possible_names,
     }
 
   if (tried_srls)
-    detail = " (is steam-runtime-launcher-service running?)";
+    detail = " (is umu-runtime-launcher-service running?)";
   else if (tried_flatpak)
     detail = " (is Flatpak installed?)";
   else
@@ -1010,7 +1010,7 @@ main (int argc,
   global_original_environ = (const char * const *) original_environ;
 
   /* Set up the initial base logging */
-  if (!_srt_cli_init ("steam-runtime-launch-client", G_LOG_DOMAIN,
+  if (!_srt_cli_init ("umu-runtime-launch-client", G_LOG_DOMAIN,
                       SRT_LOG_FLAGS_DIVERT_STDOUT,
                       &original_stdout_fd, NULL, error))
     {
@@ -1447,7 +1447,7 @@ main (int argc,
 
       /* The host portal doesn't support options, so we always have to do
        * this the hard way. The subsandbox portal supports unset-env in
-       * versions >= 5. steam-runtime-launcher-service always supports it. */
+       * versions >= 5. umu-runtime-launcher-service always supports it. */
       if (api == &launcher_api
           || (api == &subsandbox_api && get_portal_version () >= 5))
         {

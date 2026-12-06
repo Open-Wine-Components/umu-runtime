@@ -98,15 +98,15 @@ libXext) are provided by either the container or the host system,
 whichever has the newer version, preferring the host system if the
 versions appear to be the same.
 
-=item Using the Steam Runtime
+=item Using the Umu Runtime
 
     $ gl.pl \
-    --flatpak-runtime=com.valvesoftware.SteamRuntime.Platform/x86_64/scout_beta \
+    --flatpak-runtime=com.owc.UmuRuntime.Platform/x86_64/scout_beta \
     --flatpak-app=org.debian.packages.mesa_utils/x86_64/scout_beta
 
-Run B<glxinfo>(1) in the Steam Runtime. The container is a Steam Runtime
+Run B<glxinfo>(1) in the Umu Runtime. The container is a Umu Runtime
 scout_beta Flatpak runtime; get it using the instructions from
-L<https://gitlab.collabora.com/smcv/flatdeb-steam/blob/master/README>,
+L<https://gitlab.collabora.com/smcv/flatdeb-umu/blob/master/README>,
 and rsync ~/.cache/flatdeb/repo onto a separate test machine if necessary.
 
 =item Running glxgears
@@ -177,7 +177,7 @@ B<__GLX_VENDOR_LIBRARY_NAME> must be set to the correct vendor name
     $ gl.pl --gl-stack=/usr/lib/libcapsule/shims
 
 Actually use libcapsule. This currently works with a SteamOS brewmaster
-(Debian jessie-based) host, a Steam Runtime or Debian stretch container,
+(Debian jessie-based) host, a Umu Runtime or Debian stretch container,
 Mesa graphics, and glxinfo, glxgears or OpenArena as the app, but crashes
 when the graphics driver is NVIDIA.
 
@@ -208,7 +208,7 @@ Assume that I<ID>/I<ARCH>/I<BRANCH> has been installed per-user with
 C<flatpak --user install ...>, and use it as the B<--container>.
 The default is F<net.debian.flatpak.Games.Platform/x86_64/stretch>.
 Another interesting value is
-F<com.valvesoftware.SteamRuntime.Platform/x86_64/scout_beta>.
+F<com.owc.UmuRuntime.Platform/x86_64/scout_beta>.
 
 =item --gl-provider=I<TREE>
 

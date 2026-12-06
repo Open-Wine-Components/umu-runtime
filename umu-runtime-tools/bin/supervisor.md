@@ -1,5 +1,5 @@
 ---
-title: steam-runtime-supervisor
+title: umu-runtime-supervisor
 section: 1
 ...
 
@@ -10,11 +10,11 @@ SPDX-License-Identifier: MIT
 
 # NAME
 
-steam-runtime-supervisor - run and supervise a subprocess
+umu-runtime-supervisor - run and supervise a subprocess
 
 # SYNOPSIS
 
-**steam-runtime-supervisor**
+**umu-runtime-supervisor**
 [**--assign-fd** _TARGET_**=**_SOURCE_...]
 [**--clear-env**]
 [**--[no-]-close-fds**]
@@ -42,7 +42,7 @@ steam-runtime-supervisor - run and supervise a subprocess
 
 # DESCRIPTION
 
-**steam-runtime-supervisor** runs *COMMAND* as a child process and waits
+**umu-runtime-supervisor** runs *COMMAND* as a child process and waits
 for it to exit, with modifications to its execution environment as
 determined by the options.
 
@@ -56,19 +56,19 @@ determined by the options.
 </dt><dd>
 
 Make file descriptor *TARGET* in the *COMMAND* a copy of file
-descriptor *SOURCE* as passed to **steam-runtime-supervisor**,
+descriptor *SOURCE* as passed to **umu-runtime-supervisor**,
 similar to writing `TARGET>&SOURCE` or `TARGET<&SOURCE` as a shell redirection.
 For example, **--assign-fd=1=3** is the same as **1>&3**,
 making fd 1 (standard output) a copy of what is currently fd 3.
 The redirection is done at the last possible moment, so the output
-of **steam-runtime-supervisor** (if any) will still go to the
+of **umu-runtime-supervisor** (if any) will still go to the
 original standard error.
 
 Additionally,
-*SOURCE* will be closed in the **steam-runtime-supervisor** process before
+*SOURCE* will be closed in the **umu-runtime-supervisor** process before
 waiting for the *COMMAND* (and possibly its descendants) to exit,
 unless it is being used as standard input or standard error for the
-**steam-runtime-supervisor** process.
+**umu-runtime-supervisor** process.
 
 </dd>
 <dt>
@@ -140,7 +140,7 @@ Records are processed in the order they appear in _FD_.
 
 </dt><dd>
 
-Arrange for **steam-runtime-supervisor** to receive **SIGTERM**
+Arrange for **umu-runtime-supervisor** to receive **SIGTERM**
 (which it will pass on to *COMMAND*, if possible) when its parent
 process exits.
 **--no-exit-with-parent** disables this behaviour, and is the default.
@@ -154,7 +154,7 @@ process exits.
 
 Undo the effect of a previous **--env**, **--unset-env**
 or similar, returning to the default behaviour of inheriting *VAR*
-from the execution environment of **steam-runtime-supervisor**
+from the execution environment of **umu-runtime-supervisor**
 (unless **--clear-env** was used, in which case this option becomes
 effectively equivalent to **--unset-env**).
 
@@ -205,10 +205,10 @@ in use of **F_RDLCK** (a shared/read lock), and is the default.
 
 Receive file descriptor *FD* (specified as a small positive integer)
 from the parent process, and keep it open until
-**steam-runtime-supervisor** exits. This is most useful if *FD*
+**umu-runtime-supervisor** exits. This is most useful if *FD*
 is locked with a Linux open file description lock (**F_OFD_SETLK**
 or **F_OFD_SETLKW** from **fcntl**(2)), in which case the lock will
-be held by **steam-runtime-supervisor**.
+be held by **umu-runtime-supervisor**.
 
 </dd>
 <dt>
@@ -225,10 +225,10 @@ process-associated record lock (**F_SETLK** or **F_SETLKW**) on older
 kernels.
 
 These locks interact in the expected way with **bwrap**(1),
-**flatpak**(1) and other parts of **steam-runtime-tools**.
+**flatpak**(1) and other parts of **umu-runtime-tools**.
 It is unspecified whether they exclude the **flock**(2) locks used
 by util-linux **flock**(1) or not, so using those locks on lock
-files used by **steam-runtime-tools** should be avoided.
+files used by **umu-runtime-tools** should be avoided.
 
 </dd>
 <dt>
@@ -239,10 +239,10 @@ files used by **steam-runtime-tools** should be avoided.
 
 For each **--lock-file** that appears on the command-line after
 this option until a **--no-lock-wait** option is seen, if the file is
-already locked in an incompatible way, **steam-runtime-supervisor**
+already locked in an incompatible way, **umu-runtime-supervisor**
 will wait for the current holder of the lock to release it.
 With **--no-lock-wait**, which is the default,
-**steam-runtime-supervisor** will exit with status 125
+**umu-runtime-supervisor** will exit with status 125
 if a lock cannot be acquired.
 
 </dd>
@@ -268,10 +268,10 @@ from the parent process to the *COMMAND*,
 even if **--close-fds** was specified.
 
 Additionally,
-*FD* will be closed in the **steam-runtime-supervisor** process before
+*FD* will be closed in the **umu-runtime-supervisor** process before
 waiting for the *COMMAND* (and possibly its descendants) to exit,
 unless it is being used as standard input or standard error for the
-**steam-runtime-supervisor** process.
+**umu-runtime-supervisor** process.
 
 </dd>
 <dt>
@@ -281,7 +281,7 @@ unless it is being used as standard input or standard error for the
 </dt><dd>
 
 If the *COMMAND* starts background processes, arrange for them to
-be reparented to **steam-runtime-supervisor** instead of to **init**
+be reparented to **umu-runtime-supervisor** instead of to **init**
 when their parent process exits, and do not exit until all such
 descendant processes have exited.
 
@@ -331,7 +331,7 @@ then **--terminate-timeout** with a non-negative argument implies
 </dt><dd>
 
 With **--terminate-when-signaled**,
-if the **steam-runtime-supervisor** process receives a signal that
+if the **umu-runtime-supervisor** process receives a signal that
 normally indicates a request to terminate
 (currently **SIGINT**, **SIGQUIT** or **SIGTERM**),
 treat it as a request to terminate all processes
@@ -384,7 +384,7 @@ Be more verbose. If used twice, debug messages are shown.
 
 ## Terminating processes
 
-If **steam-runtime-supervisor** will terminate child processes for any reason,
+If **umu-runtime-supervisor** will terminate child processes for any reason,
 it proceeds as follows:
 
 * If **--terminate-idle-timeout** is greater than 0,
@@ -435,12 +435,12 @@ affecting how output is recorded. See source code for details.
 The standard output from *COMMAND* is printed on standard output.
 
 The standard error from *COMMAND* is printed on standard error.
-Diagnostic messages from **steam-runtime-supervisor** may also be printed
+Diagnostic messages from **umu-runtime-supervisor** may also be printed
 on standard error.
 
 # SIGNALS
 
-If **steam-runtime-supervisor** receives signals **SIGHUP**, **SIGINT**,
+If **umu-runtime-supervisor** receives signals **SIGHUP**, **SIGINT**,
 **SIGQUIT**, **SIGTERM**, **SIGUSR1** or **SIGUSR2**, it immediately
 sends the same signal to *COMMAND*, hopefully causing *COMMAND* to
 exit gracefully.
@@ -453,7 +453,7 @@ The exit status is similar to **env**(1):
 :   The *COMMAND* exited successfully with status 0.
 
 125
-:   Invalid arguments were given, or **steam-runtime-supervisor**
+:   Invalid arguments were given, or **umu-runtime-supervisor**
     failed to start.
 
 126, 127

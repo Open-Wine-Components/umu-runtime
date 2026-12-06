@@ -4,7 +4,7 @@
 
 # Run tests based on tests/pressure-vessel/containers.py, which are
 # listed in _build/containers-tests.txt (copied from
-# /usr/libexec/installed-tests/steam-runtime-tools-0/pressure-vessel/containers-tests.txt
+# /usr/libexec/installed-tests/umu-runtime-tools-0/pressure-vessel/containers-tests.txt
 # during build).
 
 set -eux
@@ -13,7 +13,7 @@ cwd="$(pwd)"
 export ASSERT_BWRAP_WORKS=1
 export AUTOPKGTEST_ARTIFACTS="$cwd/_build/artifacts"
 export PRESSURE_VESSEL_TEST_CONTAINERS="$cwd/_build/depot"
-pkgtestdir="$(pwd)/_build/installed-tests/steam-runtime-tools-0"
+pkgtestdir="$(pwd)/_build/installed-tests/umu-runtime-tools-0"
 export PYTHONPATH="$pkgtestdir"
 
 : > _build/tests-ok.txt
