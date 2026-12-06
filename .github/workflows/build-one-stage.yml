@@ -10,9 +10,6 @@ on:
         description: JSON list of source package names
         type: string
         required: true
-      upstream_bootstrap:
-        type: boolean
-        default: true
       use_earlier_stages:
         description: Install build-deps from packages built earlier in this run
         type: boolean
@@ -70,7 +67,6 @@ jobs:
           docker run --rm --platform ${{ matrix.target.platform }} \
               -v "$PWD:/work" -w /work \
               -e BUILD_SOURCE=${{ matrix.target.source }} \
-              -e UPSTREAM_BOOTSTRAP=${{ inputs.upstream_bootstrap && '1' || '0' }} \
               -e LOCAL_REPO=/work/local-repo \
               -e OUT=/work/out \
               docker.io/library/debian:trixie \

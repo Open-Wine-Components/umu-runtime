@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: MIT
+#
+# Mirror the upstream source packages we build into the release
+# upstream-<image-version> of this repository. Run it after changing the
+# image-version line in packages.list (or adding a package); builds then
+# download sources from that release instead of the upstream server.
+name: Import upstream sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_version:
+        description: "Upstream image version (default: the image-version line in packages.list)"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify upstream sources
+        id: import
+        env:
+          IMAGE_VERSION: ${{ inputs.image_version }}
+        run: |
+          version=$(python3 -I scripts/import-upstream.py \
+              ${IMAGE_VERSION:+--image-version "$IMAGE_VERSION"} mirror)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          du -sh mirror; ls mirror | wc -l
+
+      - name: Publish release upstream-${{ steps.import.outputs.version }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: upstream-${{ steps.import.outputs.version }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+              gh release create "$TAG" --target "$GITHUB_SHA" \
+                  --title "Upstream sources $TAG" \
+                  --notes "Unmodified upstream source packages that umu-runtime builds, verified against upstream's SHA256 sums. Files are named by SHA256; see MANIFEST.txt for their real names and Sources.gz for the Debian index."
+          fi
+          # Data files first, indexes last, so the index never names a file
+          # that isn't there yet. Already-uploaded files are skipped, so
+          # re-running after adding a package only uploads the new ones.
+          existing=$(gh release view "$TAG" --json assets -q '.assets[].name')
+          for f in mirror/*; do
+              name=$(basename "$f")
+              case "$name" in Sources|Sources.gz|MANIFEST.txt) continue ;; esac
+              grep -qx "$name" <<<"$existing" || gh release upload "$TAG" "$f"
+          done
+          gh release upload "$TAG" mirror/Sources mirror/Sources.gz mirror/MANIFEST.txt --clobber

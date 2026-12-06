@@ -12,6 +12,7 @@ Work in progress. Only the package rebuild stage exists so far.
 
 | Stage | What | Status |
 |---|---|---|
+| 0. Import | Mirror upstream's sources into our release `upstream-<version>` | `import-upstream.yml` |
 | 1. Packages | Rebuild Valve's patched Debian packages (`packages.list`) | `build-packages.yml` |
 | 2. Apt repository | Sign and publish the rebuilt packages | planned |
 | 3. Images | Platform/Sdk images with flatdeb-umu (fork of flatdeb-steam) | planned |
@@ -54,12 +55,27 @@ podman run --rm -v "$PWD:/work:Z" -w /work -e BUILD_SOURCE=1 \
 
 Results land in `out/<source>/<arch>/`. Use `--platform linux/386` for
 i386. Packages in stage 2 build-depend on newer packages from stage 1
-(SDL3); pass `-e UPSTREAM_BOOTSTRAP=1` to take those from Valve's apt suite, or
-`-e LOCAL_REPO=/work/<dir>` with our own stage-1 builds.
+(SDL3): put those `.deb`s in a directory and pass
+`-e LOCAL_REPO=/work/<dir>`.
+
+## Where sources come from
+
+Builds never download from upstream. The **Import upstream sources**
+workflow copies the upstream source packages we build into this
+repository's release `upstream-<image-version>`, checking each file
+against upstream's SHA256. Assets are named by SHA256 because release
+assets can't keep characters like `~` and `:` from Debian file names;
+`MANIFEST.txt` in the release maps them back, and `Sources.gz` is a normal
+Debian index of them. `scripts/fetch-source.py` reads from that release
+(override with `SOURCE_BASE`).
+
+To move to a new upstream release: change the `image-version` line in
+`packages.list`, run **Import upstream sources**, then **Build packages**.
 
 ## Building in GitHub Actions
 
-Run **Build packages** from the Actions tab. `packages` takes a
+Run **Import upstream sources** once per upstream version, then
+**Build packages** from the Actions tab. `packages` takes a
 space-separated list or `all`. Each package is built for amd64, i386 (both
 on x86_64 runners) and arm64 (on ARM runners), and uploaded as the artifact
 `pkg-<source>-<arch>`.
@@ -68,7 +84,4 @@ on x86_64 runners) and arm64 (on ARM runners), and uploaded as the artifact
 
 The scripts and workflows in this repository are MIT licensed (`LICENSE`).
 The packages built from them keep their own licenses; their complete
-corresponding source is published alongside the binaries. The public keys
-in `keys/upstream/` come from
-[flatdeb-steam](https://gitlab.steamos.cloud/steamrt/flatdeb-steam) (MIT)
-and are only used to verify Valve's apt suite during bootstrapping.
+corresponding source is published alongside the binaries.

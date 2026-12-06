@@ -11,10 +11,6 @@ on:
       packages:
         description: "Space-separated source packages, or 'all' for every 'rebuild' and 'patch' entry"
         default: all
-      upstream_bootstrap:
-        description: "Use the upstream apt suite (repo.steampowered.com) for build-deps missing from trixie"
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -54,7 +50,6 @@ jobs:
     uses: ./.github/workflows/build-one-stage.yml
     with:
       packages: ${{ needs.plan.outputs.stage1 }}
-      upstream_bootstrap: ${{ inputs.upstream_bootstrap }}
 
   stage2:
     needs: [plan, stage1]
@@ -62,5 +57,4 @@ jobs:
     uses: ./.github/workflows/build-one-stage.yml
     with:
       packages: ${{ needs.plan.outputs.stage2 }}
-      upstream_bootstrap: ${{ inputs.upstream_bootstrap }}
       use_earlier_stages: true

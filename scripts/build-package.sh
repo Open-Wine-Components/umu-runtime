@@ -9,8 +9,8 @@
 # Environment:
 #   OUT              output directory (default: out/<source>/<arch>)
 #   LOCAL_REPO       directory of .debs from earlier stages, used for build-deps
-#   UPSTREAM_BOOTSTRAP  1 = also use the upstream apt suite for build-deps
-#                    (needed until our own apt repo carries everything)
+#   SOURCE_BASE      override where sources come from (default: our
+#                    upstream-<image-version> release; see fetch-source.py)
 #   UMU_SUFFIX       version suffix appended to the upstream version (default +umu4.1)
 #   BUILD_SOURCE     1 = also build the source package (do this on one arch only)
 #   DEB_BUILD_OPTIONS  passed through (default "nocheck parallel=<nproc>")
@@ -37,17 +37,12 @@ if [ -n "${LOCAL_REPO:-}" ] && compgen -G "$LOCAL_REPO/*.deb" >/dev/null; then
     (cd "$LOCAL_REPO" && apt-ftparchive packages . > Packages)
     echo "deb [trusted=yes] file:$LOCAL_REPO ./" > /etc/apt/sources.list.d/umu-local.list
 fi
-if [ "${UPSTREAM_BOOTSTRAP:-0}" = 1 ]; then
-    install -d /etc/apt/keyrings
-    cat "$here"/keys/upstream/*.gpg > /etc/apt/keyrings/upstream-runtime.gpg
-    echo "deb [signed-by=/etc/apt/keyrings/upstream-runtime.gpg] https://repo.steampowered.com/steamrt4/apt steamrt4 main" \
-        > /etc/apt/sources.list.d/upstream-runtime.list
-fi
 apt-get update -qq
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-dsc=$(python3 -I "$here/scripts/fetch-source.py" "$image_version" "$src" "$work/dl")
+dsc=$(python3 -I "$here/scripts/fetch-source.py" ${SOURCE_BASE:+--base "$SOURCE_BASE"} \
+    "$image_version" "$src" "$work/dl")
 dpkg-source -x "$work/dl/$dsc" "$work/src" >/dev/null
 cd "$work/src"
 
