@@ -51,7 +51,8 @@ apt-get install -y -qq debos "linux-image-$(dpkg --print-architecture)" >/dev/nu
 
 # Without a usable /dev/kvm (GitHub's arm64 runners have none), fakemachine
 # can't start its VM: run debos' steps directly in this container instead.
-# That needs root and a --privileged container. NO_FAKEMACHINE=1 forces it.
+# That needs root, a --privileged container and a tmpfs on /run (systemd-nspawn
+# refuses a /run on disk). NO_FAKEMACHINE=1 forces it.
 if [ "${NO_FAKEMACHINE:-0}" = 1 ] || ! [ -w /dev/kvm ]; then
     echo "Running debos without fakemachine"
     cat > /usr/local/bin/debos <<'EOF'

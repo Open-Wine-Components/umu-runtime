@@ -58,7 +58,11 @@ jobs:
       - name: Build
         run: |
           mkdir -p out cache
-          docker run --rm --privileged ${KVM_OPT:-} --platform ${{ matrix.target.platform }} \
+          # /run must be a tmpfs: without KVM, debos runs flatdeb's steps
+          # directly in this container, and systemd-nspawn refuses a /run
+          # on disk ("Attempted to remove disk file system under
+          # /run/systemd/nspawn/propagate").
+          docker run --rm --privileged --tmpfs /run ${KVM_OPT:-} --platform ${{ matrix.target.platform }} \
               -v "$PWD:/work" -v "$PWD/cache:/var/cache/umurt-image" \
               -e ARCHES="${{ matrix.target.arches }}" \
               -e SDK="${{ inputs.sdk && '1' || '0' }}" \
