@@ -59,7 +59,15 @@ if [ "${NO_FAKEMACHINE:-0}" = 1 ] || ! [ -w /dev/kvm ]; then
 #!/bin/sh
 exec /usr/bin/debos --disable-fakemachine "$@"
 EOF
-    chmod 755 /usr/local/bin/debos
+    # There is no systemd or D-Bus in the container either: without
+    # --keep-unit, systemd-nspawn asks systemd over D-Bus for a scope unit
+    # and fails with "Failed to open bus". flatdeb already passes
+    # --register=no, so with --keep-unit it needs no D-Bus at all.
+    cat > /usr/local/bin/systemd-nspawn <<'EOF'
+#!/bin/sh
+exec /usr/bin/systemd-nspawn --keep-unit "$@"
+EOF
+    chmod 755 /usr/local/bin/debos /usr/local/bin/systemd-nspawn
 fi
 
 export XDG_CACHE_HOME=${XDG_CACHE_HOME:-/var/cache/umurt-image}
