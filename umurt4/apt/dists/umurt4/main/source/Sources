@@ -1,0 +1,886 @@
+Package: alsa-plugins
+Format: 3.0 (quilt)
+Binary: libasound2-plugins
+Architecture: linux-any
+Version: 1.2.12-2+steamrt4.1+umu4.1
+Maintainer: Debian ALSA Maintainers <pkg-alsa-devel@lists.alioth.debian.org>
+Uploaders: Jordi Mallach <jordi@debian.org>, Elimar Riesebieter <riesebie@lxtec.de>, Luke Yelavich <themuso@ubuntu.com>
+Standards-Version: 4.7.0
+Build-Depends: debhelper-compat (= 13), libasound2-dev (>= 1.2.5), libdbus-1-dev (>= 1.4.12-3~), libpulse-dev (>= 0.99.1-1~), libsamplerate0-dev | libsamplerate-dev, libspeexdsp-dev, libswresample-dev
+Homepage: https://www.alsa-project.org/
+Vcs-Browser: https://salsa.debian.org/alsa-team/alsa-plugins
+Vcs-Git: https://salsa.debian.org/alsa-team/alsa-plugins.git
+Directory: pool/main/a/alsa-plugins
+Package-List:
+ libasound2-plugins deb libs optional arch=linux-any
+Files:
+ 58b08de69ae5d61fb90f4c7521e9e4ce 1405 alsa-plugins_1.2.12-2+steamrt4.1+umu4.1.dsc
+ 71fce75baa38efab4e32e40db0a33716 409514 alsa-plugins_1.2.12.orig.tar.bz2
+ 6a1d9612ff4836b9054a1c4616dba577 11092 alsa-plugins_1.2.12-2+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 8b9c3585bbae6096a34e1480b8ec03c9a930b1a6 1405 alsa-plugins_1.2.12-2+steamrt4.1+umu4.1.dsc
+ 3f6863dfbb2e8ce7b1cda38e6d4db1cce1e07a5e 409514 alsa-plugins_1.2.12.orig.tar.bz2
+ 6d5d1c74ec441ee40b46a86d7de4eb605a533c27 11092 alsa-plugins_1.2.12-2+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ a4335e20be6c468daedafc1bdfc02e3e38f75d8929c3f13238914fe7050b3b77 1405 alsa-plugins_1.2.12-2+steamrt4.1+umu4.1.dsc
+ 7bd8a83d304e8e2d86a25895d8dcb0ef0245a8df32e271959cdbdc6af39b66f2 409514 alsa-plugins_1.2.12.orig.tar.bz2
+ a0857d2b29a582997a09b8a3caf662838a2395f0f19a804671c6deb2ad323b4d 11092 alsa-plugins_1.2.12-2+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ c499dc286d0cd6b9b274a77c3094657edeac9ab9550635d071c9e5089d3ea0f22ad774d9e7d92c6316dba0290bf1442aac9556130c9ed5cb446e7b9335814c0f 1405 alsa-plugins_1.2.12-2+steamrt4.1+umu4.1.dsc
+ b2064eb32662662f422f6e7c71f503d82c68d7a7059c8197bdd61ee08735b3ee104c6a5f9e3451e81124634514b91fc89d05d33041d9c2bb0f55b3c2ac3271b1 409514 alsa-plugins_1.2.12.orig.tar.bz2
+ 80874fb7aa61cb4234c897e7e93889e519dd53b6886b4f17a5a86f26fd86025aa6751d141f095d34454d61f664c15023302ae4b2ca1058eb8ae965333bd7a66f 11092 alsa-plugins_1.2.12-2+steamrt4.1+umu4.1.debian.tar.xz
+
+Package: base-files
+Format: 3.0 (native)
+Binary: base-files
+Architecture: any
+Version: 13.8+steamrt4.1+deb13u7+umu4.1
+Maintainer: Santiago Vila <sanvila@debian.org>
+Standards-Version: 4.7.2
+Build-Depends: debhelper-compat (= 13), debhelper (>= 13.10~)
+Testsuite: autopkgtest
+Testsuite-Triggers: dpkg-dev, lsb-release, perl
+Vcs-Browser: https://salsa.debian.org/sanvila/base-files
+Vcs-Git: https://salsa.debian.org/sanvila/base-files.git
+Directory: pool/main/b/base-files
+Package-List:
+ base-files deb admin required arch=any essential=yes
+Files:
+ a6045729ed0a0a0b666d0c7ce12d43e3 852 base-files_13.8+steamrt4.1+deb13u7+umu4.1.dsc
+ 126ceda64ac37286dc0a89eb17c3835c 85296 base-files_13.8+steamrt4.1+deb13u7+umu4.1.tar.xz
+Checksums-Sha1:
+ d3f032d608f18b940a17e5b6091e1c370a7d1e7f 852 base-files_13.8+steamrt4.1+deb13u7+umu4.1.dsc
+ 9565e4eb4622a9fc13e0a480f6d45319fc0c5fef 85296 base-files_13.8+steamrt4.1+deb13u7+umu4.1.tar.xz
+Checksums-Sha256:
+ fada950c01195e2d0ee238b6081bde1cfdb2a4026203f5c8296438ceb49a4425 852 base-files_13.8+steamrt4.1+deb13u7+umu4.1.dsc
+ f7745ef46709b8903e2fbd1a907fa19432b1d58de63a737a576841671d34304d 85296 base-files_13.8+steamrt4.1+deb13u7+umu4.1.tar.xz
+Checksums-Sha512:
+ 9d7f5fe2a544a68a975c0d2271e08d7c11c3c747edb7d495173a610e8e41152c25ee5674088df17e2a20aa3ba0c0c2746edc3adcb96a55c3baba46d4cca8f892 852 base-files_13.8+steamrt4.1+deb13u7+umu4.1.dsc
+ 499445bcc80d1f04209a587c013cd3c71b087af582ea08cfd134a6c5a7a7515a4be936daaadab54939669a273f06bda7431298c0d8bbca7a07e10fb51fd68e42 85296 base-files_13.8+steamrt4.1+deb13u7+umu4.1.tar.xz
+
+Package: bash
+Format: 3.0 (quilt)
+Binary: bash, bash-static, bash-builtins, bash-doc
+Architecture: any all
+Version: 5.2.37-2+steamrt4.1+umu4.1
+Maintainer: Matthias Klose <doko@debian.org>
+Standards-Version: 4.7.2
+Build-Depends: autoconf, autotools-dev, bison, libncurses5-dev, texinfo, texi2html, debhelper (>= 11), gettext, sharutils, locales <!nocheck>, time <!nocheck>, xz-utils
+Build-Depends-Indep: texlive-latex-base, ghostscript, texlive-fonts-recommended, man2html-base
+Build-Conflicts: r-base-core
+Homepage: http://tiswww.case.edu/php/chet/bash/bashtop.html
+Directory: pool/main/b/bash
+Package-List:
+ bash deb shells required arch=any essential=yes
+ bash-builtins deb utils optional arch=any
+ bash-doc deb doc optional arch=all
+ bash-static deb shells optional arch=any
+Files:
+ d199bebe4409a1c2ac085c9456be4995 1326 bash_5.2.37-2+steamrt4.1+umu4.1.dsc
+ 6075acd95528d14013fcde1ae279efdf 5600932 bash_5.2.37.orig.tar.xz
+ de7b3516832365337d561998767159fa 89400 bash_5.2.37-2+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ f38cfa794d0a806400fbf71110eca4ce924fdcd3 1326 bash_5.2.37-2+steamrt4.1+umu4.1.dsc
+ cf4da6fb3798f10b9510ab13fc69a5a9bf75e86e 5600932 bash_5.2.37.orig.tar.xz
+ e44473fd9b467a71bc07de86ff27d11cdfc423a0 89400 bash_5.2.37-2+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 9dcb785368729f78dc30b894f09694569249a7c842c82bfdddb82eb028dc2174 1326 bash_5.2.37-2+steamrt4.1+umu4.1.dsc
+ 370704c9c859f4060b7df19055e43bb9b5fa09d887699cf6ba87885c5485d36a 5600932 bash_5.2.37.orig.tar.xz
+ 333e132287ee9a0dd123edb16d61f38b062679587aa44bfe20723fd86af3d4f0 89400 bash_5.2.37-2+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 94780ca324bf2b4183290228d770e093d0a433def699adc9ff5f9f49d789e33836162f511d0578d321d62885905441df45bf2b634890a9788150e21a3551419d 1326 bash_5.2.37-2+steamrt4.1+umu4.1.dsc
+ c5380301114967378ace9ae4c510564cb7a827c221470aa532f2360a35000e7719ae081151f3d2ac86dff1d1465f64e60d9202fa6657d716ed6e449f77552158 5600932 bash_5.2.37.orig.tar.xz
+ 61ad2944e3d4744915e40466be8000896e5d2cbef55523892a12dcbd12be441bd9123ece35ef85d675abe6c61f7f509ec6ab7e80cf1b8d90d11b80faaa9f8915 89400 bash_5.2.37-2+steamrt4.1+umu4.1.debian.tar.xz
+
+Package: cairo
+Format: 3.0 (quilt)
+Binary: libcairo-gobject2, libcairo-script-interpreter2, libcairo2, libcairo2-dev, libcairo2-doc, libcairo2-udeb
+Architecture: any all
+Version: 1.18.4-1+steamrt4.1+umu4.1
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Uploaders: Emilio Pozuelo Monfort <pochu@debian.org>, Jeremy Bícha <jbicha@ubuntu.com>, Laurent Bigonville <bigon@debian.org>, Michael Biebl <biebl@debian.org>
+Standards-Version: 4.7.0
+Build-Depends: debhelper-compat (= 13), ghostscript, gtk-doc-tools, libfontconfig-dev, libfreetype-dev (>= 2.13), libglib2.0-dev, libpixman-1-dev, libpng-dev, libpoppler-glib-dev <!nocheck>, librsvg2-dev <!nocheck>, libspectre-dev <!nocheck>, libx11-dev, libxcb-render0-dev, libxcb-shm0-dev, libxcb1-dev, libxext-dev, libxrender-dev, meson, pkgconf, zlib1g-dev
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, pkg-config
+Homepage: https://cairographics.org/
+Vcs-Browser: https://salsa.debian.org/gnome-team/cairo
+Vcs-Git: https://salsa.debian.org/gnome-team/cairo.git
+Directory: pool/main/c/cairo
+Package-List:
+ libcairo-gobject2 deb libs optional arch=any
+ libcairo-script-interpreter2 deb libs optional arch=any
+ libcairo2 deb libs optional arch=any
+ libcairo2-dev deb libdevel optional arch=any
+ libcairo2-doc deb doc optional arch=all
+ libcairo2-udeb udeb debian-installer optional arch=any
+Files:
+ 89566f631096838b46e06384f65ed5b6 1939 cairo_1.18.4-1+steamrt4.1+umu4.1.dsc
+ db575fb41bbda127e0147e401f36f8ac 32578804 cairo_1.18.4.orig.tar.xz
+ 63a366ecbdb3da4c5732e79062f5ee1a 30260 cairo_1.18.4-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 3ebe418dc6da910aa888737debcb39f5a60599fb 1939 cairo_1.18.4-1+steamrt4.1+umu4.1.dsc
+ 0331eaa0ec3b0dfe859b6d966e572dfaac7d1d90 32578804 cairo_1.18.4.orig.tar.xz
+ cffd85e41b8b188d5ecba8c82d55568dbff4df13 30260 cairo_1.18.4-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ d36fb19faa12f2c36bf9f715a2fb1e53529c3b008799c7b5a6e3f3cd41488938 1939 cairo_1.18.4-1+steamrt4.1+umu4.1.dsc
+ 445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb 32578804 cairo_1.18.4.orig.tar.xz
+ b0e22ce8363da5347d4c5409e6550d41ab15901b22d823dca851eeafaf42e764 30260 cairo_1.18.4-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 6086f9faddc3210462838d5cf1e05af5b252b9110f00110106140a2992a6570185e549c522aeaffbe92d7737f679afac042a1cb74fa8728f7a402b2a14a9df63 1939 cairo_1.18.4-1+steamrt4.1+umu4.1.dsc
+ 863679f817ed67dc2c916c035d740916e27e7e69c04fca63936e37d274e7f4c79848d16c8f7c481798864602e8847c489f698df89b785cbc576c925dbd513316 32578804 cairo_1.18.4.orig.tar.xz
+ cb9fb9182626b3bbfbbf28b2b799a35da02bca3edaeb12e5ed9101fc8f18416c3b887b2f687394445858e75f811c4156985b0131b1ac94ed3e6d9974c937e9e4 30260 cairo_1.18.4-1+steamrt4.1+umu4.1.debian.tar.xz
+
+Package: curl
+Format: 3.0 (quilt)
+Binary: curl, libcurl4t64, libcurl3t64-gnutls, libcurl4-openssl-dev, libcurl4-gnutls-dev, libcurl4-doc
+Architecture: any all
+Version: 8.14.1-2+steamrt4.1+deb13u7+umu4.1
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Uploaders: Carlos Henrique Lima Melara <charlesmelara@riseup.net>, Samuel Henrique <samueloph@debian.org>, Sergio Durigan Junior <sergiodj@debian.org>
+Standards-Version: 4.7.2
+Build-Depends: dpkg-dev (>= 1.22.5), debhelper-compat (= 13), autoconf, automake, ca-certificates, groff-base, libbrotli-dev, libgnutls28-dev, libidn2-dev, libkrb5-dev, libnghttp2-dev, libpsl-dev, libssh2-1-dev, libssl-dev, libtool, libzstd-dev, locales-all <!nocheck>, libngtcp2-dev (>= 1.2.0), libngtcp2-crypto-gnutls-dev (>= 1.2.0), libnghttp3-dev (>= 1.1.0), openssh-server <!nocheck>, python3:native <!nocheck>, python3-impacket [!alpha !hppa !m68k !sh4] <!nocheck>, gnutls-bin [!ppc64el] <!nocheck>, quilt, stunnel4 <!nocheck>, zlib1g-dev
+Build-Conflicts: autoconf2.13, automake1.4
+Testsuite: autopkgtest
+Testsuite-Triggers: @builddeps@, build-essential, gcc, libc-dev, libcurl-dev, libldap-dev, pkgconf, slapd
+Homepage: https://curl.se/
+Vcs-Browser: https://salsa.debian.org/debian/curl
+Vcs-Git: https://salsa.debian.org/debian/curl.git
+Directory: pool/main/c/curl
+Package-List:
+ curl deb web optional arch=any
+ libcurl3t64-gnutls deb libs optional arch=any
+ libcurl4-doc deb doc optional arch=all
+ libcurl4-gnutls-dev deb libdevel optional arch=any
+ libcurl4-openssl-dev deb libdevel optional arch=any
+ libcurl4t64 deb libs optional arch=any
+Files:
+ 45d7819f3eaaeeddd692e72735c60679 2168 curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1.dsc
+ 745dfc1da8c44eb9ce6ede16fd102c32 4250332 curl_8.14.1.orig.tar.gz
+ 750c919a736f0740aced9ff4ba9cdd5a 77900 curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 0c07c2522ee3c31270498b3b551c5a91f89f9743 2168 curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1.dsc
+ d84a4b8baf1baaca33e31e809f5e770deb727c2f 4250332 curl_8.14.1.orig.tar.gz
+ 46ce7095226342904131eca5b0b326ffd5a89607 77900 curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 0599c075d74aea0ac936ad707c21fb032df860d162bc1f927aab08c6446160b9 2168 curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1.dsc
+ 6766ada7101d292b42b8b15681120acd68effa4a9660935853cf6d61f0d984d4 4250332 curl_8.14.1.orig.tar.gz
+ c7b18ea1ceb7e898dc29ada4d397e3b5091c92bd1bc0f7b99953e6463cf21cd2 77900 curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ f88c914b4f0e476d21b42e522642009b7952ead6c8351774b647b1f30790fabf78b191e1b30adc211b6e7e62b9ba12e470996a87ee5980e46fb8d34bf9f0c5ff 2168 curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1.dsc
+ 22307bd41d5ded22e7e53e2412b3218763db9b7c32b1254df26172e6cf00d1650c66874dfc03037da89a5bd72ffbca1eeb83784be62a38d5779484376f3a53c7 4250332 curl_8.14.1.orig.tar.gz
+ fa0427b9fd4a8d02b3b82eb236166728dd1feb455db94a5c33290675625a64392bc065b00d3c0a9acbfd038e5bba67f2191b6c970c636cc7605339983a636562 77900 curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1.debian.tar.xz
+
+Package: dconf
+Format: 3.0 (quilt)
+Binary: libdconf1, libdconf-dev, libdconf-doc, dconf-cli, dconf-gsettings-backend, dconf-service
+Architecture: any all
+Version: 0.40.0-5+steamrt4.1+umu4.1
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Uploaders: Iain Lane <laney@debian.org>, Jeremy Bicha <jbicha@debian.org>, Laurent Bigonville <bigon@debian.org>, Sebastien Bacher <seb128@debian.org>
+Standards-Version: 4.7.0
+Build-Depends: bash-completion, dbus <!nocheck>, debhelper-compat (= 13), dh-sequence-gnome, docbook-xsl, libdbus-1-dev, libglib2.0-dev (>= 2.44.0), meson (>= 0.47.0), procps <!nocheck>, valac (>= 0.18.0), xsltproc
+Build-Depends-Indep: gtk-doc-tools (>= 1.15) <!nodoc>, libglib2.0-doc <!nodoc>
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, pkgconf
+Homepage: https://wiki.gnome.org/Projects/dconf
+Vcs-Browser: https://salsa.debian.org/gnome-team/dconf
+Vcs-Git: https://salsa.debian.org/gnome-team/dconf.git
+Directory: pool/main/d/dconf
+Package-List:
+ dconf-cli deb utils optional arch=any
+ dconf-gsettings-backend deb libs optional arch=any
+ dconf-service deb libs optional arch=any
+ libdconf-dev deb libdevel optional arch=any
+ libdconf-doc deb doc optional arch=all profile=!nodoc
+ libdconf1 deb libs optional arch=any
+Files:
+ 4fde3b848149b49d1443320e35555d19 1835 dconf_0.40.0-5+steamrt4.1+umu4.1.dsc
+ ac8db20b0d6b996d4bbbeb96463d01f0 117764 dconf_0.40.0.orig.tar.xz
+ ed290a82ca82347494d58fc6bb0c8b66 11924 dconf_0.40.0-5+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 69a603a599924dcc0ee284883140ca89639a8c60 1835 dconf_0.40.0-5+steamrt4.1+umu4.1.dsc
+ c8e12b98b2b10ccae4ee13395a39b3e913f58ab6 117764 dconf_0.40.0.orig.tar.xz
+ 6378a629d830deeba99b05cf2c54b443a7c2b2b1 11924 dconf_0.40.0-5+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 3449c4a905fda88adbfdde2947f33d4785d1942d17bfdc5e9acb1bed44a92173 1835 dconf_0.40.0-5+steamrt4.1+umu4.1.dsc
+ cf7f22a4c9200421d8d3325c5c1b8b93a36843650c9f95d6451e20f0bcb24533 117764 dconf_0.40.0.orig.tar.xz
+ 2bd8abb848efd769f1aec86dd6bf76890e91bb100ef35ef043c70b36a014b3c5 11924 dconf_0.40.0-5+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 916240a55521512568619574e08a098be7d5a2dbd5cc120db1163d72a08b15211d187d1c602896763d0919b6c03f28dd35c1d7836605b184c6ba9f69fbd70921 1835 dconf_0.40.0-5+steamrt4.1+umu4.1.dsc
+ 71396d71f24f47653181482b052fdfc63795c50c373de34e2fb93e16101745daa7e81192b79a102d5389911cea34138eedf3ac32bc80562018e8a7f31963559a 117764 dconf_0.40.0.orig.tar.xz
+ 0300454228e9dfceb75035ffe8c5db2e8a27d508b2688ac5a581b4d9b43e1145c13c39d49b28125dd13d5cb6022f3bff0d241871154809f54850708e98b2cd5d 11924 dconf_0.40.0-5+steamrt4.1+umu4.1.debian.tar.xz
+
+Package: deb-build-snapshot
+Format: 3.0 (quilt)
+Binary: deb-build-snapshot
+Architecture: all
+Version: 0.20221010.0-0+steamrt1.1+umu4.1
+Maintainer: Simon McVittie <smcv@collabora.com>
+Standards-Version: 4.4.1
+Build-Depends: debhelper, python3 (>= 3.4) | python3.5, python3-debian (>= 0.1.27) | python3.5
+Vcs-Browser: https://gitlab.steamos.cloud/packaging/deb-build-snapshot
+Vcs-Git: https://gitlab.steamos.cloud/packaging/deb-build-snapshot.git
+Directory: pool/main/d/deb-build-snapshot
+Package-List:
+ deb-build-snapshot deb devel optional arch=all
+Files:
+ 7e7f8eb1eca76260ad3cfbb3a1836c57 1200 deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1.dsc
+ c510eaf1f16bb997a962b095bf42e800 2395765 deb-build-snapshot_0.20221010.0.orig.tar.gz
+ 76b5de90d5da6fc210097e954e837570 3264 deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 1750efe5b9ba76e25fa532e0fea29dabc0315b0a 1200 deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1.dsc
+ 5518bde69f1790fac0c2b437d2d674d87886ff30 2395765 deb-build-snapshot_0.20221010.0.orig.tar.gz
+ fa3e6de2934b3c028f51f8c50535f30d8bd1fd17 3264 deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 531aad9ff9c286d9fc6fd0fa657f125277adb84596d44ea2bf109a0be9be7435 1200 deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1.dsc
+ f566ea8d3492ef7708c3593eddc64ce7441002c1660102c493dded411147adbf 2395765 deb-build-snapshot_0.20221010.0.orig.tar.gz
+ 0984e847656aa724cad41e9f1294b70bcd05419b5b7c5945e8bab082a0bdcfde 3264 deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 139fcf92376e43b7239b4ea88b95af579b8200b6db6b74bc83d56d2a548e4c9c2700c977f98972144e4d1e6dcc69aa9b3e420e920585ac7bfc4974f7bfe78484 1200 deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1.dsc
+ cfc7760251bb39a7cabb6c3b10381e5dff4028b811fdd86286bd1dff502a068a48cbd7a699a39f0f2f01f7a4e677b51e84262235e2d1fdaa3c3960066a522d43 2395765 deb-build-snapshot_0.20221010.0.orig.tar.gz
+ 3f05ec00c8efa34230e92473613b4b8db0575284c0fdb189f76e5531de36ee5a0695e9c73bcbcddaf8fda6fb0f7835df01538a7f46539492751098c683e5e1d6 3264 deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1.debian.tar.xz
+
+Package: dxvk
+Format: 3.0 (quilt)
+Binary: dxvk, dxvk-wine32, dxvk-wine64, dxvk-wine32-development, dxvk-wine64-development, libdxvk-native-dev, libdxvk-dxgi0, libdxvk-d3d8-0, libdxvk-d3d9-0, libdxvk-d3d10core0, libdxvk-d3d11-0
+Architecture: any all
+Version: 2.7.1-2+steamrt3.1+umu4.1
+Maintainer: Marc Dequènes (Duck) <Duck@DuckCorp.org>
+Standards-Version: 4.7.2
+Build-Depends: debhelper-compat (= 13), glslang-tools, meson, ninja-build, libsdl2-dev, libsdl3-dev, libvulkan-dev, spirv-headers, rename, llvm
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, libsdl2-dev, libsdl3-dev, pkg-config, wine, wine32, wine64, xauth, xvfb
+Homepage: https://github.com/doitsujin/dxvk
+Vcs-Browser: https://salsa.debian.org/debian/dxvk
+Vcs-Git: https://salsa.debian.org/debian/dxvk.git
+Directory: pool/main/d/dxvk
+Package-List:
+ dxvk deb utils optional arch=all profile=!nowindows
+ dxvk-wine32 deb libs optional arch=i386,armhf profile=!nowindows
+ dxvk-wine32-development deb oldlibs optional arch=i386,armhf profile=!nowindows
+ dxvk-wine64 deb libs optional arch=amd64,arm64 profile=!nowindows
+ dxvk-wine64-development deb oldlibs optional arch=amd64,arm64 profile=!nowindows
+ libdxvk-d3d10core0 deb libs optional arch=any
+ libdxvk-d3d11-0 deb libs optional arch=any
+ libdxvk-d3d8-0 deb libs optional arch=any
+ libdxvk-d3d9-0 deb libs optional arch=any
+ libdxvk-dxgi0 deb libs optional arch=any
+ libdxvk-native-dev deb libdevel optional arch=any
+Files:
+ 21a1b23ef8444a933aaff50bb4a8e230 2567 dxvk_2.7.1-2+steamrt3.1+umu4.1.dsc
+ 7dd97cf2d3a1894115d131149db5062a 94357 dxvk_2.7.1.orig-libdisplay-info.tar.gz
+ 41a834c7217ea1772ddd2907906754fe 463512 dxvk_2.7.1.orig-mingw-directx-headers.tar.gz
+ 2c63467c4b16b5401bd7d649c6ae5d54 1245578 dxvk_2.7.1.orig.tar.gz
+ 89934e91c216f88bc22de0fc1cb89623 1698856 dxvk_2.7.1-2+steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 59fdbe2c0bf261dff23646f8c507cca9c1476f4f 2567 dxvk_2.7.1-2+steamrt3.1+umu4.1.dsc
+ 63af94eb76dd444c728a3650b8cbdb0bd6fd09fb 94357 dxvk_2.7.1.orig-libdisplay-info.tar.gz
+ 5c11a98e34b7b0f369e71ba14d0cc6722f82c6df 463512 dxvk_2.7.1.orig-mingw-directx-headers.tar.gz
+ 5ab02764ba2c51bc9fc84965907245d8f7a38899 1245578 dxvk_2.7.1.orig.tar.gz
+ b80a3f8e09c699e2e06dcf1723d03028f8455397 1698856 dxvk_2.7.1-2+steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 68bb2ce7876288693ab9085c4066681843eb5bddf9053fa262b917d4495fb35e 2567 dxvk_2.7.1-2+steamrt3.1+umu4.1.dsc
+ edee13c6f8e7f47eb4b85db929616024fdd6de70cb8620bc0c016386cf4a63b0 94357 dxvk_2.7.1.orig-libdisplay-info.tar.gz
+ 8ba368dfb212e5e268d069468e182bf19884d214d05d72c44b35795854b4ec0f 463512 dxvk_2.7.1.orig-mingw-directx-headers.tar.gz
+ 4966be884da4a1ded7e38ee018caef5626bd06bbd0853715084b1a1644aaaf02 1245578 dxvk_2.7.1.orig.tar.gz
+ fb67dc590447edc18d5a996997c7c416a3ecccb77edf9c2fbb4f10818106b88c 1698856 dxvk_2.7.1-2+steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 357ac6c316daab92605051f60eaa49a573ddce9cd583d65ba05b0115cc1a523fc73ec882808d51350cfa297249d692f74391b1de6c4326070406a36fd9e66f60 2567 dxvk_2.7.1-2+steamrt3.1+umu4.1.dsc
+ a8fcb3e44877679bec2ceebc67f666a1a0033380c8af28046471a2f8889ad67d1ff86f2edfd97696eaf1dd46cabf83cb50310e13946047fd0a89b762bfe835d8 94357 dxvk_2.7.1.orig-libdisplay-info.tar.gz
+ 11272d92ad927885e5bf93eb68566de23664182ac59d9d123316add31aee881808b711a428be829b8da406e88a72a3980061dea0b6d91c5fd381cf3f9b0cdb97 463512 dxvk_2.7.1.orig-mingw-directx-headers.tar.gz
+ 4d8c580d6e7a4e1a3438ec60fa323c5af002a3ea2f6dc4f049832ee6cbae34177623c373ab3d3f720be3149ce3cffb5b91da5892c1bdfe22c1e86bb9dde071ca 1245578 dxvk_2.7.1.orig.tar.gz
+ 2fecfa45fcc4e2abcb1cc0137825a0dfffc50378dccb6900a0ac07560f26516055a07fbe223056413b808d2ed2d12f385fd557dbdb34fa905cfb58563261d5b1 1698856 dxvk_2.7.1-2+steamrt3.1+umu4.1.debian.tar.xz
+
+Package: gdb
+Format: 3.0 (quilt)
+Binary: gdb, gdb-multiarch, gdb-minimal, gdbserver, gdb-source
+Architecture: any all
+Version: 16.3-1+steamrt4.1+umu4.1
+Maintainer: Héctor Orón Martínez <zumbi@debian.org>
+Uploaders: Sergio Durigan Junior <sergiodj@debian.org>
+Standards-Version: 4.7.2
+Build-Depends: debhelper (>= 10), xz-utils, autoconf, libtool, gettext, bison, dejagnu, flex, procps, gobjc, mig [hurd-any], texinfo (>= 4.7-2.2), texlive-base <!nodoc>, libexpat1-dev, libncurses-dev, libreadline-dev, zlib1g-dev, liblzma-dev, libzstd-dev, libbabeltrace-dev, libipt-dev [amd64 i386 x32], libsource-highlight-dev, libxxhash-dev, libmpfr-dev, pkgconf, python3-dev, libunwind-dev [ia64], libdebuginfod-dev [linux-any], faketime
+Homepage: https://www.gnu.org/s/gdb/
+Vcs-Browser: https://salsa.debian.org/gdb-team/gdb
+Vcs-Git: https://salsa.debian.org/gdb-team/gdb.git
+Directory: pool/main/g/gdb
+Package-List:
+ gdb deb devel optional arch=any
+ gdb-minimal deb oldlibs optional arch=all
+ gdb-multiarch deb devel optional arch=any
+ gdb-source deb devel optional arch=all
+ gdbserver deb devel optional arch=amd64,armel,armhf,arm64,i386,ia64,m68k,mips,mipsel,mips64el,powerpc,powerpcspe,ppc64,ppc64el,riscv64,s390,s390x,x32
+Files:
+ a800d7020b5cfbd0c47d22299df05cf2 1752 gdb_16.3-1+steamrt4.1+umu4.1.dsc
+ c4b1a6737147e5cdb52ddb9bdc1788fa 25695968 gdb_16.3.orig.tar.xz
+ 7152295c33e804dc8fbf3b5f5fc8c418 54372 gdb_16.3-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ befab40eda44c3600f5c0bcb5089783bb17854f0 1752 gdb_16.3-1+steamrt4.1+umu4.1.dsc
+ ecf52df6b38ab08776ebe4405f561a8cacfbba31 25695968 gdb_16.3.orig.tar.xz
+ c001359bcc80277c951f622707055eda803069ef 54372 gdb_16.3-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 472608a7e4ba54adf447be625a1db198393dc8685d139b34ac25edfef09e08c7 1752 gdb_16.3-1+steamrt4.1+umu4.1.dsc
+ 99c11713693d81d5463733c29333f2c06c358b730c911b2438a849b26ca4b6b6 25695968 gdb_16.3.orig.tar.xz
+ 9f9ffe04b7d2fa9f53cc224713a3efae5cd64d0ac2dd7b41408b6e85971d474e 54372 gdb_16.3-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 3d86cfc7870736270e258633accb8c7b656c90b1b86e0d862f20da4c5b253083f5b41529685c5a18042b6f7bc11a4e77bc814a7cfc4105212c7a304376fba60b 1752 gdb_16.3-1+steamrt4.1+umu4.1.dsc
+ 1287d93f329c72288b29484b86dfa01edbae5dab22cb49b80fa1a341d8b03483bffd520b890cb5635c6cb4b72ea537a8096325f6d40c73415edb367c2a3f0854 25695968 gdb_16.3.orig.tar.xz
+ 319acc7bc5c86edb6632fa4f5078c8d275e74732ad6416b856913bcef6b4fca15084fcbb86fcda79c60be14321adc5d33cc700ab36a3c97ca3c4472cd107589e 54372 gdb_16.3-1+steamrt4.1+umu4.1.debian.tar.xz
+
+Package: libsdl3-image
+Format: 3.0 (quilt)
+Binary: libsdl3-image0, libsdl3-image-dev, libsdl3-image-doc, libsdl3-image-tests
+Architecture: any all
+Version: 3.4.8+ds-1~steamrt3.1+umu4.1
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Uploaders:  Felix Geyer <fgeyer@debian.org>, Manuel A. Fernandez Montecelo <mafm@debian.org>, Simon McVittie <smcv@debian.org>,
+Standards-Version: 4.7.4
+Build-Depends: debhelper-compat (= 13), cmake (>= 3.16), libjpeg-dev, libpng-dev, libsdl3-dev (>= 3.2.6), libtiff-dev, libwebp-dev, ninja-build, pkg-config, zlib1g-dev
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, cmake, debconf, file, gnome-desktop-testing, ninja-build, pkg-config, xauth, xvfb
+Homepage: https://github.com/libsdl-org/SDL_image
+Description: Image loading library for Simple DirectMedia Layer 3
+ This is a simple library to load images of various formats as SDL
+ surfaces.  It supports the following formats: BMP, GIF, JPEG, LBM, PCX,
+ PNG, PNM, TGA, TIFF, WEBP, XPM, XV.
+Vcs-Browser: https://salsa.debian.org/sdl-team/libsdl3-image
+Vcs-Git: https://salsa.debian.org/sdl-team/libsdl3-image.git
+Directory: pool/main/libs/libsdl3-image
+Package-List:
+ libsdl3-image-dev deb libdevel optional arch=any
+ libsdl3-image-doc deb doc optional arch=all profile=!nodoc
+ libsdl3-image-tests deb misc optional arch=any profile=!noinsttest
+ libsdl3-image0 deb libs optional arch=any
+Files:
+ 89c6f812f552070a5c454b54e0bc4dd3 2027 libsdl3-image_3.4.8+ds-1~steamrt3.1+umu4.1.dsc
+ 50bebae00ad15c4b5b38b2db7672ddf4 307640 libsdl3-image_3.4.8+ds.orig.tar.xz
+ 29d91443994572e44c0b186de098fc0c 17064 libsdl3-image_3.4.8+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 976407d8f78e81f105c0ec9b94f4dc4c63f9e49e 2027 libsdl3-image_3.4.8+ds-1~steamrt3.1+umu4.1.dsc
+ e7cd321cced3824d9c666332730df739bdfcf64b 307640 libsdl3-image_3.4.8+ds.orig.tar.xz
+ ebdaf2dd1ec438269ffb3608b6ab0f234bd43ea0 17064 libsdl3-image_3.4.8+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 42ea6b2f86941200051bedb25bfbda9a2453c195b56eba41dc130160bb1bb881 2027 libsdl3-image_3.4.8+ds-1~steamrt3.1+umu4.1.dsc
+ 65dfac94b073aa3f66cb716c8de4c64a8fa046ec106769d2d1bd525bdd4e709e 307640 libsdl3-image_3.4.8+ds.orig.tar.xz
+ a44943ea49b44251d71c677585b6e8d1b55fc38d33c13b60c30d22c5c83bec3f 17064 libsdl3-image_3.4.8+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 3993f62c0e3832c7873478110cdc551b7925e4d5a1572cc724aad45fe72094a55e1510063bce4fff579948d0bcd365b703e742bf1ffdfa0f3113891b1ec3c643 2027 libsdl3-image_3.4.8+ds-1~steamrt3.1+umu4.1.dsc
+ 57209d898651b5870c836094101ddec4ee8455b517b52af4d5234fec18b985a79b8bf13d0a5282650b450250b2d4099d2bb452588b2b3b4c80ab80c914e3cc3e 307640 libsdl3-image_3.4.8+ds.orig.tar.xz
+ 187df464e6534751509e41aff191ada9e145bb42aa68aa43e95e2e071014e8d3468a4c282b6675950779c6e4c7334cfbadcdf28dcda990ad4e29d135c856e574 17064 libsdl3-image_3.4.8+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+
+Package: libsdl3-mixer
+Format: 3.0 (quilt)
+Binary: libsdl3-mixer0, libsdl3-mixer-dev, libsdl3-mixer-doc, libsdl3-mixer-tests
+Architecture: any all
+Version: 3.2.4+ds-1~steamrt3.1+umu4.1
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Uploaders:  Manuel A. Fernandez Montecelo <mafm@debian.org>, Simon McVittie <smcv@debian.org>,
+Standards-Version: 4.7.4
+Build-Depends: debhelper-compat (= 13), cmake, libflac-dev, libmpg123-dev, libogg-dev, libopusfile-dev, libsdl3-dev (>= 3.4.0), libvorbis-dev, pkg-config
+Testsuite: autopkgtest
+Testsuite-Triggers: alsa-utils, build-essential, cmake, ninja-build, pkg-config, xauth, xvfb
+Homepage: https://github.com/libsdl-org/SDL_mixer
+Description: Mixer library for Simple DirectMedia Layer 3
+ SDL_mixer is a sample multi-channel audio mixer library.  It supports any
+ number of simultaneously playing channels of 16 bit stereo audio, plus a single
+ channel of music, in various formats including FLAC, Ogg Vorbis, Opus, MP3 and
+ WAV.
+Vcs-Browser: https://salsa.debian.org/sdl-team/libsdl3-mixer
+Vcs-Git: https://salsa.debian.org/sdl-team/libsdl3-mixer.git
+Directory: pool/main/libs/libsdl3-mixer
+Package-List:
+ libsdl3-mixer-dev deb libdevel optional arch=any
+ libsdl3-mixer-doc deb doc optional arch=all profile=!nodoc
+ libsdl3-mixer-tests deb misc optional arch=any profile=!noinsttest
+ libsdl3-mixer0 deb libs optional arch=any
+Files:
+ 5313ed39ea8cfa8758131a4691a2865a 2014 libsdl3-mixer_3.2.4+ds-1~steamrt3.1+umu4.1.dsc
+ 1faeec79e90be8eb4a88073ba765c336 1367756 libsdl3-mixer_3.2.4+ds.orig.tar.xz
+ 1212009046f7fc5c66fd86b116bea948 22748 libsdl3-mixer_3.2.4+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 5a26ea432106aac0466434200f976db4fc3ccc52 2014 libsdl3-mixer_3.2.4+ds-1~steamrt3.1+umu4.1.dsc
+ 0196ab757b4996de0342deb8846bb90f40c3efd3 1367756 libsdl3-mixer_3.2.4+ds.orig.tar.xz
+ a1f531b7e32fd8e88ee85b19081a123aa46c5558 22748 libsdl3-mixer_3.2.4+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 43d1f7ff925c6abc35118efcb27f359699549f31423bdf24b7417b33e7ea19fc 2014 libsdl3-mixer_3.2.4+ds-1~steamrt3.1+umu4.1.dsc
+ 5d73172348cc2ff83d24a217a9910af4771ca264b9028737388b47f617b68704 1367756 libsdl3-mixer_3.2.4+ds.orig.tar.xz
+ dd08a354d139198c0f6b1898a9e4d4e2059f4ab974c6526cd73ebfd755de483d 22748 libsdl3-mixer_3.2.4+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 34a135dd730f9248ff4b9802f325c8b098bb3b7f641d60d3b973bcf29602be9f38de4c8b1782bec01b55d8dae92226add3fb31fbd4e866faac505320ac462633 2014 libsdl3-mixer_3.2.4+ds-1~steamrt3.1+umu4.1.dsc
+ c210ddfdddb070b858d801b0dd2be8d901ac7eec93d56aad805441b2b973eb6a2c6c2b18c6550b291d4617d2fd823d901717516330acbdee2112b05828260309 1367756 libsdl3-mixer_3.2.4+ds.orig.tar.xz
+ 252f2bc57b7c2406ed13661f1ad564483c37775fb2817489a759902c1ebc8b844ae4ac7cdd428b42869d8c37663df29edc05b5e987ae7aec523d6ab502356608 22748 libsdl3-mixer_3.2.4+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+
+Package: libsdl3-net
+Format: 3.0 (quilt)
+Binary: libsdl3-net0, libsdl3-net-dev, libsdl3-net-doc, libsdl3-net-tests
+Architecture: any all
+Version: 3.2.0+ds-1~steamrt3.1+umu4.1
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Uploaders:  Manuel A. Fernandez Montecelo <mafm@debian.org>, Simon McVittie <smcv@debian.org>,
+Standards-Version: 4.7.4
+Build-Depends: debhelper-compat (= 13), cmake, libsdl3-dev (>= 3.4.0), pkg-config
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, cmake, ninja-build, pkg-config, xauth, xvfb
+Homepage: https://github.com/libsdl-org/SDL_net
+Description: Network library for Simple DirectMedia Layer 3
+ SDL_net is a portable network library for use with SDL. Its goal
+ is to simplify the use of the usual socket interfaces and use SDL
+ infrastructure to handle some portability things (such as threading
+ and reporting errors).
+ .
+ This library does not yet have a stable ABI. Other packages in Debian
+ should not depend on it until its first upstream stable release (3.2.0).
+Vcs-Browser: https://salsa.debian.org/sdl-team/libsdl3-net
+Vcs-Git: https://salsa.debian.org/sdl-team/libsdl3-net.git
+Directory: pool/main/libs/libsdl3-net
+Package-List:
+ libsdl3-net-dev deb libdevel optional arch=any
+ libsdl3-net-doc deb doc optional arch=all profile=!nodoc
+ libsdl3-net-tests deb misc optional arch=any profile=!noinsttest
+ libsdl3-net0 deb libs optional arch=any
+Files:
+ 1b6b256d6a182de4996bbb7e0780c7d9 2022 libsdl3-net_3.2.0+ds-1~steamrt3.1+umu4.1.dsc
+ e6cd636741b957b22304dbc489a8cf36 108912 libsdl3-net_3.2.0+ds.orig.tar.xz
+ 06b9c79a646635c0f2244de9e3b230b5 9672 libsdl3-net_3.2.0+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ f54082e6496949ea6c3101d93336027794add517 2022 libsdl3-net_3.2.0+ds-1~steamrt3.1+umu4.1.dsc
+ c0e35b63244d28bc1b6e386ad7ce3012de5402ca 108912 libsdl3-net_3.2.0+ds.orig.tar.xz
+ 7b308005331c47f710aabfd55ce63ce19d22126d 9672 libsdl3-net_3.2.0+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 548d7e099be94a54d11b53c6e6df53c4d264811ae7281307302c0c48732bb447 2022 libsdl3-net_3.2.0+ds-1~steamrt3.1+umu4.1.dsc
+ 2e608342f7cdb0eb0f92bacd2f9e4fcdbe080782e73e9ea6f1eeff2045f2ec4d 108912 libsdl3-net_3.2.0+ds.orig.tar.xz
+ 3c255c46d2a0795bdcd05690a0d1be5757958fee9de6bc8250028498ff4a23a2 9672 libsdl3-net_3.2.0+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 0413ddee5c2ed1078bd8ec0031c47b0bfba7240512a72f11e2cacae174ea6704dad6f97f365034c1dc2b2544d2dd625ad652271f89e99d108c60f053a29f092e 2022 libsdl3-net_3.2.0+ds-1~steamrt3.1+umu4.1.dsc
+ 637432a2dc5180e8b4f69e058d291949a71a172422df85459b788452a06caa2c86955c3fe3126e483a31bb0cde591876e22f654caccd72c8c082e82851f7660e 108912 libsdl3-net_3.2.0+ds.orig.tar.xz
+ b914d9bc79007e8cd8c86291ffd7ec02add47f10e089d1ff75c920efd3cbffdd97097b917f8c731825b9503bd8be38d4c078a77e85db961335a7a16651623d73 9672 libsdl3-net_3.2.0+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+
+Package: libsdl3
+Format: 3.0 (quilt)
+Binary: libsdl3-0, libsdl3-dev, libsdl3-tests
+Architecture: any
+Version: 3.4.20+ds-1+steamrt4.1+umu4.1
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Uploaders:  Manuel A. Fernandez Montecelo <mafm@debian.org>, Felix Geyer <fgeyer@debian.org>, Simon McVittie <smcv@debian.org>,
+Standards-Version: 4.7.4
+Build-Depends: debhelper-compat (= 13), dh-sequence-dlopenlibdeps, dpkg-build-api (= 1), cmake, glslang-tools (>= 12), libasound2-dev [linux-any], libdbus-1-dev, libdecor-0-dev (>= 0.2.0) [linux-any], libdrm-dev [linux-any], libegl-dev, libfribidi-dev, libgbm-dev [linux-any], libgl-dev, libgles-dev, libibus-1.0-dev, libopengl-dev, libpipewire-0.3-dev (>= 0.3.44) [linux-any], libpulse-dev, libthai-dev, libudev-dev [linux-any], liburing-dev [linux-any], libvulkan-dev, libwayland-dev [linux-any], libx11-dev, libxcursor-dev, libxext-dev, libxfixes-dev, libxi-dev, libxinerama-dev, libxkbcommon-dev, libxrandr-dev, libxss-dev, libxt-dev, libxtst-dev, libxv-dev, libxxf86vm-dev, ninja-build, pkgconf, wayland-protocols, xxd
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, clang, cmake, gnome-desktop-testing, pkgconf
+Homepage: https://www.libsdl.org/
+Description: Simple DirectMedia Layer, version 3
+ SDL is a cross-platform library designed to make it easy to write
+ multimedia software such as games and emulators.
+Vcs-Browser: https://salsa.debian.org/sdl-team/libsdl3
+Vcs-Git: https://salsa.debian.org/sdl-team/libsdl3.git
+Directory: pool/main/libs/libsdl3
+Package-List:
+ libsdl3-0 deb libs optional arch=any
+ libsdl3-dev deb libdevel optional arch=any
+ libsdl3-tests deb misc optional arch=any profile=!noinsttest
+Files:
+ 1c368bca7c5c9675c5483a608e03b1b0 2295 libsdl3_3.4.20+ds-1+steamrt4.1+umu4.1.dsc
+ b120cae02e98ae05cd651e01b5417d3e 11564220 libsdl3_3.4.20+ds.orig.tar.xz
+ d53f47f8c9fbb5d90ea9e960a7fa8ee4 55260 libsdl3_3.4.20+ds-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ e8dae2ff66eb5d3763254cd4e0ea638057772060 2295 libsdl3_3.4.20+ds-1+steamrt4.1+umu4.1.dsc
+ 34667bf69816db2feeede7672cc1219c621bfa81 11564220 libsdl3_3.4.20+ds.orig.tar.xz
+ 6eb5fa093af99edd0af06e2739565c5b63f41a4f 55260 libsdl3_3.4.20+ds-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ d56576c7abc1b7b55f567c0c5c7eedf399f42efa4f55c2b4eccc9ce93e1068ea 2295 libsdl3_3.4.20+ds-1+steamrt4.1+umu4.1.dsc
+ c13666bc0c01f6090b646b3cdcf1f2cda9ff35ad0f18e7aeb5bcd0c2c30ca9f8 11564220 libsdl3_3.4.20+ds.orig.tar.xz
+ a65c34ca9c3985dff8de21529b422cfd412f4b25f4bc47b1d07758ae277e137a 55260 libsdl3_3.4.20+ds-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ d1f6f7655466d0beab740f50df8f33e0dbc610ffa41a342b382fab90e3a4001f5c966c6fefdae372bfadee6f85c664d1b979d9b51a9bdb647b8192bd57c1fe06 2295 libsdl3_3.4.20+ds-1+steamrt4.1+umu4.1.dsc
+ fd1c784fe43f12c6efac36c0038d2513bcc2593275ed212411dfed6c8b86d7e46554861c7b4dc64b399e5a838961de5df47d2d78898e00b10507d1a2baa47433 11564220 libsdl3_3.4.20+ds.orig.tar.xz
+ 34f48819356f98510f0ffd6e4537cfb4a33f4d57f04abd1e2516ab8e3bc491085e7fa7ef5b209da3f86447dfa1c4b61a2fc2e3796913a355b00bf87bfda0ecd6 55260 libsdl3_3.4.20+ds-1+steamrt4.1+umu4.1.debian.tar.xz
+
+Package: libsndfile
+Format: 3.0 (quilt)
+Binary: libsndfile1-dev, libsndfile1, sndfile-programs
+Architecture: any
+Version: 1.2.2-2+steamrt4.1+deb13u1+umu4.1
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Uploaders:  IOhannes m zmölnig (Debian/GNU) <umlaeute@debian.org>, Fabian Greffrath <fabian@debian.org>,
+Standards-Version: 4.7.0
+Build-Depends: autogen, debhelper-compat (= 13), libasound2-dev [linux-any], libflac-dev, libogg-dev, libopus-dev, libspeex-dev, libsqlite3-dev <!nocheck>, libvorbis-dev, pkgconf, python3:any
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, pkg-config, python3
+Homepage: https://libsndfile.github.io/libsndfile/
+Vcs-Browser: https://salsa.debian.org/multimedia-team/libsndfile
+Vcs-Git: https://salsa.debian.org/multimedia-team/libsndfile.git
+Directory: pool/main/libs/libsndfile
+Package-List:
+ libsndfile1 deb libs optional arch=any
+ libsndfile1-dev deb libdevel optional arch=any
+ sndfile-programs deb utils optional arch=any
+Files:
+ d67066bdd2521f8f53cf9e2e035594bd 1594 libsndfile_1.2.2-2+steamrt4.1+deb13u1+umu4.1.dsc
+ 9fe64f68622e54badb5d4bf658fc940a 684875 libsndfile_1.2.2.orig.tar.gz
+ af1f713a38d80755245a53a3e542c74e 30096 libsndfile_1.2.2-2+steamrt4.1+deb13u1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ a60680c510dc82b22b8be0552dc8a686c0faea6e 1594 libsndfile_1.2.2-2+steamrt4.1+deb13u1+umu4.1.dsc
+ 28acc1c19b06c18f38f906d7efef404b2078a19a 684875 libsndfile_1.2.2.orig.tar.gz
+ a29f41c692935d54e098f09162b108131904809d 30096 libsndfile_1.2.2-2+steamrt4.1+deb13u1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 10967f0e28eb38a9d1671677a6c5cbc9e104a8a97f10b3a9fc12328a957b3bf0 1594 libsndfile_1.2.2-2+steamrt4.1+deb13u1+umu4.1.dsc
+ ffe12ef8add3eaca876f04087734e6e8e029350082f3251f565fa9da55b52121 684875 libsndfile_1.2.2.orig.tar.gz
+ cd4db65bdceda0cd7f5dbeb80b6d0c315b12897c7eb3b1c45e5b738c0ca05b1e 30096 libsndfile_1.2.2-2+steamrt4.1+deb13u1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 965121747f30b19522d1b2548bf351cbbb9ac9bcef030b419335edd17bf3db065088d060b2ab9a02c646b18e56099ff4ef3399eaa29e383180b1224247581786 1594 libsndfile_1.2.2-2+steamrt4.1+deb13u1+umu4.1.dsc
+ fb8b4d367240a8ac9d55be6f053cb19419890691c56a8552d1600d666257992b6e8e41a413a444c9f2d6c5d71406013222c92a3bfa67228944a26475444240a1 684875 libsndfile_1.2.2.orig.tar.gz
+ 378b317a32906c78d3d42ae93d0871b9dee53b5584309a9d9d579252ab5607ead4383ee7e0ab271a274fd99a2d8c4b0216a79b46030037f3aa1bec43c3a566ef 30096 libsndfile_1.2.2-2+steamrt4.1+deb13u1+umu4.1.debian.tar.xz
+
+Package: mesa
+Format: 3.0 (quilt)
+Binary: libgbm1, libgbm-dev, libegl-mesa0, libegl1-mesa-dev, libgles2-mesa-dev, libglx-mesa0, libgl1-mesa-dri, libgl1-mesa-dev, mesa-common-dev, mesa-libgallium, libosmesa6, libosmesa6-dev, mesa-vulkan-drivers
+Architecture: any
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Uploaders: Andreas Boll <aboll@debian.org>
+Standards-Version: 4.1.4
+Build-Depends: debhelper-compat (= 13), directx-headers-dev (>= 1.614.1) [linux-amd64 linux-arm64], flatbuffers-compiler [linux-arm64], glslang-tools [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], spirv-tools (>= 2024.4~rc1) [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], meson (>= 1.4.0), pkgconf, libdrm-dev (>= 2.4.121), libx11-dev, libxxf86vm-dev, libexpat1-dev, libflatbuffers-dev [linux-arm64], libsensors-dev [!hurd-any], libxfixes-dev, libxext-dev, libvulkan-dev [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], x11proto-dev, linux-libc-dev (>= 2.6.31) [linux-any], libx11-xcb-dev, libxcb-dri2-0-dev (>= 1.8), libxcb-glx0-dev (>= 1.8.1), libxcb-xfixes0-dev, libxcb-dri3-dev, libxcb-present-dev, libxcb-randr0-dev, libxcb-shm0-dev, libxcb-sync-dev, libxrandr-dev, libxshmfence-dev (>= 1.1), libxtensor-dev [linux-arm64], libzstd-dev, python3, python3-mako, python3-ply, python3-yaml, python3-pycparser [arm64 armhf], python3-setuptools, flex, bison, libelf-dev [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], libwayland-dev (>= 1.15.0) [linux-any], libwayland-egl-backend-dev (>= 1.15.0) [linux-any], llvm-19-dev [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], libclang-19-dev [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], libclang-cpp19-dev [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], libclc-19-dev [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], libclc-19 [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], libpolly-19-dev [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], wayland-protocols (>= 1.38), zlib1g-dev, libglvnd-core-dev (>= 1.3.2), valgrind [amd64 arm64 armhf i386 mips64el powerpc ppc64 ppc64el s390x], rustc (>= 1.78) [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x x32], rustfmt [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x x32], bindgen (>= 0.66.1~) [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x x32], cbindgen [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x x32], llvm-spirv-19 [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x x32], libllvmspirvlib-19-dev [amd64 arm64 armel armhf i386 loong64 mips64el powerpc ppc64 ppc64el riscv64 s390x sparc64 x32], librust-paste-dev [amd64 arm64 armhf i386 ppc64 riscv64 x32], librust-syn-dev (>= 2.0.48) [amd64 arm64 armhf i386 ppc64 riscv64 x32]
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, pkg-config
+Homepage: https://mesa3d.org/
+Vcs-Browser: https://salsa.debian.org/xorg-team/lib/mesa
+Vcs-Git: https://salsa.debian.org/xorg-team/lib/mesa.git
+Directory: pool/main/m/mesa
+Package-List:
+ libegl-mesa0 deb libs optional arch=any
+ libegl1-mesa-dev deb libdevel optional arch=any
+ libgbm-dev deb libdevel optional arch=linux-any
+ libgbm1 deb libs optional arch=linux-any
+ libgl1-mesa-dev deb oldlibs optional arch=any
+ libgl1-mesa-dri deb libs optional arch=any
+ libgles2-mesa-dev deb oldlibs optional arch=any
+ libglx-mesa0 deb libs optional arch=any
+ libosmesa6 deb libs optional arch=any
+ libosmesa6-dev deb libdevel optional arch=any
+ mesa-common-dev deb libdevel optional arch=any
+ mesa-libgallium deb libs optional arch=linux-any
+ mesa-vulkan-drivers deb libs optional arch=amd64,arm64,armel,armhf,i386,loong64,mips64el,powerpc,ppc64,ppc64el,riscv64,s390x,sparc64,x32
+Files:
+ 3a5b2e3e899d65b23378ac127dbcfac9 4838 mesa_25.0.7-2+steamrt4.1+deb13u1+umu4.1.dsc
+ dcbdee66fa6ab4b8a6081aca4a0c3e0d 46849080 mesa_25.0.7.orig.tar.xz
+ 6b87471d0646edb9b68f86350c7d7f95 113988 mesa_25.0.7-2+steamrt4.1+deb13u1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 60b129c819eef3edcfe5c1cbb0292c68bc8b5e59 4838 mesa_25.0.7-2+steamrt4.1+deb13u1+umu4.1.dsc
+ 7f98eca4670fe20cebb327a0d78f01d76332f861 46849080 mesa_25.0.7.orig.tar.xz
+ 4ae91b3119675ac3b1f73669c20f8826b65be206 113988 mesa_25.0.7-2+steamrt4.1+deb13u1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 1843d10d7f8f4060ee18884fbd5d5916af81fdaec889180d85bdd74267602d7f 4838 mesa_25.0.7-2+steamrt4.1+deb13u1+umu4.1.dsc
+ 592272df3cf01e85e7db300c449df5061092574d099da275d19e97ef0510f8a6 46849080 mesa_25.0.7.orig.tar.xz
+ dfd41380faa59ba3bf9cb54a016469073a27b078fd9954fc8c3762d6f24887c3 113988 mesa_25.0.7-2+steamrt4.1+deb13u1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 907b814cdf9ae8ac98d75fa0c7cc8f7d54f3db8a28903732bcd590ac730a4070f71497cb6cc220f2d9e0d6f7961ede96fac98c16950499e72c33f65e6b4b8775 4838 mesa_25.0.7-2+steamrt4.1+deb13u1+umu4.1.dsc
+ 825bbd8bc5507de147488519786c0200afacf97dae621c80ead24b2c5dd55c5a442757ac8452698ae611e9344025465080795cf8f2dc4eb7ce07b5cc521b2b5c 46849080 mesa_25.0.7.orig.tar.xz
+ 16ae470e7be3facfc731dce3b69998a469798f9b817836e7a0bee68226a2baaf3c5e9b7b3986bc471c4c429e8e22227042509cc442ae0d4e35917ddd1ccfebcc 113988 mesa_25.0.7-2+steamrt4.1+deb13u1+umu4.1.debian.tar.xz
+
+Package: openal-soft
+Format: 3.0 (quilt)
+Binary: libopenal-dev, libopenal1, openal-tools, libopenal-data
+Architecture: any all
+Version: 1:1.24.2-1+steamrt4.1+umu4.1
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Uploaders:  Bruno "Fuddl" Kleinert <fuddl@tauware.de>, Reinhard Tartler <siretart@tauware.de>, Bret Curtis <psi29a@gmail.com>,
+Standards-Version: 4.5.1
+Build-Depends: cmake, debhelper-compat (= 13), libasound2-dev [linux-any], libdbus-1-dev [linux-any], libmysofa-dev, libpipewire-0.3-dev [linux-any], libpulse-dev, portaudio19-dev
+Homepage: https://github.com/kcat/openal-soft
+Vcs-Browser: https://salsa.debian.org/games-team/openal-soft
+Vcs-Git: https://salsa.debian.org/games-team/openal-soft.git
+Directory: pool/main/o/openal-soft
+Package-List:
+ libopenal-data deb libs optional arch=all
+ libopenal-dev deb libdevel optional arch=any
+ libopenal1 deb libs optional arch=any
+ openal-tools deb sound optional arch=any
+Files:
+ d1b9538a0087643d748d0c02f667543c 1539 openal-soft_1.24.2-1+steamrt4.1+umu4.1.dsc
+ 2befc873d26f4eed10c06f272c48c5ec 1246875 openal-soft_1.24.2.orig.tar.gz
+ 56593f6a0f845b49a03c20b2d6c8e104 12832 openal-soft_1.24.2-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 33a2c335dfc78e399a85110b15c44929cc6e0682 1539 openal-soft_1.24.2-1+steamrt4.1+umu4.1.dsc
+ 30f5982dcfdd6f28d267a2cfa1ebe267dcd7e2a4 1246875 openal-soft_1.24.2.orig.tar.gz
+ fb4f09f20e5933a3dcab23a61ac864a12219c8b2 12832 openal-soft_1.24.2-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 0a6ddd740ffbbcbc13e2994f3e66fc84dc0b1401249262a3189ce55ece6e27de 1539 openal-soft_1.24.2-1+steamrt4.1+umu4.1.dsc
+ 7efd383d70508587fbc146e4c508771a2235a5fc8ae05bf6fe721c20a348bd7c 1246875 openal-soft_1.24.2.orig.tar.gz
+ 348976586c54e255c0909893e0e6635f6010eca7e19e10367cbef068dae752d1 12832 openal-soft_1.24.2-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ abc9020bb2c793126a8ca4c72451885ef008f7405a050aa95f0832e3683921a8a63f6c9ac3567c3b194f74cae181e5287535e92d5ea60eedbc742ef98927526e 1539 openal-soft_1.24.2-1+steamrt4.1+umu4.1.dsc
+ e0b1cb08fe65e71ffd49a1dd90a1b1d2119a1dd8e5d1e10850d6c5bf04eea3335cc3051636a0479617ee5af95536a09fcad2a80d8009a10bc1fbe35a42cfe611 1246875 openal-soft_1.24.2.orig.tar.gz
+ 879c205d4c3e230ed828e5e56075a489867daec88e20766597c26d59f307381804a87004e5c5564aa4e2b7be348a725981e817dfa53304c4e9793f01b3d3ae6f 12832 openal-soft_1.24.2-1+steamrt4.1+umu4.1.debian.tar.xz
+
+Package: pipewire
+Format: 3.0 (quilt)
+Binary: libpipewire-0.3-0t64, libpipewire-0.3-common, libpipewire-0.3-dev, libpipewire-0.3-modules, libspa-0.2-dev, libspa-0.2-modules, pipewire, pipewire-bin, pipewire-tests
+Architecture: any all
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Uploaders: Jeremy Bicha <jbicha@debian.org>, Dylan Aïssi <daissi@debian.org>
+Standards-Version: 4.7.2
+Build-Depends: debhelper-compat (= 13), dpkg-dev (>= 1.22.5), libdbus-1-dev, libglib2.0-dev, libsdl2-dev <!noinsttest>, libsndfile1-dev, libssl-dev, meson (>= 0.61.1), pkgconf
+Build-Conflicts: libfdk-aac-dev
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, gnome-desktop-testing, pkg-config
+Homepage: https://pipewire.org/
+Vcs-Browser: https://salsa.debian.org/utopia-team/pipewire
+Vcs-Git: https://salsa.debian.org/utopia-team/pipewire.git
+Directory: pool/main/p/pipewire
+Package-List:
+ libpipewire-0.3-0t64 deb libs optional arch=any
+ libpipewire-0.3-common deb libs optional arch=all
+ libpipewire-0.3-dev deb libdevel optional arch=any
+ libpipewire-0.3-modules deb libs optional arch=any
+ libspa-0.2-dev deb libdevel optional arch=any
+ libspa-0.2-modules deb libs optional arch=any
+ pipewire deb video optional arch=any
+ pipewire-bin deb video optional arch=any
+ pipewire-tests deb misc optional arch=any profile=!noinsttest
+Files:
+ e67f51cb65ec83d3426bf072ed03dcc7 1962 pipewire_1.4.2-1+steamrt4.1+umu4.1.dsc
+ f383b1219b1b5e03a7ce8a2c80e1c466 1917345 pipewire_1.4.2.orig.tar.bz2
+ 8ea1f815fd810bfb8c3141a005b247e5 29632 pipewire_1.4.2-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ b7069480d41ce1890d2a28a65596327bf86db65a 1962 pipewire_1.4.2-1+steamrt4.1+umu4.1.dsc
+ b6a19c4079ed2d164c2dcd7c4f924d76b193ca1b 1917345 pipewire_1.4.2.orig.tar.bz2
+ 4f5e6ad233602bb9af268fa40103622fffdc1947 29632 pipewire_1.4.2-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 07b3a3cb49280d65484cb1ead5e4257b637678bf7742b0a34fca536ea8d0b6a1 1962 pipewire_1.4.2-1+steamrt4.1+umu4.1.dsc
+ aa9098001e1bc2f7742140727e19bcd57812b686840923afda2be6c227b88bf0 1917345 pipewire_1.4.2.orig.tar.bz2
+ 87315620bdfd5755c2eb474245bc49b8e773acf809898a896b1c7f70c0e4c503 29632 pipewire_1.4.2-1+steamrt4.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 4996f6e6ca36796ef45d79acb0625088f20ea2d5d57eb3d224598521e7f7452ff2ae8898020860cfc70108b22281f7bbbb221c8a01323b4e1b6dd50d64204ff0 1962 pipewire_1.4.2-1+steamrt4.1+umu4.1.dsc
+ 3c4341560240fd4be957c5ad6ef87d46ffe74846ea1a9c75db4470dfc62a02ce8db26d71c63117e4b33ac074ea5165b3bdf29fc31028aee2317ef09b2eca4acc 1917345 pipewire_1.4.2.orig.tar.bz2
+ 1ac5151dbc5282bb603bce591ed3c61c59908bb52c9e923d7b335f9b88ac6e63e1aa0b945db550e530525bbf52733d4cb2c5960bcf898e0f2431767023a63104 29632 pipewire_1.4.2-1+steamrt4.1+umu4.1.debian.tar.xz
+
+Package: sdl2-compat
+Format: 3.0 (quilt)
+Binary: libsdl2-2.0-0, libsdl2-compat, libsdl2-dev, libsdl2-compat-dev, libsdl2-compat-shim, libsdl2-compat-tests
+Architecture: any
+Version: 2.32.74+ds-1~steamrt3.1+umu4.1
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Uploaders:  Simon McVittie <smcv@debian.org>, Stephen Kitt <skitt@debian.org>,
+Standards-Version: 4.7.4
+Build-Depends: debhelper-compat (= 13), dh-sequence-dlopenlibdeps, cmake, libgl-dev <!nocheck> <!noinsttest>, libgles-dev [!hurd-any] <!nocheck> <!noinsttest>, libsdl3-dev (>= 3.2.12), libvulkan-dev <!nocheck> <!noinsttest>, libx11-dev <!nocheck> <!noinsttest>, ninja-build
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, clang, cmake, gnome-desktop-testing, libsdl2-ttf-dev
+Homepage: https://github.com/libsdl-org/sdl2-compat
+Vcs-Browser: https://salsa.debian.org/sdl-team/sdl2-compat
+Vcs-Git: https://salsa.debian.org/sdl-team/sdl2-compat.git
+Directory: pool/main/s/sdl2-compat
+Package-List:
+ libsdl2-2.0-0 deb libs optional arch=any
+ libsdl2-compat deb oldlibs optional arch=any
+ libsdl2-compat-dev deb oldlibs optional arch=any
+ libsdl2-compat-shim deb oldlibs optional arch=any
+ libsdl2-compat-tests deb misc optional arch=any profile=!noinsttest
+ libsdl2-dev deb libdevel optional arch=any
+Files:
+ f13fc8ce59e6dd36422be2d041a4a265 1922 sdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1.dsc
+ cf1d8d6e031dc7a49c509dbe67b2d0a3 1240220 sdl2-compat_2.32.74+ds.orig.tar.xz
+ ec6cd80f2df3f213dd75cb1715627f90 30000 sdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 8b20f774fcbcb4b76f9115059b5c2a285c746524 1922 sdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1.dsc
+ ca3ef83674c7716b52249dda6c78213ffa0da57a 1240220 sdl2-compat_2.32.74+ds.orig.tar.xz
+ dce1afbac1f6ebc0d0c08b4e015b9153da24b9bc 30000 sdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ 1e1f7a48d75c0d17c01d90324736dc78153b02eb621affd355ea66acb06d6d5c 1922 sdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1.dsc
+ a13e244b3f1964df163bb28fb2c78138baf4d810ca2364c5956d0d09c6bdc8cf 1240220 sdl2-compat_2.32.74+ds.orig.tar.xz
+ 7e1b4baed50cc6e103dcb25cd930a04a9ea000f17b10c77dac7613c6cec271f5 30000 sdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 2b88396d93d4c0d9a3f4be5c404fcac7a33661b8069338dda45741570e9a2be0a6b486974feb9f09895fa04d3871b83e1c1329984219ba90d9017c5788c40caf 1922 sdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1.dsc
+ 08eba911736586141d5b8e4fb91905903778d2c68a45ffcd819990d1340698f7bf128da1234cd05a3b34da849805c944fdd933274c7c594c1f24d9eb5e1c0617 1240220 sdl2-compat_2.32.74+ds.orig.tar.xz
+ 0739c4b3421e2ddc66a8d67acb7de41befc1d0bf484a5c3eae00b1065d1ec3d40b0dcd5f45425161a3e4481eb375494b72ef2a2369ddac9ff514f71c316a9275 30000 sdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+
+Package: tiff
+Format: 3.0 (quilt)
+Binary: libtiff6, libtiffxx6, libtiff-dev, libtiff5-dev, libtiff-tools, libtiff-opengl, libtiff-doc
+Architecture: any all
+Version: 4.7.0-3+steamrt4.1+deb13u3+umu4.1
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Standards-Version: 4.6.2
+Build-Depends: debhelper-compat (= 13), freeglut3-dev, libglu1-mesa-dev, libjpeg-dev, liblzma-dev, libzstd-dev, libwebp-dev, libxi-dev, zlib1g-dev, libdeflate-dev, sphinx <!nodoc>
+Homepage: https://libtiff.gitlab.io/libtiff/
+Directory: pool/main/t/tiff
+Package-List:
+ libtiff-dev deb libdevel optional arch=any
+ libtiff-doc deb doc optional arch=all
+ libtiff-opengl deb graphics optional arch=any
+ libtiff-tools deb graphics optional arch=any
+ libtiff5-dev deb oldlibs optional arch=any
+ libtiff6 deb libs optional arch=any
+ libtiffxx6 deb libs optional arch=any
+Files:
+ dc8511f09253e0d6a20baa4d75152c25 1410 tiff_4.7.0-3+steamrt4.1+deb13u3+umu4.1.dsc
+ 411e15fa315a2d234751ce0d002fd465 2111254 tiff_4.7.0.orig.tar.bz2
+ 3c21f9214cdedb52c11d34067f62b9cc 29984 tiff_4.7.0-3+steamrt4.1+deb13u3+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ bb31e9e53315eafbce2a677f06ba066b004ffc11 1410 tiff_4.7.0-3+steamrt4.1+deb13u3+umu4.1.dsc
+ e1a3bd15b0298feecafa4029ea527189732a073f 2111254 tiff_4.7.0.orig.tar.bz2
+ 9fd557539d7571ab52c92849243f12b53f2a2041 29984 tiff_4.7.0-3+steamrt4.1+deb13u3+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ c9de91b1023670c8752ebe71f71081dca68b35252210c7b2b649960c11ce7860 1410 tiff_4.7.0-3+steamrt4.1+deb13u3+umu4.1.dsc
+ 2b8b5c4e79cb2a4651796602e45d6179b7f18bc283feab417b8e881ef7e81862 2111254 tiff_4.7.0.orig.tar.bz2
+ fc1bcdeaf970b3d316367027974d246aae565c7c4b8ae84c951be4f5f74d03c2 29984 tiff_4.7.0-3+steamrt4.1+deb13u3+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 5e54a91a0b63fadef0d0b0d21cdf331ae404a8de647c2b018051cb16bbafb9fa6c6debbc80f52d093a60f6ee676a4168deb39e8412ec91cb453968b6be9c38f5 1410 tiff_4.7.0-3+steamrt4.1+deb13u3+umu4.1.dsc
+ 6d6f39727a4403ffaae390d54f1d7a6ff926085480422cbc4e2168e8e6490bf283e69361860d0ca0d7951543f48be550641b76d814c24a1b4e4bff1da9e27c6d 2111254 tiff_4.7.0.orig.tar.bz2
+ 681f0b05556f584490691affdce7e23b7bd312ec19ea21276278414511dc42e9abb38ee38c2fafb250200158fcf742b2219f647671af1adb0439c5f102d51da1 29984 tiff_4.7.0-3+steamrt4.1+deb13u3+umu4.1.debian.tar.xz
+
+Package: umu-runtime-tools
+Format: 3.0 (native)
+Binary: libumu-runtime-shim-libcurl-bin, libumu-runtime-shim-libcurl4, libumu-runtime-tools-0-0, libumu-runtime-tools-0-dev, libumu-runtime-tools-0-doc, libumu-runtime-tools-0-helpers, libumu-runtime-tools-0-relocatable-libs, libumu-runtime-tools-0-tests, pressure-vessel-relocatable, pressure-vessel-libs-amd64, pressure-vessel-libs-i386, umu-runtime-tools-bin, umu-runtime-tools-minimal, umu-runtime-tools-ui
+Architecture: any all
+Version: 0.20261110.0+umu4.3
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Standards-Version: 4.3.0
+Build-Depends: base-files (>= 6.5ubuntu6.8+steamrt1.2), chrpath, debhelper (>= 9), g++ (>= 4:4.8) <!cross> | g++-4.8 <!cross>, gcc (>= 4:4.8) <!cross> | gcc-4.8 <!cross>, glslang-tools, gtk-doc-tools <!nodoc>, libcap-dev, libdbus-1-dev, libdrm-dev, libelf-dev, libfontconfig-dev, libgl1-mesa-dev | libgl-dev, libglib2.0-dev (>= 2.58), libjson-glib-dev (>= 1.0), libsdl2-dev | libsdl2-compat-dev, libsdl2-ttf-dev, libudev1 <!nocheck> | libudev0 <!nocheck>, libva-dev, libvdpau-dev, libvulkan-dev, libwaffle-dev (>= 1.6), libx11-dev, libxau-dev, libxcb1-dev, libxrandr-dev, locales <!nocheck> | locales-all <!nocheck>, meson (>= 0.56.2), pandoc, python3:any | python3, python3:any (>= 3.5) | python3 (>= 3.5) | python3.5:any | python3.5, zlib1g <!nocheck>
+Build-Depends-Indep: libglib2.0-doc
+Build-Conflicts: libumu-runtime-tools-0-helpers (<< 0.20191204.0~), libumu-runtime-tools-0-relocatable-libs
+Testsuite: autopkgtest
+Testsuite-Triggers: dpkg-dev, gnome-desktop-testing
+Vcs-Browser: https://github.com/Open-Wine-Components/umu-runtime
+Vcs-Git: https://github.com/Open-Wine-Components/umu-runtime
+Directory: pool/main/u/umu-runtime-tools
+Package-List:
+ libumu-runtime-shim-libcurl-bin deb misc optional arch=amd64,i386 profile=pkg.umurt.scout
+ libumu-runtime-shim-libcurl4 deb libs optional arch=amd64,i386 profile=pkg.umurt.scout
+ libumu-runtime-tools-0-0 deb libdevel optional arch=any
+ libumu-runtime-tools-0-dev deb libdevel optional arch=any
+ libumu-runtime-tools-0-doc deb doc optional arch=all
+ libumu-runtime-tools-0-helpers deb misc optional arch=any
+ libumu-runtime-tools-0-relocatable-libs deb misc optional arch=any
+ libumu-runtime-tools-0-tests deb misc optional arch=any
+ pressure-vessel-libs-amd64 deb libs optional arch=amd64
+ pressure-vessel-libs-i386 deb libs optional arch=i386
+ pressure-vessel-relocatable deb games optional arch=any
+ umu-runtime-tools-bin deb misc optional arch=any
+ umu-runtime-tools-minimal deb misc optional arch=any
+ umu-runtime-tools-ui deb x11 optional arch=any
+Files:
+ da4fa15ed9f55555649bfb7bdeec511a 2979 umu-runtime-tools_0.20261110.0+umu4.3.dsc
+ ea6319ff29dce72ec72eedde8be45c0f 1331936 umu-runtime-tools_0.20261110.0+umu4.3.tar.xz
+Checksums-Sha1:
+ 59199ac827347eea9d437aa7df86a355e4dce150 2979 umu-runtime-tools_0.20261110.0+umu4.3.dsc
+ c1905da5ba2fdd587cd99bc768b9846c3127cb7b 1331936 umu-runtime-tools_0.20261110.0+umu4.3.tar.xz
+Checksums-Sha256:
+ cd4594918089b0c31700c39e8038d7cbe31c3c320f28ab730f0e6fb9d94a0bc3 2979 umu-runtime-tools_0.20261110.0+umu4.3.dsc
+ 280a5eb810e98e83f211725cde6642e334bd553c96a47c72679a895b1f6e5b5b 1331936 umu-runtime-tools_0.20261110.0+umu4.3.tar.xz
+Checksums-Sha512:
+ 4814618ecacea1a6a4900f9c1c1ee1e2a4d0ba9444c6933be62b5ca9947c1c3ae045c1afd961092dc7675a6ad07c60839ca3d965f47bdaa985b00d09b790fca0 2979 umu-runtime-tools_0.20261110.0+umu4.3.dsc
+ bd686edabcb6ced776717e16567c7dae1d4f9a1d08fc6268e3bcbb57ad96b6de67bcdbb099225c424b3de30deae8ef57cb3a5bd823f6bc5c1431e2424631b972 1331936 umu-runtime-tools_0.20261110.0+umu4.3.tar.xz
+
+Package: umurt-archive-keyring
+Format: 3.0 (native)
+Binary: umurt-archive-keyring
+Architecture: all
+Version: 0.20261206.0
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Standards-Version: 4.7.2
+Build-Depends: debhelper-compat (= 13), gpg | gnupg
+Homepage: https://github.com/Open-Wine-Components/umu-runtime
+Vcs-Browser: https://github.com/Open-Wine-Components/umu-runtime
+Vcs-Git: https://github.com/Open-Wine-Components/umu-runtime.git
+Directory: pool/main/u/umurt-archive-keyring
+Package-List:
+ umurt-archive-keyring deb misc optional arch=all
+Files:
+ 802e6d8b2feb8e990de212bd3d4ba473 850 umurt-archive-keyring_0.20261206.0.dsc
+ 982fbe36ba7917b41485d66db775734a 3644 umurt-archive-keyring_0.20261206.0.tar.xz
+Checksums-Sha1:
+ 4dfc6a6116592f6cbe6a5f7c74ef06cead8219d8 850 umurt-archive-keyring_0.20261206.0.dsc
+ dc4f149a9980d9a7da3cb6ce3956d678a6332c5d 3644 umurt-archive-keyring_0.20261206.0.tar.xz
+Checksums-Sha256:
+ 17a789da472b9f8e77e823cd71a6ae94126a47220ffd06caf0cda9a919647d80 850 umurt-archive-keyring_0.20261206.0.dsc
+ 6f38931af448018c1a82e64d328887f53850f7a3234cdf17ca48875c19025fd5 3644 umurt-archive-keyring_0.20261206.0.tar.xz
+Checksums-Sha512:
+ 2ae39a98a649b2e5a0d0dea6d7b1821a50c95aacce358042e3ea45812d85d083cd4c362ea2879f3f7a1663f4e428ae750bad60c3f2ae039f59dcea186825e8cb 850 umurt-archive-keyring_0.20261206.0.dsc
+ f617714ea2761c8af8c15e3412195da661e9a98a3ba3542808681d5524794f096ee3658ab691591f709fd40319fb25744258a95a3b1e0b7b0b4f20c45051a492 3644 umurt-archive-keyring_0.20261206.0.tar.xz
+
+Package: umurt
+Format: 3.0 (native)
+Binary: umurt-container, umurt-container-host-compat, umurt-crossbuild-amd64, umurt-crossbuild-arm64, umurt-crossbuild-i386, umurt-dev, umurt-customizations, umurt-libdebug, umurt-libdebug-non-multiarch, umurt-libdevel, umurt-libdevel-non-multiarch, umurt-libs, umurt-toolbx
+Architecture: any all
+Version: 4.20261029.0+umu4.1
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Standards-Version: 3.9.2
+Build-Depends: clang (>= 1:19), debhelper-compat (= 13), gcc (>= 4:14), libc6-dev (>= 2.36), libglib2.0-dev, meson (>= 0.56), python3:native, python3-yaml:native
+Testsuite: autopkgtest
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Vcs-Browser: https://github.com/Open-Wine-Components/umu-runtime
+Vcs-Git: https://github.com/Open-Wine-Components/umu-runtime
+Directory: pool/main/u/umurt
+Package-List:
+ umurt-container deb misc extra arch=any
+ umurt-container-host-compat deb misc extra arch=any
+ umurt-crossbuild-amd64 deb devel extra arch=any
+ umurt-crossbuild-arm64 deb devel extra arch=any
+ umurt-crossbuild-i386 deb devel extra arch=any
+ umurt-customizations deb devel extra arch=all
+ umurt-dev deb devel extra arch=any
+ umurt-libdebug deb debug extra arch=any
+ umurt-libdebug-non-multiarch deb debug extra arch=any
+ umurt-libdevel deb devel extra arch=any
+ umurt-libdevel-non-multiarch deb devel extra arch=any
+ umurt-libs deb libs extra arch=any
+ umurt-toolbx deb devel extra arch=all
+Files:
+ 49263fa216d330b7e659e69dd109b656 1802 umurt_4.20261029.0+umu4.1.dsc
+ bb37a66c1f083b0a06e98d290767c600 173640 umurt_4.20261029.0+umu4.1.tar.xz
+Checksums-Sha1:
+ 53f75b737042fda41c0a243fffb15fe17e2ff0bc 1802 umurt_4.20261029.0+umu4.1.dsc
+ fd2dd9f51143ffc9ad0140713f1cb1dd03d4fa96 173640 umurt_4.20261029.0+umu4.1.tar.xz
+Checksums-Sha256:
+ 0216ab4f85748aec947df85b3fad2c6aefd9789f0e8ca91abc75c326f57d2f2f 1802 umurt_4.20261029.0+umu4.1.dsc
+ a4e4ca3d0678f3a546e24414a985fb806e69e364be36b23432249860c72b48a7 173640 umurt_4.20261029.0+umu4.1.tar.xz
+Checksums-Sha512:
+ 38f192389028ad0aab31449d8684ed86d4559471e6aca1208cf1234895618187302d8a76934f61f4a18d54229af75bdfd5213dd4425054f5db3275690d237bc2 1802 umurt_4.20261029.0+umu4.1.dsc
+ be92c1bf53f462b4ba2d28348baca99ad2a49ed2d64869c7b28e76904e6bb2726c39ec0a5a6ff65ab558a2c4a88fe46a57955e0f73057aaaf735da9317e5379e 173640 umurt_4.20261029.0+umu4.1.tar.xz
+
+Package: vkd3d
+Format: 3.0 (quilt)
+Binary: libvkd3d-doc, libvkd3d-headers, libvkd3d-dev, libvkd3d1, libvkd3d-utils1, libvkd3d-shader1, vkd3d-demos, vkd3d-compiler
+Architecture: all amd64 arm64 i386
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Uploaders:  Michael Gilbert <mgilbert@debian.org>, Stephen Kitt <skitt@debian.org>,
+Standards-Version: 4.7.4
+Build-Depends: bison, debhelper-compat (= 13), flex, pkg-config, spirv-headers, libjson-perl, libncurses-dev, libvulkan-dev (>= 1.3.228), libxcb-util-dev, libxcb-icccm4-dev, libxcb-keysyms1-dev
+Build-Depends-Arch: help2man, mingw-w64-tools, gcc-mingw-w64-i686 [i386 amd64], gcc-mingw-w64-x86-64 [i386 amd64], libegl-mesa0 <!nocheck>, libglx-mesa0 <!nocheck>, mesa-vulkan-drivers <!nocheck>
+Build-Depends-Indep: doxygen, graphviz, mingw-w64-tools, texlive-latex-extra, texlive-plain-generic, texlive-fonts-recommended
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential, pkg-config, xauth, xvfb
+Homepage: http://www.winehq.org
+Vcs-Browser: https://salsa.debian.org/wine-team/vkd3d
+Vcs-Git: https://salsa.debian.org/wine-team/vkd3d.git
+Directory: pool/main/v/vkd3d
+Package-List:
+ libvkd3d-dev deb libdevel optional arch=amd64,arm64,i386
+ libvkd3d-doc deb doc optional arch=all
+ libvkd3d-headers deb libdevel optional arch=all
+ libvkd3d-shader1 deb libs optional arch=amd64,arm64,i386
+ libvkd3d-utils1 deb libs optional arch=amd64,arm64,i386
+ libvkd3d1 deb libs optional arch=amd64,arm64,i386
+ vkd3d-compiler deb devel optional arch=amd64,arm64,i386
+ vkd3d-demos deb devel optional arch=amd64,arm64,i386
+Files:
+ 5dccbcf4791a59ab88e2a6b1bf172275 2165 vkd3d_2.1+ds-1~steamrt3.1+umu4.1.dsc
+ c35f3906d55e29cf23edca9464606b73 1166292 vkd3d_2.1+ds.orig.tar.xz
+ 91bb1c523d2d32e202cfa814fcdb69af 13016 vkd3d_2.1+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha1:
+ 78c96656d0dbd9e7e2c086c058fcc854aa75df92 2165 vkd3d_2.1+ds-1~steamrt3.1+umu4.1.dsc
+ 5ad730bb213688614280412b4223c97675bfefa1 1166292 vkd3d_2.1+ds.orig.tar.xz
+ 11bf90a84af3318670b2f1888887ea0932ab2f0b 13016 vkd3d_2.1+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha256:
+ e8797ae0f6ac451338a6465cb54ad149bcb121ecfbff9c6d1e9710b4837a475e 2165 vkd3d_2.1+ds-1~steamrt3.1+umu4.1.dsc
+ 475fa93a5d1e2a8506e1a3c4ca0678de5d934fcf2d9fbbf697d1f93eaa2e7e46 1166292 vkd3d_2.1+ds.orig.tar.xz
+ 5af62fd4a22e9b2dc6760a5fbd065628c96c95eded76e0ee303505c71cea1e5c 13016 vkd3d_2.1+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+Checksums-Sha512:
+ 5d98716668b5e17b035a2351895a7fcd164c58750a4c01c0a5a8cdb166c27f9ee5e808187c4878c7e0a8b6187bea8ddf04c889e475e1fa071e7d95603c813554 2165 vkd3d_2.1+ds-1~steamrt3.1+umu4.1.dsc
+ 769b23fcae4b51c44595e1787b399dd22b060ebad48a2d81acb2fb2ef1888d2632971ae90b66537185c2eb3b4edd04c79d70d510a26168b75b7200e51d037825 1166292 vkd3d_2.1+ds.orig.tar.xz
+ f57965121feeec0cf7a9fb403c70e5f03b054733d02ec7d14927abe9485b27d2552755a30b32006a443e5125b06ce0fdeb2edc924f8c7943dd8bf983c4c54c04 13016 vkd3d_2.1+ds-1~steamrt3.1+umu4.1.debian.tar.xz
+

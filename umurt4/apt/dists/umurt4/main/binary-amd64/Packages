@@ -1,0 +1,3240 @@
+Package: libasound2-plugins
+Architecture: amd64
+Version: 1.2.12-2+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: alsa-plugins
+Maintainer: Debian ALSA Maintainers <pkg-alsa-devel@lists.alioth.debian.org>
+Installed-Size: 309
+Provides: libasound2-plugins-extra
+Depends: libasound2t64 (>= 1.2.5), libc6 (>= 2.34), libpulse0 (>= 0.99.1-1~), libsamplerate0 (>= 0.1.7), libspeexdsp1 (>= 1.2.1)
+Conflicts: libasound2-plugins-extra
+Replaces: libasound2-plugins-extra
+Filename: pool/main/a/alsa-plugins/libasound2-plugins_1.2.12-2+steamrt4.1+umu4.1_amd64.deb
+Size: 58136
+MD5sum: 49ea69920ec5d3718fc600893a869324
+SHA1: 138c0ec33e9184f33aef321981fc6ea2d1645739
+SHA256: f64ff3d83c2b5276188da681ad4abf881d22068449ed2cd92f2393b3436d67c2
+SHA512: 596781a26f90aa2b8898eb838fed22c08056794f4f938ab0ae99cb3fc81a8823e494a2e321d33c2b27d13b9c170df65621aa12f24e54b93b26b454553994920c
+Homepage: https://www.alsa-project.org/
+Description: ALSA library additional plugins
+ This package contains plugins for the ALSA library that are
+ not included in the main libasound2t64 package.
+ .
+ The following plugins are included, among other:
+   - oss: run native ALSA apps on OSS drivers
+   - pulse: play or capture via Pulse Audio
+   - samplerate and speexrate: rate converters
+   - upmix and vdownmix: convert from/to 2 and 4/6 channel streams
+ .
+ ALSA is the Advanced Linux Sound Architecture.
+
+Package: base-files
+Architecture: amd64
+Version: 13.8+steamrt4.1+deb13u7+umu4.1
+Multi-Arch: foreign
+Priority: required
+Essential: yes
+Section: admin
+Maintainer: Santiago Vila <sanvila@debian.org>
+Installed-Size: 503
+Provides: base, usr-is-merged
+Pre-Depends: awk
+Breaks: debian-security-support (<< 2019.04.25), initscripts (<< 2.88dsf-13.3), sendfile (<< 2.1b.20080616-5.2~)
+Replaces: base, dpkg (<= 1.15.0), miscutils
+Filename: pool/main/b/base-files/base-files_13.8+steamrt4.1+deb13u7+umu4.1_amd64.deb
+Size: 89836
+MD5sum: dc6f999c0bd2a242fa7334ef0eeb3f8d
+SHA1: 2e5ef8c703848aeb4ead6a4df79e8f030ccdbd9a
+SHA256: 36adf17f45e7b98c3c44519a7414039b22f9e3eccbda2abe010e98feb18c14e3
+SHA512: fb919d92a3659bd0498e3cebea542c00f438bb0fb9f544f3c349e66ddace1e03e8d419c3a17771a516f25ee8a383c796e73a7a69eb242f491a9de9f7ca3685d8
+Description: Debian base system miscellaneous files
+ This package contains the basic filesystem hierarchy of a Debian system, and
+ several important miscellaneous files, such as /etc/debian_version,
+ /etc/host.conf, /etc/issue, /etc/motd, /etc/profile, and others,
+ and the text of several common licenses in use on Debian systems.
+
+Package: bash-builtins
+Architecture: amd64
+Version: 5.2.37-2+steamrt4.1+umu4.1
+Priority: optional
+Section: utils
+Source: bash
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 1151
+Depends: bash (= 5.2.37-2+steamrt4.1+umu4.1)
+Filename: pool/main/b/bash/bash-builtins_5.2.37-2+steamrt4.1+umu4.1_amd64.deb
+Size: 156180
+MD5sum: 7ab1c09a50712be4e8a99fa72f4319bd
+SHA1: 206775cd49831e0ffa535cab2323500bbb60addc
+SHA256: 25fa9ff040dc16597c8e4277c4673b966a35ae83111e2120ea2f9cc7d8b12d7a
+SHA512: 66a3615f1e045dd711d0c5d139af7f8348316d69fef1e8596b576670458ec60d4c6129d2645b861cafb5533ed96c746b07497b3d4bad7670c5fe329740ae049b
+Homepage: http://tiswww.case.edu/php/chet/bash/bashtop.html
+Description: Bash loadable builtins - headers & examples
+ Bash can dynamically load new builtin commands.  Included are the
+ necessary headers to compile your own builtins and lots of examples.
+
+Package: bash-doc
+Architecture: all
+Version: 5.2.37-2+steamrt4.1+umu4.1
+Priority: optional
+Section: doc
+Source: bash
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 3123
+Replaces: bash (<< 4.3-2)
+Filename: pool/main/b/bash/bash-doc_5.2.37-2+steamrt4.1+umu4.1_all.deb
+Size: 1600308
+MD5sum: 05a801999ab17a4d0d4b5e6b41f89931
+SHA1: c8a0027fe334f08b014c34deab755b920fee20c6
+SHA256: 78c7bbdc6ce650164d98bdacf59bdd03d7222ce1195835616384abd315e17733
+SHA512: 88f1354316e4d58981c3f4f1446a6445dff37014fc2e8610c139b8b1719be1b5d364b1f63ed766c2429fe1e24e697d0598ac49ccbc1daa1600160478cf6fe938
+Homepage: http://tiswww.case.edu/php/chet/bash/bashtop.html
+Description: Documentation and examples for the GNU Bourne Again SHell
+ Bash is an sh-compatible command language interpreter that executes
+ commands read from the standard input or from a file.  Bash also
+ incorporates useful features from the Korn and C shells (ksh and csh).
+ .
+ This package contains the distributable documentation, all the
+ examples and the main changelog.
+
+Package: bash-static
+Architecture: amd64
+Version: 5.2.37-2+steamrt4.1+umu4.1
+Built-Using: glibc (= 2.41-12+deb13u5)
+Multi-Arch: foreign
+Priority: optional
+Section: shells
+Source: bash
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 2555
+Depends: passwd (>= 1:4.0.3-10), debianutils (>= 5.6-0.1)
+Suggests: bash-doc
+Filename: pool/main/b/bash/bash-static_5.2.37-2+steamrt4.1+umu4.1_amd64.deb
+Size: 1114280
+MD5sum: 12237cce109b4330cc0acb1781cf4451
+SHA1: 998bc3de8d3d318e0364f8e078357c5a556130e6
+SHA256: 54482d54e1d3caf5af5cd069adcd4448e55388fbd580d71897651124f89dd7e3
+SHA512: 60d7384054b0761c86cdab76bb50ac4e2784d8ad65b67d9b7144d6c3ae8e946a9f46c9ea6ba5e83ff3edca4f90e599797a916bb8c6dfeb1fb6cc6264a354b718
+Homepage: http://tiswww.case.edu/php/chet/bash/bashtop.html
+Description: GNU Bourne Again SHell (static version)
+ Bash is an sh-compatible command language interpreter that executes
+ commands read from the standard input or from a file.  Bash also
+ incorporates useful features from the Korn and C shells (ksh and csh).
+ .
+ Statically linked.
+
+Package: bash
+Architecture: amd64
+Version: 5.2.37-2+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: required
+Essential: yes
+Section: shells
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 7506
+Pre-Depends: libc6 (>= 2.38)
+Depends: base-files (>= 2.1.12), debianutils (>= 5.6-0.1)
+Recommends: bash-completion
+Suggests: bash-doc
+Filename: pool/main/b/bash/bash_5.2.37-2+steamrt4.1+umu4.1_amd64.deb
+Size: 1558276
+MD5sum: 0245fab93c336a419ebf1a10e2ffe7a0
+SHA1: d0b2f528c8c604da63145a8dc56aca52f5c00e68
+SHA256: ca3b1e3670f4d7d827fc1957d65fa62b8d45dcc93f6f9d781f4b8aee085375e4
+SHA512: a8e8f029c24cd927fb061fdd7388a61ffe61ee1f1093a1beb41e66220d4e9b64a48b8fb69af24259d7784793b2b1207aca29e92c2cef42e2f2ec6607ac1daff9
+Homepage: http://tiswww.case.edu/php/chet/bash/bashtop.html
+Description: GNU Bourne Again SHell
+ Bash is an sh-compatible command language interpreter that executes
+ commands read from the standard input or from a file.  Bash also
+ incorporates useful features from the Korn and C shells (ksh and csh).
+ .
+ Bash is ultimately intended to be a conformant implementation of the
+ IEEE POSIX Shell and Tools specification (IEEE Working Group 1003.2).
+ .
+ The Programmable Completion Code, by Ian Macdonald, is now found in
+ the bash-completion package.
+
+Package: libcairo-gobject2
+Architecture: amd64
+Version: 1.18.4-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: cairo
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 197
+Depends: libcairo2 (= 1.18.4-1+steamrt4.1+umu4.1), libglib2.0-0t64 (>= 2.68.0)
+Filename: pool/main/c/cairo/libcairo-gobject2_1.18.4-1+steamrt4.1+umu4.1_amd64.deb
+Size: 130232
+MD5sum: f194fa47403746ec5dc9715472480b88
+SHA1: 7f142765b81ede4979b2ebdfe4a13cf7996a73fd
+SHA256: 90f1df2fb5e20e6ccfc3946d1742b714ea172aef50359b2d809c7a953e024cb8
+SHA512: 05401156a27d6d8613760ac5bdc5fd1f5c42956fa024ebaa9cbedf68a70af5a6900a66009677b504610a9bfb048986e2933f283793f0ce826ad124617627a67f
+Homepage: https://cairographics.org/
+Description: Cairo 2D vector graphics library (GObject library)
+ Cairo is a multi-platform library providing anti-aliased
+ vector-based rendering for multiple target backends.
+ .
+ This package contains the GObject library, providing wrapper GObject types
+ for all cairo types.
+
+Package: libcairo-script-interpreter2
+Architecture: amd64
+Version: 1.18.4-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: cairo
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 197
+Depends: libc6 (>= 2.29), libcairo2 (= 1.18.4-1+steamrt4.1+umu4.1), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), zlib1g (>= 1:1.1.4)
+Filename: pool/main/c/cairo/libcairo-script-interpreter2_1.18.4-1+steamrt4.1+umu4.1_amd64.deb
+Size: 58652
+MD5sum: 438eefffd424ea7da7a66282baedd4d1
+SHA1: 5fc7276c5888dedce91d4126ca9ecf90d56da4b1
+SHA256: 7862fca8da9d9bc2376b1e379495689da6ab12ba9080cfaf786e1e75415a5735
+SHA512: a94a3dceb76698221a4cec113d7148bec7785244586a2e3b908786ef0d752d58b104b32b53979ac9acd28c9995b2e1cba5e3ff806e933ad3bd565f120f63b826
+Homepage: https://cairographics.org/
+Description: Cairo 2D vector graphics library (script interpreter)
+ Cairo is a multi-platform library providing anti-aliased
+ vector-based rendering for multiple target backends.
+ .
+ This package contains the script interpreter for executing and manipulating
+ cairo execution traces.
+
+Package: libcairo2-dev
+Architecture: amd64
+Version: 1.18.4-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: cairo
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 235
+Provides: libcairo-dev
+Depends: libcairo-gobject2 (= 1.18.4-1+steamrt4.1+umu4.1), libcairo-script-interpreter2 (= 1.18.4-1+steamrt4.1+umu4.1), libcairo2 (= 1.18.4-1+steamrt4.1+umu4.1), libfontconfig-dev, libfreetype-dev (>= 2.13), libglib2.0-dev, libpixman-1-dev, libpng-dev, libsm-dev, libx11-dev, libxcb-render0-dev, libxcb-shm0-dev, libxcb1-dev, libxext-dev, libxrender-dev
+Suggests: libcairo2-doc
+Filename: pool/main/c/cairo/libcairo2-dev_1.18.4-1+steamrt4.1+umu4.1_amd64.deb
+Size: 43356
+MD5sum: bba3963a4b566d1fa9b79cf09fad2b88
+SHA1: 1a04057113716e116c0ee6cde719bf261f2f360f
+SHA256: 1870a3ee62b946365959c69a36f943368a4486618b22af4b426d59e23a3238a7
+SHA512: e42b7c41aa798f91d6c69fcbb9e6577c5ddf730c6976522aa712b1fd9a8313e97155ed04363b88eadc7d135cc3911bd367b60cbe451d31eec5c2eaac8870ba10
+Homepage: https://cairographics.org/
+Description: Development files for the Cairo 2D graphics library
+ Cairo is a multi-platform library providing anti-aliased
+ vector-based rendering for multiple target backends.
+ .
+ This package contains the development libraries, header files needed by
+ programs that want to compile with Cairo.
+
+Package: libcairo2-doc
+Architecture: all
+Version: 1.18.4-1+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: cairo
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 2250
+Recommends: lynx | www-browser
+Filename: pool/main/c/cairo/libcairo2-doc_1.18.4-1+steamrt4.1+umu4.1_all.deb
+Size: 154632
+MD5sum: cd03d2929675273ed2e09bb946fb863d
+SHA1: 336e26d337f706af880e8a7289fc5e86f015a369
+SHA256: 5206ba9e075b4a486da788b91092dc0cd7ac9b025dbe5daa51da0f369c53dbda
+SHA512: dc3c5b078f9688b2394119a1ec0847ce7383dbab0e7b492d96569f5b421a59a8d69da9d4243b36562634fc7e3637dd2db59d36353cac2d26b9a32f2372834293
+Homepage: https://cairographics.org/
+Description: Documentation for the Cairo Multi-platform 2D graphics library
+ Cairo is a multi-platform library providing anti-aliased
+ vector-based rendering for multiple target backends.
+ .
+ This package contains the HTML documentation for the Cairo library
+ in /usr/share/gtk-doc/html/cairo/.
+
+Package: libcairo2
+Architecture: amd64
+Version: 1.18.4-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: cairo
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 1391
+Depends: libc6 (>= 2.38), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.11.1), libpixman-1-0 (>= 0.40.0), libpng16-16t64 (>= 1.6.46), libx11-6, libxcb-render0, libxcb-shm0, libxcb1 (>= 1.6), libxext6, libxrender1 (>= 1:0.9.12), zlib1g (>= 1:1.1.4)
+Filename: pool/main/c/cairo/libcairo2_1.18.4-1+steamrt4.1+umu4.1_amd64.deb
+Size: 537424
+MD5sum: 37dbf4ff4d84de28796968cd264778e7
+SHA1: d3b67cb82dcad74e2377f7dec6b8c9b8ac7fe839
+SHA256: 7cc7cf97e0b7762c419ab880483e5b7b19089bfd7161fc83964dfdb5b1501153
+SHA512: 6da21be05c884f0bafd2d17ebf202de1baa343a056fb136cf5d2c049646063ee0a47c89673e182049b79e03eb4a903938e74e166ecd17190b2b3bea1aba3f711
+Homepage: https://cairographics.org/
+Description: Cairo 2D vector graphics library
+ Cairo is a multi-platform library providing anti-aliased
+ vector-based rendering for multiple target backends. Paths consist
+ of line segments and cubic splines and can be rendered at any width
+ with various join and cap styles. All colors may be specified with
+ optional translucence (opacity/alpha) and combined using the
+ extended Porter/Duff compositing algebra as found in the X Render
+ Extension.
+ .
+ Cairo exports a stateful rendering API similar in spirit to the path
+ construction, text, and painting operators of PostScript, (with the
+ significant addition of translucence in the imaging model). When
+ complete, the API is intended to support the complete imaging model of
+ PDF 1.4.
+ .
+ This package contains the shared libraries.
+
+Package: curl
+Architecture: amd64
+Version: 8.14.1-2+steamrt4.1+deb13u7+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: web
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 497
+Depends: libc6 (>= 2.34), libcurl4t64 (= 8.14.1-2+steamrt4.1+deb13u7+umu4.1), zlib1g (>= 1:1.1.4)
+Recommends: bash-completion
+Filename: pool/main/c/curl/curl_8.14.1-2+steamrt4.1+deb13u7+umu4.1_amd64.deb
+Size: 272636
+MD5sum: 0a7e710d73c8a3ac0ee8418369b88aaf
+SHA1: 62eea3f45115b283b9687b95ee16700ef80516d8
+SHA256: 0139892b16fd402fae33fbdd49a969ef5e84dd7839c13020b06b70cd3989952d
+SHA512: 9992ce14819f9f1c05de57f707b9e9d7bb081161e21b3ca99064349cf916892d043bb817a3c3507b292349dc926bc90277095d83e724efee90178a0f0a7169b7
+Homepage: https://curl.se/
+Description: command line tool for transferring data with URL syntax
+ curl is a command line tool for transferring data with URL syntax, supporting
+ DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3,
+ POP3S, RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ curl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP form
+ based upload, proxies, cookies, user+password authentication (Basic, Digest,
+ NTLM, Negotiate, kerberos...), file transfer resume, proxy tunneling and a
+ busload of other useful tricks.
+
+Package: libcurl3t64-gnutls
+Architecture: amd64
+Version: 8.14.1-2+steamrt4.1+deb13u7+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: curl
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 963
+Provides: libcurl3-gnutls (= 8.14.1-2+steamrt4.1+deb13u7+umu4.1)
+Depends: libbrotli1 (>= 0.6.0), libc6 (>= 2.38), libgnutls30t64 (>= 3.8.6), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libnettle8t64, libnghttp2-14 (>= 1.50.0), libnghttp3-9 (>= 0.15.0), libngtcp2-16 (>= 1.1.0), libngtcp2-crypto-gnutls8 (>= 1.1.0), libpsl5t64 (>= 0.16.0), libssh2-1t64 (>= 1.11.1), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)
+Recommends: ca-certificates
+Breaks: libcurl3-gnutls (<< 8.14.1-2+steamrt4.1+deb13u7+umu4.1)
+Replaces: libcurl3-gnutls
+Filename: pool/main/c/curl/libcurl3t64-gnutls_8.14.1-2+steamrt4.1+deb13u7+umu4.1_amd64.deb
+Size: 376524
+MD5sum: 387369a2aa85515ee6141eecaf6ec124
+SHA1: 4ff49dcc886dd8bea3d1d51b25c54b4f6aaa202b
+SHA256: e818fd9239cefe3541e15bd0bc552e29e894a81c1342c80d397aba5a40355cea
+SHA512: 7004e4d49fda6a66574aee0bf8e1a0ef721d00da4c2e80184fe9e4f04a9cc6d6f99f36fa3a8804895ac749cd36abcefb9c18e2daf7cb487021c9dfdb11df3700
+Homepage: https://curl.se/
+Description: easy-to-use client-side URL transfer library (GnuTLS flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ SSL support is provided by GnuTLS.
+
+Package: libcurl4-doc
+Architecture: all
+Version: 8.14.1-2+steamrt4.1+deb13u7+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: curl
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 1689
+Filename: pool/main/c/curl/libcurl4-doc_8.14.1-2+steamrt4.1+deb13u7+umu4.1_all.deb
+Size: 897500
+MD5sum: e64f266e467e81eb4684b3783a6b2bff
+SHA1: 7cb0a67f922fcf644268f9f3b85bfa6708b37731
+SHA256: 96d378267d8a2a86b6bc2403445558ce098ebfe5db3d3dccb1fc99d29ade7881
+SHA512: de6c2fc899933275d7f1a7b226f8955f52fb567d0557b59c60870c6abb9732fc3a2076e4e077bb496f0af48c21aeb8244bbae6ebd31f980f104679a3f32bb790
+Homepage: https://curl.se/
+Description: documentation for libcurl
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ This package provides the documentation files for libcurl.
+
+Package: libcurl4-gnutls-dev
+Architecture: amd64
+Version: 8.14.1-2+steamrt4.1+deb13u7+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: curl
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 2140
+Provides: libcurl-dev, libcurl-ssl-dev, libcurl3-gnutls-dev, libcurl4-dev
+Depends: libbrotli-dev, libcurl3t64-gnutls (= 8.14.1-2+steamrt4.1+deb13u7+umu4.1), libgnutls28-dev, libidn2-dev, libkrb5-dev, libnghttp2-dev, libnghttp3-dev (>= 1.1.0), libngtcp2-crypto-gnutls-dev (>= 1.2.0), libngtcp2-dev (>= 1.2.0), libpsl-dev, libssh2-1-dev, libzstd-dev, zlib1g-dev
+Suggests: dpkg-dev, libcurl4-doc, libidn-dev, pkgconf
+Conflicts: libcurl4-openssl-dev
+Filename: pool/main/c/curl/libcurl4-gnutls-dev_8.14.1-2+steamrt4.1+deb13u7+umu4.1_amd64.deb
+Size: 494684
+MD5sum: 3273f4fb7e5959ba78a6dcdc57c13a89
+SHA1: 3f6cbd776070cd2dbc58f9d1824b0420544417ec
+SHA256: dbe40a018070dedeeb6f5d18fff6f9bc8a1b83998e3e5a023a4c36ca2c4af148
+SHA512: 2ce8c0d7ffda1ac96213df8489f8b0a64ebc410746ea59a759a94e2f4bc8f6dfa7820310059837fb20ac487bdafb56a0adae702f74bfbf4ae8460ff4f4bb3505
+Homepage: https://curl.se/
+Description: development files and documentation for libcurl (GnuTLS flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ This package provides the development files (ie. includes, static library,
+ manual pages) that allow one to build software which uses libcurl.
+ .
+ SSL support is provided by GnuTLS.
+
+Package: libcurl4-openssl-dev
+Architecture: amd64
+Version: 8.14.1-2+steamrt4.1+deb13u7+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: curl
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 2170
+Provides: libcurl-dev, libcurl-ssl-dev, libcurl3-dev, libcurl3-openssl-dev, libcurl4-dev
+Depends: libbrotli-dev, libcurl4t64 (= 8.14.1-2+steamrt4.1+deb13u7+umu4.1), libidn2-dev, libkrb5-dev, libnghttp2-dev, libnghttp3-dev (>= 1.1.0), libpsl-dev, libssh2-1-dev, libssl-dev, libzstd-dev, zlib1g-dev
+Suggests: dpkg-dev, libcurl4-doc, libidn-dev, pkgconf
+Conflicts: libcurl4-gnutls-dev, libssl1.0-dev
+Filename: pool/main/c/curl/libcurl4-openssl-dev_8.14.1-2+steamrt4.1+deb13u7+umu4.1_amd64.deb
+Size: 502008
+MD5sum: c3a070ca5e42d7a7f899b1fbc140a3f6
+SHA1: 4bf697b4e12ead8fa458a594382ce82c5a395876
+SHA256: 6a58ec307183895b072598e0dbc8521c440d013404c411b1c1367d7b2b86428b
+SHA512: 04fa03f109c13587fc28f2b800b3acde4d325123839b7b0e281e423d048c0b47f166645d9979ac40bf7492b5fb26d998f4807cec99f2da385a8a2595ee28115a
+Homepage: https://curl.se/
+Description: development files and documentation for libcurl (OpenSSL flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ This package provides the development files (ie. includes, static library,
+ manual pages) that allow one to build software which uses libcurl.
+ .
+ SSL support is provided by OpenSSL.
+
+Package: libcurl4t64
+Architecture: amd64
+Version: 8.14.1-2+steamrt4.1+deb13u7+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: curl
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 987
+Provides: libcurl4 (= 8.14.1-2+steamrt4.1+deb13u7+umu4.1)
+Depends: libbrotli1 (>= 0.6.0), libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libnghttp2-14 (>= 1.50.0), libnghttp3-9 (>= 0.15.0), libpsl5t64 (>= 0.16.0), libssh2-1t64 (>= 1.11.1), libssl3t64 (>= 3.3.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)
+Recommends: ca-certificates
+Conflicts: libcurl3
+Breaks: libcurl4 (<< 8.14.1-2+steamrt4.1+deb13u7+umu4.1)
+Replaces: libcurl3, libcurl4
+Filename: pool/main/c/curl/libcurl4t64_8.14.1-2+steamrt4.1+deb13u7+umu4.1_amd64.deb
+Size: 384460
+MD5sum: 1f49acd2f933b1e9df8b211bca70276f
+SHA1: 443aa2dd72d3b12ab95b97f675a0d27e2ae67245
+SHA256: d76ee581a5d17b5c4d9b4aa3d905ecb68739141cef9f3eb639d03fe0640d2fa1
+SHA512: 3405e069d4362f43c751222473607a8f229ef0f31dae66e86c89b9a0f4e9fa4fd04569a6ec1bc67fcdda4a32929af6c8a1d1200f5ab931c0c3420bbc16a791da
+Homepage: https://curl.se/
+Description: easy-to-use client-side URL transfer library (OpenSSL flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ SSL support is provided by OpenSSL.
+
+Package: dconf-cli
+Architecture: amd64
+Version: 0.40.0-5+steamrt4.1+umu4.1
+Priority: optional
+Section: utils
+Source: dconf
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 84
+Depends: libdconf1 (= 0.40.0-5+steamrt4.1+umu4.1), libc6 (>= 2.34), libglib2.0-0t64 (>= 2.44.0)
+Conflicts: dconf
+Filename: pool/main/d/dconf/dconf-cli_0.40.0-5+steamrt4.1+umu4.1_amd64.deb
+Size: 28876
+MD5sum: 52c4771d8bfec5d6eedb04c6eedc19c6
+SHA1: 74d8f5b17793204f80e35025e9a1fd3aa58d6b37
+SHA256: 676a2891e51391f6043ac5fa2ec0418254721f833c8283ffcf6d6b9d18b8026d
+SHA512: 2f702c293881bf9c14056b14f2999b580bde98f37130b97c56fa2d9d4bd8106dec81d154198cf8c092ac94972bb36c0853e84f79a375134d0797e7fedd9d72b6
+Homepage: https://wiki.gnome.org/Projects/dconf
+Description: simple configuration storage system - utilities
+ DConf is a low-level key/value database designed for storing desktop
+ environment settings.
+ .
+ This package contains the command line tools. Note that DConf is not
+ connected with the older Debian package named dconf.
+
+Package: dconf-gsettings-backend
+Architecture: amd64
+Version: 0.40.0-5+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: dconf
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 89
+Provides: gsettings-backend
+Depends: libdconf1 (= 0.40.0-5+steamrt4.1+umu4.1), libc6 (>= 2.14), libglib2.0-0t64 (>= 2.80.0)
+Recommends: dconf-service (<< 0.40.0-5+steamrt4.1+umu4.1.1~), dconf-service (>= 0.40.0-5+steamrt4.1+umu4.1)
+Filename: pool/main/d/dconf/dconf-gsettings-backend_0.40.0-5+steamrt4.1+umu4.1_amd64.deb
+Size: 29152
+MD5sum: 4fadaf8febb0497a5a17504cebc240c4
+SHA1: 2ab9819357c0ae4eea2da8af5227aace6c06f9bc
+SHA256: e039c7b83bc22dbc1f65444148a5b7ce3f1309d21f648d3997521173b8c47caa
+SHA512: 52367d296cc95ae01014132f9accaf0cd39605c789abaa7a64f548ffec69c7f1cf25410de74f371b5786f22caf39f69b845a4963e5f04d053b1028484f95df2a
+Homepage: https://wiki.gnome.org/Projects/dconf
+Description: simple configuration storage system - GSettings back-end
+ DConf is a low-level key/value database designed for storing desktop
+ environment settings.
+ .
+ This package contains a back-end for GSettings. It is needed by
+ applications accessing settings through GSettings to set custom values
+ and listen for changes.
+
+Package: dconf-service
+Architecture: amd64
+Version: 0.40.0-5+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: libs
+Source: dconf
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 113
+Depends: default-dbus-session-bus | dbus-session-bus, libdconf1 (= 0.40.0-5+steamrt4.1+umu4.1), procps, libc6 (>= 2.34), libglib2.0-0t64 (>= 2.83.0)
+Recommends: dconf-gsettings-backend
+Filename: pool/main/d/dconf/dconf-service_0.40.0-5+steamrt4.1+umu4.1_amd64.deb
+Size: 32964
+MD5sum: 204cacae595665c538a3731ef9beb1be
+SHA1: fea4a3520cecea7f367c869d054cbf2c35f056cb
+SHA256: 77125e66e76c8caa7e2abba93ee82a3108d3a5a77a433f70209c473eea0079ff
+SHA512: 50f015c19e20ebb85d5f23ba873f8b4bb0b34be2fb15a655f3d75b7067f669c25f848085f3117fc310c46cee020ba9899efd7e7293eeb120dc81d78a56c0d928
+Homepage: https://wiki.gnome.org/Projects/dconf
+Description: simple configuration storage system - D-Bus service
+ DConf is a low-level key/value database designed for storing desktop
+ environment settings.
+ .
+ This package contains the DConf service, which applications talk to
+ using D-Bus in order to obtain their settings. It is mostly used by the
+ GSettings backend.
+
+Package: libdconf-dev
+Architecture: amd64
+Version: 0.40.0-5+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: dconf
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 44
+Depends: libdconf1 (= 0.40.0-5+steamrt4.1+umu4.1), libglib2.0-dev (>= 2.25.7)
+Recommends: libdconf-doc
+Filename: pool/main/d/dconf/libdconf-dev_0.40.0-5+steamrt4.1+umu4.1_amd64.deb
+Size: 7112
+MD5sum: 1e312c025e91dd3c290f2bf3b67cd67f
+SHA1: 3479be2abbdb76e972a06c5bff6885cd710e096b
+SHA256: d0bbe5e84a31b7d5897096cdb18a80eeafeb6f3f79c1cca2a23cb811c32a6f89
+SHA512: 4a4c362481191df45a6706ded0bf1135a25405806d0ebc812481d4c393cbf201e1e51443d5f83e2b32935bc9c9e43ddf9239b77ead254e45eeae487cf7e48766
+Homepage: https://wiki.gnome.org/Projects/dconf
+Description: simple configuration storage system - development files
+ DConf is a low-level key/value database designed for storing desktop
+ environment settings.
+ .
+ This package contains a static library and header files.
+
+Package: libdconf-doc
+Architecture: all
+Version: 0.40.0-5+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: dconf
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 206
+Filename: pool/main/d/dconf/libdconf-doc_0.40.0-5+steamrt4.1+umu4.1_all.deb
+Size: 27604
+MD5sum: 5e10b60397a9b6ba752b6b5618fae8ab
+SHA1: b10f7d03d47fb7481c0f01d5035b37a79b5331c0
+SHA256: 727fca77656f0061bbd042c9e6dca3b17e50e8fe84136ddfd14b08465ed0040b
+SHA512: cddda200ed5e0dde765adce59dc64f6fcf2b8f3c11a1e3774c4be23032080b4edb136e36e52704b72c0d331b98b36d93ecd04d5bdd3b27ad69e7643df7231159
+Homepage: https://wiki.gnome.org/Projects/dconf
+Description: simple configuration storage system - documentation
+ DConf is a low-level key/value database designed for storing desktop
+ environment settings.
+ .
+ This package contains the documentation in devhelp format.
+
+Package: libdconf1
+Architecture: amd64
+Version: 0.40.0-5+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: dconf
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 113
+Depends: libc6 (>= 2.14), libglib2.0-0t64 (>= 2.80.0)
+Filename: pool/main/d/dconf/libdconf1_0.40.0-5+steamrt4.1+umu4.1_amd64.deb
+Size: 42432
+MD5sum: d0ba2ca12e14c5decaf964d65dbb8a6b
+SHA1: 664e0a84aa0761978d6e2cc941232e872159a903
+SHA256: d13ef384f9ae42349a437ec8e3c7dd0f1878808f393dfeb41bd10b2ecfed4683
+SHA512: ec7daf0e655d96c4bfd516ba5076e14a6385466fd1a8cd6411c5811bef7b4c3a5b32ede0929181cb5c0074bc6292fc0a32b2ea3457236149641546c700971c94
+Homepage: https://wiki.gnome.org/Projects/dconf
+Description: simple configuration storage system - runtime library
+ DConf is a low-level key/value database designed for storing desktop
+ environment settings.
+ .
+ This package contains the runtime library.
+
+Package: deb-build-snapshot
+Architecture: all
+Version: 0.20221010.0-0+steamrt1.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: devel
+Maintainer: Simon McVittie <smcv@collabora.com>
+Installed-Size: 93
+Depends: devscripts, dpkg-dev, git, rsync, python3 (>= 3.4), python3-debian, python3-six
+Recommends: apt, build-essential, fakeroot
+Suggests: dh-autoreconf, ccache, meson
+Filename: pool/main/d/deb-build-snapshot/deb-build-snapshot_0.20221010.0-0+steamrt1.1+umu4.1_all.deb
+Size: 17456
+MD5sum: 06828b69b2dc1e03c995311afcd2d78f
+SHA1: d286d88f6e63eaed9a1c85040974083e29c72b73
+SHA256: dfbb06468fd94002e40a754dd77a7ebe1b75886c758acbeff917d967a135bb47
+SHA512: 61305f83baa7fb3ee6baba2d15f3ebd8b8590f5dec7eb23880653729cc58a896d3c6e66ebd9d55b69cee6fe0c4d72e5d214077e365d1f2995105926212857bda
+Description: tool to build Debian package snapshots from git
+ deb-git-version-gen manufactures synthetic version numbers for Debian
+ packages based on `git describe`, so developers can track which build
+ they have ended up using.
+ .
+ deb-build-snapshot turns packages' source code in git into tested
+ (and hopefully working) source .dsc and optionally binary .deb snapshots.
+ It can also be used to do releases in a CI system or other controlled
+ environment. Optionally, it can do the build remotely and/or in a
+ schroot.
+
+Package: libdxvk-d3d10core0
+Architecture: amd64
+Version: 2.7.1-2+steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: dxvk
+Maintainer: Marc Dequènes (Duck) <Duck@DuckCorp.org>
+Installed-Size: 1061
+Depends: libc6 (>= 2.38), libdxvk-d3d11-0 (>= 2.4~)
+Filename: pool/main/d/dxvk/libdxvk-d3d10core0_2.7.1-2+steamrt3.1+umu4.1_amd64.deb
+Size: 282788
+MD5sum: 586e4b18468f650c1e6eee8c78fec5ca
+SHA1: 16c326d6fd982ba90cee174ea0646c8efba04c0d
+SHA256: c601356f3a3a22a211331d1eba853a5ecfb91e89b23a6c2abdb8afb4e2a3e117
+SHA512: db9ffb578f018d344f3e17a57ab50bbc6ab8b05636d28c25c490d50a03b3aaff6a561a30b595b051401adb6e14cb39f0d543edc5e38ea272c8444287eb529be1
+Homepage: https://github.com/doitsujin/dxvk
+Description: Vulkan-based translation layer for Direct3D 10
+ DXVK Native is a Vulkan-based translation layer for Direct3D 8/9/10/11 which
+ allows Direct3D applications originating on Windows to be compiled
+ natively for Linux.
+ .
+ This package contains DXVK's implementation of the Direct3D 10 API.
+
+Package: libdxvk-d3d11-0
+Architecture: amd64
+Version: 2.7.1-2+steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: dxvk
+Maintainer: Marc Dequènes (Duck) <Duck@DuckCorp.org>
+Installed-Size: 4723
+Depends: libc6 (>= 2.38), libdxvk-dxgi0 (>= 2.4~)
+Filename: pool/main/d/dxvk/libdxvk-d3d11-0_2.7.1-2+steamrt3.1+umu4.1_amd64.deb
+Size: 1328424
+MD5sum: 26f4e2c377daf11f4c260717e96a3654
+SHA1: b47c4c1ffa591455e073bb349722d84ad4630edd
+SHA256: f915998fea7a8358c61c4d89f977abe3d27afbd5e79a32d0f85dbaa3698e2a8e
+SHA512: d4beb9d48902ce274c4a48b953efa270de9f98238c78ac644b8d4cdb789e6f43cd2224691d100f14143f14bd6085e2e68ba557cd515e863a032ab901b72343d9
+Homepage: https://github.com/doitsujin/dxvk
+Description: Vulkan-based translation layer for Direct3D 11
+ DXVK Native is a Vulkan-based translation layer for Direct3D 8/9/10/11 which
+ allows Direct3D applications originating on Windows to be compiled
+ natively for Linux.
+ .
+ This package contains DXVK's implementation of the Direct3D 11 API.
+
+Package: libdxvk-d3d8-0
+Architecture: amd64
+Version: 2.7.1-2+steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: dxvk
+Maintainer: Marc Dequènes (Duck) <Duck@DuckCorp.org>
+Installed-Size: 1774
+Depends: libc6 (>= 2.38), libdxvk-d3d9-0 (>= 2.4~)
+Filename: pool/main/d/dxvk/libdxvk-d3d8-0_2.7.1-2+steamrt3.1+umu4.1_amd64.deb
+Size: 498784
+MD5sum: 2bbf22a162d9b4ec997986cbdb0275fa
+SHA1: f9a960187d7aa327199d977898d24fa78e76e07f
+SHA256: 1ac7b60a623d34e69937c5bb4dcb4e74b9aae0a18eafabc87a1e557c828a1d56
+SHA512: 8dd2f051676483e2ad2859cc4e507473a8f1fd1cace1983ddc9af13e076fa1d67747a99a1714554c2f73e6be7908f74f657afcb2d2185724c3ab89300a6c2bea
+Homepage: https://github.com/doitsujin/dxvk
+Description: Vulkan-based translation layer for Direct3D 8
+ DXVK Native is a Vulkan-based translation layer for Direct3D 8/9/10/11 which
+ allows Direct3D applications originating on Windows to be compiled
+ natively for Linux.
+ .
+ This package contains DXVK's implementation of the Direct3D 9 API.
+
+Package: libdxvk-d3d9-0
+Architecture: amd64
+Version: 2.7.1-2+steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: dxvk
+Maintainer: Marc Dequènes (Duck) <Duck@DuckCorp.org>
+Installed-Size: 4244
+Depends: libc6 (>= 2.38)
+Filename: pool/main/d/dxvk/libdxvk-d3d9-0_2.7.1-2+steamrt3.1+umu4.1_amd64.deb
+Size: 1273456
+MD5sum: e9121b7c3368fb26283feb2dbda4dc19
+SHA1: 704de22345b26ab38009ec8496f3f0f2ba525214
+SHA256: df2095da41ee105d8e51a3ddea134794cd34a004c40244eaa8403fa4879d1ff0
+SHA512: f3290218b3a902e1f0af9bc33dbd412fc11866722e42295d5d4795abce65eb1817e4befc16d55b6b1583e397c247fe46dfd15bd7a95221ba00419aab6e9cb9d3
+Homepage: https://github.com/doitsujin/dxvk
+Description: Vulkan-based translation layer for Direct3D 9
+ DXVK Native is a Vulkan-based translation layer for Direct3D 8/9/10/11 which
+ allows Direct3D applications originating on Windows to be compiled
+ natively for Linux.
+ .
+ This package contains DXVK's implementation of the Direct3D 9 API.
+
+Package: libdxvk-dxgi0
+Architecture: amd64
+Version: 2.7.1-2+steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: dxvk
+Maintainer: Marc Dequènes (Duck) <Duck@DuckCorp.org>
+Installed-Size: 3151
+Depends: libc6 (>= 2.38)
+Filename: pool/main/d/dxvk/libdxvk-dxgi0_2.7.1-2+steamrt3.1+umu4.1_amd64.deb
+Size: 962708
+MD5sum: 36323f1d30302aadac53d7c5f2e2d199
+SHA1: ba4229e876bb4311c38db8bd98fe93486c37ea9d
+SHA256: 43c6077b46c4129da9e226623be9e5c1102fc9b214d3b6172d650d616b02048b
+SHA512: aecf03115059d51d6982630ad18a849fcec78de2f6d41b1f447949a32cd3b2cdaab062d94802b1733c54afc6d54f142582298b4e1fea9390cd635f7ede37f620
+Homepage: https://github.com/doitsujin/dxvk
+Description: Vulkan-based translation layer for Direct3D 8/9/10/11 - graphics infrastructure
+ DXVK Native is a Vulkan-based translation layer for Direct3D 8/9/10/11 which
+ allows Direct3D applications originating on Windows to be compiled
+ natively for Linux.
+ .
+ This package contains DXVK's implementation of Microsoft's
+ DirectX Graphics Infrastructure (DXGI) API, a layer shared
+ by Direct3D 10 and 11.
+
+Package: libdxvk-native-dev
+Architecture: amd64
+Version: 2.7.1-2+steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: dxvk
+Maintainer: Marc Dequènes (Duck) <Duck@DuckCorp.org>
+Installed-Size: 4156
+Depends: libdxvk-dxgi0 (= 2.7.1-2+steamrt3.1+umu4.1), libdxvk-d3d8-0 (= 2.7.1-2+steamrt3.1+umu4.1), libdxvk-d3d9-0 (= 2.7.1-2+steamrt3.1+umu4.1), libdxvk-d3d10core0 (= 2.7.1-2+steamrt3.1+umu4.1), libdxvk-d3d11-0 (= 2.7.1-2+steamrt3.1+umu4.1)
+Filename: pool/main/d/dxvk/libdxvk-native-dev_2.7.1-2+steamrt3.1+umu4.1_amd64.deb
+Size: 289964
+MD5sum: 20818b9aba7fa99a89f13ec30df49c50
+SHA1: b0f500f20feb11c25dc0811b4b8e529e0718ba1a
+SHA256: 0f777571f2e41e801d17611a3998f0a1ec1604d0cb649d7d446646360280e40c
+SHA512: 7c90f3f60b3eddaf769f22f5df72362ed1cbb5b2145fa3726e35792ec3eb595722928ac5434cd95675ee3cdcc3a4180be9ef224c15f65c3ce3831fe472356e86
+Homepage: https://github.com/doitsujin/dxvk
+Description: Vulkan-based translation layer for Direct3D 8/9/10/11 - development files
+ DXVK Native is a Vulkan-based translation layer for Direct3D 8/9/10/11 which
+ allows Direct3D applications originating on Windows to be compiled
+ natively for Linux.
+ .
+ DXVK aims to provide support for D3D11, feature level 11_1, and
+ D3D10, feature level 10_1.
+ .
+ This package contains the development headers necessary to compile
+ applications that use the Direct3D APIs, including a minimal subset
+ of required Windows header definitions.
+
+Package: gdb-minimal
+Architecture: all
+Version: 16.3-1+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: oldlibs
+Source: gdb
+Maintainer: Héctor Orón Martínez <zumbi@debian.org>
+Installed-Size: 170
+Depends: gdb (>= 15.2-2~exp1)
+Filename: pool/main/g/gdb/gdb-minimal_16.3-1+steamrt4.1+umu4.1_all.deb
+Size: 157300
+MD5sum: b64b39b2898ecd581a0bcc4b6132f5ce
+SHA1: 3f9eb7205775f1b08e026f828a98afaa41ebe87a
+SHA256: 04955f31538700d5f4a098cd68b4b60ccd255ed089af81451d92271f8a3c054c
+SHA512: f2b24c054c59fd1ced7a22cdc99bbb57a386765002e38054da70f090657df74701fe0e717a1195f582bdf1c9c8410b10abbaf84672c74a503bddce59e2ab9b33
+Homepage: https://www.gnu.org/s/gdb/
+Description: GNU Debugger (minimal version - dummy transitional package)
+ GDB is a source-level debugger, capable of breaking programs at
+ any specific line, displaying variable values, and determining
+ where errors occurred. Currently, gdb supports C, C++, D,
+ Objective-C, Fortran, Java, OpenCL C, Pascal, assembly, Modula-2,
+ Go, and Ada. A must-have for any serious programmer.
+ .
+ This is a transitional package.  It can be safely removed.
+
+Package: gdb-multiarch
+Architecture: amd64
+Version: 16.3-1+steamrt4.1+umu4.1
+Priority: optional
+Section: devel
+Source: gdb
+Maintainer: Héctor Orón Martínez <zumbi@debian.org>
+Installed-Size: 38546
+Depends: gdb (= 16.3-1+steamrt4.1+umu4.1), libbabeltrace1 (>= 1.5.4), libc6 (>= 2.38), libdebuginfod1t64 (>= 0.188), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.2), libgmp10 (>= 2:6.3.0+dfsg), libipt2 (>= 2.0), liblzma5 (>= 5.1.1alpha+20110809), libmpfr6 (>= 3.1.3), libpython3.13 (>= 3.13.0~rc3), libsource-highlight4t64 (>= 3.1.9), libstdc++6 (>= 14), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)
+Filename: pool/main/g/gdb/gdb-multiarch_16.3-1+steamrt4.1+umu4.1_amd64.deb
+Size: 7062492
+MD5sum: 2254de5b377577967165c072d2ace6d5
+SHA1: 551ba292bb4063a8d94d622edec6f22496309afa
+SHA256: d7e1b84cd7eec8ae662cf6c8c53984d819bad3d3326b9c25ed0be5da83fe8cfb
+SHA512: 9bbf06c747a9b942e98afa54b2d9caaafaf6ca8fcd087aa7102dbd1ad013a4bc5a0b7958475f82f82aa359a9ab350c537d31986cad219342d8ad5d9f615d29c3
+Homepage: https://www.gnu.org/s/gdb/
+Description: GNU Debugger (with support for multiple architectures)
+ GDB is a source-level debugger, capable of breaking programs at
+ any specific line, displaying variable values, and determining
+ where errors occurred. Currently, gdb supports C, C++, D,
+ Objective-C, Fortran, Java, OpenCL C, Pascal, assembly, Modula-2,
+ Go, and Ada. A must-have for any serious programmer.
+ .
+ This package contains a version of GDB which supports multiple
+ target architectures.
+
+Package: gdb-source
+Architecture: all
+Version: 16.3-1+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: devel
+Source: gdb
+Maintainer: Héctor Orón Martínez <zumbi@debian.org>
+Installed-Size: 24512
+Filename: pool/main/g/gdb/gdb-source_16.3-1+steamrt4.1+umu4.1_all.deb
+Size: 25082728
+MD5sum: a6e1390a75970b9b1e7dbf908395b4e3
+SHA1: a99025f50b30f2abeec612ebde77741342263587
+SHA256: cd83ad480c0baf972474be60ed5a16cf60ea36c70b8b68fa1da8852641512a78
+SHA512: 89cf835a5ab3bbc1516298ccb6d48831e940fdfe99ddb09c05c105c926b0a85ed696e14bbc01d01c3dcd6aaf849dfa35d97207947967f3f6d66e1fcddcee899a
+Homepage: https://www.gnu.org/s/gdb/
+Description: GNU Debugger (source)
+ GDB is a source-level debugger, capable of breaking programs at
+ any specific line, displaying variable values, and determining
+ where errors occurred. Currently, gdb supports C, C++, D,
+ Objective-C, Fortran, Java, OpenCL C, Pascal, assembly, Modula-2,
+ Go, and Ada. A must-have for any serious programmer.
+ .
+ This package contains the sources and patches which are needed
+ to build GDB.
+
+Package: gdb
+Architecture: amd64
+Version: 16.3-1+steamrt4.1+umu4.1
+Priority: optional
+Section: devel
+Maintainer: Héctor Orón Martínez <zumbi@debian.org>
+Installed-Size: 12757
+Provides: gdb-minimal
+Depends: libbabeltrace1 (>= 1.5.4), libc6 (>= 2.38), libdebuginfod1t64 (>= 0.188), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.2), libgmp10 (>= 2:6.3.0+dfsg), libipt2 (>= 2.0), liblzma5 (>= 5.1.1alpha+20110809), libmpfr6 (>= 3.1.3), libpython3.13 (>= 3.13.0~rc3), libsource-highlight4t64 (>= 3.1.9), libstdc++6 (>= 14), libxxhash0 (>= 0.6.5), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)
+Suggests: gdb-doc, gdbserver, libc-dbg
+Breaks: gdb-minimal (<< 15.2-2~exp1)
+Replaces: gdb-minimal (<< 15.2-2~exp1)
+Filename: pool/main/g/gdb/gdb_16.3-1+steamrt4.1+umu4.1_amd64.deb
+Size: 4205172
+MD5sum: b55bed82126d3c1ab001a53cfa758799
+SHA1: 1393b16ed51c093f9a96501d5e1362d89695ce2c
+SHA256: 7a4058f1bbe63df56fed03a83922cd92f63d373cd3ae170481b834b098ec5e08
+SHA512: 402bb9402755c682ec09009301a66c9e98675fbffd9fd946e94b88053cd9cf1a372a4fc319b9f045dc302ef4230fef9eafcb5fb57cda1dbbdef8db5fcba4a1ea
+Homepage: https://www.gnu.org/s/gdb/
+Description: GNU Debugger
+ GDB is a source-level debugger, capable of breaking programs at
+ any specific line, displaying variable values, and determining
+ where errors occurred. Currently, gdb supports C, C++, D,
+ Objective-C, Fortran, Java, OpenCL C, Pascal, assembly, Modula-2,
+ Go, and Ada. A must-have for any serious programmer.
+
+Package: gdbserver
+Architecture: amd64
+Version: 16.3-1+steamrt4.1+umu4.1
+Priority: optional
+Section: devel
+Source: gdb
+Maintainer: Héctor Orón Martínez <zumbi@debian.org>
+Installed-Size: 909
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 14)
+Replaces: gdb (<< 7.0.1-1)
+Filename: pool/main/g/gdb/gdbserver_16.3-1+steamrt4.1+umu4.1_amd64.deb
+Size: 412792
+MD5sum: 7a061ed97a1e12dce2576b2e260744b4
+SHA1: 7f772661391773e8b5594f968fc2e5bb84c69a03
+SHA256: 8a07d02c6d8e8edd5888316ea4e2079aad6cc8bc5e487283710ac11cd11c53bd
+SHA512: 14e2ca4458d9015abfcafce1607725e8896eb516a30da1694d21535fd8084597a07b1a981c3ba5e8c2049556f1488cc91329d32d36670d44595d075cd477f5a9
+Homepage: https://www.gnu.org/s/gdb/
+Description: GNU Debugger (remote server)
+ GDB is a source-level debugger, capable of breaking programs at
+ any specific line, displaying variable values, and determining
+ where errors occurred. Currently, gdb supports C, C++, D,
+ Objective-C, Fortran, Java, OpenCL C, Pascal, assembly, Modula-2,
+ Go, and Ada. A must-have for any serious programmer.
+ .
+ This package contains gdbserver.  Install this to debug remotely
+ from another system where GDB is installed.
+
+Package: libsdl3-image-dev
+Architecture: amd64
+Version: 3.4.8+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libsdl3-image
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 161
+Depends: libjpeg-dev, libpng-dev, libsdl3-dev (>= 3.2.6), libsdl3-image0 (= 3.4.8+ds-1~steamrt3.1+umu4.1), libtiff-dev, libwebp-dev
+Filename: pool/main/libs/libsdl3-image/libsdl3-image-dev_3.4.8+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 23968
+MD5sum: ebfb36614d5be5573883c95071161b94
+SHA1: 0e648ce5df49f0daacdace9e837ec0fd645d0e30
+SHA256: ccb95693c82693961faadfcb6460cd3e6ff3b2afd2bd75d36f50051331dd0001
+SHA512: a4465d3bdbd75ca820c66018a1bb1ce939735f961a03ddc6a3e52176b7a12aeb059a143e033329a37dce082d787fcd886a96dbbb0be140e8ad9e90f6b8fdee6f
+Homepage: https://github.com/libsdl-org/SDL_image
+Description: Image loading library for Simple DirectMedia Layer 3 - development files
+ This is a simple library to load images of various formats as SDL
+ surfaces.  It supports the following formats: BMP, GIF, JPEG, LBM, PCX,
+ PNG, PNM, TGA, TIFF, WEBP, XPM, XV.
+ .
+ This package contains the development files.
+
+Package: libsdl3-image-doc
+Architecture: all
+Version: 3.4.8+ds-1~steamrt3.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: libsdl3-image
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 190
+Filename: pool/main/libs/libsdl3-image/libsdl3-image-doc_3.4.8+ds-1~steamrt3.1+umu4.1_all.deb
+Size: 106324
+MD5sum: 812a7a5337e1dd4f2a4fca5b6d29b5ef
+SHA1: 8d3c098c0c47f481b15d02c489e3958d78ebcabe
+SHA256: 7c147907385013cd9107fcac347b722d8c2f8ee33719da2679e33eb4682eeeef
+SHA512: 4e257e90e7be13517d3567e2c47bab3d18a8a68f7554ee1a60cc903facf3a5da99895b940320bbeaa31b543db09b306780a06477ecb04328a72d8c6fc275f660
+Homepage: https://github.com/libsdl-org/SDL_image
+Description: Image loading library for Simple DirectMedia Layer 3 - documentation
+ This is a simple library to load images of various formats as SDL
+ surfaces.  It supports the following formats: BMP, GIF, JPEG, LBM, PCX,
+ PNG, PNM, TGA, TIFF, WEBP, XPM, XV.
+ .
+ This package contains the reference manual and examples.
+
+Package: libsdl3-image-tests
+Architecture: amd64
+Version: 3.4.8+ds-1~steamrt3.1+umu4.1
+Priority: optional
+Section: misc
+Source: libsdl3-image
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 453
+Depends: libsdl3-image0 (= 3.4.8+ds-1~steamrt3.1+umu4.1), libc6 (>= 2.34), libsdl3-0 (>= 3.4.0)
+Filename: pool/main/libs/libsdl3-image/libsdl3-image-tests_3.4.8+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 93476
+MD5sum: e2309df112b473a9089a553f78de5ed7
+SHA1: 982a749ffa0b32a72a4945b274d53026588b608f
+SHA256: cdeb423e21d8e5832143a638135af7ef014826903c3cd3730468bf3161c4413b
+SHA512: a0eb51ad2e9603b23d0d9e88d4ff8b92a549bbd00bb145994675b755ce4f2c8fdb3510b7f67f919a2ff97ee62d68131ac178311df7459337be6e195a2484b674
+Homepage: https://github.com/libsdl-org/SDL_image
+Description: Image loading library for Simple DirectMedia Layer 3 - tests
+ This is a simple library to load images of various formats as SDL
+ surfaces.  It supports the following formats: BMP, GIF, JPEG, LBM, PCX,
+ PNG, PNM, TGA, TIFF, WEBP, XPM, XV.
+ .
+ This package contains automated and manual tests.
+
+Package: libsdl3-image0
+Architecture: amd64
+Version: 3.4.8+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libsdl3-image
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 277
+Depends: libc6 (>= 2.14), libjpeg62-turbo (>= 1.3.1), libpng16-16t64 (>= 1.6.46), libsdl3-0 (>= 3.4.0), libtiff6 (>= 4.0.3), libwebp7 (>= 1.5.0), libwebpdemux2 (>= 1.5.0), libwebpmux3 (>= 1.5.0)
+Filename: pool/main/libs/libsdl3-image/libsdl3-image0_3.4.8+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 106020
+MD5sum: 7af7bbb02d73a951542593fae1fe8555
+SHA1: fa06c1bec737b277e47026f73f62c09ae51620d4
+SHA256: 7924758be49219a69b56b709e73b163f55800578db593e14fc40ae03f2e7a2b9
+SHA512: 8520840db08b20e8d3216bf97c09c8af9e8e6d12da097097afb3a6f29c579ddd6f0331b6cf974720173a70c3fc37bed13d046807d9443dfbd94fbaa4cdb6d31a
+Homepage: https://github.com/libsdl-org/SDL_image
+Description: Image loading library for Simple DirectMedia Layer 3
+ This is a simple library to load images of various formats as SDL
+ surfaces.  It supports the following formats: BMP, GIF, JPEG, LBM, PCX,
+ PNG, PNM, TGA, TIFF, WEBP, XPM, XV.
+ .
+ This package contains the shared library.
+
+Package: libsdl3-mixer-dev
+Architecture: amd64
+Version: 3.2.4+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libsdl3-mixer
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 231
+Depends: libflac-dev, libmpg123-dev, libogg-dev, libopusfile-dev, libsdl3-dev (>= 3.4.0), libsdl3-mixer0 (= 3.2.4+ds-1~steamrt3.1+umu4.1), libvorbis-dev
+Filename: pool/main/libs/libsdl3-mixer/libsdl3-mixer-dev_3.2.4+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 47556
+MD5sum: a9383a1aeac87a1b5a97fee5492234f5
+SHA1: 41d6913891d3118e9caa76520e19e0f6e66a0c18
+SHA256: c73ac8148eae8eeaff2cc21f22c17c79c33c833b8f98552d751b556ac2ec5f2c
+SHA512: 259e5683e34d3c47307b0dcccd7dc503f287d0fbd8bd149c796fc6eb6d4bda553e303902f8532544321b3e05e49bdb6979d7e8747ed4fb46d74f67a08b018d99
+Homepage: https://github.com/libsdl-org/SDL_mixer
+Description: Mixer library for Simple DirectMedia Layer 3 - development files
+ SDL_mixer is a sample multi-channel audio mixer library.  It supports any
+ number of simultaneously playing channels of 16 bit stereo audio, plus a single
+ channel of music, in various formats including FLAC, Ogg Vorbis, Opus, MP3 and
+ WAV.
+ .
+ This package contains the development files.
+
+Package: libsdl3-mixer-doc
+Architecture: all
+Version: 3.2.4+ds-1~steamrt3.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: libsdl3-mixer
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 212
+Filename: pool/main/libs/libsdl3-mixer/libsdl3-mixer-doc_3.2.4+ds-1~steamrt3.1+umu4.1_all.deb
+Size: 139516
+MD5sum: 0309d6ef0dd428984c6baec02843fc82
+SHA1: f298bff9c7c9f402eef725513ab4e01f1275e8f8
+SHA256: f2635253b498e6b770e74c98cabdad5e07635df517718a7aab116f980f17b883
+SHA512: bdef4d378d044169f02336a5213330ca4068ab4469dede30c0b65472fac774a6a1b39e10029ee7a14668b261d4a78e1c6d3817f474d4472c09dda499302bc2ad
+Homepage: https://github.com/libsdl-org/SDL_mixer
+Description: Mixer library for Simple DirectMedia Layer 3 - documentation
+ SDL_mixer is a sample multi-channel audio mixer library.  It supports any
+ number of simultaneously playing channels of 16 bit stereo audio, plus a single
+ channel of music, in various formats including FLAC, Ogg Vorbis, Opus, MP3 and
+ WAV.
+ .
+ This package contains the reference manual and examples.
+
+Package: libsdl3-mixer-tests
+Architecture: amd64
+Version: 3.2.4+ds-1~steamrt3.1+umu4.1
+Priority: optional
+Section: misc
+Source: libsdl3-mixer
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 1084
+Depends: libsdl3-mixer0 (= 3.2.4+ds-1~steamrt3.1+umu4.1), libc6 (>= 2.34), libsdl3-0 (>= 3.4.0)
+Filename: pool/main/libs/libsdl3-mixer/libsdl3-mixer-tests_3.2.4+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 789872
+MD5sum: a90ffa1b6919529d0ea431861545effd
+SHA1: 78eacb150e86e85e0706a53aad4f533deba20b47
+SHA256: 5638f72a6adc8fa453518e16ee45396418d61cb8683dcf71c6f1a49d62318c2e
+SHA512: 5bc796fe8d3a8ddb69fbdf9738e81338f5476bd236662025b8eff371528fe4d50dc9f738b056394685ec0da7b3cf9389dea13b981249a285cd6569764ca804fc
+Homepage: https://github.com/libsdl-org/SDL_mixer
+Description: Mixer library for Simple DirectMedia Layer 3 - tests
+ SDL_mixer is a sample multi-channel audio mixer library.  It supports any
+ number of simultaneously playing channels of 16 bit stereo audio, plus a single
+ channel of music, in various formats including FLAC, Ogg Vorbis, Opus, MP3 and
+ WAV.
+ .
+ This package contains manual tests. Automated tests will be added to this
+ package if they become available upstream.
+
+Package: libsdl3-mixer0
+Architecture: amd64
+Version: 3.2.4+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libsdl3-mixer
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 176
+Depends: libc6 (>= 2.14), libflac14 (>= 1.5.0), libmpg123-0t64 (>= 1.12.1), libopusfile0 (>= 0.5), libsdl3-0 (>= 3.4.0), libvorbisfile3 (>= 1.1.2)
+Filename: pool/main/libs/libsdl3-mixer/libsdl3-mixer0_3.2.4+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 65408
+MD5sum: fd14a0649d50bb8288cc3c9326857993
+SHA1: 354af2ce95a7a19a0437e0a40b1577ce83d0e333
+SHA256: 2415c5d0ede3aa471f36caa27d7a88804b611de5c5e61dd6501cae4b0c587a6a
+SHA512: a4a06cfb5b01ba88197875a4a22ecffbe90081368e1634ee919751777adab858ea01fd3d77be3234ff93b4777f136ca70c1f6823e53655b5c3bfc7c8fc144b21
+Homepage: https://github.com/libsdl-org/SDL_mixer
+Description: Mixer library for Simple DirectMedia Layer 3
+ SDL_mixer is a sample multi-channel audio mixer library.  It supports any
+ number of simultaneously playing channels of 16 bit stereo audio, plus a single
+ channel of music, in various formats including FLAC, Ogg Vorbis, Opus, MP3 and
+ WAV.
+ .
+ This package contains the shared library.
+
+Package: libsdl3-net-dev
+Architecture: amd64
+Version: 3.2.0+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libsdl3-net
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 101
+Depends: libsdl3-dev (>= 3.4.0), libsdl3-net0 (= 3.2.0+ds-1~steamrt3.1+umu4.1)
+Filename: pool/main/libs/libsdl3-net/libsdl3-net-dev_3.2.0+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 21192
+MD5sum: f67dbb93ef94758eca50c13fa57a4bef
+SHA1: ba6bb0f7bcb2ef8c4dbfe19843771eaa26f30577
+SHA256: c5277b3209210bf0c9c39314772cca8aa3bd7d1798dcbb86131b7b402fe57e18
+SHA512: 70aef77aa9d40f2abfb0540803aaf28d2ece097717cd50393d7e83dcef754bd5e1dfb7df1113f33e35120e68012a56d1c24bc7a1950225e5ca53508be62ae409
+Homepage: https://github.com/libsdl-org/SDL_net
+Description: Network library for Simple DirectMedia Layer 3
+ SDL_net is a portable network library for use with SDL. Its goal
+ is to simplify the use of the usual socket interfaces and use SDL
+ infrastructure to handle some portability things (such as threading
+ and reporting errors).
+ .
+ This library does not yet have a stable ABI. Other packages in Debian
+ should not depend on it until its first upstream stable release (3.2.0).
+ .
+ This package contains the development files.
+
+Package: libsdl3-net-doc
+Architecture: all
+Version: 3.2.0+ds-1~steamrt3.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: libsdl3-net
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 121
+Filename: pool/main/libs/libsdl3-net/libsdl3-net-doc_3.2.0+ds-1~steamrt3.1+umu4.1_all.deb
+Size: 65208
+MD5sum: f0b07ede1c752099f8ab0995e1eb0c1b
+SHA1: 240bac86976700992074f651cd6da84a6aaff86d
+SHA256: 54ae0203cd8cfd70650f5e67338d4c282e55a5297bfd8b8a3e102e44be9a6eb7
+SHA512: 7b4428b7c7962136e0622a18684acb1059d338d14852544addb2c42df11753c7b0ae0298912a68ef5a04a5369a8feb2f4217fafda685cfd9123e1d4d47d19a5f
+Homepage: https://github.com/libsdl-org/SDL_net
+Description: Network library for Simple DirectMedia Layer 3
+ SDL_net is a portable network library for use with SDL. Its goal
+ is to simplify the use of the usual socket interfaces and use SDL
+ infrastructure to handle some portability things (such as threading
+ and reporting errors).
+ .
+ This library does not yet have a stable ABI. Other packages in Debian
+ should not depend on it until its first upstream stable release (3.2.0).
+ .
+ This package contains the reference manual and examples.
+
+Package: libsdl3-net-tests
+Architecture: amd64
+Version: 3.2.0+ds-1~steamrt3.1+umu4.1
+Priority: optional
+Section: misc
+Source: libsdl3-net
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 112
+Depends: libsdl3-net0 (= 3.2.0+ds-1~steamrt3.1+umu4.1), libc6 (>= 2.34), libsdl3-0 (>= 3.4.0)
+Filename: pool/main/libs/libsdl3-net/libsdl3-net-tests_3.2.0+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 15636
+MD5sum: c4edb577a309ca2024ddeef5e4cc1dd8
+SHA1: 837692f3cb9a00568d53475e29e2ecbf0dd10491
+SHA256: 881fce28462eb35a3af7db719f00ecef46ffdc31e955c993842fb7ba6a7ca74a
+SHA512: e264730e1de9f2ba389b2b88a893860e3731ae2f61c282df5b34724a9b6dd868f9bd28248c80627dcd5bf86d16f053fe6cde1576188fd02a9a119cbd775dd8e5
+Homepage: https://github.com/libsdl-org/SDL_net
+Description: Network library for Simple DirectMedia Layer 3
+ SDL_net is a portable network library for use with SDL. Its goal
+ is to simplify the use of the usual socket interfaces and use SDL
+ infrastructure to handle some portability things (such as threading
+ and reporting errors).
+ .
+ This library does not yet have a stable ABI. Other packages in Debian
+ should not depend on it until its first upstream stable release (3.2.0).
+ .
+ This package contains manual tests. Automated tests will be added to this
+ package if they become available upstream.
+
+Package: libsdl3-net0
+Architecture: amd64
+Version: 3.2.0+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libsdl3-net
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 60
+Depends: libc6 (>= 2.14), libsdl3-0 (>= 3.4.0)
+Filename: pool/main/libs/libsdl3-net/libsdl3-net0_3.2.0+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 18664
+MD5sum: e686c5ccdc50709f34e6afb7f6e3aee6
+SHA1: 7e87f462a92e8ac593d5a621e205ad25755e646d
+SHA256: b9156cb790f29d43504e56ac05ae9032d74d6f0208862694ac6b28948c7e8488
+SHA512: f6d71a9d672ca00403d033f86506a3f1615abe8932be990c4e94edf986325cbe972804cc0a1803e1e261353d5ea3664343da93d5f4b02b6644ece3f972e84bc5
+Homepage: https://github.com/libsdl-org/SDL_net
+Description: Network library for Simple DirectMedia Layer 3
+ SDL_net is a portable network library for use with SDL. Its goal
+ is to simplify the use of the usual socket interfaces and use SDL
+ infrastructure to handle some portability things (such as threading
+ and reporting errors).
+ .
+ This library does not yet have a stable ABI. Other packages in Debian
+ should not depend on it until its first upstream stable release (3.2.0).
+ .
+ This package contains the shared library.
+
+Package: libsdl3-0
+Architecture: amd64
+Version: 3.4.20+ds-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libsdl3
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 3298
+Depends: libasound2t64 (>= 1.0.27), libc6 (>= 2.38), libdecor-0-0 (>= 0.2.0), libfribidi0 (>= 0.19.2), libpulse0 (>= 5.0), libwayland-client0 (>= 1.23.0), libwayland-cursor0 (>= 1.0.2), libwayland-egl1 (>= 1.15.0), libx11-6 (>= 2:1.2.99.901), libxcursor1 (>> 1.1.2), libxext6, libxfixes3 (>= 1:5.0), libxi6 (>= 2:1.6.99.1), libxkbcommon0 (>= 1.0.0), libxrandr2 (>= 2:1.2.99.3), libxss1, libxtst6 (>= 2:1.2.5)
+Recommends: libegl1, libgl1 | libopengl0, libdbus-1-3, libudev1
+Suggests: libayatana-appindicator3-1 | libappindicator3-1, xdg-utils, libgl1, libgles1, libgles2, libopengl0, libthai0, liburing2, libvulkan1, libx11-xcb1
+Filename: pool/main/libs/libsdl3/libsdl3-0_3.4.20+ds-1+steamrt4.1+umu4.1_amd64.deb
+Size: 1049652
+MD5sum: ba5012fb8b7be4145be1322f3ec272b7
+SHA1: e238db719c22bae3ac183c128611e675f7e6fdb8
+SHA256: c8a6493f40af5ab2dc4d8d3076e371b327f287c39a184d2b7dec6f4602e95acd
+SHA512: 779bef1c4de982de73d4651f9ce9aa17d6c811196be22d29813749756a18d89e7326f0283d748404705a6ad82ae1292f19a1c11546a867358c70e2a84aa5f707
+Homepage: https://www.libsdl.org/
+Description: Simple DirectMedia Layer, version 3
+ SDL is a cross-platform library designed to make it easy to write
+ multimedia software such as games and emulators.
+ .
+ This package contains the shared library.
+
+Package: libsdl3-dev
+Architecture: amd64
+Version: 3.4.20+ds-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libsdl3
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 9863
+Depends: libasound2-dev, libdbus-1-dev, libdecor-0-dev (>= 0.2.0), libdrm-dev, libegl-dev, libfribidi-dev, libgbm-dev, libgl-dev, libgles-dev, libibus-1.0-dev, libpulse-dev, libsdl3-0 (= 3.4.20+ds-1+steamrt4.1+umu4.1), libudev-dev, libwayland-dev, libx11-dev, libxcursor-dev, libxext-dev, libxfixes-dev, libxi-dev, libxinerama-dev, libxkbcommon-dev, libxrandr-dev, libxss-dev, libxt-dev, libxtst-dev, libxv-dev, libxxf86vm-dev
+Filename: pool/main/libs/libsdl3/libsdl3-dev_3.4.20+ds-1+steamrt4.1+umu4.1_amd64.deb
+Size: 1683528
+MD5sum: e473211b795a6f083397a0abeb9d5438
+SHA1: bf1db875f2d53b72fdac8a27b3385dc17f8423b2
+SHA256: 244cf4d0615bd0761e543bd3bd1807acaca8414f2b04248c9481e5df53885e22
+SHA512: 2dd099a21959c93b6c8f6a01277a5ea8096a0a3eef19c00a4ed75e8f32105cb0c99df60aa591cd15f56e4b57073b6e1cef239bc7358156bfc1c6228dde2f60be
+Homepage: https://www.libsdl.org/
+Description: Simple DirectMedia Layer, version 3 (development files)
+ SDL is a cross-platform library designed to make it easy to write
+ multimedia software such as games and emulators.
+ .
+ This package contains the files needed to compile and link programs which
+ use SDL.
+
+Package: libsdl3-tests
+Architecture: amd64
+Version: 3.4.20+ds-1+steamrt4.1+umu4.1
+Priority: optional
+Section: misc
+Source: libsdl3
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 11436
+Depends: libudev1, libc6 (>= 2.34), libopengl0, libsdl3-0 (>= 3.4.0), libwayland-client0 (>= 1.20.0), libx11-6
+Suggests: gnome-desktop-testing
+Filename: pool/main/libs/libsdl3/libsdl3-tests_3.4.20+ds-1+steamrt4.1+umu4.1_amd64.deb
+Size: 1992284
+MD5sum: 03d2b1dbf05d2b48b2b7d0876e96b74e
+SHA1: d0cd40e8eb6f127dd1fa4041af7a47379b2e25e8
+SHA256: dc6f8384a7078d5ea03aabe7bd8c21547e04ff75f23a3803e8ee9e55f33f315a
+SHA512: 42b00213f2be2a725ca33d05cc4f959b3ab07f011ff3ce8987b7b14cb65d62cbafde0bd6e529f42ccd85aaac286e0e9e1a7459e9b35cf01e4c0403d7068feae3
+Homepage: https://www.libsdl.org/
+Description: Simple DirectMedia Layer, version 3 (automated and manual tests)
+ SDL is a cross-platform library designed to make it easy to write
+ multimedia software such as games and emulators.
+ .
+ This package contains manual and automated tests. The automated tests can
+ be run using ginsttest-runner in the gnome-desktop-testing package,
+ or manually.
+
+Package: libsndfile1-dev
+Architecture: amd64
+Version: 1.2.2-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libsndfile
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 2008
+Provides: libsndfile-dev
+Depends: libflac-dev, libmpg123-dev, libopus-dev, libsndfile1 (= 1.2.2-2+steamrt4.1+deb13u1+umu4.1), libvorbis-dev, libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 5)
+Recommends: pkgconf
+Conflicts: libsndfile-dev, libsndfile0-dev
+Replaces: libsndfile-dev
+Filename: pool/main/libs/libsndfile/libsndfile1-dev_1.2.2-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 340116
+MD5sum: b4620ff272aef014641c5048020ba78e
+SHA1: bc230f8c4f3c2506a0bd6dba6e4fa1082d3b612b
+SHA256: d7631d17ee5c03e9339e10db5c2d861e3343f0dfd086a1fe5dec8fdd6c25b75d
+SHA512: d1f1b96605ab89e847eefb5e8881645293d3ba548ed45dd13263f53c30bbc377bfff70c362b4cedd0d1a5c59a04d8c53b09cf3553af259dd1a9bc77114b9bdc4
+Homepage: https://libsndfile.github.io/libsndfile/
+Description: Development files for libsndfile; a library for reading/writing audio files
+ libsndfile is a library of C routines for reading and writing files containing
+ sampled audio data.
+ .
+ This is the development version of libsndfile. You will need this only if you
+ intend to compile programs that use this library.
+
+Package: libsndfile1
+Architecture: amd64
+Version: 1.2.2-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libsndfile
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 574
+Depends: libc6 (>= 2.38), libflac14 (>= 1.5.0), libogg0 (>= 1.3.0), libopus0 (>= 1.1), libvorbis0a (>= 1.2.3), libvorbisenc2 (>= 1.1.2)
+Filename: pool/main/libs/libsndfile/libsndfile1_1.2.2-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 192740
+MD5sum: dc604148444408889332f5701c369216
+SHA1: 50dbc364c6e78aaec3790a3d9d3b2eb0e452233e
+SHA256: 59065153d686313de9127f7b581ee7405457026364dc675876cbf0c16be323fa
+SHA512: 59beac9a7e9df634bff84b2e70380e5dea4b434826ac8a7761f2b26c31689348987ea035b35b65ad12635ec7e98e0c6a4ffa5ed059be6610f1bdc590261bc4fd
+Homepage: https://libsndfile.github.io/libsndfile/
+Description: Library for reading/writing audio files
+ libsndfile is a library of C routines for reading and writing files containing
+ sampled audio data.
+ .
+ Various versions of WAV (integer, floating point, GSM, and compressed formats);
+ Microsoft PCM, A-law and u-law formats; AIFF, AIFC and RIFX; various AU/SND
+ formats (Sun/NeXT, Dec AU, G721 and G723 ADPCM); RAW header-less PCM files;
+ Amiga IFF/8SVX/16SV PCM files; Ensoniq PARIS  (.PAF); Apple's Core Audio Format
+ (CAF) and others.
+
+Package: sndfile-programs
+Architecture: amd64
+Version: 1.2.2-2+steamrt4.1+deb13u1+umu4.1
+Priority: optional
+Section: utils
+Source: libsndfile
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 330
+Depends: libasound2t64 (>= 1.0.16), libc6 (>= 2.34), libsndfile1 (>= 1.0.20)
+Recommends: sndfile-tools
+Filename: pool/main/libs/libsndfile/sndfile-programs_1.2.2-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 48516
+MD5sum: 5e227c83f416571f0d4df58a739ea95b
+SHA1: e13148afad76fdc69bdd46d2bceacec59c6e7564
+SHA256: 17a7793c46e89047838fc3798e7e7fe8f7432c7bd83c7d020c2fb4fdacbc2391
+SHA512: 3d7ec88f6241ef183c6d9c647f14985fc6ae5f9d1d4257233a90fb74e6a70a45e48d9151b8277c9c6fb663789f93b9ccb9bbdd63bcfede4d93195328da8c66a7
+Homepage: https://libsndfile.github.io/libsndfile/
+Description: Sample programs that use libsndfile
+ This package contains simple programs which use libsndfile for operating on
+ sound files.
+ .
+ Programs include:
+   - sndfile-cmp : compare the audio data of two files
+   - sndfile-concat : concatenate two or more files
+   - sndfile-convert : convert between sound file formats
+   - sndfile-info : print information about files
+   - sndfile-metadata-get/set : get and set file metadata
+   - sndfile-play : play a sound file
+
+Package: libegl-mesa0
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 416
+Provides: libegl-vendor
+Depends: libc6 (>= 2.38), libdrm2 (>= 2.4.121), libexpat1 (>= 2.0.1), libgbm1 (= 25.0.7-2+steamrt4.1+deb13u1+umu4.1), libgcc-s1 (>= 3.4), libwayland-client0 (>= 1.23.0), libwayland-server0 (>= 1.15.0), libx11-xcb1, libxcb-dri3-0 (>= 1.13), libxcb-present0, libxcb-randr0 (>= 1.3), libxcb-shm0, libxcb-xfixes0, libxcb1 (>= 1.6), mesa-libgallium (= 25.0.7-2+steamrt4.1+deb13u1+umu4.1)
+Filename: pool/main/m/mesa/libegl-mesa0_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 130824
+MD5sum: e6a002e54540e7565a08d569688c0d81
+SHA1: fdef1a0c3237abeaa8243ca8e1ec11be712d2e45
+SHA256: 71bb2bd03dc323d1623b08ad2740807dcee37c3fce27ee17a45696aa8ee116a5
+SHA512: b3a9be0209eef8dbcf3ace35061a606ce299798d31d67a250466e6e98ae5db856a101c8ff0e40bb47561c0303592cfce54c52424778b56ccceb95faf013e3c00
+Homepage: https://mesa3d.org/
+Description: free implementation of the EGL API -- Mesa vendor library
+ This package contains the EGL native platform graphics interface library.
+ EGL provides a platform-agnostic mechanism for creating rendering surfaces
+ for use with other graphics libraries, such as OpenGL|ES.
+ .
+ This package contains the Mesa vendor library for EGL.
+
+Package: libegl1-mesa-dev
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 66
+Depends: libegl-dev, libglvnd-dev
+Filename: pool/main/m/mesa/libegl1-mesa-dev_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 26336
+MD5sum: 6137762528e1001e7ae6a376bc7aa89f
+SHA1: 579b5ed157cac4014b4d7b327e2674f21dc1c087
+SHA256: 090b0e6201a2683aeec04dd52c79ae11cb5c084a7e40878aca95785be9ad372f
+SHA512: 313277be364612652e9700bdf4037a2dab32902dc061ba8e8cd2b327fd065bc82d62789170bc4571a55d421109e20d23911ba79973954d336dfd688c822d31e3
+Homepage: https://mesa3d.org/
+Description: free implementation of the EGL API -- development files
+ This package contains the development environment required for compiling
+ programs against EGL native platform graphics interface library.
+ EGL provides a platform-agnostic mechanism for creating rendering surfaces
+ for use with other graphics libraries, such as OpenGL|ES.
+ .
+ This package provides the development environment for compiling programs
+ against the EGL library.
+
+Package: libgbm-dev
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 66
+Depends: libgbm1 (= 25.0.7-2+steamrt4.1+deb13u1+umu4.1)
+Filename: pool/main/m/mesa/libgbm-dev_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 26176
+MD5sum: e7caaaa7d3272d067d3e76b684998526
+SHA1: b797de926e1c1e9fbf5c9915d3bd7f9b1b19a76b
+SHA256: c5838ce89c895f089e463ee9f0a2810469d72b26f146ed0ce519ccce6fab7111
+SHA512: ff4eaceac048faafc1dc747154917980bbaed4c63a367c169eff47d37a2d671174807ce55ffabb77035cebe46750ea55e0a08ecd0ee6402314ab1d4027391a34
+Homepage: https://mesa3d.org/
+Description: generic buffer management API -- development files
+ This package contains the GBM buffer management library.  It provides a
+ mechanism for allocating buffers for graphics rendering tied to Mesa.
+ .
+ GBM is intended to be used as a native platform for EGL on drm or openwfd.
+ .
+ This package provides the development environment for compiling programs
+ against the GBM library.
+
+Package: libgbm1
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 131
+Depends: libc6 (>= 2.38), libdrm2 (>= 2.4.121), libexpat1 (>= 2.0.1), libwayland-server0 (>= 1.15.0), mesa-libgallium (= 25.0.7-2+steamrt4.1+deb13u1+umu4.1)
+Filename: pool/main/m/mesa/libgbm1_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 47496
+MD5sum: 7e50729b336a8b0bfa335f8b1d8d2445
+SHA1: 683e14d1e812b489abb6a09050c864d6167fb518
+SHA256: 66ed2b2c4e093229f4c43c86261e994dac327a231df642cd3a07edd92b5fe4d8
+SHA512: 411e1166d98b2a2c5fc2a12dd81795dda26f48ad1dde06017f199c0279f380c10c75daac86135fb1c4b75bf0a606b87e7306b15cd5f378bfcc83b75dc854c6c8
+Homepage: https://mesa3d.org/
+Description: generic buffer management API -- runtime
+ This package contains the GBM buffer management library.  It provides a
+ mechanism for allocating buffers for graphics rendering tied to Mesa.
+ .
+ GBM is intended to be used as a native platform for EGL on drm or openwfd.
+
+Package: libgl1-mesa-dev
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: oldlibs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 41
+Depends: libgl-dev, libglvnd-dev
+Filename: pool/main/m/mesa/libgl1-mesa-dev_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 22124
+MD5sum: 926e8e8cf1bf5282144130460d919d3d
+SHA1: 3922f298d3318f39b24bf80f05e2fdc72bb13b4e
+SHA256: b4a4a64915e23afee3bc2fd230c1cb7906640fbc1afc8bc28e1332b7a9c91e5c
+SHA512: 22c1b820bff2bd3bea4519251e271ac95ce8dc03ab43ea0dcde5012c86fdd8561e49a5e56daaa1eec85c5d2e03af803d569737378a4dde6edb14444da7c4c6a6
+Homepage: https://mesa3d.org/
+Description: transitional dummy package
+ This is a transitional dummy package, it can be safely removed.
+
+Package: libgl1-mesa-dri
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 233
+Depends: libgbm1 (= 25.0.7-2+steamrt4.1+deb13u1+umu4.1), libvulkan1, libc6 (>= 2.34)
+Filename: pool/main/m/mesa/libgl1-mesa-dri_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 48496
+MD5sum: 13cd58f34fff11c1d2f0c7bf23539a95
+SHA1: 23fbc8b64cd580af89a60ff201b8772fc4a801c8
+SHA256: 9c9f8ffdecaaec0c5838ab737721f77f581cff9dabbc8c9397f7be66a37d12b4
+SHA512: 53eea4e9bcbf415a40599c78de8236ef6558ecdc8604552d96f1c301d7df91f5fb8d21a8ba8c87cfd3b15539a8c5beb04e4fa9008faddb7b4cb98335ae87331f
+Homepage: https://mesa3d.org/
+Description: free implementation of the OpenGL API -- DRI modules
+ This version of Mesa provides GLX and DRI capabilities: it is capable of
+ both direct and indirect rendering.  For direct rendering, it can use DRI
+ modules from the libgl1-mesa-dri package to accelerate drawing.
+ .
+ This package does not include the OpenGL library itself, only the DRI
+ modules for accelerating direct rendering.
+ .
+ For a complete description of Mesa, please look at the
+ libglx-mesa0 package.
+
+Package: libgles2-mesa-dev
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: oldlibs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 41
+Depends: libgles-dev, libglvnd-dev
+Filename: pool/main/m/mesa/libgles2-mesa-dev_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 22124
+MD5sum: 931fa6b45f46109efe8da7bcd8290d49
+SHA1: ce27bfb946c2c61928e2316d680993cf8e0a140f
+SHA256: 0dea3b961396249d6e5b54fe1d6aca19e3e26ee4aac0518227605ebe44d569f1
+SHA512: d16cbf6d43073311978afaa1b567272b872ad056733a85f450f4e9d542b100acb3ae503b4cb57d0a9eabcb79d276901feb7d78eb8b7ee6f2cf2234bb137767e0
+Homepage: https://mesa3d.org/
+Description: transitional dummy package
+ This is a transitional dummy package, it can be safely removed.
+
+Package: libglx-mesa0
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 518
+Provides: libglx-vendor
+Depends: libc6 (>= 2.38), libdrm2 (>= 2.4.121), libexpat1 (>= 2.0.1), libx11-6 (>= 2:1.4.99.1), libx11-xcb1, libxcb-dri3-0, libxcb-glx0 (>= 1.8), libxcb-present0, libxcb-shm0, libxcb-xfixes0, libxcb1, libxext6, libxxf86vm1, mesa-libgallium (= 25.0.7-2+steamrt4.1+deb13u1+umu4.1), libgl1-mesa-dri
+Breaks: glx-diversions (<< 0.8.4~), libopengl-perl (<< 0.6704+dfsg-2)
+Filename: pool/main/m/mesa/libglx-mesa0_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 145544
+MD5sum: 87456e3525886e5680a379d58cd5d14c
+SHA1: bedc85005730d032f95fd18db0f3da851a42d64d
+SHA256: fb8658fc6560e4b4a0d768030ffd8887a87a818a1585c9c14228555d400d4e6d
+SHA512: d381ea3ff67096810042588769f571dcfb494f0a27171721710e802d1f69b20328c0737b5d7cfa59b99df010de2bf766b9f2d54f1f0b24c62e94a71e8299b88b
+Homepage: https://mesa3d.org/
+Description: free implementation of the OpenGL API -- GLX vendor library
+ Mesa is a 3-D graphics library with an API which is very similar to
+ that of OpenGL.  To the extent that Mesa utilizes the OpenGL command
+ syntax or state machine, it is being used with authorization from
+ Silicon Graphics, Inc.  However, the authors make no claim that Mesa
+ is in any way a compatible replacement for OpenGL or associated with
+ Silicon Graphics, Inc.
+ .
+ This version of Mesa provides GLX and DRI capabilities: it is capable of
+ both direct and indirect rendering.  For direct rendering, it can use DRI
+ modules from the libgl1-mesa-dri package to accelerate drawing.
+ .
+ This package does not include the modules themselves: these can be found
+ in the libgl1-mesa-dri package.
+
+Package: libosmesa6-dev
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 59
+Provides: libosmesa-dev
+Depends: libosmesa6 (= 25.0.7-2+steamrt4.1+deb13u1+umu4.1), mesa-common-dev (= 25.0.7-2+steamrt4.1+deb13u1+umu4.1) | libgl-dev
+Conflicts: libosmesa-dev
+Replaces: libosmesa-dev
+Filename: pool/main/m/mesa/libosmesa6-dev_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 25496
+MD5sum: 80c5825a8384fb0af45aca365d36a31c
+SHA1: bb2d6fbd1fb950e9440d0e2fef04b6bb69fe1041
+SHA256: 7e2d87fa006c580473284b0e3c7beae9b9baff931418487adc778ae0b18bf240
+SHA512: f39132d15f57e32a53c591c0caf55b2b3f4f3602a61cb62196835d549e26a5587c185c59a7d1f06506cf4578bc8d9bb1eb73e8cdbf7f174bbb2e08d4b6401610
+Homepage: https://mesa3d.org/
+Description: Mesa Off-screen rendering extension -- development files
+ This package provides the required environment for developing programs
+ that use the off-screen rendering extension of Mesa.
+ .
+ For more information on OSmesa see the libosmesa6 package.
+
+Package: libosmesa6
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 57401
+Depends: libc6 (>= 2.38), libdrm2 (>= 2.4.121), libgcc-s1 (>= 4.3), libstdc++6 (>= 11), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)
+Filename: pool/main/m/mesa/libosmesa6_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 14084104
+MD5sum: 598bbb37a0d0fa3788ad10b066943ac8
+SHA1: a6be379ca1f78f7f9f04b661deba6b4b369522cd
+SHA256: 13d5a39550f66d1c66c5ab75cc4be434d35b6d2c5a61ff9a0b5e373a0a517a7c
+SHA512: bd9b9e2c7a4e756ff2a0e08a50e246e8070993c583d06c44fda9f6705938aa62056ce5953e0648036f713d75678c28a3bb5fc891aa7bc221a0f0501d41cca1c9
+Homepage: https://mesa3d.org/
+Description: Mesa Off-screen rendering extension
+ OSmesa is a Mesa extension that allows programs to render to an
+ off-screen buffer using the OpenGL API without having to create a
+ rendering context on an X Server.  It uses a pure software renderer.
+ .
+ This package provides both 16-bit and 32-bit versions of the off-screen
+ renderer which do not require external libraries to work.
+
+Package: mesa-common-dev
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 3556
+Depends: libgl-dev, libglx-dev, libx11-dev, libdrm-dev (>= 2.4.95)
+Breaks: libegl1-mesa-dev (<< 18.2.5-2)
+Replaces: libegl1-mesa-dev (<< 18.2.5-2)
+Filename: pool/main/m/mesa/mesa-common-dev_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 2934504
+MD5sum: 757aeb87070b9a31009c99a1fce8124a
+SHA1: e6419c28fa1e0c082a65ad6b1756d4a3c41467ec
+SHA256: cb8e77fc2cc6f723e9ccd4ef1b61366376e6702f6ed6b810db1621a53b1d1c8f
+SHA512: 1684879cb3e737dfda3379a06994b149b3158b87fab9663e6cba6b6c984caa18e0846fd0abf1ef54ba631d2fd941a6f976c4681a50ebf348e1b9311734ffb89c
+Homepage: https://mesa3d.org/
+Description: Developer documentation for Mesa
+ This package includes the specifications for the Mesa-specific OpenGL
+ extensions, the complete set of release notes and the development header
+ files common to all Mesa packages.
+
+Package: mesa-libgallium
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 59371
+Provides: libglapi-mesa
+Depends: libc6 (>= 2.38), libdrm2 (>= 2.4.121), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.3), libsensors5 (>= 1:3.5.0), libstdc++6 (>= 11), libxcb-dri3-0 (>= 1.13), libxcb-present0, libxcb-randr0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)
+Filename: pool/main/m/mesa/mesa-libgallium_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 14601740
+MD5sum: af2bf5c2f9afc555328903c5ad157cad
+SHA1: 66465a58e1107b2e89c11d18b5c1efd146c59e67
+SHA256: 63221e4a2c3aa9d833b811b6cd70d8f2e0a4b11c5b13d8d3750cd3021c6c89f2
+SHA512: 50972eeccf00fca51890a767bcc46747e58301b4d446fa9877f663e9db1f647831fa582f1f2e2573824a69c6b5046578422e81155d2615890f77953a35caa6c4
+Homepage: https://mesa3d.org/
+Description: shared infrastructure for Mesa drivers
+ This package contains libgallium, a private library shared between
+ multiple Mesa drivers. This library is an implementation detail of Mesa
+ and should not be used directly by user code.
+
+Package: mesa-vulkan-drivers
+Architecture: amd64
+Version: 25.0.7-2+steamrt4.1+deb13u1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: mesa
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Installed-Size: 64885
+Provides: vulkan-icd
+Depends: libvulkan1, libc6 (>= 2.38), libdrm2 (>= 2.4.121), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.3), libstdc++6 (>= 11), libwayland-client0 (>= 1.23.0), libx11-xcb1, libxcb-dri3-0 (>= 1.17.0), libxcb-present0 (>= 1.17.0), libxcb-randr0 (>= 1.13), libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)
+Filename: pool/main/m/mesa/mesa-vulkan-drivers_25.0.7-2+steamrt4.1+deb13u1+umu4.1_amd64.deb
+Size: 15584800
+MD5sum: 48639f0051ed9fdd0e15cd94037363c2
+SHA1: d4c84cd6f377231aa3afa6684a8ed829eb004b74
+SHA256: 3ababa071fb90929ababf2dfdadbaf452fdf9e40d65128031bac001ea88f1fff
+SHA512: 26ebb7cc7052f496efc1b9462d22ea97f6240d60aa6dcf4480683a4b97b398d6417b2d613da534189017f0a1eb2b7971ae25bea106da03a60a999563e60444ad
+Homepage: https://mesa3d.org/
+Description: Mesa Vulkan graphics drivers
+ Vulkan is a low-overhead 3D graphics and compute API. This package
+ includes Vulkan drivers provided by the Mesa project.
+
+Package: libopenal-data
+Architecture: all
+Version: 1:1.24.2-1+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: libs
+Source: openal-soft
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Installed-Size: 260
+Breaks: libopenal1 (<< 1:1.14-5)
+Replaces: libopenal1 (<< 1:1.14-5)
+Filename: pool/main/o/openal-soft/libopenal-data_1.24.2-1+steamrt4.1+umu4.1_all.deb
+Size: 168228
+MD5sum: af38386d498c3b403cb315738ba7fdb5
+SHA1: 739835114ae27650b8f6ae569b774fc8725e62e8
+SHA256: 7ac803aef1c1219c79b8467a45f227bd4dad90a44043b1fec4e109b1313bab3b
+SHA512: 7aa23fa7fab093187cfe9f20b6c7d59557743d53076941f74cf52c31dfd8faf89a99f72643bcf6dd0af496f2d57d8a3f83f36878d25d3d3b186d750b92bceb6b
+Homepage: https://github.com/kcat/openal-soft
+Description: Software implementation of the OpenAL audio API (data files)
+ OpenAL, the Open Audio Library, is a joint effort to create an open,
+ vendor-neutral, cross-platform API for interactive, primarily spatialized
+ audio. OpenAL's primary audience are application developers and desktop
+ users that rely on portable standards like OpenGL, for games and other
+ multimedia applications.
+ .
+ This package installs data files used by the OpenAL Soft shared library.
+
+Package: libopenal-dev
+Architecture: amd64
+Version: 1:1.24.2-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: openal-soft
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Installed-Size: 226
+Depends: libopenal1 (= 1:1.24.2-1+steamrt4.1+umu4.1)
+Filename: pool/main/o/openal-soft/libopenal-dev_1.24.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 37852
+MD5sum: 726f02d43a2152bed0919a636596d339
+SHA1: ab08c1790684da0a46cbcac1937a51d747fd8ab9
+SHA256: d0f9124b7daca44aa00aafaf2cd05b12d303d3f4f5740fcf1a0922d17b99e82a
+SHA512: 70855c57a82abf8da3de82106000852be4574941179e826fb7599d699c9eedcc8a987cce1a5e626160605efeb9318a23dd02fc357efcf0b91610fd325bc88167
+Homepage: https://github.com/kcat/openal-soft
+Description: Software implementation of the OpenAL audio API (development files)
+ OpenAL, the Open Audio Library, is a joint effort to create an open,
+ vendor-neutral, cross-platform API for interactive, primarily spatialized
+ audio. OpenAL's primary audience are application developers and desktop
+ users that rely on portable standards like OpenGL, for games and other
+ multimedia applications.
+ .
+ This package contains the files necessary for development with OpenAL .
+
+Package: libopenal1
+Architecture: amd64
+Version: 1:1.24.2-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: openal-soft
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Installed-Size: 1578
+Depends: libopenal-data (= 1:1.24.2-1+steamrt4.1+umu4.1), libc6 (>= 2.38), libgcc-s1 (>= 4.0), libstdc++6 (>= 14)
+Recommends: libasound2t64 (>= 1.0.16), libpulse0 (>= 0.99.1)
+Suggests: libportaudio2 (>= 19+svn20101113)
+Filename: pool/main/o/openal-soft/libopenal1_1.24.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 638032
+MD5sum: 7522967208d4d2a2b85ebe3bbdbed48b
+SHA1: df6a1455c1396f18bc1a73020c755fc5eaf13e63
+SHA256: 310b8b5a83af4d21d58886238102091711bad4fd0c5632460f4b7b65b72e52ca
+SHA512: a031e02900647b795df8ab3db43e95ade145071453aa5d8584d75150eff00afc06d7428da9064faa14f7424b9ff4156292a535ae0ec536dd1f3605399b14e3f3
+Homepage: https://github.com/kcat/openal-soft
+Description: Software implementation of the OpenAL audio API (shared library)
+ OpenAL, the Open Audio Library, is a joint effort to create an open,
+ vendor-neutral, cross-platform API for interactive, primarily spatialized
+ audio. OpenAL's primary audience are application developers and desktop
+ users that rely on portable standards like OpenGL, for games and other
+ multimedia applications.
+ .
+ This library is meant as a compatible update/replacement to the OpenAL Sample
+ Implementation (the SI). The SI has been unmaintained for quite a while, and
+ would require a lot of work to clean up. This is a fork the old Windows version
+ to attempt an accelerated ALSA version of an OpenAL implementation.
+ .
+ OpenAL Soft supports mono, stereo, 4-channel, 5.1, 6.1, and 7.1 output, as
+ opposed to the SI's 4-channel max (though it did have some provisions for 6
+ channel, this was not 5.1, and was seemingly a "late" addition). OpenAL Soft
+ does not support the Vorbis and MP3 extensions, however those were considered
+ deprecated even in the SI. It does, though, support some of the newer
+ extensions like AL_EXT_FLOAT32 and AL_EXT_MCFORMATS for multi-channel and
+ floating-point formats, as well as ALC_EXT_EFX for environmental audio effects,
+ and others.
+ .
+ This package installs the OpenAL Soft shared library.
+
+Package: openal-tools
+Architecture: amd64
+Version: 1:1.24.2-1+steamrt4.1+umu4.1
+Multi-Arch: allowed
+Priority: optional
+Section: sound
+Source: openal-soft
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Installed-Size: 320
+Depends: libopenal1 (= 1:1.24.2-1+steamrt4.1+umu4.1), libc6 (>= 2.38), libgcc-s1 (>= 4.0), libmysofa1 (>= 0.6~), libstdc++6 (>= 13.1)
+Breaks: libopenal-dev-bin (<< 1:1.15.1-5~), makemhr (<< 1:1.23.1-1~), openal-info (<< 1:1.23.1-1~)
+Replaces: libopenal-dev-bin (<< 1:1.15.1-5~), makemhr (<< 1:1.23.1-1~), openal-info (<< 1:1.23.1-1~)
+Filename: pool/main/o/openal-soft/openal-tools_1.24.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 132492
+MD5sum: e4614185e13eced2c16585eef3a86693
+SHA1: 3783b44fd0698f1a1c4422a90d05dd83886ed3b4
+SHA256: 71eeb869da316817c93a62c7ec19b1d8a731fe2d72b0cdbab3c02ecfda385370
+SHA512: 60e56e81a27c70d2e82ff7f4208f7f35d98655097629d687d43b19a7d13d6606d0c8b491d39d8ebbb9d3a4e3dab804e86dfe67776c93841fbea46ef093e2e13a
+Homepage: https://github.com/kcat/openal-soft
+Description: Utilities for the OpenAL audio API
+ These utilities are useful in diagnosing OpenAL related issues and for
+ displaying helpful informationa about what is supported on your system
+ with OpenAL.
+ .
+ This package installs additional OpenAL Soft related binaries.
+
+Package: libpipewire-0.3-0t64
+Architecture: amd64
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: pipewire
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 1019
+Provides: libpipewire-0.3-0 (= 1.4.2-1+steamrt4.1+umu4.1)
+Depends: libspa-0.2-modules (= 1.4.2-1+steamrt4.1+umu4.1), libc6 (>= 2.38)
+Recommends: libpipewire-0.3-common
+Suggests: pipewire (= 1.4.2-1+steamrt4.1+umu4.1)
+Breaks: libpipewire-0.3-0 (<< 1.4.2-1+steamrt4.1+umu4.1)
+Replaces: libpipewire-0.3-0
+Filename: pool/main/p/pipewire/libpipewire-0.3-0t64_1.4.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 292080
+MD5sum: 02725c4d4e226727358b31fed37a71d0
+SHA1: 2c6123f97c957e19a59b0fcc393b8243a6c7b1a0
+SHA256: 16c97980ae36d4bde752b3e2adf27e53a5ff34100caaa104bc238095f8f7488f
+SHA512: fa0aebebfe3807931e39cdc3150d00f529d3463570b34fd053b374cf16d14dd55df2815730c735712591cae6da878d6baf32a0f73cc50d16b04802e6efeed78e
+Homepage: https://pipewire.org/
+Description: libraries for the PipeWire multimedia server
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+
+Package: libpipewire-0.3-common
+Architecture: all
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: libs
+Source: pipewire
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 683
+Filename: pool/main/p/pipewire/libpipewire-0.3-common_1.4.2-1+steamrt4.1+umu4.1_all.deb
+Size: 85548
+MD5sum: eb98411380cc1c02cf297f4497434d44
+SHA1: a931f6e2c7aa26523e59b7ce7aa32bd616cbfe4c
+SHA256: 414f998f14c93cf5e0fe4a5d1b40e72d3b0257ec5522c593f4efc2111b0de522
+SHA512: 37dc35bf25dec0d52be598547bdb43756b42bde9426955db4856e693bd87e9af312232a77893db6e1f824fda8d044f769fc62b181361d0462439cd648140bc60
+Homepage: https://pipewire.org/
+Description: libraries for the PipeWire multimedia server - common files
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+ .
+ This package is needed for the runtime libraries to display messages in
+ languages other than English.
+
+Package: libpipewire-0.3-dev
+Architecture: amd64
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: pipewire
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 364
+Depends: libpipewire-0.3-0t64 (= 1.4.2-1+steamrt4.1+umu4.1), libspa-0.2-dev (= 1.4.2-1+steamrt4.1+umu4.1)
+Suggests: pipewire-doc
+Filename: pool/main/p/pipewire/libpipewire-0.3-dev_1.4.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 75068
+MD5sum: 8544af8bf87414d9dff8c1f5710d0704
+SHA1: 1d19cb5de005bea8a17de5732172fa69d3f8eab4
+SHA256: 6f282ede8f049849d15364989be6621d3108a9c80897f2a323e67e66d2b78515
+SHA512: 556c7b50b949f68e20f385f01eb67e56c73fb2eff5c1aadae3e4603d5c108ea94e900bcfd6fc31e36524255d243c2db411371412017f2a5c7b31d2ad263773b0
+Homepage: https://pipewire.org/
+Description: libraries for the PipeWire multimedia server - development
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+ .
+ This package contains the development files.
+
+Package: libpipewire-0.3-modules
+Architecture: amd64
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: pipewire
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 3562
+Depends: libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libglib2.0-0t64 (>= 2.32.0), libopus0 (>= 1.3.1-2~), libpipewire-0.3-0t64 (= 1.4.2-1+steamrt4.1+umu4.1), libpulse0 (>= 0.99.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0)
+Breaks: pipewire (<< 0.3.5)
+Replaces: pipewire (<< 0.3.5)
+Filename: pool/main/p/pipewire/libpipewire-0.3-modules_1.4.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 663240
+MD5sum: d4eecbb7d7d749c6baabfa6061f7239d
+SHA1: 50590e192f35b8a7cfb7f0a435c6f1217bbdbfde
+SHA256: a7a4e2446bcf3969581ffebed2ac49a3c5c96812b3b48cdad27fe0b53398cb39
+SHA512: 6dad553cd5c1f2923289f2d57798fe956cca7b88a32c160a2246e66c8683e997124c6e8f4348290edd6279476f5c1df94d3f5634f1f1dcfd2343511dd8673a69
+Homepage: https://pipewire.org/
+Description: libraries for the PipeWire multimedia server - modules
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+ .
+ This package contains modules used by the PipeWire server and by clients,
+ and should not normally be depended on directly. PipeWire clients should
+ depend on the pipewire package instead.
+
+Package: libspa-0.2-dev
+Architecture: amd64
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: pipewire
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 727
+Suggests: pipewire-doc
+Filename: pool/main/p/pipewire/libspa-0.2-dev_1.4.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 120172
+MD5sum: b15b191b39bdb0b40d1a01ff1d86f371
+SHA1: bc49529c6741337cb104d488a5c0414e4638192d
+SHA256: 7f79d073700a653eb6aec6e8ffb5bd08527165a91b44c216554ecc13105a1ef7
+SHA512: a1a853bb37dad0992ec24b46467b9bc881599a4ea65987b697b496ae12825ae4423094a4c7d0d2d3f3ffe76ee7c1b3c274562ac38eb7c27ebc2a0f8f0135f3d8
+Homepage: https://pipewire.org/
+Description: libraries for the PipeWire multimedia server Simple Plugin API - development
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+ .
+ This package contains the development files for the Simple Plugin API.
+
+Package: libspa-0.2-modules
+Architecture: amd64
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: pipewire
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 2817
+Depends: libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libsndfile1 (>= 1.0.20)
+Breaks: pipewire (<< 0.3.5)
+Replaces: pipewire (<< 0.3.5)
+Filename: pool/main/p/pipewire/libspa-0.2-modules_1.4.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 700172
+MD5sum: 0c85c662f9f1845470a56882b53d3b2c
+SHA1: 5f6561e7e6a5fb31a6719ce907eb8c920af2e853
+SHA256: 6029f191fe593f9b080e65e7fd04b1be4663ef38711292cc27f351c5dff0343f
+SHA512: c9c17ec3c6fcd7a733cdaad363c872069eaaaf8304a4f3de40affdfc56cc9701ecef9b06411bbe70d32eeaeca4714b5e3ed6c3341a9622b2fb530ad41a077eb4
+Homepage: https://pipewire.org/
+Description: libraries for the PipeWire multimedia server Simple Plugin API - modules
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+ .
+ This package contains core support modules used in the Simple Plugin API,
+ together with test and utility modules that do not introduce additional
+ dependencies. It should not normally be depended on directly: PipeWire
+ clients should depend on the pipewire package instead.
+
+Package: pipewire-bin
+Architecture: amd64
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: video
+Source: pipewire
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 1386
+Depends: libpipewire-0.3-modules (= 1.4.2-1+steamrt4.1+umu4.1), libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libpipewire-0.3-0t64 (= 1.4.2-1+steamrt4.1+umu4.1), libsndfile1 (>= 1.0.20)
+Recommends: dbus-user-session, rtkit, wireplumber
+Breaks: pipewire (<< 0.3.5)
+Replaces: pipewire (<< 0.3.5)
+Filename: pool/main/p/pipewire/pipewire-bin_1.4.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 397688
+MD5sum: 2511a6e40794a102cc165a6b0cee3ba8
+SHA1: aa64f610d2fca659f7c327a0ab02942bdeca570a
+SHA256: f9ccb571d3819d43a5a280594dfcfce558e050319fc823a76cdd4446c5838983
+SHA512: d0d5c8323f3e1129731087c8cd195069f874d9bf0f4cfcc3ab9298d4fb5d0f4d28ad8a3aae6beb5a70b4c0b10ba56d17eb88f2d0ba05ffb3bf207385e1414a7b
+Homepage: https://pipewire.org/
+Description: PipeWire multimedia server - programs
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+ .
+ This package contains the server and command-line utilities, and should
+ not normally be depended on directly. PipeWire clients should depend on
+ the pipewire package instead.
+
+Package: pipewire-tests
+Architecture: amd64
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Priority: optional
+Section: misc
+Source: pipewire
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 4036
+Depends: pipewire (= 1.4.2-1+steamrt4.1+umu4.1), libc6 (>= 2.38), libglib2.0-0t64 (>= 2.36.0), libpipewire-0.3-0t64 (= 1.4.2-1+steamrt4.1+umu4.1), libsdl2-2.0-0 (>= 2.0.12)
+Filename: pool/main/p/pipewire/pipewire-tests_1.4.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 584484
+MD5sum: 8e00cdf76cd1bfdc0995952fdeefd0b6
+SHA1: fc36795fb5902188e6571530f905445df78fcf83
+SHA256: 0054292eb2ae5284612d25a7bc8a6b1d3b1a4763c968a8821d2d47bb57f9506e
+SHA512: e5b59003fbab9476a95bfac2c12435f472398d8f6fca8de2171623279f0066fa010070eeb05c97a57aae7a5da699cf53fb0ddbdaf1b3e65256f67c11c84abe6b
+Homepage: https://pipewire.org/
+Description: PipeWire multimedia server - tests and examples
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+ .
+ This package contains automated and manual tests and example programs.
+
+Package: pipewire
+Architecture: amd64
+Version: 1.4.2-1+steamrt4.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: video
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@alioth-lists.debian.net>
+Installed-Size: 127
+Depends: libpipewire-0.3-modules (= 1.4.2-1+steamrt4.1+umu4.1), pipewire-bin (= 1.4.2-1+steamrt4.1+umu4.1)
+Filename: pool/main/p/pipewire/pipewire_1.4.2-1+steamrt4.1+umu4.1_amd64.deb
+Size: 117836
+MD5sum: d9e43fed6a71fcd047365b7eccd287cd
+SHA1: af68422355f7b02326464cf24520f7cad3b3e54e
+SHA256: 2ef46ee2bdc93f2d2546b08305f5e4de63c631b6d937ae9a909b0936501dd04c
+SHA512: 5cfa496af36e35818be27d8cff8d92677b854a210c54ff942e687d175799a0fa6ddb283505cdac0d946672c0d82e120206a4c0ad33d76288733835593cbd805e
+Homepage: https://pipewire.org/
+Description: audio and video processing engine multimedia server
+ PipeWire is a server and user space API to deal with multimedia
+ pipelines. This includes:
+ .
+  - Making available sources of audio and video (such as from a capture devices
+    or application provided streams) and multiplexing this with clients.
+  - Accessing sources of audio and video for consumption.
+  - Generating graphs for audio and video processing.
+ .
+ This metapackage makes PipeWire available for programs of the same
+ architecture, and provides the systemd user service necessary to run
+ pipewire on-demand.
+
+Package: libsdl2-2.0-0
+Architecture: amd64
+Version: 2.32.74+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: sdl2-compat
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 488
+Depends: libsdl3-0, libc6 (>= 2.34)
+Conflicts: libsdl-1.3-0
+Replaces: libsdl-1.3-0
+Filename: pool/main/s/sdl2-compat/libsdl2-2.0-0_2.32.74+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 123280
+MD5sum: f4dd33240eefd4ead86b8b2ebd3b3d1b
+SHA1: 5e40239ef9e11eb7181b5c45bb1274df0bc49868
+SHA256: c575788a0aaa549d9e33d6f4620ca63b5d2403e00e3dfd7d8b68650d647c0e00
+SHA512: 511d8af0989c1eb512d496ddfe661e38511ea1af61412c59a45a68ed70259e45a65c86a862a91eebf63072880be4a459ac0a8d9be9240d542587396569de94a5
+Homepage: https://github.com/libsdl-org/sdl2-compat
+Description: SDL 2 binary compatibility library wrapping SDL 3
+ SDL is a library that allows programs portable low level access to a video
+ framebuffer, audio output, mouse, and keyboard.
+ .
+ sdl2-compat provides a binary compatible API for programs built
+ against SDL 2, but using SDL 3.
+ This package replaces "classic" SDL 2 with the sdl2-compat shared library.
+ .
+ If you are writing new code, please target SDL 3 directly instead of
+ using this layer.
+
+Package: libsdl2-compat-dev
+Architecture: amd64
+Version: 2.32.74+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: oldlibs
+Source: sdl2-compat
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 24
+Depends: libsdl2-dev (>= 2.32.74+ds-1~steamrt3.1+umu4.1)
+Filename: pool/main/s/sdl2-compat/libsdl2-compat-dev_2.32.74+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 12556
+MD5sum: 0e7734c3416403bb7ced21ad92c90bfe
+SHA1: cc2c1fb347f2e3fab95eea261bfe3605b715f067
+SHA256: d34010b6cb52454c4e4c7f33f3aaae44a141b78d5b002761616476a36b2d602c
+SHA512: 596763fd5fa17e7956809605bb04e567db0540cda35a064f36ffae28f21bc75c29667ebe633f4d901f987c040ce7d00c3930545a67d317d2bfcda6a59ce8104a
+Homepage: https://github.com/libsdl-org/sdl2-compat
+Description: libsdl2-dev replacement using SDL 3 - transitional package
+ sdl2-compat provides a binary compatible API for programs built
+ against SDL 2, but using SDL 3.
+ .
+ This transitional package depends on a version of libsdl2-dev that is
+ provided by sdl2-compat.
+ .
+ If you are writing new code, please target SDL 3 directly instead
+ of using this layer. Debian packages should not build-depend on this
+ package: please use libsdl2-dev instead.
+
+Package: libsdl2-compat-shim
+Architecture: amd64
+Version: 2.32.74+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: oldlibs
+Source: sdl2-compat
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 24
+Depends: libsdl2-2.0-0 (>= 2.32.74+ds-1~steamrt3.1+umu4.1)
+Filename: pool/main/s/sdl2-compat/libsdl2-compat-shim_2.32.74+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 12464
+MD5sum: b9ccb3d574cc35d7500919bac7b9b930
+SHA1: b318778f327a96b91f975b14fcafaaaf9bde9714
+SHA256: 95ad8c6ccbd9d92839f19dc583edb2078cc1e7362d5acc94a32b709638bd231e
+SHA512: e4011423bc666fde7b44d3eac41a5aaf31889ac94393e8288ae84ebac5e2438d7911676180fe3ded26b661fca163dd22034db790a86b3f4f94ebec3c5610e9da
+Homepage: https://github.com/libsdl-org/sdl2-compat
+Description: SDL 2 binary compatibility library - transitional package
+ sdl2-compat provides a binary compatible API for programs built
+ against SDL 2, but using SDL 3.
+ .
+ This transitional package provides the library in the default location.
+
+Package: libsdl2-compat-tests
+Architecture: amd64
+Version: 2.32.74+ds-1~steamrt3.1+umu4.1
+Priority: optional
+Section: misc
+Source: sdl2-compat
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 5232
+Depends: libsdl2-2.0-0 (>= 2.32.74+ds-1~steamrt3.1+umu4.1), libc6 (>= 2.34), libx11-6
+Filename: pool/main/s/sdl2-compat/libsdl2-compat-tests_2.32.74+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 831248
+MD5sum: bdfd0daa6dcc32dbde62c8e6adfc4e70
+SHA1: c747656b7a8fb726a5bfa1a50ad95414328a8b73
+SHA256: a2b9adf4afab5d9571f24f6570cf95622a7a535d7d7f4b50e0555ca974ffdaa6
+SHA512: cda8b1f9c80221d97ed51670550b0e93c08e797552d21bf0c277f7e40467f25f6cc2eaf74fa814df2b058e242405ed15e4787bacf488a68f6aa61cd054beb863
+Homepage: https://github.com/libsdl-org/sdl2-compat
+Description: SDL 2 binary compatibility library - tests
+ sdl2-compat provides a binary compatible API for programs built
+ against SDL 2, but using SDL 3.
+ .
+ If you are writing new code, please target SDL 3 directly instead of
+ using this layer. Debian packages should not depend or build-depend on
+ this package.
+ .
+ This package provides automated and manual test programs.
+
+Package: libsdl2-compat
+Architecture: amd64
+Version: 2.32.74+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: oldlibs
+Source: sdl2-compat
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 28
+Depends: libsdl2-2.0-0 (>= 2.32.74+ds-1~steamrt3.1+umu4.1)
+Filename: pool/main/s/sdl2-compat/libsdl2-compat_2.32.74+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 12536
+MD5sum: 51a6a452abd5dbbe77137245ba6710c9
+SHA1: 8a5f6345af4b7155ecf93b4d8b8caedcb65f3e63
+SHA256: d3661bcc2a843479cc624c6f7fa9b83b7129fc0682415238ec59bfcdf2f7c13c
+SHA512: 79ae4d8a01f117c977721c17d8c7a57d3ab4865725266342d803242541a38526064f36f037266e439decc6d53eda98c6b50c954151eaeab870780abb4ab3d9da
+Homepage: https://github.com/libsdl-org/sdl2-compat
+Description: SDL 2 binary compatibility - transitional, non-default location
+ sdl2-compat provides a binary compatible API for programs built
+ against SDL 2, but using SDL 3.
+ .
+ This transitional package provides the library in a non-default location.
+
+Package: libsdl2-dev
+Architecture: amd64
+Version: 2.32.74+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: sdl2-compat
+Maintainer: Debian SDL packages maintainers <pkg-sdl-maintainers@lists.alioth.debian.org>
+Installed-Size: 2858
+Depends: libsdl2-2.0-0 (= 2.32.74+ds-1~steamrt3.1+umu4.1), libsdl3-dev (>= 3.2.12), pkg-config
+Conflicts: libsdl-1.3-dev
+Replaces: libsdl-1.3-dev
+Filename: pool/main/s/sdl2-compat/libsdl2-dev_2.32.74+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 366180
+MD5sum: 7a3a9abefebc6c911f2b90630d8922f4
+SHA1: e36711b0d600f9d5c03242b63cb52f0f1b1ba9c7
+SHA256: 18bd5e8acfec1ee913edca5da392de69be09c471ae02b896eae489b6f296ebe2
+SHA512: cf749e61573379be839edfc3aa3921aa4e42ab6a4d964b35b607a02e678712f140600088d1c060cffe772614fc36e0de78f9df9c21407de29cefaf668875ee75
+Homepage: https://github.com/libsdl-org/sdl2-compat
+Description: Simple DirectMedia Layer development files
+ SDL is a library that allows programs portable low level access to a video
+ framebuffer, audio output, mouse, and keyboard.
+ .
+ sdl2-compat provides a binary compatible API for programs built
+ against SDL 2, but using SDL 3.
+ This package contains the files needed to compile and link programs which
+ use SDL 2, replacing "classic" SDL 2.
+ .
+ If you are writing new code, please target SDL 3 directly instead of
+ using this layer.
+
+Package: libtiff-dev
+Architecture: amd64
+Version: 4.7.0-3+steamrt4.1+deb13u3+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: tiff
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 1339
+Depends: libc6-dev | libc-dev, libjpeg-dev, liblzma-dev, libzstd-dev, libwebp-dev, libtiff6 (= 4.7.0-3+steamrt4.1+deb13u3+umu4.1), libtiffxx6 (= 4.7.0-3+steamrt4.1+deb13u3+umu4.1), zlib1g-dev, libdeflate-dev
+Breaks: libtiff4-dev (<< 4.0.3-6~), libtiff5-alt-dev (<< 4.0.3-6~), libtiff5-dev (<< 4.0.10-1~)
+Replaces: libtiff4-dev (<< 4.0.3-6~), libtiff5-alt-dev (<< 4.0.3-6~), libtiff5-dev (<< 4.0.10-1~)
+Filename: pool/main/t/tiff/libtiff-dev_4.7.0-3+steamrt4.1+deb13u3+umu4.1_amd64.deb
+Size: 482588
+MD5sum: 4861ac7a8874b131ec03d9809d0fa87b
+SHA1: 9f0c935a2372a163bd88193696650c49029a005a
+SHA256: 78a80aa0328f8eed7a145c72e415da29849a6077f91d520124bfe6bc983f785e
+SHA512: 525558fbb395ffeaf6722f656ef99bd0b8ffa134715cc6812196fe6750dfa91af93a4ef0db64d57d7174767ecbb1201655f5db0fc78c23c29b52f727f027c41b
+Homepage: https://libtiff.gitlab.io/libtiff/
+Description: Tag Image File Format library (TIFF), development files
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  This package
+ includes the development files, static library, and header files.
+
+Package: libtiff-doc
+Architecture: all
+Version: 4.7.0-3+steamrt4.1+deb13u3+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: tiff
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 4623
+Depends: libjs-jquery, libjs-sphinxdoc, libjs-underscore
+Filename: pool/main/t/tiff/libtiff-doc_4.7.0-3+steamrt4.1+deb13u3+umu4.1_all.deb
+Size: 727852
+MD5sum: ce9283a2ba408a42c2ab0804d3871e68
+SHA1: e7bf8f142d43ff414bc032fcd3bbcf6bff38e541
+SHA256: 2a1e784d18e45802c9a9511d039ef03f0c7cc4ea33c73e3c5597247211d35fb4
+SHA512: eb75c21ee8c5ba5d1de075d4217440e2c76e842e5d75d3f094caca0a16910c6f033b6438b54514126ea3be5386c32e34f9ad137a5a49a8e84e8d11f95c50c4fc
+Homepage: https://libtiff.gitlab.io/libtiff/
+Description: TIFF manipulation and conversion documentation
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  This package
+ contains documentation.
+
+Package: libtiff-opengl
+Architecture: amd64
+Version: 4.7.0-3+steamrt4.1+deb13u3+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: graphics
+Source: tiff
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 193
+Depends: libc6 (>= 2.34), libgl1, libglut3.12 (>= 3.4.0), libtiff6 (>= 4.5.0~rc1)
+Filename: pool/main/t/tiff/libtiff-opengl_4.7.0-3+steamrt4.1+deb13u3+umu4.1_amd64.deb
+Size: 170352
+MD5sum: b6a158675c2f749909070d61b3e879f0
+SHA1: 65bff972b1edc078f5c3ebca28f850c806453864
+SHA256: d2707f2df125da48ae64d93cba0804999d03aee12ddf4ee22924ed5f3562b9c1
+SHA512: dc8e165906975c976d99b0e989a9ffc219ae86852c2eff90339635ce9a5228fcb13dd498668698996d74d7f7c0cf2a86a468bbf113700c4f9d345dd7692a6b72
+Homepage: https://libtiff.gitlab.io/libtiff/
+Description: TIFF manipulation and conversion tools
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  This package
+ contains libtiff tools that depend upon opengl.  It complements the
+ libtiff-tools package, which contains the libtiff tools that don't
+ depend upon opengl.
+
+Package: libtiff-tools
+Architecture: amd64
+Version: 4.7.0-3+steamrt4.1+deb13u3+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: graphics
+Source: tiff
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 813
+Depends: libc6 (>= 2.34), libtiff6 (>= 4.5.0~rc1)
+Suggests: libtiff-opengl
+Filename: pool/main/t/tiff/libtiff-tools_4.7.0-3+steamrt4.1+deb13u3+umu4.1_amd64.deb
+Size: 361320
+MD5sum: 61b15f22d393637796555fa0d8e9b7ab
+SHA1: 6a73def43b76051d276f5a51e194a824beda3ee2
+SHA256: def8753a0b26f33c362ed710db6e4a4afaf6f987f901568df1b731483a83f600
+SHA512: 84e6d12b7a171c4ad10fe4bfa9998ecdb2e6240339b800150b7da7f04bc89d48b97f12d6bf565755accc971a27fd812ce7310bf7e75157f350af376bdcc23c10
+Homepage: https://libtiff.gitlab.io/libtiff/
+Description: TIFF manipulation and conversion tools
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  This package
+ includes tools for converting TIFF images to and from other formats
+ and tools for doing simple manipulations of TIFF images.  See also
+ libtiff-opengl.
+
+Package: libtiff5-dev
+Architecture: amd64
+Version: 4.7.0-3+steamrt4.1+deb13u3+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: oldlibs
+Source: tiff
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 164
+Depends: libtiff-dev (>= 4.0.10-1)
+Recommends: pkgconf
+Filename: pool/main/t/tiff/libtiff5-dev_4.7.0-3+steamrt4.1+deb13u3+umu4.1_amd64.deb
+Size: 162624
+MD5sum: 1391da7dc66747c40c5aaa06dad003f8
+SHA1: e73b263b8c7bbc9e65dec9aad074f1c3f382da20
+SHA256: 0b54cb44fd4c0a1ec8a244ef0346a83ce75f8f6d6b27bc1bdfd3ace41a2ec213
+SHA512: 36bb73a8ccca6a404bf8fed3f7a153455f3e1922f399dd92ae97c59a9325096a657766daaf744f73b4785dbf9ab1f6e02b4baa6d3fed7591bf68ac3b03c20b4f
+Homepage: https://libtiff.gitlab.io/libtiff/
+Description: Tag Image File Format library (TIFF), development files (transitional package)
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  This package
+ includes the development files, static library, and header files.
+ .
+ This is a transitional package. It can safely be removed.
+
+Package: libtiff6
+Architecture: amd64
+Version: 4.7.0-3+steamrt4.1+deb13u3+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: tiff
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 752
+Depends: libc6 (>= 2.33), libdeflate0 (>= 1.0), libjpeg62-turbo (>= 1.3.1), liblzma5 (>= 5.1.1alpha+20120614), libwebp7 (>= 1.5.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)
+Breaks: libimager-perl (<< 1.022+dfsg)
+Filename: pool/main/t/tiff/libtiff6_4.7.0-3+steamrt4.1+deb13u3+umu4.1_amd64.deb
+Size: 340436
+MD5sum: 0f3153d8860e998836aba5a199d5f7ab
+SHA1: b81ce9a44fa7f9138ef89713daec1725245ed8ec
+SHA256: 5511b95bd15991a793402dada758d8b15789e5b19eeca570f497e21a127596e7
+SHA512: 79de8377d5e5119bcda63afb2f23356515cef6c7e6a9a03b868174c23f0d6eec55a14d92c1ee7f8111db09a9ca4ebd7eabe136161b5999b6412cdaf2e25cdcb6
+Homepage: https://libtiff.gitlab.io/libtiff/
+Description: Tag Image File Format (TIFF) library
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  This package
+ includes the shared library.
+
+Package: libtiffxx6
+Architecture: amd64
+Version: 4.7.0-3+steamrt4.1+deb13u3+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: tiff
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 184
+Depends: libc6 (>= 2.4), libstdc++6 (>= 13.1), libtiff6 (>= 4.0.3)
+Filename: pool/main/t/tiff/libtiffxx6_4.7.0-3+steamrt4.1+deb13u3+umu4.1_amd64.deb
+Size: 165784
+MD5sum: 9178fe7ebfb6304d589edf77d89e3050
+SHA1: c51387b528e0c01004b891f4abeed7d0e4057d43
+SHA256: cff5b919fa002d083f0205aefa73fa54b95e1528236e4dcae7352e58c161519c
+SHA512: 1e956394abc8fb62b211b98d0ac20b6135204a6de662894a11eb21f1d028b67285df11a91f93727af7e7f5d6e4468bb486e1c9fc9387e78edb265d32c3a60d25
+Homepage: https://libtiff.gitlab.io/libtiff/
+Description: Tag Image File Format (TIFF) library -- C++ interface
+ libtiff is a library providing support for the Tag Image File Format
+ (TIFF), a widely used format for storing image data.  This package
+ includes the shared library for the experimental C++ interfaces.
+
+Package: libumu-runtime-tools-0-0
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 665
+Depends: libumu-runtime-tools-0-helpers (= 0.20261110.0+umu4.3), libc6 (>= 2.38), libelf1t64 (>= 0.144), libglib2.0-0t64 (>= 2.80.0), libjson-glib-1.0-0 (>= 1.5.2)
+Filename: pool/main/u/umu-runtime-tools/libumu-runtime-tools-0-0_0.20261110.0+umu4.3_amd64.deb
+Size: 258324
+MD5sum: b26f94a760414a2fa6ac427a6b7c751f
+SHA1: a70dee7ce1ae5ce1a32391d284fbee2834743ffa
+SHA256: 2c9e0913ed3fa017e8fcc6316d2312418b5810084622ba3cd23a88f401b61c6d
+SHA512: d7b6305d580ec370f73a97809721f3efcc8545f121215b07a6b2c7a7ac64a73a852d165ca50b39d7a4222c462487d3e90b8da83154530e84b04d7fb33c8ac32f
+Description: Umu Runtime utility library - shared library
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains the shared library.
+
+Package: libumu-runtime-tools-0-dev
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 227
+Depends: libc6-dev, libglib2.0-dev, libjson-glib-dev (>= 1.0), libumu-runtime-tools-0-0 (= 0.20261110.0+umu4.3)
+Filename: pool/main/u/umu-runtime-tools/libumu-runtime-tools-0-dev_0.20261110.0+umu4.3_amd64.deb
+Size: 86828
+MD5sum: 8027b995cdcea9d78b5c9dc02098cd40
+SHA1: 2ddaf3b0fb9487e764ffbd18c3cd8a065524f87d
+SHA256: 61109a6b300e2d22d61f2bace42f19879b9ee8ac05aa07f0a448326777f9d710
+SHA512: 96190b9cb6dabfeeba17a3264da5c89175f37cc7eb47ec310df45bff1f88684b0b6d549a91201c9eb7b83450b97ba69bb41bbfa64b6cda557d1b2114532a9d68
+Description: Umu Runtime utility library - development files
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains development files.
+
+Package: libumu-runtime-tools-0-doc
+Architecture: all
+Version: 0.20261110.0+umu4.3
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 1000
+Filename: pool/main/u/umu-runtime-tools/libumu-runtime-tools-0-doc_0.20261110.0+umu4.3_all.deb
+Size: 132316
+MD5sum: 28b83b45b3dade8cfe6e270ab176057e
+SHA1: c89ebe53fab1a8ec563f7d905dd2488220e063ca
+SHA256: c39d9b89fe7ba0d15dd69ba3105a77e4aa1b65fa40726c46ef8e034e8d0917a3
+SHA512: 10ababcc64263224abb44a0e316befbf989efb111290f6f77a0f69398b538154b76473c171658419cdcc50314eb69676c3b86130ebaf649f666737abb4916cb5
+Description: Umu Runtime utility library - documentation
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains documentation.
+
+Package: libumu-runtime-tools-0-helpers
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: same
+Priority: optional
+Section: misc
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 1168
+Depends: libc6 (>= 2.38), libelf1t64 (>= 0.144), libgl1, libglib2.0-0t64 (>= 2.83.0), libjson-glib-1.0-0 (>= 1.5.2), libva-x11-2 (>= 1.0.3), libva2 (>= 1.7.3), libvdpau1 (>= 0.2), libvulkan1 (>= 1.2.131.2), libwaffle-1-0 (>= 1.6.1), libx11-6, libxcb1, libxrandr2 (>= 2:1.2.99.2)
+Filename: pool/main/u/umu-runtime-tools/libumu-runtime-tools-0-helpers_0.20261110.0+umu4.3_amd64.deb
+Size: 270800
+MD5sum: d07744a711629448bec578ed0a32d700
+SHA1: 83d52193fb0ec64c42a8876db1144e0aae8306c8
+SHA256: 63d587c5c22e3bb9d70ac06c17da72ebc32894e9eaf8f6b8ac403920a0c7d055
+SHA512: 5429683a50645b8cf97fb6aff4198a6d8f70837899ddfe09d93eda1e1cc2123612f90cc17fb84db59818405a762be5a306a3affc3dd013939a0d16ab422c382a
+Description:
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains helper tools used to examine the library stack
+ available for each architecture.
+
+Package: libumu-runtime-tools-0-relocatable-libs
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: same
+Priority: optional
+Section: misc
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 97
+Filename: pool/main/u/umu-runtime-tools/libumu-runtime-tools-0-relocatable-libs_0.20261110.0+umu4.3_amd64.deb
+Size: 70172
+MD5sum: bd84f5a696d7bca948d7e15bbbf5e464
+SHA1: 525c8616c23f7f3d5202eea526e724ab5fda99be
+SHA256: fcb74510ec70b60574d3752ae55c1e6342411d3a04e715acd44a208fae988424
+SHA512: 50b80b502dd134c332be5112586fa5ca8d3293b8e2ca5ec3239030d370a64dcb0f3578046b25297cca0b4e5c547ca7dd6b3749d0eecce37677c67e38c4699f2a
+Description:
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains symbolic links to libraries depended on by the
+ umu-runtime-system-info, umu-runtime-check-requirements and
+ libumu-runtime-tools-0-helpers packages, which make it possible to run
+ those tools from an LD_LIBRARY_PATH-style Umu Runtime even if the
+ LD_LIBRARY_PATH is not correctly set.
+
+Package: libumu-runtime-tools-0-tests
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Priority: optional
+Section: misc
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 13141
+Depends: libc6 (>= 2.38), libelf1t64 (>= 0.144), libglib2.0-0t64 (>= 2.83.0), libjson-glib-1.0-0 (>= 1.5.2), libumu-runtime-tools-0-0 (>= 0.20201124.0), libxau6 (>= 1:1.0.11), umu-runtime-tools-bin (= 0.20261110.0+umu4.3), zlib1g
+Suggests: libtheora0, libtheoradec1, libtheoraenc1
+Filename: pool/main/u/umu-runtime-tools/libumu-runtime-tools-0-tests_0.20261110.0+umu4.3_amd64.deb
+Size: 1805936
+MD5sum: aa6e6bf077c20825d22ac95494ebe96e
+SHA1: c2bffa1ade5c3be1ebc0ec7d2d56f638c78e9092
+SHA256: 88525430996b94d468c533d624cc3a0562b13d2277e2e810502f05acf752f6cc
+SHA512: 0b9e9496fd1d228d2acefb31bbc1036abc18096bf3b7dd9c7c5efccbbebbcffac1e25b487f6797b70d1047d751ebaca287b126b3418e6316c5093bd4a0b34daa
+Description:
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains automated tests.
+
+Package: pressure-vessel-libs-amd64
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: foreign
+Priority: optional
+Section: libs
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 79
+Depends: libumu-runtime-tools-0-helpers (= 0.20261110.0+umu4.3)
+Filename: pool/main/u/umu-runtime-tools/pressure-vessel-libs-amd64_0.20261110.0+umu4.3_amd64.deb
+Size: 69676
+MD5sum: 3e2d44e1a6339a43e77f6c331275beb2
+SHA1: cba3d8cf60af84dbb482d537f5ecd635495cda6e
+SHA256: fe0eeb162ee77d4833c25eb9f04f02d7e3accc91d030264f07e48002216f96fc
+SHA512: 3bb50ec1e18f4c738b9ce149d5bbcdbb989cd5882c80baea075483449cd2f76d4c524f0d5568181d55fd4e8ea60e8c7f2475cd194af550205131d769cb6e24b3
+Description: Steam container launcher - cross-architecture dependencies
+ pressure-vessel puts Steam games in containers.
+ .
+ This package encapsulates the amd64 cross-architecture dependencies.
+
+Package: pressure-vessel-relocatable
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: foreign
+Priority: optional
+Section: games
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 2088
+Depends: python3 (>= 3.5) | python3.5, libumu-runtime-tools-0-helpers (= 0.20261110.0+umu4.3), umu-runtime-tools-bin (= 0.20261110.0+umu4.3), libc6 (>= 2.38), libelf1t64 (>= 0.144), libglib2.0-0t64 (>= 2.83.0), libjson-glib-1.0-0 (>= 1.5.2), libxau6 (>= 1:1.0.11)
+Recommends: pressure-vessel-libs-amd64, pressure-vessel-libs-i386
+Filename: pool/main/u/umu-runtime-tools/pressure-vessel-relocatable_0.20261110.0+umu4.3_amd64.deb
+Size: 554612
+MD5sum: d27eda067e4f5215aead28e34d4822fe
+SHA1: 67e10005a00622d008ceca2ea8cc5a067a3d9cb6
+SHA256: 113cb352df0e1a79c75f2176db0bec7c25009f12e69d74ec6b401d941c9cb39a
+SHA512: 066aabc412d5f164ec30519259706500ec35d6eafb73f108ffcf5b89e51c46ace740d1520322893594ae140da577091c74ab68b94b56f60b0bd99af5d1f4229d
+Description: Steam container launcher
+ pressure-vessel puts Steam games in containers.
+ .
+ This package contains the launcher.
+
+Package: umu-runtime-tools-bin
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: foreign
+Priority: optional
+Section: misc
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 1518
+Depends: libumu-runtime-tools-0-0 (= 0.20261110.0+umu4.3), libumu-runtime-tools-0-helpers (= 0.20261110.0+umu4.3), umu-runtime-tools-minimal (= 0.20261110.0+umu4.3), libc6 (>= 2.38), libelf1t64 (>= 0.144), libglib2.0-0t64 (>= 2.80.0), libjson-glib-1.0-0 (>= 1.5.2)
+Breaks: libumu-runtime-tools-0-tests (<< 0.20190806.0~)
+Replaces: libumu-runtime-tools-0-tests (<< 0.20190806.0~)
+Filename: pool/main/u/umu-runtime-tools/umu-runtime-tools-bin_0.20261110.0+umu4.3_amd64.deb
+Size: 426648
+MD5sum: e486e0fde12d9cffc49e4dd291031e06
+SHA1: 0e76c5c2b36b0bdeaea1b0d0c071577def7a9751
+SHA256: 6c6e78e9e8423182886b3cd62618b605de65ea04018ebaae67f004ec93505a15
+SHA512: 2c42a7f8ff238b1ba8df88b25c3559f815fc921dbf7c08ca64a43dbfd34aa370ebc2ee6670e3dc5df00fdc195e144799aac6470cc886219bd6ad4f3f102c0db0
+Description: Umu Runtime utility library - command-line tools
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains the command-line tool umu-runtime-system-info,
+ which summarizes everything that the libumu-runtime-tools library
+ can find out, and umu-runtime-check-requirements, which performs checks
+ to ensure that the Steam client requirements are met.
+
+Package: umu-runtime-tools-minimal
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: foreign
+Priority: optional
+Section: misc
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 930
+Depends: libc6 (>= 2.38), libcap2 (>= 1:2.10), libelf1t64 (>= 0.144), libglib2.0-0t64 (>= 2.80.0)
+Breaks: umu-runtime-tools-bin (<< 0.20210820.0~)
+Replaces: umu-runtime-tools-bin (<< 0.20210820.0~)
+Filename: pool/main/u/umu-runtime-tools/umu-runtime-tools-minimal_0.20261110.0+umu4.3_amd64.deb
+Size: 243108
+MD5sum: 227ee3853c16777a78a9d5176ddae963
+SHA1: 8c92d7b165bf8e0a174b3d755bd925495cbc0393
+SHA256: 3a490cc423685658b4e469e1b25d8a85715a1423eeb9650a92733c0d7fc930e1
+SHA512: 4e4b8b776df424fb1f510525015478e9da7bf0d2828c4d97ddfcfffe158a4232c52b1631470ab509b4d2a5ceebd865f60e2155fd0ff27c04655e7ba98a384727
+Description: Umu Runtime utility library - minimal command-line tools
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains tools with minimal dependencies used during
+ Umu Runtime setup.
+
+Package: umu-runtime-tools-ui
+Architecture: amd64
+Version: 0.20261110.0+umu4.3
+Multi-Arch: foreign
+Priority: optional
+Section: x11
+Source: umu-runtime-tools
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 119
+Depends: libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libfontconfig1 (>= 2.12.6), libsdl2-2.0-0 (>= 2.0.12), libsdl2-ttf-2.0-0 (>= 2.0.15), libx11-6
+Filename: pool/main/u/umu-runtime-tools/umu-runtime-tools-ui_0.20261110.0+umu4.3_amd64.deb
+Size: 81100
+MD5sum: a1c4ec7c445dbd3ed6f99857607147da
+SHA1: 101024af0020a866f146e5390387092fb152c086
+SHA256: 019d33587e46b0ec6e1af42b4e6731327948a65241b088b23e1705a0c1a8b740
+SHA512: e132a60568c31bcd9101e8797cf6e5a0dcd5e4fda24855aebb48b6a3dc0dba69f9365a25792f11d83d813c67a6a30c4045d9a0a4356be9196f95c5fdbde715bb
+Description: Umu Runtime utility library - GUI tools
+ The Umu Runtime is the library stack used to run the Steam client
+ on Linux. The Umu Runtime Tools utility library contains open-source
+ supporting code used by the Steam client to discover system information.
+ .
+ This package contains the command-line tool umu-runtime-dialog-ui,
+ which is similar to Zenity.
+
+Package: umurt-archive-keyring
+Architecture: all
+Version: 0.20261206.0
+Multi-Arch: foreign
+Priority: optional
+Section: misc
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Installed-Size: 12
+Filename: pool/main/u/umurt-archive-keyring/umurt-archive-keyring_0.20261206.0_all.deb
+Size: 3512
+MD5sum: a01b43a7f4ced8211cec89b08f88d227
+SHA1: 5c413c3dc8dca902c8eb230938bfcc2cf30f55f1
+SHA256: 44f36629182e78f1166cf54b65e3aa1ba84c6b3e4bd12dcb9a2c0eb16df3fa15
+SHA512: 225d639a828a255c056d394fecb5ba7dcff9813a3e7e7f128fdaa931b891ff0b55cd41e39496992700bfa257f993f79ddfc1e5fa3810e120b04733e8703f5a66
+Homepage: https://github.com/Open-Wine-Components/umu-runtime
+Description: apt repository signing keys for umu-runtime
+ This package contains the signing keys used to authenticate the
+ umu-runtime public apt repositories.
+ .
+ Please see apt-secure(8) on a Debian or Ubuntu system for details of
+ how this works.
+
+Package: umurt-container-host-compat
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Multi-Arch: same
+Priority: extra
+Section: misc
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 131
+Provides: dbus-session-bus, dbus-system-bus, dconf-service
+Pre-Depends: dpkg (>= 1.15.4), libc6
+Depends: flatpak-xdg-utils, umu-runtime-tools-bin (>= 0.20210331.0)
+Conflicts: ibus-anthy, ibus-hangul
+Filename: pool/main/u/umurt/umurt-container-host-compat_4.20261029.0+umu4.1_amd64.deb
+Size: 37508
+MD5sum: 5e9005a941931754876727dae3c2e267
+SHA1: c19249f3161ecb7754145bdc11b1aaed8f1a24b6
+SHA256: ea148b0fd9472948d80e50c60e42a1ad0d443827e38253e970c5e94033eb5aa6
+SHA512: 753ef6d79918407493b1c0bd082b08a5e235d0dfb2c1e1852141e95ed33a1fe7549b81630dca11ffc3821a4033987ba91cea961ff816459ecb8c824cad54f447
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Host system compatibility for Umu Runtime containers
+ This package contains symbolic links and mount points to make the
+ Umu Runtime more compatible with having parts of the library stack
+ come from the host system.
+
+Package: umurt-container
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Priority: extra
+Section: misc
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 50
+Depends: ca-certificates, curl, file, flatpak-xdg-utils, gdbserver, libnotify-bin, libopenxr-utils, libx11-data, locales, netbase, pciutils, python-is-python3, python3, umu-runtime-tools-bin (>= 0.20210331.0), umurt-archive-keyring, umurt-container-host-compat, umurt-customizations (>= 4.20261029.0+umu4.1), umurt-libs (= 4.20261029.0+umu4.1), umurt-toolbx (>= 4.20261029.0+umu4.1), usr-is-merged, vainfo, vulkan-tools, waffle-utils, xterm, xz-utils
+Filename: pool/main/u/umurt/umurt-container_4.20261029.0+umu4.1_amd64.deb
+Size: 31096
+MD5sum: b6532cc000d77d147a4fb188c8267114
+SHA1: 8cc6d2f1b8968e0514d8dae83914a90b7c03b000
+SHA256: ba5df180fcf9bdc03cd5bb00e64bacbca892f3af06f2ac47adbcbc77e9c7a772
+SHA512: f594ed3b0fe70ed35f44a9c248aed34904462387106190b5f9b42378f1d4714c67829cbb8ebfc0ff5c4e9e772240400ec9c78cc494be099bc782a6489f6e6cb2
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Executables for Umu Runtime containers
+ This metapackage installs the executables that should be available in
+ Umu Runtime containers.
+
+Package: umurt-crossbuild-amd64
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Priority: extra
+Section: devel
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 57
+Depends: binutils-x86-64-linux-gnu, cpp-x86-64-linux-gnu, crossbuild-essential-amd64, g++-x86-64-linux-gnu, gcc-x86-64-linux-gnu
+Filename: pool/main/u/umurt/umurt-crossbuild-amd64_4.20261029.0+umu4.1_amd64.deb
+Size: 31000
+MD5sum: 2523b1f5561f3a1324d9767b575f0d41
+SHA1: a5e20c988d6c74541dec20dae492fe45d4eec2c6
+SHA256: e94827b49400c69a7d7fc932cbf596f47972ecc6be9d99acc8a3e1f65bcf8ad9
+SHA512: 235214e266860b61517acf0436e89f8ad9140ab774e1a8f898c0dc74ad121fb2eaaf071ef8b98ef5bb55a87c1ef5a23320f82ba872002c353bbcf127418a804a
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Cross development metapackage for steam-runtime - amd64
+ This meta-package provides development tools for cross-building against
+ the Umu Runtime, including cross-compiler-style toolchain files.
+
+Package: umurt-crossbuild-arm64
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Priority: extra
+Section: devel
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 57
+Depends: binutils-aarch64-linux-gnu, cpp-aarch64-linux-gnu, crossbuild-essential-arm64, g++-aarch64-linux-gnu, gcc-aarch64-linux-gnu, qemu-user
+Filename: pool/main/u/umurt/umurt-crossbuild-arm64_4.20261029.0+umu4.1_amd64.deb
+Size: 30988
+MD5sum: c58dcf4f5ee51bf8b382adb13a5074cc
+SHA1: 781d2f61ebf6e60e5ff87469ad0b134f59ba61ee
+SHA256: 18e88ae97a2bd3fc7b378beccc24f245104c340e60235652e7d6663e177ebb02
+SHA512: 5e550d570208e11ad874125ac620a259c1c7c339308f13fd76c4d08b4c6124de398b53d8a4b20eb28ac8446f671bb5f50bfd693e3c3f4094423e06bb9a250722
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Cross development metapackage for steam-runtime - arm64
+ This meta-package provides development tools for cross-building against
+ the Umu Runtime, including cross-compiler-style toolchain files.
+
+Package: umurt-crossbuild-i386
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Priority: extra
+Section: devel
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 57
+Depends: binutils-i686-linux-gnu, crossbuild-essential-i386
+Breaks: umurt-dev (<< 4.20251212.0~)
+Replaces: umurt-dev (<< 4.20251212.0~)
+Filename: pool/main/u/umurt/umurt-crossbuild-i386_4.20261029.0+umu4.1_amd64.deb
+Size: 31012
+MD5sum: 15660e049031739635812fdd1439f345
+SHA1: c7c8bdb7c0800c2b2b454b94b84a8f56bb996e45
+SHA256: 5f19a9ba215b9d4869c68e7bf197ceee60633c51e2b6a6c4ea1effb84b1ce42e
+SHA512: 6e105056e71ece639133e6f1334ede40022abb3d990471e34994ccaac5ef64bdff5cd31f61fd22ad63edd1381c1690bcd0f570cd32c424b1bd8af6ead1fd7a07
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Cross development metapackage for steam-runtime - i386
+ This meta-package provides development tools for cross-building against
+ the Umu Runtime, including cross-compiler-style toolchain files.
+
+Package: umurt-customizations
+Architecture: all
+Version: 4.20261029.0+umu4.1
+Multi-Arch: foreign
+Priority: extra
+Section: devel
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 49
+Filename: pool/main/u/umurt/umurt-customizations_4.20261029.0+umu4.1_all.deb
+Size: 30456
+MD5sum: cab01a8c0931804fad21b73237f5ec7f
+SHA1: 36fd326547d9f6fbd5b32ffd7ed079c9c78cd884
+SHA256: e19d69f0490a5d2b47b0006bc9545d4e55da571e90aa3d72ccf35de33e948398
+SHA512: 7fe6f8170293cf13cda234cb3cc88a73a63f6addea3bb7fcdc22e66109bb25286460be22b8ba99e635da323b035af64f61cfb64dd36889ce802cd14f1aab5bb1
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Umu Runtime customizations
+ This package installs various Umu Runtime specific files, mostly
+ configuration changes.
+
+Package: umurt-dev
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Priority: extra
+Section: devel
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 65
+Depends: afdko, apt-utils, aptitude, autoconf, automake, autopoint, bear, binutils, bison, bsdextrautils, bsdutils, bubblewrap, build-essential, busybox, bzip2, ccache, clang (>= 1:19), clang (<< 1:20), cmake, cpio, curl, deb-build-snapshot, debhelper, devscripts, dh-autoreconf, dpkg-dev, fakeroot, fish, flex, flip, fonts-dejavu-core, g++, g++-14-multilib, gcc (>= 4:14), gcc (<< 4:15), gcc-14-multilib, gdb, gdb-multiarch, gdbserver, gir1.2-glib-2.0, git, glslang-tools, gperf, less, libcap2-bin, libjson-perl, libjson-xs-perl, libsdl2-compat-tests, libsdl3-image-tests, libsdl3-mixer-tests, libsdl3-net-tests, libsdl3-tests, libsdl3-ttf-tests, libumu-runtime-tools-0-tests, libtool, libtool-bin, lldb, llvm, ltrace, make, meson, mold, mount, nano, ninja-build, passwd, perl, pkgconf, procps, psmisc, python3-debian, python3-pefile, python3-requests, python3-vdf, python3-yaml, rsync, scons, spirv-tools, sqopv, umurt-container (= 4.20261029.0+umu4.1), umurt-crossbuild-i386 (= 4.20261029.0+umu4.1), umurt-libdevel (= 4.20261029.0+umu4.1), umurt-libdevel-non-multiarch (= 4.20261029.0+umu4.1), umurt-libs (= 4.20261029.0+umu4.1), strace, sudo, time, tini, unzip, vainfo, vdpauinfo, vkd3d-compiler (>= 2.1), wget, x11-utils, xauth, xvfb, xz-utils, zip
+Suggests: umurt-libdebug (= 4.20261029.0+umu4.1), umurt-libdebug-non-multiarch (= 4.20261029.0+umu4.1)
+Filename: pool/main/u/umurt/umurt-dev_4.20261029.0+umu4.1_amd64.deb
+Size: 31928
+MD5sum: 6af36a1118e1f6e453cd38b699d27588
+SHA1: 8c85a7f99ae1f651187f82037604f7d124e9e45e
+SHA256: 3bb9a33a47f0fc5f923aaec81ea650a82c6b096cc9144eed3c66495b173cbc09
+SHA512: 3870e9285b4a71aa0818a1ff4066308ffea979e74979904a11c4164c8141c092ed0ab020ec20c37327e6337b7ff2b9fd79ddb4163a1f394ded168f3137159346
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Development metapackage for steam-runtime.
+ This meta-package provides development tools building against
+ the steam-runtime.
+
+Package: umurt-libdebug-non-multiarch
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Priority: extra
+Section: debug
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 39
+Filename: pool/main/u/umurt/umurt-libdebug-non-multiarch_4.20261029.0+umu4.1_amd64.deb
+Size: 29776
+MD5sum: 6667fc27614d27ff5e9f54ecf80cbc71
+SHA1: 591ee6159334f0b67b98f8ee400ff1d70a936ed3
+SHA256: b3cd4909f247a66e64d8030808576faf50619f4365c41ba513de3c6f2ab42d8f
+SHA512: f953b1e985a643b523e5e57e00a17ab036a959ccb8762d25917ba51604f903bfea5d7d194a48bafffeda590016d96ac90ae35b4fa7a93380e2ce1d76ad98fe2e
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Detached debug symbols for steam-runtime - non-multiarch
+ This metapackage provides detached debug symbols for libraries in the
+ Umu Runtime that cannot be parallel-installed for both amd64 and i386
+ in the same container or chroot. It is currently empty.
+
+Package: umurt-libdebug
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Multi-Arch: same
+Priority: extra
+Section: debug
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 39
+Depends: libc6-dbg, libstdc++6-14-dbg
+Filename: pool/main/u/umurt/umurt-libdebug_4.20261029.0+umu4.1_amd64.deb
+Size: 29900
+MD5sum: 1b3dac5cf869adc62ee1fcad0ead09b0
+SHA1: c3b1bc67051ec3198539645ce43a831908361835
+SHA256: 57713ff4b1d2c85ca1d8990898330c6320ea565397967a23aeb55765b8e3f60e
+SHA512: 15954f44da62593cc2fb656a49e16f163ea7622e2bfb71a967c4b9beb1386c7ffa2e63bf9a06b0e03e7da0fe0cac501ece7ac18e51ed2957b582e97b3577ad6b
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Detached debug symbols for steam-runtime - multiarch
+ This metapackage provides detached debug symbols for libraries in the
+ Umu Runtime that can be parallel-installed for both amd64 and i386
+ in the same container or chroot.
+ .
+ Automatic detached debug symbols (*-dbgsym) are not included: these
+ can be installed in a more automated way by carrying out mechanical
+ transformations to the list of installed packages, and ignoring any
+ missing packages.
+
+Package: umurt-libdevel-non-multiarch
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Priority: extra
+Section: devel
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 39
+Depends: glslang-dev, libnspr4-dev, libnss3-dev
+Filename: pool/main/u/umurt/umurt-libdevel-non-multiarch_4.20261029.0+umu4.1_amd64.deb
+Size: 29816
+MD5sum: 90a4548609d60d9b38080c467c5ea28d
+SHA1: 7bb8d051b8f47ba6fb7d7fee8a92e80585984c51
+SHA256: feaa6eae815bf04d05d338f30491473c912115dd073c1f91ca54b1466a1e6a84
+SHA512: 142680cf3139a499e507be100e5fca7614c3590ec414e669fd43e89407773508e9411f415a80c4b92f087dac09139f8b35de1ebe5806e8fd1fc569cde0bdba7f
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Development metapackage for steam-runtime - non-multiarch
+ This metapackage provides development files to build games against
+ libraries in the Umu Runtime. The libraries depended on by this
+ package are not available for "multiarch" installation, and are only
+ provided for the primary architecture.
+
+Package: umurt-libdevel
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Multi-Arch: same
+Priority: extra
+Section: devel
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 39
+Depends: libacl1-dev, libasound2-dev, libatk-bridge2.0-dev, libatk1.0-dev, libatspi2.0-dev, libattr1-dev, libbz2-dev, libc6-dev (>= 2.36), libcairo2-dev, libcap-dev, libcups2-dev, libcurl4-openssl-dev (>= 7.86.0), libdav1d-dev, libdbus-1-dev, libdecor-0-dev, libdrm-dev, libdxvk-native-dev, libear, libegl-dev, libelf-dev, libexpat1-dev, libffi-dev (>= 3.4.4), libfl-dev, libflac-dev, libfontconfig-dev, libfreetype-dev, libgbm-dev, libgcrypt20-dev, libgdk-pixbuf-2.0-dev, libgl-dev, libgles-dev, libglib2.0-dev, libgmp-dev, libgnutls28-dev, libgpg-error-dev, libgraphene-1.0-dev, libgudev-1.0-dev, libharfbuzz-dev, libibus-1.0-dev, libice-dev, libicu-dev, libidn2-dev, libisl-dev, libjpeg62-turbo-dev, libjson-glib-dev, libmpc-dev, libmpfr-dev, libmpg123-dev, libnghttp2-dev, libnotify-dev, libogg-dev, libopenal-dev, libopenblas-dev, libopenblas-pthread-dev, libopenxr-dev, libopus-dev, libopusfile-dev, libosmesa6-dev, libp11-kit-dev, libpango1.0-dev, libpci-dev, libpcsclite-dev, libpipewire-0.3-dev, libpixman-1-dev, libpng-dev, libpulse-dev, libsamplerate0-dev, libsdl2-dev (>= 2.32.66-2~), libsdl3-dev, libsdl3-image-dev, libsdl3-mixer-dev, libsdl3-net-dev, libsdl3-ttf-dev (>= 3.2.2), libselinux1-dev, libsm-dev, libsndfile1-dev, libsoup-3.0-dev, libspa-0.2-dev, libspeex-dev, libspeexdsp-dev, libsqlite3-dev, libssl-dev, libstdc++-14-dev, libumu-runtime-tools-0-dev, libsystemd-dev, libtasn1-6-dev, libtbb-dev, libtheora-dev, libtiff-dev, libudev-dev, libusb-1.0-0-dev, libutfcpp-dev, libv4l-dev, libva-dev, libvdpau-dev, libvkd3d-dev (>= 2.1), libvorbis-dev, libvpx-dev, libvulkan-dev, libwaffle-dev, libwayland-dev, libwebp-dev, libx11-dev, libx11-xcb-dev, libxau-dev, libxcb-composite0-dev, libxcb-cursor-dev, libxcb-damage0-dev, libxcb-dpms0-dev, libxcb-dri2-0-dev, libxcb-dri3-dev, libxcb-ewmh-dev, libxcb-glx0-dev, libxcb-icccm4-dev, libxcb-image0-dev, libxcb-keysyms1-dev, libxcb-present-dev, libxcb-randr0-dev, libxcb-record0-dev, libxcb-render-util0-dev, libxcb-render0-dev, libxcb-res0-dev, libxcb-screensaver0-dev, libxcb-shape0-dev, libxcb-shm0-dev, libxcb-sync-dev, libxcb-util-dev, libxcb-xf86dri0-dev, libxcb-xfixes0-dev, libxcb-xinerama0-dev, libxcb-xinput-dev, libxcb-xkb-dev, libxcb-xtest0-dev, libxcb-xv0-dev, libxcb-xvmc0-dev, libxcb1-dev, libxcomposite-dev, libxcursor-dev, libxdamage-dev, libxdmcp-dev, libxext-dev, libxfixes-dev, libxft-dev, libxi-dev, libxinerama-dev, libxkbcommon-x11-dev, libxkbfile-dev, libxml2-dev, libxmu-dev, libxpm-dev, libxpresent-dev, libxrandr-dev, libxrender-dev, libxshmfence-dev, libxss-dev, libxt-dev, libxtst-dev, libxxf86vm-dev, pkgconf, spirv-headers, uuid-dev, x11proto-dev, xtrans-dev, zlib1g-dev
+Filename: pool/main/u/umurt/umurt-libdevel_4.20261029.0+umu4.1_amd64.deb
+Size: 30612
+MD5sum: c77eda1d08c5e60e348ed777ef99f284
+SHA1: fa8fda77e7a49df43fa58aefee658de6a9304b04
+SHA256: f35f3c18ef3cd94b14caf364ec80ceb4b8babad183108f8183f07c30c1a8f2e0
+SHA512: ecd5a3d5047e925b68e6efcdbf8b745a5b992e9c21687e5046e8106336b57b59ef12688729edd701960bb41dee141a026b70d24aa2faa6d938cb8344a801a541
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Development metapackage for steam-runtime - multiarch
+ This metapackage provides development files to build games against
+ libraries in the Umu Runtime. The libraries depended on by this
+ package are available for "multiarch" installation for both amd64 and
+ i386 in the same container or chroot.
+
+Package: umurt-libs
+Architecture: amd64
+Version: 4.20261029.0+umu4.1
+Multi-Arch: same
+Priority: extra
+Section: libs
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 1250
+Depends: dconf-gsettings-backend, glib-networking, libacl1, libasound2-plugins, libasound2t64, libasyncns0, libatk-bridge2.0-0t64, libatk1.0-0t64, libatomic1, libatspi2.0-0t64, libattr1, libbrotli1, libbsd0, libbz2-1.0, libcairo-gobject2, libcairo2, libcap2, libcrypt1, libcups2t64, libcurl3t64-gnutls, libcurl4t64, libdav1d7, libdbus-1-3, libdecor-0-0, libdeflate0, libdrm-amdgpu1, libdrm-intel1, libdrm-nouveau2, libdrm-radeon1, libdrm2 (>= 2.4.114~), libduktape207, libdxvk-d3d10core0, libdxvk-d3d11-0, libdxvk-d3d8-0, libdxvk-d3d9-0, libdxvk-dxgi0, libegl1, libelf1t64, libexpat1, libffi8, libfl2, libflac14, libfontconfig1, libfreetype6, libfribidi0, libgbm1, libgcc-s1, libgcrypt20, libgdk-pixbuf-2.0-0, libgl1, libgl1-mesa-dri, libglib2.0-0t64, libglx0, libgmp10, libgnutls30t64, libgomp1, libgpg-error0, libgraphene-1.0-0, libgudev-1.0-0, libharfbuzz-gobject0, libharfbuzz-icu0, libharfbuzz0b, libhogweed6t64, libice6, libicu76, libidn2-0, libitm1, libjpeg62-turbo, libjson-glib-1.0-0, liblz4-1, liblzma5, libmd0, libmount1, libmpg123-0t64, libnettle8t64, libnghttp2-14, libnghttp3-9, libngtcp2-16, libngtcp2-crypto-gnutls8, libnotify4, libnspr4, libnss-myhostname, libnss3, libogg0, libopenal1, libopenblas0-pthread, libopenxr-loader1, libopus0, libopusfile0, libosmesa6, libp11-kit0, libpango-1.0-0, libpangocairo-1.0-0, libpangoft2-1.0-0, libpangoxft-1.0-0, libpci3, libpcsclite1, libpipewire-0.3-0t64, libpixman-1-0, libpng16-16t64, libproxy1v5, libpsl5t64, libpulse-mainloop-glib0, libpulse0, libquadmath0, libsamplerate0, libsdl2-2.0-0 (>= 2.32.66-2~), libsdl3-0 (>= 3.4), libsdl3-image0, libsdl3-mixer0, libsdl3-net0, libsdl3-ttf0, libselinux1, libsm6, libsndfile1, libsoup-3.0-0, libspeex1, libspeexdsp1, libsqlite3-0, libssh2-1t64, libssl3t64, libstdc++6, libsystemd0, libtasn1-6, libtbb12, libtbbmalloc2, libtheora0, libtheoradec1, libtheoraenc1, libtiff6, libtinfo6, libudev1, libumu-runtime-tools-0-0 (>= 0.20191112), libumu-runtime-tools-0-helpers, libusb-1.0-0, libuuid1, libv4l-0t64, libva-drm2, libva-glx2, libva-wayland2, libva-x11-2, libva2, libvdpau1, libvkd3d-shader1, libvkd3d-utils1, libvkd3d1, libvorbis0a, libvorbisenc2, libvorbisfile3, libvpx9, libvulkan1, libwaffle-1-0, libwayland-client0, libwayland-cursor0, libwayland-egl1, libwayland-server0, libwebp7, libwebpdemux2, libwebpmux3, libx11-6, libx11-xcb1, libxau6, libxaw7, libxcb-composite0, libxcb-cursor0, libxcb-damage0, libxcb-dpms0, libxcb-dri2-0, libxcb-dri3-0, libxcb-ewmh2, libxcb-glx0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-present0, libxcb-randr0, libxcb-record0, libxcb-render-util0, libxcb-render0, libxcb-res0, libxcb-screensaver0, libxcb-shape0, libxcb-shm0, libxcb-sync1, libxcb-util1, libxcb-xf86dri0, libxcb-xfixes0, libxcb-xinerama0, libxcb-xinput0, libxcb-xkb1, libxcb-xtest0, libxcb-xv0, libxcb-xvmc0, libxcb1, libxcomposite1, libxcursor1, libxdamage1, libxdmcp6, libxext6, libxfixes3, libxft2, libxi6, libxinerama1, libxkbcommon-x11-0, libxkbcommon0, libxkbfile1, libxml2, libxmu6, libxnvctrl0, libxpm4, libxpresent1, libxrandr2, libxrender1, libxss1, libxt6t64, libxtst6, libxxf86vm1, pipewire, zlib1g, libdecor-0-plugin-1-cairo
+Filename: pool/main/u/umurt/umurt-libs_4.20261029.0+umu4.1_amd64.deb
+Size: 118736
+MD5sum: 1450d2637b07f1e1ecd38e265f191255
+SHA1: 907b67daa1653f16af253f1d468e74969a2b5a8f
+SHA256: 27daf4cdbc0384aef75baf064686f70381ff342e86bcbd421e36bc2f74c8b609
+SHA512: 6074c76ea5d26c4bd22f70bca14059ebef80694bcc7ed18f58cef73fcc96738ab2a67cb27db8a80c859bc2440025556ee79c3ceb41e52073ac8a7930832974a0
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Library metapackage for Umu Runtime
+ This metapackage provides the libraries and plugins available to games
+ in the Umu Runtime.
+
+Package: umurt-toolbx
+Architecture: all
+Version: 4.20261029.0+umu4.1
+Multi-Arch: foreign
+Priority: extra
+Section: devel
+Source: umurt
+Maintainer: Open-Wine-Components <umu-runtime@users.noreply.github.com>
+Original-Maintainer: Valve Corporation <linux@steampowered.com>
+Installed-Size: 46
+Depends: libcap2-bin, libnss-myhostname, mount, passwd, sudo
+Filename: pool/main/u/umurt/umurt-toolbx_4.20261029.0+umu4.1_all.deb
+Size: 29944
+MD5sum: 0d756d44f3a5772d0ba3d925ff8c5e1a
+SHA1: 0aa64b96ddc3ddbdb54b4066e59c36c1120d1372
+SHA256: 38471bd0d9c2846fb8c64851ce733811f930bf5fe13ef451c4ac2e3796222903
+SHA512: 175e267edf68c2c99356edb8042a98b1ec03514bdfdbbe80c66b9d5a6f3189c2ed024c8586371f1f35715374104e4f477ca980bcc8830c6a11de8643a775e4f9
+Homepage: https://open-wine-components.github.io/umu-runtime/
+Description: Executables for Toolbx-compatible containers
+ This metapackage installs the necessary basic executables
+ (other than Essential packages such as coreutils)
+ to make a Umu Runtime container compatible with Toolbx.
+
+Package: libvkd3d-dev
+Architecture: amd64
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: vkd3d
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Installed-Size: 3752
+Depends: libvkd3d1 (= 2.1+ds-1~steamrt3.1+umu4.1), libvkd3d-utils1 (= 2.1+ds-1~steamrt3.1+umu4.1), libvkd3d-shader1 (= 2.1+ds-1~steamrt3.1+umu4.1), libvkd3d-headers (= 2.1+ds-1~steamrt3.1+umu4.1)
+Suggests: libvkd3d-doc (= 2.1+ds-1~steamrt3.1+umu4.1)
+Filename: pool/main/v/vkd3d/libvkd3d-dev_2.1+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 843124
+MD5sum: 8c2c62fa7dfa576069fee84ee0914722
+SHA1: a7e796631c44287d0c085545c5105a0583d007cf
+SHA256: c7f65a78b02f224cf6045f55195e78dd991314a0ed6188b253feb4e24af3ea7c
+SHA512: 5c2512cdb70500b345c2d27c05a840e58447246526ef8aaf1c0bdafe63274e0e2063e30bf536d022eefa1ba9ce892e0bdfbaebacddc68ee798e0d652e48b9030
+Homepage: http://www.winehq.org
+Description: Direct3D 12 to Vulkan translation - development files
+ 3D graphics library that provides an API similar to Direct3D 12 built on top
+ of the Vulkan library.
+ .
+ This package provides development files.
+
+Package: libvkd3d-doc
+Architecture: all
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: doc
+Source: vkd3d
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Installed-Size: 3947
+Breaks: libvkd3d-dev (<< 1.2-5)
+Replaces: libvkd3d-dev (<< 1.2-5)
+Filename: pool/main/v/vkd3d/libvkd3d-doc_2.1+ds-1~steamrt3.1+umu4.1_all.deb
+Size: 1549944
+MD5sum: d886b6d102831a881e2cb1a4d89c8ddf
+SHA1: 958f87d70f4c3d6790bd35885eabddfe14df8734
+SHA256: 085d03e88a0ad3ccc87bac11a4fff9c401c68557c1472635c0668133a70c06aa
+SHA512: 834fa9239fbf5c1a423fc98efc567d39546b6e206688598e6de4d5a304cb984f2045db9b2ef9e501f6769b5cf55d83133c24aa33992616e81764277c608c8b9e
+Homepage: http://www.winehq.org
+Description: Direct3D 12 to Vulkan translation - documentation
+ 3D graphics library that provides an API similar to Direct3D 12 built on top
+ of the Vulkan library.
+ .
+ This package provides documentation for vkd3d.
+
+Package: libvkd3d-headers
+Architecture: all
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Multi-Arch: foreign
+Priority: optional
+Section: libdevel
+Source: vkd3d
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Installed-Size: 1922
+Depends: libvulkan-dev
+Recommends: libvkd3d-dev
+Breaks: libvkd3d-dev (<< 1.2-4)
+Replaces: libvkd3d-dev (<< 1.2-4)
+Filename: pool/main/v/vkd3d/libvkd3d-headers_2.1+ds-1~steamrt3.1+umu4.1_all.deb
+Size: 167432
+MD5sum: ddf38ab3637f720c3b0e8989faa667d4
+SHA1: 2a686247a43d1ecad5288b8c846940a538cc504c
+SHA256: 2d634612ec12f9c69e895bacef18d1d3d54e82976971ba9e23fbc6d21e2f0226
+SHA512: b5b91ee20a19c71bae1c6f191b89d3c9193eeee14102d69136788eec25718621c58e96c05a0db74af56c10d0ec86b3aa649e00c18d7b7cd947f28e327715b30b
+Homepage: http://www.winehq.org
+Description: Direct3D 12 to Vulkan translation - header files
+ 3D graphics library that provides an API similar to Direct3D 12 built on top
+ of the Vulkan library.
+ .
+ This package provides the header files used to build applications using vkd3d.
+
+Package: libvkd3d-shader1
+Architecture: amd64
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: vkd3d
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Installed-Size: 1626
+Depends: libc6 (>= 2.38)
+Recommends: vkd3d-compiler
+Filename: pool/main/v/vkd3d/libvkd3d-shader1_2.1+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 613148
+MD5sum: cd547a5ce94b9c001d277618aaabbe65
+SHA1: 92a714c46fb5242d6d878ebd559b245423e9922c
+SHA256: ea60f20a2cd13448f2ecf8cef610f9a8a1746b41d0aba3b95e169c75b712e2c8
+SHA512: b4e9ea00e85e466005334e9427c40d173f722af8dbdac3faf5f583f05d011e9d2e861a97cceb1b3566bcf2e2833525c2a2768fc7b3da2370aa297ce7768812d7
+Homepage: http://www.winehq.org
+Description: Direct3D 12 to Vulkan translation - shader library
+ 3D graphics library that provides an API similar to Direct3D 12 built on top
+ of the Vulkan library.
+ .
+ This package provides vkd3d's shader library.
+
+Package: libvkd3d-utils1
+Architecture: amd64
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: vkd3d
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Installed-Size: 150
+Depends: libc6 (>= 2.33), libvkd3d-shader1 (>= 1.15), libvkd3d1 (>= 1.7)
+Filename: pool/main/v/vkd3d/libvkd3d-utils1_2.1+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 71608
+MD5sum: 34677a2728aa4e55e8ad97f06704ccb2
+SHA1: a48fae68d828a1c388c7caec9ef2ce8e7838d4b2
+SHA256: 35071be31aad9f5007fc29808058aaf193d0e89c23833f714a8657e0f3bc38ea
+SHA512: 1f35dd0063069684ca83fc5b6348db8f3cd6729668e43da92f77036175ba8d4adc5a50aef5c90c35c1e7d4d89dd7f10f72167e906617c1e582acd97ad39106ed
+Homepage: http://www.winehq.org
+Description: Direct3D 12 to Vulkan translation - utilities library
+ 3D graphics library that provides an API similar to Direct3D 12 built on top
+ of the Vulkan library.
+ .
+ This package provides vkd3d's utilities library.
+
+Package: libvkd3d1
+Architecture: amd64
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: vkd3d
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Installed-Size: 558
+Depends: libvulkan1 (>= 1.3.228), libc6 (>= 2.38), libvkd3d-shader1 (>= 1.15)
+Filename: pool/main/v/vkd3d/libvkd3d1_2.1+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 200052
+MD5sum: 15c7040b71968dd10f64349dca059ec7
+SHA1: 47a697a69eb445aee16cc157c139ae4691acea94
+SHA256: 653f55d0630f934fdbcf3561ab76e9f62a8b2a708d296add2f488ba3bff47032
+SHA512: 23e1099e44d40b6345ce025888a38b82d44bfac971d72519b85f988c84606915656fe65f3e17e42ebf319c0e031674eb6b2c748b5f6372386b3fbb62df78ea36
+Homepage: http://www.winehq.org
+Description: Direct3D 12 to Vulkan translation - library
+ 3D graphics library that provides an API similar to Direct3D 12 built on top
+ of the Vulkan library.
+ .
+ This package provides vkd3d's core library.
+
+Package: vkd3d-compiler
+Architecture: amd64
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Priority: optional
+Section: devel
+Source: vkd3d
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Installed-Size: 119
+Depends: libc6 (>= 2.38), libtinfo6 (>= 6), libvkd3d-shader1 (>= 1.7)
+Breaks: libvkd3d-dev (<< 1.2-4)
+Replaces: libvkd3d-dev (<< 1.2-4)
+Filename: pool/main/v/vkd3d/vkd3d-compiler_2.1+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 60556
+MD5sum: 2aea000f8fcdec5a6d874b36970ed4d5
+SHA1: 5a6824ad20b72340c5fd2cca544e5bb885a2d78c
+SHA256: 1422e08877e262c152969d648129d0cedfd83ee14e7511f6d2a5a062e35c1582
+SHA512: a43425d71eeb5d4cc79eef318eb6a9f83a74e72f2c250de40e52c8ac84a76ce7b45aa412f050724b54d34a92df46cdbe59ed1cf176c2f8a5735696555797f10c
+Homepage: http://www.winehq.org
+Description: Direct3D 12 to Vulkan translation - shader compiler
+ 3D graphics library that provides an API similar to Direct3D 12 built on top
+ of the Vulkan library.
+ .
+ This package provides a compiler for vulkan shader programs.
+
+Package: vkd3d-demos
+Architecture: amd64
+Version: 2.1+ds-1~steamrt3.1+umu4.1
+Priority: optional
+Section: devel
+Source: vkd3d
+Maintainer: Debian Wine Party <debian-wine@lists.debian.org>
+Installed-Size: 182
+Depends: libc6 (>= 2.38), libvkd3d-utils1 (>= 1.7), libvkd3d1 (>= 1.0), libxcb-keysyms1 (>= 0.4.1), libxcb1
+Filename: pool/main/v/vkd3d/vkd3d-demos_2.1+ds-1~steamrt3.1+umu4.1_amd64.deb
+Size: 77468
+MD5sum: 92d8e98b3a16e8a6fcd8ffb047de2970
+SHA1: 853b2ae80e5c617ed7f9966b7895eccc247df143
+SHA256: de0888f38d40edf2add6a8d06768b5fbe066d36ad5bf8ab9841a7a42f6814e41
+SHA512: 4e2e2b694c561f3e51f8d1fbb01dff773b61c396a1cf3d5716a0811853f6fc190aacd048b8d8d8127c4e4ccee617192f15aad6d33b874c992228c572acfcd387
+Homepage: http://www.winehq.org
+Description: Direct3D 12 to Vulkan translation - demos
+ 3D graphics library that provides an API similar to Direct3D 12 built on top
+ of the Vulkan library.
+ .
+ This package provides a few demos that use the vkd3d libraries.
+

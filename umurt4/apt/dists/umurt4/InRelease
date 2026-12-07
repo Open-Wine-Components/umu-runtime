@@ -1,0 +1,63 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 i386 arm64
+Codename: umurt4
+Components: main
+Date: Mon, 07 Dec 2026 02:30:47 +0000
+Description: umu-runtime 4, based on Debian 13
+Label: umu-runtime
+Origin: Open-Wine-Components
+Suite: umurt4
+MD5Sum:
+ cfa408838654bba0fe7ee460aefeb48c           158312 main/binary-amd64/Packages
+ 11c415b9e47c88fdf684a0524c18a79a            42947 main/binary-amd64/Packages.gz
+ 565cf0935ab6e094be0df89e2f735f14           157110 main/binary-arm64/Packages
+ 550ee41319ad7ad75861cf20a2f4818e            42658 main/binary-arm64/Packages.gz
+ b5b1579dca8a7920094dbf2e473b4e72           154967 main/binary-i386/Packages
+ 3625bde56cc162a35c29be940088c69b            42142 main/binary-i386/Packages.gz
+ 77be663f1b86208ed2b6bb2f9e25995b            64072 main/source/Sources
+ 84fb0a9b1cf2bc1eb7434c18f2830846            20361 main/source/Sources.gz
+SHA1:
+ 580788f2638b16150dee617d5c2c2f51a8fb8a75           158312 main/binary-amd64/Packages
+ d7d48be5758522748772563ee4c44f1d8797e1aa            42947 main/binary-amd64/Packages.gz
+ 7bd7201684de63080ef3da8176a30ecaec04239d           157110 main/binary-arm64/Packages
+ f6e3dcf9c10a05f0fff9cb3743e410e9af1dd9d7            42658 main/binary-arm64/Packages.gz
+ 46db548ccc0f5733c4925f1334fcd74508e612ee           154967 main/binary-i386/Packages
+ 80cd3013a84166026961beec66d953376d80e9ab            42142 main/binary-i386/Packages.gz
+ f86de7390e65fbecbab25b4c1ee9a2be9f050bb4            64072 main/source/Sources
+ 755bbf69bb886d7d8f18980bafe60933f6391a22            20361 main/source/Sources.gz
+SHA256:
+ 4c810ab860e28fd1454edd7bfddbc57f2f5b1378ea6de00a35ccc6a5a58f4e17           158312 main/binary-amd64/Packages
+ 89638be85dc6fc0136cd82158e9d54d063c063b490bbaeff292cb80fecd7ab51            42947 main/binary-amd64/Packages.gz
+ 0ac046ed8889276353f124b5ab5f373689151c36dbc59de9bd345409aa1ab52d           157110 main/binary-arm64/Packages
+ cad2198753d705efe66f25476b56b2750bdff8f867d7da6f2501b117a66808e6            42658 main/binary-arm64/Packages.gz
+ 9fdb7e406981b4ba457350f9fca8d6b4211994fa9bd2b471712abe9917dc248f           154967 main/binary-i386/Packages
+ 89286557170b1a70ba1af8991ba584321230275e9068bf15ac12d1380dc5e29c            42142 main/binary-i386/Packages.gz
+ efcca9824ac2d584c448b02c8f902127b40a1d6d11d26e05f10022fba4be8ec5            64072 main/source/Sources
+ 57227e3522d56e3190696c089a41f7040cd712c9ef4b0c5336ea54458e92755d            20361 main/source/Sources.gz
+SHA512:
+ f83b9bfb317608331b8217db3a505bd86331de6798c50d9502ffd38683cf3717a412c6cc06fa9b715e4386462106fecf65e1b7a7d007f86cb2a8ef6088fc297f           158312 main/binary-amd64/Packages
+ 751970dae0dac834c343eff8ece53600b87a3252a821141d40d1bc6b92076bd55d57455a96615d2f688ba1d6624975aaacc0f5db5e0d2e6a2f3b708bb3901eba            42947 main/binary-amd64/Packages.gz
+ 26d82acb76cd3182b95773c3221258edb4ed1be8cbe80db0783026881416bcb4c6c106c13ee80f4574c7ac033337376ae5f0c0f8f0f22515d7de19f297d798ae           157110 main/binary-arm64/Packages
+ a2adf648ef3e6c3675973d7d1dd9825b91726647c2a34e8662875f342bf2190242f7b6fbf7c3b26674f423062979225d39a7daa763e799fd0159a7dc568464b1            42658 main/binary-arm64/Packages.gz
+ 731885e2da821279b64769764eb0df4dd5b667f11cbc0e4b2029a84610d39dedaaef1546f839fc159e1bcdbfa8a4a36125fbe916d60dc4f8212a46c4d139acf1           154967 main/binary-i386/Packages
+ 72cbb41413e27919657d3431d93769916dcea15e5e455267afcb25ab6a9719b7a46f7cb30c78952eef3e3636b6efb5480a5772e105c668290ad39d640521dacc            42142 main/binary-i386/Packages.gz
+ 67eae92a22bec2e9ffb71b15bff05a3c2b9127ecdf8f77ff57ec2d0c2d37dd439349a26c17f95161c1b8cd39f13c612f973a17ff6c2e36abcb462554cfb3d5b8            64072 main/source/Sources
+ ad6549fc4c56c3c5b9a1d60d6bfaba948f88a514a9064e6d310d6bd9a3427547f3963319ff0c07f10aa5ff628a0912cfed7a55b2ee1240da7959d77361a61039            20361 main/source/Sources.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEgVbwIB8CwU4SxsRarDONbo1aG0cFAmsWGlcACgkQrDONbo1a
+G0dnxg//QPb2WOUjo8znhQEFEEXj/E8KCK24nKy3k7gH6Mh4nWPtUbXvaJsgKMv7
+3QXUIvwDAIp3zw2JPWgk0jZxmJteNCovrhuvmvary3mmTX9aN1TNLCnv0MMxlS07
+GB8D/WGPQngEewYM3eDcSeXrtxHb28Huklk2yd9TNUk4ehmPmQy/kstZ8yi2NKMt
+cnkWfvLLA+mYxRoP71Q9otjaHhOstadV7qRJozsHr6SB1L+kpuBDIMDa3vBdKZBo
+g+wpHzi9qyiMfL1nTri9vbq/EVipOt7SLwdGbbjS3PMBJOqLkFBGuv8zXZ7hu7LU
+9H0uXrT/T//KUV/K6lA/4/dVvaECvzaYNFebqgFN76gNAYx3uFSnowG8sCacj/lE
+GzY4Oyh24+7bDOXKtbCmMdtouEGXNbpxyj51Ib5FeI641peiwRVjTZ84JtUF+oP3
+sgTn6c5v543ZmyI13HKeDcCIWro6MDt/oIcine35Raf/JeW1taqSuzCpvoPJUCcS
+4J+iUV/bat/L8BPHzjj8gE+u1KGJuARnWg8dJT0VIMNQKdAi3svGCryyPsHWSFso
+bZRlBBvKt7FVLvMBJDrnkbIGDOF4xCt7lOF32E0dEASe++D6p8PoBSeLa3OfN/fr
+pvF0JfrLP8qtK7pyTrbpDAqi2VKsoJGCgnd4Qutzw/197PBbT8k=
+=xROx
+-----END PGP SIGNATURE-----
