@@ -190,7 +190,12 @@ end of the run's address, e.g. `.../actions/runs/47710505841`.
 This builds pressure-vessel, assembles `UmuLinuxRuntime_4.tar.xz` and
 `UmuLinuxRuntime_4-arm64.tar.xz`, uploads them to the release
 `umurt4-<version>`, and updates
-`umurt4/images/latest-public-beta.txt` on GitHub Pages.
+`umurt4/images/latest-public-beta.txt` on GitHub Pages. Then its `r2` job
+copies the release to every Cloudflare R2 mirror (`publish-r2.yml`): that is
+where umu-launcher downloads from.
+
+To copy a release to the mirrors again (a mirror was added, or an upload
+failed): **Run workflow → Publish runtime to R2** with its version.
 
 Want to look before publishing? Run it with **publish** off first: the
 archives are then a downloadable artifact of the run. Run it again with
@@ -199,6 +204,11 @@ archives are then a downloadable artifact of the run. Run it again with
 ## 9. Check the result
 
 ```sh
+# Every mirror names the new version
+for r in enam wnam eeur weur apac oc; do
+    echo "$r: $(curl -s "https://$r-umu.openwinecomponents.org/umurt4/images/latest-public-beta.txt?x=$RANDOM")"
+done
+
 # Pages names the new version
 curl -s https://open-wine-components.github.io/umu-runtime/umurt4/images/latest-public-beta.txt
 
@@ -215,8 +225,8 @@ UmuLinuxRuntime_4/run -- cat /etc/os-release     # shows Umu Runtime 4 and the n
 ```
 
 umu-launcher users get the new version automatically the next time they
-start a game: umu-launcher reads `latest-public-beta.txt`, sees a higher
-version and downloads it.
+start a game: umu-launcher reads `latest-public-beta.txt` from the closest
+mirror, sees a higher version and downloads it.
 
 Finally, test one game through umu-launcher with GE-Proton or UMU-Proton.
 
@@ -248,6 +258,7 @@ newer than `.1`.
 | **Build runtime**: "Image versions differ" | The amd64 and arm64 images came from different runs or revisions. Run **Build images** once more for both. |
 | `BUILD_ID must be dot-separated numbers` | The revision must be a plain number (`1`, `2`, ...). |
 | The new version doesn't reach umu-launcher | Check step 9's first command. If it shows the old version, the publish job of **Build runtime** failed; run it again with **publish** on. |
+| A mirror shows the old version, or **Publish runtime to R2** fails | Check the `R2_*` secrets and the `R2_MIRRORS` variable (bucket names), then **Run workflow → Publish runtime to R2** with the version. |
 
 ## Where things are
 
@@ -258,5 +269,7 @@ newer than `.1`.
 | Mirrored Valve sources | release `upstream-<valve version>` |
 | Our packages | `https://open-wine-components.github.io/umu-runtime/umurt4/apt` |
 | Runtime archives | release `umurt4-<our version>` |
-| Version umu-launcher downloads | `umurt4/images/latest-public-beta.txt` on Pages |
+| Version umu-launcher downloads | `umurt4/images/latest-public-beta.txt` on the R2 mirrors (and Pages) |
+| Runtime files umu-launcher downloads | `umurt4/images/<version>/` on the R2 mirrors `{enam,wnam,eeur,weur,apac,oc}-umu.openwinecomponents.org` |
+| R2 upload settings | secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`; variable `R2_MIRRORS` |
 | Rename rules | `scripts/rebrand.py`, explained in `docs/rebrand.md` |

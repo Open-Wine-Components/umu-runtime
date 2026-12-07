@@ -1,0 +1,154 @@
+# SPDX-License-Identifier: MIT
+#
+# Upload one umu-runtime release to every Cloudflare R2 mirror that
+# umu-launcher downloads from, in the same layout as Valve's
+# repo.steampowered.com:
+#
+#   umurt4/images/latest-public-beta.txt       the current version
+#   umurt4/images/<version>/SHA256SUMS         and every file of the GitHub
+#   umurt4/images/<version>/BUILD_ID.txt       release umurt4-<version>
+#   umurt4/images/<version>/UmuLinuxRuntime_4.tar.xz
+#   ...
+#
+# Each bucket gets the version's files first, SHA256SUMS last, and only then
+# latest-public-beta.txt, so a client never sees a version (or sums) whose
+# files aren't there yet.
+#
+# Configuration (Settings -> Secrets and variables -> Actions):
+#   secret   R2_ACCOUNT_ID          Cloudflare account id
+#   secret   R2_ACCESS_KEY_ID       R2 API token with Object Read & Write
+#   secret   R2_SECRET_ACCESS_KEY   on all the buckets below
+#   variable R2_MIRRORS             one "bucket=public-host" pair per mirror,
+#                                   separated by spaces or new lines
+name: Publish runtime to R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Runtime version, e.g. 4.0.20261110.268882.3 (the release umurt4-<version> must exist)"
+        required: true
+      latest:
+        description: Point latest-public-beta.txt at this version
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      latest:
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r2-publish
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ inputs.version }}
+      LATEST: ${{ inputs.latest }}
+      R2_MIRRORS: ${{ vars.R2_MIRRORS }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      # R2 doesn't take the checksum headers newer AWS CLIs add by default
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check configuration
+        run: |
+          case "$VERSION" in
+              (*[!0-9.]* | "" | .* | *. | *..*)
+                  echo "::error::version must be dot-separated numbers: $VERSION"; exit 1 ;;
+          esac
+          if [ -z "$R2_MIRRORS" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+              echo "::error::Set the R2_MIRRORS variable and the R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY secrets"
+              exit 1
+          fi
+          for m in $R2_MIRRORS; do
+              case "$m" in
+                  (?*=?*) echo "mirror: bucket ${m%%=*} at https://${m#*=}" ;;
+                  (*) echo "::error::R2_MIRRORS entries must look like bucket=host: $m"; exit 1 ;;
+              esac
+          done
+
+      - name: Download release umurt4-${{ inputs.version }}
+        run: |
+          gh release download "umurt4-$VERSION" --repo "$GITHUB_REPOSITORY" --dir files
+          cd files
+          sha256sum -c SHA256SUMS
+          ls -la
+
+      - name: Upload to every bucket
+        run: |
+          cd files
+          prefix="umurt4/images"
+          for m in $R2_MIRRORS; do
+              bucket=${m%%=*}
+              echo "::group::$bucket"
+              for f in *; do
+                  [ "$f" = SHA256SUMS ] && continue
+                  case "$f" in
+                      (*.tar.xz) type=application/x-xz ;;
+                      (*.tar.gz) type=application/gzip ;;
+                      (*.txt) type="text/plain; charset=utf-8" ;;
+                      (*.sh) type="text/x-shellscript; charset=utf-8" ;;
+                      (*) type=application/octet-stream ;;
+                  esac
+                  aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
+                      --content-type "$type" \
+                      --cache-control "public, max-age=31536000, immutable" \
+                      "$f" "s3://$bucket/$prefix/$VERSION/$f"
+              done
+              aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
+                  --content-type "text/plain; charset=utf-8" \
+                  --cache-control "public, max-age=31536000, immutable" \
+                  SHA256SUMS "s3://$bucket/$prefix/$VERSION/SHA256SUMS"
+              if [ "$LATEST" = true ]; then
+                  echo "$VERSION" > latest-public-beta.txt.new
+                  # Short cache time: clients see a new version within minutes
+                  aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
+                      --content-type "text/plain; charset=utf-8" \
+                      --cache-control "public, max-age=300" \
+                      latest-public-beta.txt.new "s3://$bucket/$prefix/latest-public-beta.txt"
+                  rm latest-public-beta.txt.new
+              fi
+              echo "::endgroup::"
+          done
+
+      - name: Check every mirror over HTTPS
+        run: |
+          cd files
+          prefix="umurt4/images"
+          fail=0
+          for m in $R2_MIRRORS; do
+              host=${m#*=}
+              # Fresh copies, past Cloudflare's cache
+              nocache="?check=$GITHUB_RUN_ID"
+              if ! curl -sfL "https://$host/$prefix/$VERSION/SHA256SUMS$nocache" | cmp -s - SHA256SUMS; then
+                  echo "::error::$host: SHA256SUMS missing or different"; fail=1; continue
+              fi
+              for f in UmuLinuxRuntime_4.tar.xz UmuLinuxRuntime_4-arm64.tar.xz BUILD_ID.txt; do
+                  size=$(curl -sfIL "https://$host/$prefix/$VERSION/$f$nocache" | tr -d '\r' | awk 'tolower($1) == "content-length:" { print $2 }' | tail -1)
+                  if [ "$size" != "$(stat -c %s "$f")" ]; then
+                      echo "::error::$host: $f has size '$size', expected $(stat -c %s "$f")"; fail=1
+                  fi
+              done
+              if [ "$LATEST" = true ]; then
+                  latest=$(curl -sfL "https://$host/$prefix/latest-public-beta.txt$nocache")
+                  if [ "$latest" != "$VERSION" ]; then
+                      echo "::error::$host: latest-public-beta.txt is '$latest'"; fail=1
+                  fi
+              fi
+              echo "$host: ok"
+          done
+          exit $fail

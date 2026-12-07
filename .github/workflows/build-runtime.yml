@@ -11,6 +11,8 @@
 #  4. If "publish" is set: upload them to the GitHub release
 #     umurt4-<version> and point umurt4/images/latest-public-beta.txt on
 #     GitHub Pages at it.
+#  5. Then upload it to the Cloudflare R2 mirrors umu-launcher downloads from
+#     (publish-r2.yml), once the R2_MIRRORS variable is set.
 name: Build runtime
 
 on:
@@ -203,3 +205,13 @@ jobs:
           git add -A
           git commit -q -m "umurt4 runtime $VERSION"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
+
+  # The mirrors umu-launcher downloads from (see publish-r2.yml); skipped
+  # until the R2_MIRRORS variable is set.
+  r2:
+    if: inputs.publish && vars.R2_MIRRORS != ''
+    needs: [depot, publish]
+    uses: ./.github/workflows/publish-r2.yml
+    with:
+      version: ${{ needs.depot.outputs.version }}
+    secrets: inherit
