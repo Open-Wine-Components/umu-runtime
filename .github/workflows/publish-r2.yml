@@ -58,7 +58,7 @@ jobs:
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
-      R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       # R2 doesn't take the checksum headers newer AWS CLIs add by default
       AWS_REQUEST_CHECKSUM_CALCULATION: when_required
       AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
@@ -80,6 +80,21 @@ jobs:
                   (*) echo "::error::R2_MIRRORS entries must look like bucket=host: $m"; exit 1 ;;
               esac
           done
+          # R2_ACCOUNT_ID: the 32-character account id, or the whole S3
+          # endpoint (https://<id>[.eu].r2.cloudflarestorage.com)
+          id=$(printf '%s' "$R2_ACCOUNT_ID" | tr -d '[:space:]')
+          id=${id#https://}; id=${id%%/*}
+          case "$id" in
+              (*.r2.cloudflarestorage.com) host=$id ;;
+              (*) host=$id.r2.cloudflarestorage.com ;;
+          esac
+          if ! getent hosts "$host" >/dev/null; then
+              shape=$(printf '%s' "$host" | sed -E 's/[0-9a-f]{32}/<32-hex-id>/; s/[0-9A-Za-z]/x/g')
+              echo "::error::R2 endpoint does not resolve ($shape): R2_ACCOUNT_ID must be the 32-character account id from the R2 overview"
+              exit 1
+          fi
+          echo "R2_ENDPOINT=https://$host" >> "$GITHUB_ENV"
+          echo "endpoint: https://$host" | sed -E 's/[0-9a-f]{32}/<id>/'
 
       - name: Download release umurt4-${{ inputs.version }}
         run: |
