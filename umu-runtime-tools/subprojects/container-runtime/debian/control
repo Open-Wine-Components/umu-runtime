@@ -1,7 +1,7 @@
 Source: steam-container-runtime
 Section: misc
 Priority: extra
-Maintainer: SteamOS Maintainers <steamos@github.com/Open-Wine-Components>
+Maintainer: SteamOS Maintainers <steamos@valvesoftware.com>
 Standards-Version: 4.3.0
 
 Package: steam-container-runtime

@@ -30,16 +30,33 @@ PAGES = "https://open-wine-components.github.io/umu-runtime"
 # Files whose content is history or legal text: never edited.
 SKIP_FILE = re.compile(
     r"(^|/)(LICENSES/|COPYING|LICENSE|debian/copyright$|debian/changelog$"
+    r"|(AUTHORS|CREDITS|THANKS|CONTRIBUTORS|MAINTAINERS)(\.\w+)?$"
     r"|\.reuse/dep5$|NEWS$|.*\.(png|jpg|gif|ico|gpg|gz|xz|bz2|zst|tar|so|a|o|deb|pyc)$)"
 )
-# Lines with copyright or SPDX attribution are never edited.
+# Lines with copyright, SPDX or author attribution are never edited: Valve's
+# and Steam's names stay in copyright notices, author and maintainer credits,
+# and changelog-style signatures (" -- Name <address>  date").
 # Lines marked "rebrand:keep" (e.g. the umu alias code naming the upstream
 # variables it maps) are never edited either.
-SKIP_LINE = re.compile(r"(?i)copyright|SPDX-FileCopyrightText|©|rebrand:keep")
+SKIP_LINE = re.compile(
+    r"(?i)copyright|SPDX-FileCopyrightText|©|rebrand:keep"
+    r"|\bauthors?\b|@author|\bmaintainers?:|original-maintainer|\buploaders?:"
+    r"|\bcontributors?\b|\bcredits?\b|written by|^\s*-- .*<[^>]*@[^>]*>"
+)
+# A copyright notice can go on over several lines (" *   2020 Valve
+# Corporation"): after a copyright line, comment lines that start with a year
+# or name a person or company are part of the notice too.
+NOTICE_GOES_ON = re.compile(
+    r"^\s*(?:\*|#|//|;|--|dnl)?\s*"
+    r"(?:\d{4}\b|.*<[^>]*@[^>]*>\s*$|.*\b(?:Corporation|Corp\.|Ltd\.?|LLC|Inc\.?|GmbH)\s*$)"
+)
+NOTICE_START = re.compile(r"(?i)copyright|SPDX-FileCopyrightText|©")
 
 # Interfaces and real-Steam/Valve names that keep their spelling. Matched
 # text is shielded from the rename rules below.
 KEEP = [
+    # People's and teams' e-mail addresses
+    r"[\w.+-]+@(?:[\w-]+\.)*(?:valvesoftware|steampowered)\.com",
     # Interfaces used by Proton, games and the Steam client.
     r"STEAM_COMPAT_\w+", r"\bSteam(App|Game)Id\b", r"\bSteamAppUser\b",
     r"\bSTEAM_ZENITY\w*", r"\bSTEAM_CLIENT_\w+", r"\bSTEAMSCRIPT\w*",
@@ -94,7 +111,6 @@ RULES = [
     (r"com\.steampowered\.App", "com.owc.umu.App"),
     (r"com\.steampowered", "com.owc.umu"),
     (r"com\.valvesoftware", "com.owc"),
-    (r"valvesoftware\.com", "github.com/Open-Wine-Components"),
     # Product names.
     (r"SteamLinuxRuntime", "UmuLinuxRuntime"),
     (r"Steam Linux Runtime", "Umu Linux Runtime"),
@@ -115,8 +131,12 @@ LEFTOVER = re.compile(r"(?i)steam|valve")
 
 def rewrite(text: str) -> str:
     out = []
+    in_notice = False
     for line in text.splitlines(keepends=True):
-        if SKIP_LINE.search(line) or not LEFTOVER.search(line):
+        in_notice = bool(NOTICE_START.search(line)) or (
+            in_notice and bool(NOTICE_GOES_ON.match(line))
+        )
+        if in_notice or SKIP_LINE.search(line) or not LEFTOVER.search(line):
             out.append(line)
             continue
         pieces = []
@@ -143,8 +163,12 @@ def rename_path(rel: str) -> str:
 
 def leftovers(text: str) -> list[str]:
     found = []
+    in_notice = False
     for line in text.splitlines():
-        if SKIP_LINE.search(line):
+        in_notice = bool(NOTICE_START.search(line)) or (
+            in_notice and bool(NOTICE_GOES_ON.match(line))
+        )
+        if in_notice or SKIP_LINE.search(line):
             continue
         stripped = KEEP_RE.sub("", line)
         found += re.findall(r"[\w.:/-]*(?i:steam|valve)[\w.-]*", stripped)
