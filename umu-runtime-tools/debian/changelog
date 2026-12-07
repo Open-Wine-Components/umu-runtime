@@ -1,3 +1,13 @@
+umu-runtime-tools (0.20261110.0+umu4.3) umurt4; urgency=medium
+
+  * Install steam-runtime-launcher-interface-0 as a link to  (rebrand:keep)
+    umu-runtime-launcher-interface-0. Proton looks for the launcher
+    interface by Valve's name and, without it, never starts the launcher
+    service, so umu-launcher's UMU_CONTAINER_NSENTER could not re-enter a
+    running game's container.
+
+ -- Open-Wine-Components <umu-runtime@users.noreply.github.com>  Sun, 06 Dec 2026 21:12:37 -0500
+
 umu-runtime-tools (0.20261110.0+umu4.2) umurt4; urgency=medium
 
   * Rename the alias for STEAM_ZENITY from UMU_ZENITY to UMU_ZENITY_COMMAND.

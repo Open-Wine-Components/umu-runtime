@@ -4,7 +4,7 @@ usr/bin/umu-runtime-dialog
 usr/bin/umu-runtime-input-monitor
 usr/bin/umu-runtime-launch-client
 usr/bin/umu-runtime-launch-options
-usr/bin/umu-runtime-launcher-interface-*
+usr/bin/*-runtime-launcher-interface-*
 usr/bin/umu-runtime-launcher-service
 usr/bin/umu-runtime-supervisor
 usr/bin/umu-runtime-system-info

@@ -100,6 +100,9 @@ endif
 
 override_dh_auto_install:
 	DESTDIR=$(DESTDIR) ninja -C _build install
+	# Proton runs the launcher interface by Valve's name (shutil.which) to start  # rebrand:keep
+	# the launcher service: keep that name working as a link to ours.  # rebrand:keep
+	ln -fnsv umu-runtime-launcher-interface-0 $(DESTDIR)/usr/bin/steam-runtime-launcher-interface-0  # rebrand:keep
 ifeq ($(is_scout),true)
 	# meson in scout is too old for install_symlink()
 	ln -fnsv \
