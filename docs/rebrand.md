@@ -72,7 +72,7 @@ already set is never overwritten.
 | `UMU_COMPAT_<X>` | `STEAM_COMPAT_<X>` | umu name for Proton's interface |
 | `UMU_APP_ID` | `SteamAppId` | umu name for the game id games read |
 | `UMU_GAME_ID` | `SteamGameId` | umu name for the game id Proton and Wine read |
-| `UMU_ZENITY` | `STEAM_ZENITY` | umu name for the zenity override |
+| `UMU_ZENITY_COMMAND` | `STEAM_ZENITY` | umu name for the zenity program to use (empty: no dialogs). Not `UMU_ZENITY`, which umu-launcher already uses as a yes/no setting |
 | `STEAM_LINUX_RUNTIME_<X>` | `UMU_LINUX_RUNTIME_<X>` | upstream name of a renamed setting |
 | `STEAM_RUNTIME_<X>` (not SCOUT, PREFER_HOST_LIBRARIES or HEAVY) | `UMU_RUNTIME_<X>` | upstream name of a renamed setting |
 

@@ -31,7 +31,7 @@ set -u
 # umu-runtime aliases (see docs/rebrand.md in umu-runtime): accept upstream
 # names for settings umu-runtime renamed, and umu names for the Steam
 # interfaces Proton and games read. Never overwrites a variable that is set.
-for _umu_var in $(env | sed -n 's/^\(\(STEAM_LINUX_RUNTIME_\|STEAM_RUNTIME_\|UMU_COMPAT_\)[A-Za-z0-9_]*\|UMU_APP_ID\|UMU_GAME_ID\|UMU_ZENITY\)=.*/\1/p'); do # rebrand:keep
+for _umu_var in $(env | sed -n 's/^\(\(STEAM_LINUX_RUNTIME_\|STEAM_RUNTIME_\|UMU_COMPAT_\)[A-Za-z0-9_]*\|UMU_APP_ID\|UMU_GAME_ID\|UMU_ZENITY_COMMAND\)=.*/\1/p'); do # rebrand:keep
     case "$_umu_var" in
         (STEAM_RUNTIME_SCOUT|STEAM_RUNTIME_PREFER_HOST_LIBRARIES|STEAM_RUNTIME_HEAVY) continue ;; # rebrand:keep
         (STEAM_LINUX_RUNTIME_*) _umu_new="UMU_LINUX_RUNTIME_${_umu_var#STEAM_LINUX_RUNTIME_}" ;; # rebrand:keep
@@ -39,7 +39,7 @@ for _umu_var in $(env | sed -n 's/^\(\(STEAM_LINUX_RUNTIME_\|STEAM_RUNTIME_\|UMU
         (UMU_COMPAT_*) _umu_new="STEAM_COMPAT_${_umu_var#UMU_COMPAT_}" ;; # rebrand:keep
         (UMU_APP_ID) _umu_new=SteamAppId ;; # rebrand:keep
         (UMU_GAME_ID) _umu_new=SteamGameId ;; # rebrand:keep
-        (UMU_ZENITY) _umu_new=STEAM_ZENITY ;; # rebrand:keep
+        (UMU_ZENITY_COMMAND) _umu_new=STEAM_ZENITY ;; # rebrand:keep
         (*) continue ;;
     esac
     eval "[ -n \"\${${_umu_new}+set}\" ] || export ${_umu_new}=\"\${${_umu_var}}\""

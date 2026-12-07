@@ -809,8 +809,9 @@ set_if_unset (const char *name,
  *
  * - umu names for interfaces that Proton, games and the Steam client
  *   define: UMU_COMPAT_<X> sets STEAM_COMPAT_<X>, UMU_APP_ID sets
- *   SteamAppId, UMU_GAME_ID sets SteamGameId and UMU_ZENITY sets
- *   STEAM_ZENITY.
+ *   SteamAppId, UMU_GAME_ID sets SteamGameId and UMU_ZENITY_COMMAND
+ *   sets STEAM_ZENITY. (Not UMU_ZENITY: umu-launcher uses that name for
+ *   its own yes/no setting.)
  * - upstream names for settings that umu-runtime renamed:
  *   STEAM_LINUX_RUNTIME_<X> sets UMU_LINUX_RUNTIME_<X>, and   (rebrand:keep)
  *   STEAM_RUNTIME_<X> sets UMU_RUNTIME_<X>, except the Steam   (rebrand:keep)
@@ -830,7 +831,7 @@ _srt_setenv_apply_umu_aliases (void)
   {
     { "UMU_APP_ID", "SteamAppId" },
     { "UMU_GAME_ID", "SteamGameId" },
-    { "UMU_ZENITY", "STEAM_ZENITY" },
+    { "UMU_ZENITY_COMMAND", "STEAM_ZENITY" },
   };
   static const char * const umu_runtime_kept[] =
   {

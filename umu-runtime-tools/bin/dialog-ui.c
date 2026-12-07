@@ -25,7 +25,7 @@
 
 /*
  * Like getenv(), but for a UMU_RUNTIME_* name also accept the upstream
- * UMU_RUNTIME_* spelling, as _srt_setenv_apply_umu_aliases() does for
+ * STEAM_RUNTIME_* spelling (rebrand:keep), as _srt_setenv_apply_umu_aliases() does for
  * programs that use GLib.
  */
 static const char *
