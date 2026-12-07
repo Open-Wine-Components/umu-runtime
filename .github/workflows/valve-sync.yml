@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: MIT
+#
+# Every hour: if Valve has published a new steamrt4, follow it and build and
+# publish the matching umu-runtime, as docs/updating-from-valve.md describes:
+#
+#   sync      scripts/valve-sync.py updates packages.list and the forks
+#             (conflicts resolved towards Valve, renamed, checked) and pushes
+#   import    Import upstream sources
+#   packages  Build packages (all), then Publish apt repository
+#   images    Build images, revision 1
+#   runtime   Build runtime with publish on: GitHub release, Pages and the
+#             R2 mirrors
+#
+# If any step fails, an issue "Automatic update to Valve steamrt4 <version>
+# failed" is opened, and later runs leave that version alone until the issue
+# is closed. Fix the problem, finish the update by hand from the step that
+# failed, then close the issue.
+name: Follow Valve updates
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Valve version to follow (default: Valve's latest)"
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: valve-sync
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      version: ${{ steps.sync.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check for a new Valve version
+        id: check
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          latest=${VERSION:-$(curl -fsS https://repo.steampowered.com/steamrt4/images/latest-public-beta.txt)}
+          ours=$(awk '$2 == "image-version" { print $3 }' packages.list)
+          echo "ours $ours, Valve's $latest"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          if [ "$latest" = "$ours" ] || [ "$(printf '%s\n%s\n' "$latest" "$ours" | sort -V | tail -1)" = "$ours" ]; then
+              echo "go=false" >> "$GITHUB_OUTPUT"
+              exit 0
+          fi
+          title="Automatic update to Valve steamrt4 $latest failed"
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json title --jq '.[].title' | grep -qxF "$title"; then
+              echo "::notice::$title: issue still open, leaving it alone"
+              echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+              echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update packages.list and the forks
+        id: sync
+        if: steps.check.outputs.go == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.latest }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/valve-sync.py --version "$VERSION"
+          git log --stat --format='%n%h %s%n%b' origin/main..HEAD | head -100
+          # Someone may have pushed in the meantime
+          git pull --rebase -q origin main
+          git push origin HEAD:main
+
+  import:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import upstream sources
+        run: sh scripts/gh-dispatch-wait.sh import-upstream.yml
+
+  packages:
+    needs: import
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build packages
+        id: build
+        run: echo "run=$(sh scripts/gh-dispatch-wait.sh build-packages.yml -f packages=all)" >> "$GITHUB_OUTPUT"
+      - name: Publish apt repository
+        env:
+          BUILD_RUN: ${{ steps.build.outputs.run }}
+        run: |
+          # It normally starts by itself when Build packages finishes. If it
+          # hasn't within 3 minutes, start it for that run.
+          run=
+          for _ in $(seq 1 18); do
+              run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow publish-apt.yml --event workflow_run \
+                  --limit 10 --json databaseId,headSha,createdAt \
+                  --jq "map(select(.headSha == \"$(gh run view "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)\")) | sort_by(.createdAt) | last | .databaseId // empty")
+              [ -n "$run" ] && break
+              sleep 10
+          done
+          if [ -n "$run" ]; then
+              gh run watch "$run" --repo "$GITHUB_REPOSITORY" --interval 30 --exit-status >/dev/null
+          else
+              sh scripts/gh-dispatch-wait.sh publish-apt.yml -f run_id="$BUILD_RUN"
+          fi
+
+  images:
+    needs: packages
+    runs-on: ubuntu-24.04
+    outputs:
+      run: ${{ steps.build.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images
+        id: build
+        run: echo "run=$(sh scripts/gh-dispatch-wait.sh build-images.yml -f revision=1)" >> "$GITHUB_OUTPUT"
+
+  runtime:
+    needs: images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish the runtime (GitHub release, Pages, R2 mirrors)
+        env:
+          IMAGES_RUN: ${{ needs.images.outputs.run }}
+        run: sh scripts/gh-dispatch-wait.sh build-runtime.yml -f images_run_id="$IMAGES_RUN" -f publish=true
+
+  report:
+    needs: [sync, import, packages, images, runtime]
+    if: failure()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Open an issue
+        env:
+          VERSION: ${{ needs.sync.outputs.version || inputs.version }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          version=${VERSION:-$(curl -fsS https://repo.steampowered.com/steamrt4/images/latest-public-beta.txt)}
+          title="Automatic update to Valve steamrt4 $version failed"
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json title --jq '.[].title' | grep -qxF "$title"; then
+              exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$(cat <<EOF
+          The hourly update to Valve's steamrt4 $version stopped: $RUN_URL
+
+          The failed job's log says why. If **sync** failed, nothing was pushed: fix the cause (for example a rename rule in scripts/rebrand.py) and run **Follow Valve updates** again by hand. If a later job failed, packages.list already names $version: finish the update from that step as docs/updating-from-valve.md describes.
+
+          Later hourly runs leave $version alone while this issue is open. Close it when the update is done.
+          EOF
+          )"

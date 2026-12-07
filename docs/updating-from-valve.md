@@ -9,6 +9,41 @@ GitHub Actions.
 Our version is always Valve's version plus one number for our rebuilds:
 Valve's `4.0.20261110.268882` becomes our `4.0.20261110.268882.1`.
 
+## This normally happens by itself
+
+**Follow Valve updates** (`.github/workflows/valve-sync.yml`) checks Valve's
+latest steamrt4 every hour. When there is a new one, it does steps 2 to 8 on
+its own: `scripts/valve-sync.py` updates `packages.list` and our forks and
+pushes the result, then the import, package, image and runtime builds run one
+after another, and the runtime is published to GitHub and the R2 mirrors.
+
+When a fork conflicts with Valve's new code, Valve's side of each conflicting
+part is taken (our other changes in the file stay, and changelogs keep the
+entries of both), and `scripts/rebrand.py` renames the result. The update
+stops instead, without pushing anything, if:
+
+- conflict markers are left;
+- a program doesn't apply the umu aliases;
+- `rebrand.py --check` finds a Steam or Valve name it didn't find before (add a
+  rule to `scripts/rebrand.py`);
+- a copyright, author or signature line naming Steam or Valve in Valve's code
+  was changed or lost.
+
+If anything fails, an issue **Automatic update to Valve steamrt4 <version>
+failed** links to the run. Later runs leave that version alone until the issue
+is closed. Fix the cause, finish the update by hand from the step that failed
+(the steps below), then close the issue.
+
+To try what the update would do on your machine, without pushing:
+
+```sh
+python3 scripts/valve-sync.py --dry-run
+```
+
+The rest of this page is the same update done by hand.
+
+---
+
 All "Run workflow" steps are in this repository's **Actions** tab: pick the
 workflow on the left, then **Run workflow** on `main`.
 
