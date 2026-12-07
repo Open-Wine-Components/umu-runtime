@@ -133,8 +133,11 @@ For each fork that changed:
    ```
 
    For each file it prints (a program Valve added), add
-   `_srt_setenv_apply_umu_aliases ();` on the line after
-   `_srt_setenv_disable_gio_modules ();`, like the other programs.
+   `_srt_setenv_apply_umu_aliases ();` near the top of its `main()`,
+   **before** the program first saves its environment with
+   `g_get_environ ()`. Programs save it to pass to the processes they
+   start; if the aliases come later, those processes only see the umu
+   names. Look at `pressure-vessel/adverb.c` for an example.
 
 5. **Put our changelog entry on top** of `debian/changelog`, with Valve's new
    version plus `+umu4.1`:

@@ -715,6 +715,9 @@ main (int argc,
 
   global_options = &process_manager_options;
 
+  /* umu aliases first, so that the environment saved for child
+   * processes below includes them */
+  _srt_setenv_apply_umu_aliases ();
   envp = g_get_environ ();
 
   ld_so_conf_entries = g_ptr_array_new_with_free_func (g_free);
@@ -781,7 +784,6 @@ main (int argc,
     }
 
   _srt_setenv_disable_gio_modules ();
-  _srt_setenv_apply_umu_aliases ();
 
   if (argc >= 2 && strcmp (argv[1], "--") == 0)
     {

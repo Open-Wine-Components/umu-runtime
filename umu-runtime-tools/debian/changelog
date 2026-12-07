@@ -4,6 +4,14 @@ umu-runtime-tools (0.20261110.0+umu4.2) umurt4; urgency=medium
     umu-launcher already uses UMU_ZENITY as a yes/no setting and always
     passes it on, so the old alias set STEAM_ZENITY to an empty string
     (no dialogs) or to "1" for every umu-launcher game.
+  * Apply the umu aliases before saving the environment for child
+    processes, in pressure-vessel-wrap, pressure-vessel-adverb,
+    launch-client, launcher-service, supervisor, logger, urlopen,
+    check-requirements and client-container. Before, a program started
+    with only umu names set (e.g. UMU_GAME_ID) passed the processes it
+    started neither the umu names' Steam names nor anything derived
+    from them. The shell entry point already applied them first, which
+    hid this when the runtime is started through it.
 
  -- Open-Wine-Components <umu-runtime@users.noreply.github.com>  Sun, 06 Dec 2026 19:02:37 -0500
 

@@ -289,6 +289,9 @@ main (int argc,
   setlocale (LC_ALL, "");
 
   global_options = &process_manager_options;
+  /* umu aliases first, so that the environment saved for child
+   * processes below includes them */
+  _srt_setenv_apply_umu_aliases ();
   envp = g_get_environ ();
 
   if (!_srt_cli_init ("umu-runtime-supervisor", G_LOG_DOMAIN,
@@ -320,7 +323,6 @@ main (int argc,
     goto out;
 
   _srt_setenv_disable_gio_modules ();
-  _srt_setenv_apply_umu_aliases ();
 
   if (argc >= 2 && strcmp (argv[1], "--") == 0)
     {

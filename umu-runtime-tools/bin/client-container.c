@@ -457,6 +457,9 @@ run (int argc,
 
   *exit_status = -1;
   setlocale (LC_ALL, "");
+  /* umu aliases first, so that the environment saved for child
+   * processes below includes them */
+  _srt_setenv_apply_umu_aliases ();
   envp = g_get_environ ();
 
   if (!_srt_cli_init (this_program_name, G_LOG_DOMAIN,
@@ -480,7 +483,6 @@ run (int argc,
   g_clear_pointer (&context, g_option_context_free);
 
   _srt_setenv_disable_gio_modules ();
-  _srt_setenv_apply_umu_aliases ();
 
   if (argc >= 2 && strcmp (argv[1], "--") == 0)
     {

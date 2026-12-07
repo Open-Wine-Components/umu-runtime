@@ -1006,6 +1006,9 @@ main (int argc,
 
   setlocale (LC_ALL, "");
 
+  /* umu aliases first, so that the environment saved for child
+   * processes below includes them */
+  _srt_setenv_apply_umu_aliases ();
   original_environ = g_get_environ ();
   global_original_environ = (const char * const *) original_environ;
 
@@ -1082,7 +1085,6 @@ main (int argc,
     }
 
   _srt_setenv_disable_gio_modules ();
-  _srt_setenv_apply_umu_aliases ();
 
   flatpak_id = g_environ_getenv (original_environ, "FLATPAK_ID");
 

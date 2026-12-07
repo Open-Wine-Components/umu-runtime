@@ -220,7 +220,7 @@ main (int argc,
 {
   const gchar *uri;
   g_autofree gchar *scheme = NULL;
-  g_auto(GStrv) launch_environ = g_get_environ ();
+  g_auto(GStrv) launch_environ = NULL;
   g_autoptr(GOptionContext) option_context = NULL;
   g_autoptr(GError) pipe_error = NULL;
   g_autoptr(GError) portal_error = NULL;
@@ -241,8 +241,11 @@ main (int argc,
       return 1;
     }
 
-  _srt_setenv_disable_gio_modules ();
+  /* umu aliases first, so that the environment saved for child
+   * processes below includes them */
   _srt_setenv_apply_umu_aliases ();
+  launch_environ = g_get_environ ();
+  _srt_setenv_disable_gio_modules ();
   _srt_unblock_signals ();
 
   if (uris == NULL || g_strv_length (uris) > 1)

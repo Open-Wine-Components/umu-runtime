@@ -143,6 +143,9 @@ pv_launcher_server_init (PvLauncherServer *self)
 {
   g_return_if_fail (PV_IS_LAUNCHER_SERVER (self));
   self->exit_status = -1;
+  /* umu aliases first, so that the environment saved for child
+   * processes below includes them */
+  _srt_setenv_apply_umu_aliases ();
   self->child_environ = g_get_environ ();
   _srt_get_current_dirs (NULL, &self->original_cwd_l);
 }
@@ -1822,7 +1825,6 @@ main (int argc,
     }
 
   _srt_setenv_disable_gio_modules ();
-  _srt_setenv_apply_umu_aliases ();
 
   server->client_pid_data_hash = g_hash_table_new_full (NULL, NULL, NULL,
                                                         (GDestroyNotify) pid_data_free);

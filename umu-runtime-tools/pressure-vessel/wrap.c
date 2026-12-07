@@ -117,6 +117,9 @@ main (int argc,
   gsize n_tuples = 0;
 
   setlocale (LC_ALL, "");
+  /* umu aliases first, so that the environment saved for child
+   * processes by pv_wrap_context_new() includes them */
+  _srt_setenv_apply_umu_aliases ();
 
   /* Set up the initial base logging */
   if (!_srt_cli_init ("pressure-vessel-wrap", G_LOG_DOMAIN,
@@ -185,7 +188,6 @@ main (int argc,
 
   _srt_unblock_signals ();
   _srt_setenv_disable_gio_modules ();
-  _srt_setenv_apply_umu_aliases ();
 
   if (argc < 2 && !self->options.test && !self->options.only_prepare)
     {
