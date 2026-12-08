@@ -1,3 +1,14 @@
+# THIS IS A PROOF OF CONCEPT AND IS NOT CURRENTLY USED IN UMU
+In the event that the steam linux runtime should need to be adopted and used
+in other non-steam commercial software or otherwise remove the steam branding, 
+this repo serves as an example of how one would do so. We decided against using
+it with umu as it would require hosting and regular maintenance for something 
+we currently have no urgent or major reasons to make changes to, so for us, 
+for the time being, we rely on retrieving and using Valve's runtime releases 
+directly. If used, it should be paired alongside the work in this PR for 
+umu-launcher:
+https://github.com/Open-Wine-Components/umu-launcher/pull/749
+
 # umu-runtime
 
 A rebuilt-from-source fork of Valve's Steam Linux Runtime 4 (steamrt4) and
